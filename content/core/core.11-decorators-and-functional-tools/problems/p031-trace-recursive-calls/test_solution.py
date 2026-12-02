@@ -28,7 +28,7 @@ def test_branching_recursion():
     def fib(n):
         return n if n < 2 else fib(n - 1) + fib(n - 2)
 
-    assert fib(3) == 2
+    assert fib(3) == 2, "The wrapper must still return the function's result: fib(3) is 2."
     assert log == [
         "fib(3)",
         "  fib(2)",
@@ -106,4 +106,4 @@ def test_wrapped_still_traces_inner_calls():
         "The outer call skipped the wrapper, but the body looks up the name fact at call time, "
         "and that name is the wrapper. So the inner calls are traced, starting at depth 0."
     )
-    assert fact.__name__ == "fact"
+    assert fact.__name__ == "fact", "Use functools.wraps so the wrapper keeps the name 'fact'."

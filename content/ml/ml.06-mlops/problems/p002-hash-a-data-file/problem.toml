@@ -1,0 +1,6 @@
+id = "ml.06.p002"
+title = "Hash a data file"
+tier = "drill"
+kind = "code"
+topics = ["hashing", "sha256", "chunked reading", "data fingerprint", "reproducibility"]
+minutes = 15

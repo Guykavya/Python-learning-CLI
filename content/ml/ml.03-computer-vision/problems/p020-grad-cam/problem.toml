@@ -1,0 +1,6 @@
+id = "ml.03.p020"
+title = "Grad-CAM"
+tier = "challenge"
+kind = "code"
+topics = ["Grad-CAM", "class activation map", "autograd.grad", "feature maps", "explainability", "synthetic task"]
+minutes = 45

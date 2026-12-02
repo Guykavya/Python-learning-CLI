@@ -15,7 +15,7 @@ def test_example():
         "Half-open ranges: query(l, r) = pre[r] - pre[l]; the empty range gives 0.")
     assert ps.set(3, 100) == 5, "set(3, ...) on n = 8 repairs pre[4] .. pre[8]: 5 entries."
     assert ps.query(2, 7) == 121 and ps.query(0, 4) == 116, "After a[3] = 100 the sums must include the new value."
-    assert ps.set(7, 1) == 1 and ps.set(0, 5) == 8
+    assert ps.set(7, 1) == 1 and ps.set(0, 5) == 8, "set(i, v) must return how many entries of pre you changed, n - i (8 for index 0, 1 for the last index): did you stop early or touch too many?"
 
 
 def test_cost_counter():
@@ -23,7 +23,7 @@ def test_cost_counter():
     total = sum(ps.set(i, 1) for i in range(0, 1000, 10))
     assert total == sum(1000 - i for i in range(0, 1000, 10)), (
         "set(i, v) must return n - i, the number of prefix entries that contain a[i].")
-    assert ps.query(0, 1000) == 100
+    assert ps.query(0, 1000) == 100, "query(0, 1000) must clamp the right edge to the array length and return the full sum."
 
 
 def test_random_against_naive():
@@ -36,7 +36,7 @@ def test_random_against_naive():
             if rng.random() < 0.4:
                 i, v = rng.randrange(n), rng.randint(-20, 20)
                 a[i] = v
-                assert ps.set(i, v) == n - i
+                assert ps.set(i, v) == n - i, "set(i, v) must cost n - i in a prefix-sum array: every prefix from i onward is rebuilt, no more and no less."
             else:
                 l = rng.randint(0, n)
                 r = rng.randint(l, n)

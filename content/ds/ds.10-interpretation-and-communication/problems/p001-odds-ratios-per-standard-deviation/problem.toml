@@ -1,0 +1,6 @@
+id = "ds.10.p001"
+title = "Odds ratios per standard deviation"
+tier = "drill"
+kind = "code"
+topics = ["logistic regression", "odds ratio", "coefficients", "standardised effects"]
+minutes = 20

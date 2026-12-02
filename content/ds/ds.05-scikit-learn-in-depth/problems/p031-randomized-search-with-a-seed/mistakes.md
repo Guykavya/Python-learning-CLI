@@ -1,0 +1,3 @@
+- Saying random search is "better because it is random": the reason is the number of distinct values per parameter.
+- Claiming that a fixed seed makes the search find the best model: it only makes the search repeatable.
+- Using a uniform distribution for the learning rate.

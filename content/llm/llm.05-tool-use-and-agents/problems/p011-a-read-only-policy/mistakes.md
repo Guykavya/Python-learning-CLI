@@ -1,0 +1,4 @@
+- A deny list ("forbid trash and write_file"): every new tool is allowed until someone remembers to add it.
+- Showing the model every tool and relying on `decide` alone: it wastes steps asking for tools it cannot use (and tells a manipulated model what exists).
+- Skipping path checks for read tools: reading `../secret.txt` is exactly the leak to prevent.
+- Returning `ASK` for changes: in a read-only task the answer is always no, so do not bother a person.

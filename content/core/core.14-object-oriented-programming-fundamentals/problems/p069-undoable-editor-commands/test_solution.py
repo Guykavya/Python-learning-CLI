@@ -65,7 +65,7 @@ def test_delete_everything():
     ed.execute(Delete(0, 3))
     assert ed.text == "", "Deleting the whole text is allowed."
     ed.undo()
-    assert ed.text == "abc"
+    assert ed.text == "abc", "Undoing Delete must put the removed text back: Delete needs to remember what it removed."
 
 
 def test_describe():
@@ -78,7 +78,7 @@ def test_history_and_example():
     ed = Editor("hello")
     ed.execute(Insert(5, " world"))
     ed.execute(Delete(0, 1))
-    assert ed.text == "ello world"
+    assert ed.text == "ello world", "After Insert then Delete the text must be 'ello world': check the positions each command uses."
     assert ed.history() == ["insert ' world' at 5", "delete 1 at 0"], "history() lists describe() of done commands, oldest first."
     ed.undo()
     assert ed.text == "hello world" and ed.history() == ["insert ' world' at 5"], "undo removes the command from the history."
@@ -128,9 +128,9 @@ def test_can_undo_redo():
     ed = Editor()
     assert (ed.can_undo(), ed.can_redo()) == (False, False), "A new editor has nothing to undo or redo."
     ed.execute(Insert(0, "a"))
-    assert (ed.can_undo(), ed.can_redo()) == (True, False)
+    assert (ed.can_undo(), ed.can_redo()) == (True, False), "After one execute you can undo but not redo."
     ed.undo()
-    assert (ed.can_undo(), ed.can_redo()) == (False, True)
+    assert (ed.can_undo(), ed.can_redo()) == (False, True), "After undo of the only command you cannot undo any more, but you can redo."
 
 
 def test_many_undo_redo_rounds():
@@ -138,7 +138,7 @@ def test_many_undo_redo_rounds():
     for i, ch in enumerate("python"):
         ed.execute(Insert(i, ch))
     ed.execute(Delete(0, 2))
-    assert ed.text == "thon"
+    assert ed.text == "thon", "After 6 inserts and one Delete(0, 2) the text must be 'thon': check Delete removes length characters from pos."
     for _ in range(7):
         ed.undo()
     assert ed.text == "" and not ed.can_undo(), "Seven commands, seven undos."

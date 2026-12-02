@@ -25,15 +25,15 @@ def test_example():
 
 
 def test_no_repeats():
-    assert run("a b c\n") == ["No repeats"]
+    assert run("a b c\n") == ["No repeats"], "With no repeated item print 'No repeats'. Check you only report a repeat when you see an item for the second time."
 
 
 def test_empty():
-    assert run("\n") == ["No repeats"]
+    assert run("\n") == ["No repeats"], "An empty line has no items, so the answer is 'No repeats'. Check split() on an empty string gives an empty list."
 
 
 def test_adjacent():
-    assert run("x y y x\n") == ["y at 2 and 3"]
+    assert run("x y y x\n") == ["y at 2 and 3"], "Adjacent repeats count: in 'x y y x' the first repeat is y, found at positions 2 and 3 (counting from 1). Check you report the first repeat, not the first item repeated."
 
 
 def test_large_is_fast():

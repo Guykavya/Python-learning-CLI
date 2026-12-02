@@ -1,0 +1,3 @@
+- Recommending "always larger chunks": they also cost prompt tokens and dilute the match.
+- Claiming overlap fixes everything.
+- Missing that the answer sentence never names the product.

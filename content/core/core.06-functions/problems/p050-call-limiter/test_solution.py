@@ -7,10 +7,10 @@ def greet(name, punct="!"):
 
 def test_example():
     g = limit_calls(greet, 2)
-    assert g("Asha") == "Hi Asha!"
+    assert g("Asha") == "Hi Asha!", "Case g('Asha'): The limiter must count calls in the closure, run the function only up to the limit, then return None."
     assert g("Ravi", punct="?") == "Hi Ravi?", "Forward keyword arguments too: func(*args, **kwargs)."
     assert g("Meena") is None, "After max_calls calls, return None."
-    assert g("Kiran") is None
+    assert g("Kiran") is None, "Case g('Kiran'): The limiter must count calls in the closure, run the function only up to the limit, then return None."
 
 
 def test_func_not_called_after_limit():
@@ -28,7 +28,7 @@ def test_func_not_called_after_limit():
 def test_zero_limit():
     calls = []
     r = limit_calls(calls.append, 0)
-    assert r(5) is None and calls == []
+    assert r(5) is None and calls == [], 'The limiter must count calls in the closure, run the function only up to the limit, then return None.'
 
 
 def test_independent_wrappers():
@@ -40,4 +40,4 @@ def test_independent_wrappers():
 
 def test_no_arguments():
     r = limit_calls(lambda: 42, 1)
-    assert r() == 42 and r() is None
+    assert r() == 42 and r() is None, 'The limiter must count calls in the closure, run the function only up to the limit, then return None.'

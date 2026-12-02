@@ -8,8 +8,10 @@
 4. PSI says the inputs changed, not that the model got worse; some shifts do not hurt accuracy. Before retraining, check **performance on recent labelled data** (AUC, calibration, cost) once labels arrive, look at **which features drifted** and **why**, and fix data bugs first. Retrain on data that represents the new situation, with the same honest evaluation.
 
 **Checklist: your answer should mention**
-- [ ] 0.05 stable / 0.15 moderate, investigate / 0.4 major, act
+- [ ] ★ 0.05 stable / 0.15 moderate, investigate / 0.4 major, act
 - [ ] the score distribution drives decisions and calibration, so its drift is urgent
 - [ ] data bugs or unit changes can cause high PSI
-- [ ] PSI is an alarm, not proof of worse performance
+- [ ] ★ PSI is an alarm, not proof of worse performance
 - [ ] check recent labelled performance before retraining
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

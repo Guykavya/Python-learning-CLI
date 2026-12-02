@@ -1,0 +1,4 @@
+- Resampling the rows of the backtest (days): about 14 times more "samples", a far too narrow interval.
+- Resampling the two models independently: the pairing is lost, the interval is wider than it should be.
+- Dividing the sums of resampled errors of different numbers of origins: use the same positions for both.
+- Using a different seed for the two bootstraps.

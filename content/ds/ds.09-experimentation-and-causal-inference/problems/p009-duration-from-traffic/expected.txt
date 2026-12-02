@@ -1,0 +1,4 @@
+small lift, all traffic: 7 days
+small lift, 10% eligible: 35 days
+three arms: 21 days
+tiny lift: 42 days

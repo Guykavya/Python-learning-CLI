@@ -1,0 +1,6 @@
+id = "llm.06.p021"
+title = "A red-team harness"
+tier = "challenge"
+kind = "code"
+topics = ["red team", "harness", "attack success rate", "utility", "defense stacks"]
+minutes = 50

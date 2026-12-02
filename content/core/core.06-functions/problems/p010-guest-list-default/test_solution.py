@@ -18,7 +18,7 @@ def test_calls_without_list_do_not_share():
     assert second == ["Ravi"], (
         "The second call returned more than ['Ravi']: every call without a list must start a NEW list. "
         "A default of [] is created once and shared by all calls.")
-    assert first == ["Asha"] and third == ["Zoya"]
+    assert first == ["Asha"] and third == ["Zoya"], "Two calls without a list must not share state: the first list must stay ['Asha'] and the third must be ['Zoya']."
     assert first is not second, "Each call without a list needs its own new list object."
 
 

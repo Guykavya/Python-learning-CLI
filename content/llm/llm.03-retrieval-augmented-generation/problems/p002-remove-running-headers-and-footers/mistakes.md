@@ -1,0 +1,3 @@
+- Counting a line every time it appears instead of once per page.
+- Comparing lines without masking digits, so page numbers are never removed.
+- Changing the kept lines (stripping or re-joining them differently).

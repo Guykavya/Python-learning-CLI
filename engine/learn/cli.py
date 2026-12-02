@@ -14,7 +14,7 @@ import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-from learn import chapters, completion, config, content, db, doctor, gitsnap, model, paths, progress, reader, reset, runner, scan, sync, ui
+from learn import chapters, completion, config, content, db, doctor, gitsnap, model, paths, progress, reader, reset, runner, scan, sync, templates, ui
 from learn.syllabus import Syllabus
 from learn.syllabus import load as load_syllabus
 
@@ -896,20 +896,40 @@ def cmd_focus(args: argparse.Namespace) -> None:
 
 # ----------------------------------------------------------------- review / stats
 
-def cmd_review(args: argparse.Namespace) -> None:
-    conn, _, _ = ctx()
-    due = progress.due_reviews(conn)
+def _review_rows(conn) -> tuple[list[dict], list[dict]]:
+    """(due now, coming up within 7 days) as plain rows; the plain command and the full-screen list share it."""
     soon = (date.today() + timedelta(days=7)).isoformat()
-    upcoming = conn.execute(
-        "SELECT problem_id, review_due FROM problem_state WHERE status = 'solved' AND review_due > ? "
-        "AND review_due <= ? ORDER BY review_due", (db.today(), soon)).fetchall()
+    due = [{"id": p.id, "title": p.title, "due": row["review_due"]} for p, row in progress.due_reviews(conn)]
+    titles = {pid: pr.title for pid, pr in content.all_problems().items()}
+    upcoming = [{"id": r["problem_id"], "title": titles.get(r["problem_id"], ""), "due": r["review_due"]}
+                for r in conn.execute(
+                    "SELECT problem_id, review_due FROM problem_state WHERE status = 'solved' AND review_due > ? "
+                    "AND review_due <= ? ORDER BY review_due", (db.today(), soon)).fetchall()]
+    return due, upcoming
+
+
+def cmd_review(args: argparse.Namespace) -> None:
+    conn, _, cfg = ctx()
+    due, upcoming = _review_rows(conn)
+    if not getattr(args, "no_tui", False) and ui_mode(cfg) == "tui":
+        try:
+            from learn import panels
+        except ImportError:
+            panels = None  # Textual broke: fall through to the printed list
+        if panels is not None:
+            conn.close()
+            chosen = panels.run_review(due, upcoming)
+            if chosen:
+                start = build_parser().parse_args(["start", chosen, "--review"])
+                start.func(start)
+            return
     ui.heading(f"Reviews due now: {len(due)}")
-    for p, row in due:
-        print(f"  {p.id:16} {p.title:40} {ui.dim('due ' + row['review_due'])}")
+    for r in due:
+        print(f"  {r['id']:16} {r['title']:40} {ui.dim('due ' + r['due'])}")
     if upcoming:
         ui.heading("Coming up this week")
         for r in upcoming:
-            print(f"  {r['problem_id']:16} {ui.dim(r['review_due'])}")
+            print(f"  {r['id']:16} {ui.dim(r['due'])}")
     if due:
         print(ui.dim("\nStart one with: learn start <id>   (reviews start from a blank file)"))
 
@@ -1202,6 +1222,8 @@ def cmd_validate(args: argparse.Namespace) -> None:
             issues.append(f"unknown tier '{p.tier}'")
         if p.file("hints.md").exists() and len(p.hints()) < 2:
             issues.append("fewer than 2 hints")
+        issues += [f"{f} is still the template" if not f.startswith("problem.toml") else f
+                   for f in templates.unfilled_files(p.id, p.title, p.tier, p.kind, p.topics, p.read)]
         if p.kind == "code" and p.file("reference.py").exists() and p.file("test_solution.py").exists():
             r = runner.run_code_tests(p, p.path, solution_file=p.file("reference.py"))
             if not r.passed:
@@ -1353,31 +1375,56 @@ def cmd_doctor(args: argparse.Namespace) -> None:
         raise SystemExit(1)
 
 
-def cmd_cards(args: argparse.Namespace) -> None:
-    import csv
-    targets = _chapters_for(args.target)
+def _card_rows(target: str | None) -> tuple[list[tuple[str, str, str, str]], int]:
+    """(front, back, module id, section) for every card, and how many chapters were read."""
+    targets = _chapters_for(target)
     rows = []
     for mid, path in targets:
         for c in chapters.make_cards(path.read_text(encoding="utf-8")):
             rows.append((c.front, c.back, mid, c.section))
-    if not rows:
-        print("No question-and-answer boxes found.")
-        return
-    name = (args.target or "all").replace(".", "-")
-    out = Path(args.out) if args.out else paths.library_dir() / "cards" / f"{name}{'.tsv' if args.anki else '.csv'}"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    with out.open("w", encoding="utf-8", newline="") as f:
-        if args.anki:
-            w = csv.writer(f, delimiter="\t")                                   # Anki: Import file, tab-separated, front then back then tags
+    return rows, len(targets)
+
+
+def _write_cards(rows: list[tuple[str, str, str, str]], chapters_read: int, target: str | None,
+                 out: str | None, anki: bool) -> list[str]:
+    """Write the cards to CSV (or Anki's tab-separated file) and return the lines to tell the learner."""
+    import csv
+    name = (target or "all").replace(".", "-")
+    path = Path(out) if out else paths.library_dir() / "cards" / f"{name}{'.tsv' if anki else '.csv'}"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as f:
+        if anki:
+            w = csv.writer(f, delimiter="\t")                                  # Anki: Import file, tab-separated, front then back then tags
             for front, back, mid, section in rows:
                 w.writerow([front, back, f"{mid} {section.split()[0] if section else ''}".strip()])
         else:
             w = csv.writer(f)
             w.writerow(["front", "back", "module", "section"])
             w.writerows(rows)
-    print(f"{len(rows)} cards from {len(targets)} chapter(s) written to {rel(out) if out.is_relative_to(paths.root()) else out}")
-    if args.anki:
-        print(ui.dim("In Anki: File > Import, choose the file, fields separated by Tab, field 1 = Front, field 2 = Back, field 3 = Tags."))
+    lines = [f"{len(rows)} cards from {chapters_read} chapter(s) written to {rel(path) if path.is_relative_to(paths.root()) else path}"]
+    if anki:
+        lines.append("In Anki: File > Import, choose the file, fields separated by Tab, field 1 = Front, field 2 = Back, field 3 = Tags.")
+    return lines
+
+
+def cmd_cards(args: argparse.Namespace) -> None:
+    rows, n = _card_rows(args.target)
+    if not rows:
+        print("No question-and-answer boxes found.")
+        return
+    if not args.out and not args.anki and not getattr(args, "no_tui", False) and ui_mode() == "tui":
+        try:
+            from learn import panels
+        except ImportError:
+            panels = None  # Textual broke: fall through to the export below
+        if panels is not None:
+            deck = [{"front": f, "back": b, "module": m, "section": sec} for f, b, m, sec in rows]
+            panels.run_cards(deck, lambda anki: " ".join(_write_cards(rows, n, args.target, None, anki)[:1]))
+            return
+    lines = _write_cards(rows, n, args.target, args.out, args.anki)
+    print(lines[0])
+    for extra in lines[1:]:
+        print(ui.dim(extra))
 
 
 CAPSTONE_FILES = {t: f"capstone-{t}.md" for t in ("core", "dsa", "swe", "da", "ds", "ml", "llm")}

@@ -22,3 +22,14 @@ silently miss it. Use only the tee copies from then on.
 then `first = 0`. In general, either make the data twice (call the generator function again, or
 use a `range` which is re-iterable), or compute everything in one pass, or keep a list if the data
 truly must be read twice.
+
+**Checklist: your answer should mention**
+- [ ] ★ `tee` reads the source once and keeps items in a buffer until every copy has taken them
+- [ ] So `b` gets `0` and `1` from the buffer, not from `count()`
+- [ ] ★ `sum(big_a)` runs far ahead of `big_b`, so all ten million items are buffered (~400 MB)
+- [ ] With `zip` the copies stay one item apart, so the buffer and memory stay tiny
+- [ ] Rule: cheap when copies move side by side; if one runs far ahead, use `list()` instead
+- [ ] Never use the original `it` after `tee`: items taken directly are missed by the copies
+- [ ] Better code: make the data twice, use one pass, or just `sum(range(...))`
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

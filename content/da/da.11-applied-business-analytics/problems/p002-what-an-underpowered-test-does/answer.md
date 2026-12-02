@@ -12,8 +12,10 @@ Before starting, decide the smallest effect worth detecting (here +0.5 points, t
 long and no shorter, and judge the result by its **interval**, not only by a p-value.
 
 **Checklist: your answer should mention**
-- [ ] low power: the estimates are spread out, so a real effect is often missed
-- [ ] the significant runs are the lucky large ones, so the lift is exaggerated
+- [ ] ★ low power: the estimates are spread out, so a real effect is often missed
+- [ ] ★ the significant runs are the lucky large ones, so the lift is exaggerated
 - [ ] some runs get the sign wrong
 - [ ] plan the sample size from the smallest effect worth detecting, before the test
 - [ ] judge by the interval, and do not stop early
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

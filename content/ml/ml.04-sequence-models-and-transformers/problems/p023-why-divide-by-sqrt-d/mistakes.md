@@ -1,0 +1,5 @@
+- Saying the scores "grow linearly with d". Their **variance** grows like `d`; their typical size like `√d`.
+- Explaining the problem with numerical overflow. `exp(32)` is fine in float32; the issue is saturation and the gradient.
+- Claiming a peaked softmax is good because the model is "confident". At initialisation it is arbitrary, and it blocks learning.
+- Forgetting the opposite failure: over-scaling makes the weights uniform.
+- Mixing up `d` (head size, here `C / h`) with the model width `C` or the sequence length `T`.

@@ -22,7 +22,7 @@ def test_subclasses_follow_their_parent():
 
 
 def test_the_detail_is_the_message():
-    assert domain_error_to_http(RuleViolation("assignee already has 3 open tasks"))[1] == {"detail": "assignee already has 3 open tasks"}
+    assert domain_error_to_http(RuleViolation("assignee already has 3 open tasks"))[1] == {"detail": "assignee already has 3 open tasks"}, "The RuleViolation body must be {'detail': <the error message>}: did you put the message under the 'detail' key?"
 
 
 @pytest.mark.parametrize("bug", [ValueError("a bug"), KeyError("k"), RuntimeError("boom")])

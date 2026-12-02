@@ -36,6 +36,8 @@ def actions(data: dict) -> list[tuple[str, str, list[str] | None]]:
     rows += [
         ("r", "Read the book (all chapters)", ["read"]),
         ("s", "Syllabus browser", ["syllabus"]),
+        ("v", f"Reviews ({data['due']} due)" if data["due"] else "Reviews", ["review"]),
+        ("f", "Flashcards from the chapters", ["cards"]),
         ("t", "Stats", ["stats"]),
         ("p", "Today's plan (printed)", ["today"]),
         ("i", "Start a problem by id", None),

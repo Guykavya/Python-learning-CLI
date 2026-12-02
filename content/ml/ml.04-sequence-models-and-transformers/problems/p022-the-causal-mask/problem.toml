@@ -1,0 +1,6 @@
+id = "ml.04.p022"
+title = "The causal mask"
+tier = "applied"
+kind = "code"
+topics = ["causal mask", "self-attention", "torch.tril", "information leak", "language modelling", "testing"]
+minutes = 25

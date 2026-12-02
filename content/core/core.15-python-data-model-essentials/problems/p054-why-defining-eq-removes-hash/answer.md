@@ -17,3 +17,14 @@ class A:
 or `@dataclass(frozen=True)` (hash generated from the fields), or `@dataclass(unsafe_hash=True)` (you promise not to mutate). Only fields that `__eq__` compares may go into the hash.
 
 **4. The trap.** The hash must not change while the object is in a set or dict. If you hash on a mutable field and then change it, the object is stored in the wrong bucket and can no longer be found. So hashable objects should be treated as immutable (or at least never mutate the fields that are hashed).
+
+**Checklist: your answer should mention**
+- [ ] ★ Defining `__eq__` sets `A.__hash__ = None`, so `A` is unhashable; `B` and `C` are hashable
+- [ ] `B` keeps identity equality and hash, so two `B(1)` are different; `C` restores `__hash__`
+- [ ] ★ Rule: equal objects must have equal hashes; an identity hash would break sets and dicts
+- [ ] Python cannot derive a hash from your `__eq__`, so it chooses a loud `TypeError`
+- [ ] Three fixes: `__hash__` on `n`, `@dataclass(frozen=True)`, `@dataclass(unsafe_hash=True)`
+- [ ] Only fields used by `__eq__` may be hashed
+- [ ] Trap: mutating a hashed field leaves the object in the wrong bucket, never found again
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

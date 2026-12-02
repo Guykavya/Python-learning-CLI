@@ -1,0 +1,6 @@
+id = "ds.09.p022"
+title = "Beta posterior for a conversion rate"
+tier = "drill"
+kind = "code"
+topics = ["Bayesian A/B testing", "Beta distribution", "credible interval", "prior"]
+minutes = 25

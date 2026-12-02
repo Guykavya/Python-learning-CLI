@@ -1,0 +1,6 @@
+id = "llm.05.p010"
+title = "Errors are results"
+tier = "drill"
+kind = "code"
+topics = ["tool errors", "exceptions", "information leaks", "tool calling"]
+minutes = 30

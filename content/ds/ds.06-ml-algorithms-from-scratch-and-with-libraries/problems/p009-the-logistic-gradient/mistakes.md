@@ -1,0 +1,4 @@
+- Writing `θ / C` for the penalty (that is the gradient of a *different* scaling of the objective: dividing it by `C`).
+- Penalising the intercept.
+- Forgetting the ones column, so `theta` and `X̃` do not line up.
+- Using the mean instead of the sum of the loss: scikit-learn's objective sums over the rows.

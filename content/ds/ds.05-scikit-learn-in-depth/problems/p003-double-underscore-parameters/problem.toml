@@ -1,0 +1,6 @@
+id = "ds.05.p003"
+title = "Double-underscore parameters"
+tier = "deep"
+kind = "code"
+topics = ["get_params", "set_params", "clone", "Pipeline"]
+minutes = 20

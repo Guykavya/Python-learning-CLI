@@ -18,9 +18,9 @@ def test_counts_up():
 
 def test_start_and_step():
     d = make_counter(10, step=5)
-    assert [d(), d()] == [15, 20]
+    assert [d(), d()] == [15, 20], 'Case [d(), d()]: make_counter must keep the count in the enclosing function (nonlocal) so each counter has its own count, start and step.'
     n = make_counter(step=-1)
-    assert [n(), n()] == [-1, -2]
+    assert [n(), n()] == [-1, -2], 'Case [n(), n()]: make_counter must keep the count in the enclosing function (nonlocal) so each counter has its own count, start and step.'
 
 
 def test_independent():
@@ -28,7 +28,7 @@ def test_independent():
     b = make_counter()
     a(); a(); a()
     assert b() == 1, "Each counter needs its own count. Did you use a global?"
-    assert a() == 4
+    assert a() == 4, "Counters must be independent: the first counter must continue from its own count."
 
 
 def test_uses_nonlocal():

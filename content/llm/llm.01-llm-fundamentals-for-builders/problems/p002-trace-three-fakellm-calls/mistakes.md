@@ -1,0 +1,3 @@
+- Forgetting the 4-token framing per message (and for the system prompt).
+- Counting the **uncut** reply as the output of call 2.
+- Rounding the latency before formatting: `0.4833` prints as `0.48`.

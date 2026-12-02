@@ -1,0 +1,6 @@
+id = "ds.06.p009"
+title = "The logistic gradient"
+tier = "drill"
+kind = "code"
+topics = ["logistic regression", "gradient", "L2 penalty", "numerical check"]
+minutes = 25

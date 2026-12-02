@@ -1,0 +1,3 @@
+- Fixing the order with `[::-1]` on an argsort, which reverses the order of tied items too.
+- Filtering by removing rows from the matrix and then returning indices of the reduced matrix (wrong ids).
+- Normalising only the query.

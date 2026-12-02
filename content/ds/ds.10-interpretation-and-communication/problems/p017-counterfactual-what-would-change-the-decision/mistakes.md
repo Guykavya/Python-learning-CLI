@@ -1,0 +1,5 @@
+- Including the current value as a candidate: the "change" is then zero and the applicant is still declined (or is approved already).
+- Allowing a feature to be raised, or a non-actionable feature to move.
+- Comparing the costs of different `k` and returning a 3-feature change that happens to be cheaper than the best 1-feature change.
+- Using `<=` for the cutoff: the rule is approve when strictly below.
+- Changing `x` in place while searching.

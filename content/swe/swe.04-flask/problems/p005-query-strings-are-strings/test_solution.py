@@ -15,7 +15,7 @@ def get(client, query):
 
 
 def test_defaults(client):
-    assert get(client, "") == {"page": 1, "per_page": 20, "offset": 0}
+    assert get(client, "") == {"page": 1, "per_page": 20, "offset": 0}, "With no query string the defaults must be page 1, per_page 20, offset 0 (an int, not a string)"
 
 
 def test_values_are_numbers(client):

@@ -41,7 +41,7 @@ def test_column_with_a_space_needs_backticks():
 def test_original_labels_and_columns_kept():
     out = query_orders(frame(), 5, "N")
     assert out.index.tolist() == [20, 25], "the result keeps the original index labels."
-    assert out.columns.tolist() == ["order id", "region", "qty", "unit price"]
+    assert out.columns.tolist() == ["order id", "region", "qty", "unit price"], f"all four columns must be kept (names with spaces need backticks in query), got {out.columns.tolist()!r}"
 
 
 def test_it_really_uses_query():

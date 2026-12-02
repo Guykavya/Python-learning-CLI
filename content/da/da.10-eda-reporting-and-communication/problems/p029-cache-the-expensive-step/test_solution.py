@@ -18,7 +18,7 @@ def fresh():
 def test_app_shows_the_rows():
     at = fresh()
     assert not at.exception, f"the app raised: {[e.value for e in at.exception]}"
-    assert at.selectbox[0].label == "Rows" and list(at.selectbox[0].options) == ["10", "100", "1000"]
+    assert at.selectbox[0].label == "Rows" and list(at.selectbox[0].options) == ["10", "100", "1000"], "The selectbox must be labelled 'Rows' with the options 10, 100 and 1000 as text."
     assert at.metric[0].label == "Rows loaded" and at.metric[0].value == "10", f"metric 'Rows loaded' = 10, got {at.metric[0].value!r}"
 
 
@@ -32,7 +32,7 @@ def test_reruns_do_not_reload():
 def test_one_real_call_per_distinct_argument():
     at = fresh()
     at.selectbox[0].select(100).run()
-    assert at.metric[0].value == "100"
+    assert at.metric[0].value == "100", "After selecting 100 the metric must show '100'."
     at.selectbox[0].select(10).run()
     at.selectbox[0].select(100).run()
     assert at.session_state["load_calls"] == 2, f"n = 10 and n = 100 are two distinct arguments: 2 real loads, counted {at.session_state['load_calls']}."

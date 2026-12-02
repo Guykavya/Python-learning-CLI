@@ -23,9 +23,11 @@ is the **target** of a model, I never fill it: those rows are dropped from train
 differ, so the reader can judge.
 
 **Checklist: your answer should mention**
-- [ ] the mechanism or reason (MCAR, MAR, structural, zero in disguise)
-- [ ] what the gap means (outage, skipped question, nothing sold, not applicable)
+- [ ] ★ what each gap means (outage, skipped by the young = MAR, nothing sold, not applicable)
+- [ ] ★ a matching action: interpolate, fill by age group, 0, keep missing
 - [ ] report both answers (two methods, the gap)
 - [ ] never fill a target (drop those rows from training)
 - [ ] zero only when zero is true
 - [ ] short gaps only for interpolation
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

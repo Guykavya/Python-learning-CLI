@@ -15,8 +15,10 @@ To improve the first source, fix the **sampling**, not the size: draw a random s
 population shares and say that weighting cannot correct for traits we did not measure. I would not simply collect more opt-in answers.
 
 **Checklist: your answer should mention**
-- [ ] the interval only measures sampling error
-- [ ] bias does not shrink with n
-- [ ] more data makes a biased estimate more confidently wrong
+- [ ] ★ trust the random sample of 400: wide but honest
+- [ ] ★ the interval only measures sampling error, not bias
+- [ ] bias does not shrink with n: more data makes it more confidently wrong
 - [ ] fix the sampling, not the size
 - [ ] who answers an opt-in survey (self-selection)
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -20,7 +20,7 @@ def test_interval_is_not_symmetric():
 def test_chapter_numbers():
     rr, lo, hi = rate_ratio(1997, 94313, 1905, 243463)
     assert rr == pytest.approx(2.706, abs=1e-3), f"the chapter's 'all weeks' row has a rate ratio of about 2.71, got {rr:.3f}"
-    assert 2.5 < lo < rr < hi < 2.9
+    assert 2.5 < lo < rr < hi < 2.9, "The interval must surround the ratio (low < ratio < high) and be about 2.5 to 2.9: check the log standard error."
 
 
 def test_returns_plain_floats():

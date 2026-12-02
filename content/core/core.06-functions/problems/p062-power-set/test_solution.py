@@ -36,7 +36,7 @@ def test_empty():
 
 
 def test_one():
-    assert canon(subsets(["a"])) == [(), ("a",)]
+    assert canon(subsets(["a"])) == [(), ("a",)], "Case canon(subsets(['a'])): subsets must include the empty subset and every combination once: for each item, either leave it out or take it."
 
 
 def test_three():
@@ -50,13 +50,13 @@ def test_subsets_are_separate_lists():
     got = subsets([1, 2])
     assert all(isinstance(s, list) for s in got), "Each subset should be a list."
     got[0].append("X")
-    assert canon(subsets([1, 2])) == [(), (1,), (1, 2), (2,)]
+    assert canon(subsets([1, 2])) == [(), (1,), (1, 2), (2,)], "Each subset must be its own new list: do not reuse and mutate one list."
 
 
 def test_max_size():
-    assert canon(subsets([1, 2, 3], max_size=1)) == [(), (1,), (2,), (3,)]
+    assert canon(subsets([1, 2, 3], max_size=1)) == [(), (1,), (2,), (3,)], 'Case canon(subsets([1, 2, 3], max_size=1)): subsets must include the empty subset and every combination once: for each item, either leave it out or take it.'
     assert canon(subsets([1, 2, 3], max_size=0)) == [()], "max_size=0: only the empty subset."
-    assert len(subsets(list(range(6)), max_size=2)) == 1 + 6 + 15
+    assert len(subsets(list(range(6)), max_size=2)) == 1 + 6 + 15, 'Case len(subsets(list(range(6)), max_size=2)): subsets must include the empty subset and every combination once: for each item, either leave it out or take it.'
 
 
 def test_bigger():
@@ -67,7 +67,7 @@ def test_bigger():
 def test_input_unchanged():
     data = [1, 2, 3]
     subsets(data)
-    assert data == [1, 2, 3]
+    assert data == [1, 2, 3], "subsets must not change the list passed in."
 
 
 def test_rules():

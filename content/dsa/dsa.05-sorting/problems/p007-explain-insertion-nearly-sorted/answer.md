@@ -8,3 +8,12 @@ A sorted list has no inversions, so the number of shifts equals the number of in
 **4. Reverse input.** Every pair is an inversion, so `I = n(n-1)/2`. This is the maximum, so it is the worst case: `O(n^2)`.
 
 **5. Practical use.** For very small pieces the plain loop has almost no overhead (no recursion, no extra lists) and works on data already in the cache. Timsort uses it (with binary search) for short runs; introsort-style quicksorts switch to it for pieces of about 16 items.
+
+**Checklist: your answer should mention**
+- [ ] ★ each shift removes exactly one inversion, so shifts = `I` and time is `O(n + I)`
+- [ ] a sorted list needs 0 shifts: the first comparison fails for every key
+- [ ] a 10-number list with `I = 2` needs 2 shifts plus about 9 outer steps
+- [ ] reversed input has `I = n(n - 1)/2`, the maximum: O(n^2)
+- [ ] tiny pieces: almost no overhead, so Timsort and introsort use it
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

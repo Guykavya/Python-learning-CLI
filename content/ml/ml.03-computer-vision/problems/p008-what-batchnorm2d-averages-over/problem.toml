@@ -1,0 +1,6 @@
+id = "ml.03.p008"
+title = "What BatchNorm2d averages over"
+tier = "applied"
+kind = "trace"
+topics = ["BatchNorm2d", "per-channel statistics", "running_mean", "running_var", "momentum", "train vs eval", "trace"]
+minutes = 25

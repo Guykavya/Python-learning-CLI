@@ -1,0 +1,7 @@
+id = "llm.07.p020"
+title = "The monitored RAG service"
+tier = "challenge"
+kind = "code"
+topics = ["project", "fastapi", "monitoring", "health checks", "caching"]
+minutes = 90
+assessment = "build"

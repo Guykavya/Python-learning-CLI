@@ -1,0 +1,6 @@
+id = "ml.05.p001"
+title = "A tiny model from a config"
+tier = "drill"
+kind = "code"
+topics = ["transformers", "BertConfig", "BertForSequenceClassification", "offline", "seeds", "parameters"]
+minutes = 20

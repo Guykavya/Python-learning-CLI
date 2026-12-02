@@ -1,0 +1,3 @@
+- Concluding that validation is useless.
+- Saying grounding proves correctness.
+- Proposing to "ask the model whether it is sure" as the measure of accuracy.

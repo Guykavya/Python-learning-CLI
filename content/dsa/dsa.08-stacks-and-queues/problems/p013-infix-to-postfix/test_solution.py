@@ -95,11 +95,11 @@ def test_random_against_eval():
         assert sorted(t for t in got_postfix if t.isdigit()) == sorted(t for t in tokens if t.isdigit()), (
             f"Your postfix for {text!r} must contain each number exactly once.")
         checked += 1
-    assert checked > 1000
+    assert checked > 1000, "The random test did not check enough expressions; keep every generated expression in the loop."
 
 
 def test_long_input():
     tokens = ["1"] + ["+", "1"] * 4000 + ["*", "("] + ["2", "-"] * 999 + ["2", ")"]
     got = to_postfix(tokens)
     assert len(got) == 4001 + 4000 + 1 + 1000 + 999, "Every number and operator must appear exactly once in the output."
-    assert eval_postfix_exact(got) == eval_infix_exact(" ".join(tokens))
+    assert eval_postfix_exact(got) == eval_infix_exact(" ".join(tokens)), "A very long expression must convert correctly: use loops, not recursion, and keep operators on the stack in the right order."

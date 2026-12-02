@@ -1,0 +1,5 @@
+- Saving only after a step: a crash after the tool ran repeats it on resume.
+- Saving the "started" mark after running the tool: the journal never sees the dangerous window.
+- Re-running a started-but-not-done call "to be safe": for a move or an email, repeating is the unsafe choice.
+- Catching `BaseException` in the tool wrapper: Ctrl+C becomes a tool error and the run carries on.
+- Writing the checkpoint directly: a crash during the write leaves a file that cannot be loaded.

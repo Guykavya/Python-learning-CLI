@@ -1,0 +1,3 @@
+- Computing the scale from the test actuals: the metric then changes with the test window and leaks.
+- Using `y[1:] − y[:-1]` (the naive scale) for a weekly series: a different number.
+- Not guarding the zero scale: `inf` or `nan` silently.

@@ -15,98 +15,98 @@ Graph input style: `n` and an edge list `[(u, v)]` or `[(u, v, w)]`, nodes `0..n
 - Trace problems: the code is in `problem.md`; `expected.txt` comes from running that exact code and is then checked by hand.
 
 ## A. Representations (Ch. 2)
-| # | Title | Tier | Kind | Idea / tests |
-|---|---|---|---|---|
-| 1 | Edge list to adjacency list | drill | code | undirected and directed; self loops; isolated nodes present |
-| 2 | Degrees | drill | code | in/out degree dicts; handshake check in the test |
-| 3 | Adjacency matrix and back | drill | code | |
-| 4 | Is there an edge? | drill | code | matrix vs list cost explained in `solution.md` |
-| 5 | Grid as a graph: neighbours | drill | code | 4 and 8 directions, borders |
-| 6 | Weighted adjacency list | drill | code | parallel edges keep the smaller weight |
-| 7 | Transpose a directed graph | applied | code | |
-| 8 | Matrix or list? | drill | explain | `answer.md` checklist: "dense", "sparse", "V^2 memory", "edge test O(1) vs O(degree)", "iterate neighbours" |
+| # | Title | Tier | Kind | Idea / tests | Quality: how to improve | Flexibility: how to improve |
+|---|---|---|---|---|---|---|
+| 1 | Edge list to adjacency list | drill | code | undirected and directed; self loops; isolated nodes present | Sound (7 named tests, messages present); consider one more hand-built edge case such as duplicates or an empty input if not already named. | Dict of lists, list of lists or defaultdict; tests expect list of lists, so note which shape is required; add directed flag as optional. |
+| 2 | Degrees | drill | code | in/out degree dicts; handshake check in the test | Sound (4 named tests, messages present); consider one more hand-built edge case such as duplicates or an empty input if not already named. | Count while reading edges or from the finished adjacency list; optional: separate in-degree and out-degree for directed graphs. |
+| 3 | Adjacency matrix and back | drill | code | | Sound (6 named tests, messages present); consider one more hand-built edge case such as duplicates or an empty input if not already named. | Nested loops or comprehension both pass; optional variant: weighted matrix with inf for no edge. |
+| 4 | Is there an edge? | drill | code | matrix vs list cost explained in `solution.md` | Good coverage (random vs reference plus a subprocess time cap); the wall-clock cap is machine-dependent, so also assert an operation count or a clear n where O(n^2) cannot pass. | Matrix lookup, list scan or set of edges; optional: compare the three timings on a dense graph. |
+| 5 | Grid as a graph: neighbours | drill | code | 4 and 8 directions, borders | Sound (4 named tests, messages present); consider one more hand-built edge case such as duplicates or an empty input if not already named. | Direction tuples, four ifs or generator forms all pass; optional: 8 directions or wrap-around variant. |
+| 6 | Weighted adjacency list | drill | code | parallel edges keep the smaller weight | Sound (5 named tests, messages present); consider one more hand-built edge case such as duplicates or an empty input if not already named. | List of (v, w) pairs or dict of dicts if the statement allows; optional: keep the minimum parallel edge. |
+| 7 | Transpose a directed graph | applied | code | | Messages are present and tests cover edges, but only 2 hints for a non-drill problem; add a middle hint between the question and the pseudocode. | Build from edge list or from the adjacency list; optional: do it in place for a matrix. |
+| 8 | Matrix or list? | drill | explain | `answer.md` checklist: "dense", "sparse", "V^2 memory", "edge test O(1) vs O(degree)", "iterate neighbours" | answer.md gives marking points, but add two weak-answer examples (true but vague) so self-grading has a clear bar. | Free-text answer, so any sound argument (words, table or picture) is acceptable; optional: ask for a counterexample or a proof sketch as a stretch. |
 
 ## B. BFS and DFS (Ch. 3–5)
-| # | Title | Tier | Kind | Idea / tests |
-|---|---|---|---|---|
-| 9 | BFS order | drill | code | neighbours visited in adjacency order; unreachable nodes absent |
-| 10 | Shortest path length (unweighted) | drill | code | `-1` if unreachable; same node = 0 |
-| 11 | Shortest path itself | applied | code | validated: consecutive nodes are edges, length is minimal |
-| 12 | DFS order (recursive) | drill | code | small graphs only |
-| 13 | DFS order (iterative) | applied | code | same order as p012; 10**5-node chain works |
-| 14 | Trace BFS | drill | trace | `⚠ HAND-TRACE` queue and `dist` after each pop on a 7-node graph |
-| 15 | Trace DFS with entry/exit times | applied | trace | `⚠ HAND-TRACE` enter and exit numbers for each node |
-| 16 | Connected components count | drill | code | isolated nodes count |
-| 17 | Largest component | applied | code | |
-| 18 | Number of islands | drill | code | 1x1, all water, 100x100 (iterative or the test says "use an iterative DFS") |
-| 19 | Max area of an island | applied | code | |
-| 20 | Flood fill | applied | trace | `assessment = "trace"`; `⚠ HAND-TRACE` the final grid and the visit order for a 4x4 grid, BFS code in `problem.md` |
-| 21 | Surrounded regions | applied | code | border flood from the edges |
-| 22 | Pacific Atlantic water flow | deep | code | two multi-source searches; result sorted |
-| 23 | Word ladder | deep | code | BFS on words; length counts words (LeetCode style); no path → 0 |
-| 24 | Open the lock | applied | code | 4-wheel BFS; deadends; start is a deadend → -1 |
-| 25 | Clone a graph | applied | code | no shared nodes; cycles preserved (`Node` class in starter and reference) |
-| 26 | Shortest bridge | challenge | code | DFS to mark, then multi-source BFS |
-| 27 | Nearest 0 (multi-source BFS) | applied | code | 01-matrix; compare with brute force |
-| 28 | Knight moves | applied | code | minimum moves on an n×n board; unreachable on tiny boards → -1 |
+| # | Title | Tier | Kind | Idea / tests | Quality: how to improve | Flexibility: how to improve |
+|---|---|---|---|---|---|---|
+| 9 | BFS order | drill | code | neighbours visited in adjacency order; unreachable nodes absent | Sound (6 named tests, messages present); consider one more hand-built edge case such as duplicates or an empty input if not already named. | Deque or two-list levels both pass; optional: also return the parent array. |
+| 10 | Shortest path length (unweighted) | drill | code | `-1` if unreachable; same node = 0 | Sound (4 named tests, messages present); consider one more hand-built edge case such as duplicates or an empty input if not already named. | BFS with a dist list or level counter; optional variant: bidirectional BFS for the large-graph case. |
+| 11 | Shortest path itself | applied | code | validated: consecutive nodes are edges, length is minimal | Messages are present and tests cover edges, but only 2 hints for a non-drill problem; add a middle hint between the question and the pseudocode. | Parent array and reverse, or store full paths in the queue; tests accept any shortest path only if they validate length and edges, otherwise say neighbour order is fixed. |
+| 12 | DFS order (recursive) | drill | code | small graphs only | Sound (6 named tests, messages present); consider one more hand-built edge case such as duplicates or an empty input if not already named. | Recursive only; a note on the recursion limit and an optional stack variant would widen it. |
+| 13 | DFS order (iterative) | applied | code | same order as p012; 10**5-node chain works | Messages are present and tests cover edges, but only 2 hints for a non-drill problem; add a middle hint between the question and the pseudocode. | Explicit stack with reversed neighbours reproduces the recursive order; other pushing styles give a different valid DFS, which the tests reject by design. |
+| 14 | Trace BFS | drill | trace | `⚠ HAND-TRACE` queue and `dist` after each pop on a 7-node graph | expected.txt matches a real run (checked); add a line-by-line mark scheme so a learner can see which printed line first went wrong. | Learner can trace by hand or by running with print; optional: a second input to retrace without the code, and an off-by-one variant of the program to spot. |
+| 15 | Trace DFS with entry/exit times | applied | trace | `⚠ HAND-TRACE` enter and exit numbers for each node | expected.txt matches a real run (checked); add a line-by-line mark scheme so a learner can see which printed line first went wrong. | Learner can trace by hand or by running with print; optional: a second input to retrace without the code, and an off-by-one variant of the program to spot. |
+| 16 | Connected components count | drill | code | isolated nodes count | Sound (4 named tests, messages present); consider one more hand-built edge case such as duplicates or an empty input if not already named. | BFS, DFS or DSU all pass; optional: return the components themselves. |
+| 17 | Largest component | applied | code | | Messages are present and tests cover edges, but only 2 hints for a non-drill problem; add a middle hint between the question and the pseudocode. | Same three tools as the count; optional: return the vertex list of the largest piece. |
+| 18 | Number of islands | drill | code | 1x1, all water, 100x100 (iterative or the test says "use an iterative DFS") | Sound (8 named tests, messages present); consider one more hand-built edge case such as duplicates or an empty input if not already named. | BFS, DFS (iterative) or DSU; modifying the grid versus a visited set both pass; optional: 8-direction variant. |
+| 19 | Max area of an island | applied | code | | Messages are present and tests cover edges, but only 2 hints for a non-drill problem; add a middle hint between the question and the pseudocode. | Max-area via BFS, iterative DFS or DSU with sizes; optional: return the cells of the largest island, or allow 8-direction joins. |
+| 20 | Flood fill | applied | trace | `assessment = "trace"`; `⚠ HAND-TRACE` the final grid and the visit order for a 4x4 grid, BFS code in `problem.md` | expected.txt matches a real run (checked); add a line-by-line mark scheme so a learner can see which printed line first went wrong. | Learner can trace by hand or by running with print; optional: a second input to retrace without the code, and an off-by-one variant of the program to spot. |
+| 21 | Surrounded regions | applied | code | border flood from the edges | Messages are present and tests cover edges, but only 2 hints for a non-drill problem; add a middle hint between the question and the pseudocode. | Border-first marking or DSU with a dummy node; tests check the final grid, so both pass. |
+| 22 | Pacific Atlantic water flow | deep | code | two multi-source searches; result sorted | Messages are present and tests cover edges, but only 2 hints for a non-drill problem; add a middle hint between the question and the pseudocode. | Two reverse searches then intersect, or a search from every cell (slow); the time test pushes to the first. |
+| 23 | Word ladder | deep | code | BFS on words; length counts words (LeetCode style); no path → 0 | Messages are present and tests cover edges, but only 2 hints for a non-drill problem; add a middle hint between the question and the pseudocode. | BFS with wildcard buckets, or compare every pair; optional harder variant: bidirectional BFS or return one path. |
+| 24 | Open the lock | applied | code | 4-wheel BFS; deadends; start is a deadend → -1 | Messages are present and tests cover edges, but only 2 hints for a non-drill problem; add a middle hint between the question and the pseudocode. | BFS over wheel states; a bidirectional search passes too; optional: variable number of wheels. |
+| 25 | Clone a graph | applied | code | no shared nodes; cycles preserved (`Node` class in starter and reference) | 1 of 16 asserts have no message (e.g. 'assert x.neighbors is not None'); add text naming the likely mistake for each. | BFS or DFS with a dict old to new; optional: clone a directed graph with weights. |
+| 26 | Shortest bridge | challenge | code | DFS to mark, then multi-source BFS | Good coverage (random vs reference plus a subprocess time cap); the wall-clock cap is machine-dependent, so also assert an operation count or a clear n where O(n^2) cannot pass. | DFS/BFS to mark one island then multi-source BFS; or all-pairs border distances on small grids. |
+| 27 | Nearest 0 (multi-source BFS) | applied | code | 01-matrix; compare with brute force | Good coverage (random vs reference plus a subprocess time cap); the wall-clock cap is machine-dependent, so also assert an operation count or a clear n where O(n^2) cannot pass. | Multi-source BFS or a two-pass DP; both pass; optional: Manhattan distance with walls. |
+| 28 | Knight moves | applied | code | minimum moves on an n×n board; unreachable on tiny boards → -1 | Sound (4 named tests, messages present); consider one more hand-built edge case such as duplicates or an empty input if not already named. | BFS from the start, or BFS from every target (the tests use all targets); optional: bidirectional search on big boards. |
 
 ## C. Cycles, topological order, bipartite (Ch. 6–8)
-| # | Title | Tier | Kind | Idea / tests |
-|---|---|---|---|---|
-| 29 | Cycle in an undirected graph | drill | code | parent trap: edge back to the parent is not a cycle; parallel edges are a cycle |
-| 30 | Cycle in a directed graph | applied | code | three colours; self loop |
-| 31 | Topological order (Kahn) | applied | code | validated order; cycle → `[]` |
-| 32 | Topological order (DFS) | applied | code | same validation; iterative for 10**5 |
-| 33 | Course schedule | drill | code | can all be finished? |
-| 34 | Course schedule II | applied | code | any valid order |
-| 35 | Trace Kahn's algorithm | applied | trace | `⚠ HAND-TRACE` queue and in-degrees after each step |
-| 36 | Alien dictionary | challenge | code | derive order from sorted words; any valid order of all letters; invalid (longer word before its own prefix, or a cycle) → `""`; test validates |
-| 37 | Parallel courses (longest chain) | deep | code | levels of topological sort (rounds); cycle → -1 |
-| 38 | Is the graph bipartite? | drill | code | disconnected graphs; odd cycle |
-| 39 | Longest path in a DAG | applied | code | Ch. 7 "Dynamic programming on a DAG": weighted DAG, longest path from a source (unreachable → `None`) and the number of paths mod 10**9+7; compare with brute-force path enumeration on small DAGs |
-| 40 | Colouring a bipartite graph | applied | code | returns a validated colouring or `None`; dislike-pairs example (the old "possible bipartition") in the statement |
-| 41 | Fix the cycle detector | applied | code | `assessment = "fix"`; given a directed DFS with ONE visited set that reports a cycle for a diamond graph (shared node, no cycle) |
-| 42 | Why do two colours suffice? | deep | explain | odd cycle argument; `answer.md` checklist |
+| # | Title | Tier | Kind | Idea / tests | Quality: how to improve | Flexibility: how to improve |
+|---|---|---|---|---|---|---|
+| 29 | Cycle in an undirected graph | drill | code | parent trap: edge back to the parent is not a cycle; parallel edges are a cycle | Sound (5 named tests, messages present); consider one more hand-built edge case such as duplicates or an empty input if not already named. | DFS with a parent check or DSU; parallel edges and self loops decide which version is correct. |
+| 30 | Cycle in a directed graph | applied | code | three colours; self loop | Good coverage (random vs reference plus a subprocess time cap); the wall-clock cap is machine-dependent, so also assert an operation count or a clear n where O(n^2) cannot pass. | Three-colour DFS or Kahn's count; optional: return one actual cycle. |
+| 31 | Topological order (Kahn) | applied | code | validated order; cycle → `[]` | Good coverage (random vs reference plus a subprocess time cap); the wall-clock cap is machine-dependent, so also assert an operation count or a clear n where O(n^2) cannot pass. | Tests check validity of any order (cycle returns []), so queue or stack variants all pass; optional: lexicographically smallest order. |
+| 32 | Topological order (DFS) | applied | code | same validation; iterative for 10**5 | Good coverage (random vs reference plus a subprocess time cap); the wall-clock cap is machine-dependent, so also assert an operation count or a clear n where O(n^2) cannot pass. | Reverse post-order, recursive or iterative; optional: detect the cycle with colours in the same pass. |
+| 33 | Course schedule | drill | code | can all be finished? | Good coverage (random vs reference plus a subprocess time cap); the wall-clock cap is machine-dependent, so also assert an operation count or a clear n where O(n^2) cannot pass. | Kahn's count or DFS colours; optional: also return one cycle of courses. |
+| 34 | Course schedule II | applied | code | any valid order | Good coverage (random vs reference plus a subprocess time cap); the wall-clock cap is machine-dependent, so also assert an operation count or a clear n where O(n^2) cannot pass. | Any valid order is correct; tests should check validity, not one list (verify before relying on it). |
+| 35 | Trace Kahn's algorithm | applied | trace | `⚠ HAND-TRACE` queue and in-degrees after each step | expected.txt matches a real run (checked); add a line-by-line mark scheme so a learner can see which printed line first went wrong. | Learner can trace by hand or by running with print; optional: a second input to retrace without the code, and an off-by-one variant of the program to spot. |
+| 36 | Alien dictionary | challenge | code | derive order from sorted words; any valid order of all letters; invalid (longer word before its own prefix, or a cycle) → `""`; test validates | Sound (5 named tests, messages present); consider one more hand-built edge case such as duplicates or an empty input if not already named. | Build letter edges then Kahn or DFS; tests validate against the word list, accepting any valid alphabet. |
+| 37 | Parallel courses (longest chain) | deep | code | levels of topological sort (rounds); cycle → -1 | Good coverage (random vs reference plus a subprocess time cap); the wall-clock cap is machine-dependent, so also assert an operation count or a clear n where O(n^2) cannot pass. | Kahn by levels or DFS with memo; optional: also return the courses of one longest chain. |
+| 38 | Is the graph bipartite? | drill | code | disconnected graphs; odd cycle | Sound (4 named tests, messages present); consider one more hand-built edge case such as duplicates or an empty input if not already named. | BFS two-colouring, DFS or DSU with enemy links; optional: return the colouring or an odd cycle. |
+| 39 | Longest path in a DAG | applied | code | Ch. 7 "Dynamic programming on a DAG": weighted DAG, longest path from a source (unreachable → `None`) and the number of paths mod 10**9+7; compare with brute-force path enumeration on small DAGs | Good coverage (random vs reference plus a subprocess time cap); the wall-clock cap is machine-dependent, so also assert an operation count or a clear n where O(n^2) cannot pass. | Topological order then DP or memoised DFS; optional: return the path as well as the length. |
+| 40 | Colouring a bipartite graph | applied | code | returns a validated colouring or `None`; dislike-pairs example (the old "possible bipartition") in the statement | Sound (5 named tests, messages present); consider one more hand-built edge case such as duplicates or an empty input if not already named. | BFS two-colouring, DFS or DSU with enemy links; optional: return the colouring or an odd cycle. |
+| 41 | Fix the cycle detector | applied | code | `assessment = "fix"`; given a directed DFS with ONE visited set that reports a cycle for a diamond graph (shared node, no cycle) | Good coverage (random vs reference plus a subprocess time cap); the wall-clock cap is machine-dependent, so also assert an operation count or a clear n where O(n^2) cannot pass. | Patch the original or rewrite with three colours; a second planted bug variant would add a level. |
+| 42 | Why do two colours suffice? | deep | explain | odd cycle argument; `answer.md` checklist | answer.md gives marking points, but add two weak-answer examples (true but vague) so self-grading has a clear bar. | Free-text answer, so any sound argument (words, table or picture) is acceptable; optional: ask for a counterexample or a proof sketch as a stretch. |
 
 ## D. Union-Find (Ch. 9)
-| # | Title | Tier | Kind | Idea / tests |
-|---|---|---|---|---|
-| 43 | DSU class | applied | code | `find/union/connected/count`; path compression; random ops vs BFS model; 10**5 unions on a chain do not hit the recursion limit (iterative find) |
-| 44 | Redundant connection | applied | code | last edge that makes a cycle |
-| 45 | Number of provinces | drill | code | matrix input |
-| 46 | Accounts merge | deep | code | each account = name followed by its emails sorted; accounts sorted by (name, first email) |
-| 47 | Trace union by size | drill | trace | `⚠ HAND-TRACE` parent and size arrays after 6 unions (tie rule pinned in the code) |
-| 48 | Number of islands II (online) | challenge | code | adding land cells one at a time; a repeated cell does not change the count |
-| 49 | Why is DSU nearly O(1)? | deep | explain | path compression + union by size; `answer.md` checklist |
+| # | Title | Tier | Kind | Idea / tests | Quality: how to improve | Flexibility: how to improve |
+|---|---|---|---|---|---|---|
+| 43 | DSU class | applied | code | `find/union/connected/count`; path compression; random ops vs BFS model; 10**5 unions on a chain do not hit the recursion limit (iterative find) | Good coverage (random vs reference plus a subprocess time cap); the wall-clock cap is machine-dependent, so also assert an operation count or a clear n where O(n^2) cannot pass. | Union by size or rank, with or without path compression; tests check behaviour, so all variants pass; optional: path halving. |
+| 44 | Redundant connection | applied | code | last edge that makes a cycle | Good coverage (random vs reference plus a subprocess time cap); the wall-clock cap is machine-dependent, so also assert an operation count or a clear n where O(n^2) cannot pass. | DSU or DFS reachability before each edge; the last-edge rule fixes the answer. |
+| 45 | Number of provinces | drill | code | matrix input | Sound (5 named tests, messages present); consider one more hand-built edge case such as duplicates or an empty input if not already named. | DSU, BFS or DFS over a matrix; optional: adjacency list input shape. |
+| 46 | Accounts merge | deep | code | each account = name followed by its emails sorted; accounts sorted by (name, first email) | Sound (7 named tests, messages present); consider one more hand-built edge case such as duplicates or an empty input if not already named. | DSU on emails or graph search over accounts; tests should ignore the order of merged groups (check). |
+| 47 | Trace union by size | drill | trace | `⚠ HAND-TRACE` parent and size arrays after 6 unions (tie rule pinned in the code) | expected.txt matches a real run (checked); add a line-by-line mark scheme so a learner can see which printed line first went wrong. | Learner can trace by hand or by running with print; optional: a second input to retrace without the code, and an off-by-one variant of the program to spot. |
+| 48 | Number of islands II (online) | challenge | code | adding land cells one at a time; a repeated cell does not change the count | Good coverage (random vs reference plus a subprocess time cap); the wall-clock cap is machine-dependent, so also assert an operation count or a clear n where O(n^2) cannot pass. | BFS, DFS (iterative) or DSU; modifying the grid versus a visited set both pass; optional: 8-direction variant. |
+| 49 | Why is DSU nearly O(1)? | deep | explain | path compression + union by size; `answer.md` checklist | answer.md gives marking points, but add two weak-answer examples (true but vague) so self-grading has a clear bar. | Free-text answer, so any sound argument (words, table or picture) is acceptable; optional: ask for a counterexample or a proof sketch as a stretch. |
 
 ## E. Shortest paths (Ch. 10–14)
-| # | Title | Tier | Kind | Idea / tests |
-|---|---|---|---|---|
-| 50 | Dijkstra | applied | code | distances list; unreachable `inf`; compare with Floyd–Warshall |
-| 51 | Network delay time | applied | code | time for all nodes or `-1` |
-| 52 | Path with minimum effort | deep | code | grid; max-edge path |
-| 53 | Cheapest flights within K stops | deep | code | Bellman-Ford style layers; the copy trap (Ch. 12) |
-| 54 | Trace Dijkstra | applied | trace | `⚠ HAND-TRACE` heap contents (sorted) and `dist` after each pop, including one stale entry that is skipped |
-| 55 | Why Dijkstra fails with negative edges | deep | explain | give a 3-node counterexample; self-rated: `answer.md` holds a counterexample and a short script the learner may run to see both algorithms disagree |
-| 56 | 0-1 BFS | applied | code | deque; compare with Dijkstra |
-| 57 | Bellman-Ford with negative cycle | deep | code | returns `None` if a negative cycle is reachable from the source (an unreachable one does not count) |
-| 58 | Floyd-Warshall | applied | code | loop order trap: `k` outermost (message) |
-| 59 | Arbitrage? (negative cycle in logs) | challenge | code | exchange rates; tolerance |
-| 60 | Trace Bellman-Ford rounds | applied | trace | `⚠ HAND-TRACE` distance array after each round (edge order fixed in the code) |
+| # | Title | Tier | Kind | Idea / tests | Quality: how to improve | Flexibility: how to improve |
+|---|---|---|---|---|---|---|
+| 50 | Dijkstra | applied | code | distances list; unreachable `inf`; compare with Floyd–Warshall | Good coverage (random vs reference plus a subprocess time cap); the wall-clock cap is machine-dependent, so also assert an operation count or a clear n where O(n^2) cannot pass. | Lazy heap or decrease-key style; the heapq import is allowed; optional: return the path via parents. |
+| 51 | Network delay time | applied | code | time for all nodes or `-1` | Sound (10 named tests, messages present); consider one more hand-built edge case such as duplicates or an empty input if not already named. | Dijkstra, Bellman-Ford or SPFA all give the same answer; the size picks the one that passes. |
+| 52 | Path with minimum effort | deep | code | grid; max-edge path | Sound (9 named tests, messages present); consider one more hand-built edge case such as duplicates or an empty input if not already named. | Dijkstra on max step, binary search plus BFS, or DSU on sorted edges; three valid routes. |
+| 53 | Cheapest flights within K stops | deep | code | Bellman-Ford style layers; the copy trap (Ch. 12) | Sound (10 named tests, messages present); consider one more hand-built edge case such as duplicates or an empty input if not already named. | Bellman-Ford with k+1 rounds or a BFS/Dijkstra over (city, stops); the copy trap needs the previous-round array. |
+| 54 | Trace Dijkstra | applied | trace | `⚠ HAND-TRACE` heap contents (sorted) and `dist` after each pop, including one stale entry that is skipped | expected.txt matches a real run (checked); add a line-by-line mark scheme so a learner can see which printed line first went wrong. | Learner can trace by hand or by running with print; optional: a second input to retrace without the code, and an off-by-one variant of the program to spot. |
+| 55 | Why Dijkstra fails with negative edges | deep | explain | give a 3-node counterexample; self-rated: `answer.md` holds a counterexample and a short script the learner may run to see both algorithms disagree | answer.md gives marking points, but add two weak-answer examples (true but vague) so self-grading has a clear bar. | Free-text answer, so any sound argument (words, table or picture) is acceptable; optional: ask for a counterexample or a proof sketch as a stretch. |
+| 56 | 0-1 BFS | applied | code | deque; compare with Dijkstra | The AST ban is announced in problem.md and its message names the rule; it flags every banned name even in a helper, so state that scope (whole file, not just the main loop). | Deque 0-1 BFS or Dijkstra with a heap; both pass the stated limits only if time allows. |
+| 57 | Bellman-Ford with negative cycle | deep | code | returns `None` if a negative cycle is reachable from the source (an unreachable one does not count) | Sound (9 named tests, messages present); consider one more hand-built edge case such as duplicates or an empty input if not already named. | Edge-list rounds or SPFA with a counter; optional: return the cycle vertices. |
+| 58 | Floyd-Warshall | applied | code | loop order trap: `k` outermost (message) | Good coverage (random vs reference plus a subprocess time cap); the wall-clock cap is machine-dependent, so also assert an operation count or a clear n where O(n^2) cannot pass. | Standard triple loop; optional: reconstruct a path, or run Dijkstra from every vertex and compare. |
+| 59 | Arbitrage? (negative cycle in logs) | challenge | code | exchange rates; tolerance | Sound (9 named tests, messages present); consider one more hand-built edge case such as duplicates or an empty input if not already named. | Bellman-Ford on -log rates or Floyd-Warshall on the log matrix; float tolerance should be named in the statement. |
+| 60 | Trace Bellman-Ford rounds | applied | trace | `⚠ HAND-TRACE` distance array after each round (edge order fixed in the code) | expected.txt matches a real run (checked); add a line-by-line mark scheme so a learner can see which printed line first went wrong. | Learner can trace by hand or by running with print; optional: a second input to retrace without the code, and an off-by-one variant of the program to spot. |
 
 ## F. MST, SCC, bridges, modelling (Ch. 15–19)
-| # | Title | Tier | Kind | Idea / tests |
-|---|---|---|---|---|
-| 61 | Kruskal | applied | code | total weight; disconnected → `None`; compare with a Prim inside the test |
-| 62 | Prim | applied | code | |
-| 63 | Min cost to connect all points | deep | code | Manhattan; complete graph (dense Prim, Ch. 15) |
-| 64 | Trace Kruskal | applied | trace | `⚠ HAND-TRACE` sorted edges, accepted/rejected |
-| 65 | Strongly connected components | deep | code | Kosaraju or Tarjan; validated partition; 10**5 nodes iterative |
-| 66 | Critical connections (bridges) | challenge | code | brute-force: remove each edge and test connectivity; parallel edges are not bridges (Ch. 17 trap) |
-| 67 | Articulation points | challenge | code | brute-force compare |
-| 68 | Evaluate division (weighted graph) | deep | code | unknown variable → -1.0; float tolerance |
-| 69 | Model it: reachability puzzle | deep | trace | `⚠ HAND-TRACE` water jug puzzle as a graph: list of reachable states and the shortest path |
-| 70 | Build a graph library | deep | code | `assessment = "build"`; class `Graph` with `add_edge`, `bfs`, `dfs`, `components`, `topo`, `shortest`; the test file holds its own brute-force models (it cannot import other problems) |
+| # | Title | Tier | Kind | Idea / tests | Quality: how to improve | Flexibility: how to improve |
+|---|---|---|---|---|---|---|
+| 61 | Kruskal | applied | code | total weight; disconnected → `None`; compare with a Prim inside the test | Good coverage (random vs reference plus a subprocess time cap); the wall-clock cap is machine-dependent, so also assert an operation count or a clear n where O(n^2) cannot pass. | Sort edges plus DSU; Prim also gives the same weight (the tests compare weight and validity, not one tree). |
+| 62 | Prim | applied | code | | Good coverage (random vs reference plus a subprocess time cap); the wall-clock cap is machine-dependent, so also assert an operation count or a clear n where O(n^2) cannot pass. | Heap-based or O(V^2) array version; both pass small tests, the heap one passes large. |
+| 63 | Min cost to connect all points | deep | code | Manhattan; complete graph (dense Prim, Ch. 15) | Good coverage (random vs reference plus a subprocess time cap); the wall-clock cap is machine-dependent, so also assert an operation count or a clear n where O(n^2) cannot pass. | Kruskal on all pairs or dense Prim (O(n^2) no heap); both valid. |
+| 64 | Trace Kruskal | applied | trace | `⚠ HAND-TRACE` sorted edges, accepted/rejected | expected.txt matches a real run (checked); add a line-by-line mark scheme so a learner can see which printed line first went wrong. | Learner can trace by hand or by running with print; optional: a second input to retrace without the code, and an off-by-one variant of the program to spot. |
+| 65 | Strongly connected components | deep | code | Kosaraju or Tarjan; validated partition; 10**5 nodes iterative | Good coverage (random vs reference plus a subprocess time cap); the wall-clock cap is machine-dependent, so also assert an operation count or a clear n where O(n^2) cannot pass. | Tarjan or Kosaraju, recursive or iterative; tests must compare components as sets, not an order. |
+| 66 | Critical connections (bridges) | challenge | code | brute-force: remove each edge and test connectivity; parallel edges are not bridges (Ch. 17 trap) | Good coverage (random vs reference plus a subprocess time cap); the wall-clock cap is machine-dependent, so also assert an operation count or a clear n where O(n^2) cannot pass. | Low-link DFS, recursive or iterative; optional: also report the bridge-tree components. |
+| 67 | Articulation points | challenge | code | brute-force compare | Good coverage (random vs reference plus a subprocess time cap); the wall-clock cap is machine-dependent, so also assert an operation count or a clear n where O(n^2) cannot pass. | Low-link DFS with the root rule; optional: brute-force removal check as a self-test. |
+| 68 | Evaluate division (weighted graph) | deep | code | unknown variable → -1.0; float tolerance | Good coverage (random vs reference plus a subprocess time cap); the wall-clock cap is machine-dependent, so also assert an operation count or a clear n where O(n^2) cannot pass. | Weighted DFS/BFS per query, or DSU with weights; optional: precompute all pairs by Floyd-Warshall. |
+| 69 | Model it: reachability puzzle | deep | trace | `⚠ HAND-TRACE` water jug puzzle as a graph: list of reachable states and the shortest path | expected.txt matches a real run (checked); add a line-by-line mark scheme so a learner can see which printed line first went wrong. | Learner can trace by hand or by running with print; optional: a second input to retrace without the code, and an off-by-one variant of the program to spot. |
+| 70 | Build a graph library | deep | code | `assessment = "build"`; class `Graph` with `add_edge`, `bfs`, `dfs`, `components`, `topo`, `shortest`; the test file holds its own brute-force models (it cannot import other problems) | Good coverage (random vs reference plus a subprocess time cap); the wall-clock cap is machine-dependent, so also assert an operation count or a clear n where O(n^2) cannot pass. | Free design choice for storage; the tests pin only the API, so list or dict storage passes. |
 
 ## Counts
 Tiers 18 drill / 31 applied / 15 deep / 6 challenge. Traces: p014, p015, p020, p035, p047, p054, p060, p064, p069 (9). Explain: p008, p042, p049, p055 (4). Fix: p041. Build: p070. Everything else is code (57).
@@ -121,3 +121,10 @@ Tiers 18 drill / 31 applied / 15 deep / 6 challenge. Traces: p014, p015, p020, p
 
 ## Real-site problems (`external.toml`)
 Free LeetCode only, slugs from memory and unverified: `number-of-islands`, `max-area-of-island`, `clone-graph`, `surrounded-regions`, `pacific-atlantic-water-flow`, `word-ladder`, `open-the-lock`, `01-matrix`, `shortest-bridge`, `course-schedule`, `course-schedule-ii`, `is-graph-bipartite`, `possible-bipartition`, `redundant-connection`, `number-of-provinces`, `accounts-merge`, `network-delay-time`, `path-with-minimum-effort`, `cheapest-flights-within-k-stops`, `min-cost-to-connect-all-points`, `critical-connections-in-a-network`, `evaluate-division`; CSES 1192, 1193, 1194, 1666, 1667, 1668, 1669, 1671, 1672, 1195, 1197, 1202, 1675, 1683, 1682, 1678 (graph section, ids from memory, unverified).
+
+## Module summary
+- Biggest gap: 31 problems have only 2 hints (mostly sections A-B, p001-p024, p042, p049, p054-p055, p060, p064, p069); add a middle hint to the applied ones first.
+- Only p025 has a messageless assert (x.neighbors is not None); fix it first.
+- Traces (p014, p015, p020, p035, p047, p054, p060, p064, p069) match a real run; their flexibility is low, so add a second input to retrace on p014, p035 and p054.
+- Explain problems p008, p042, p049 and p055 rely on answer.md alone; add weak-answer examples.
+- Topological and shortest-path tests validate any correct answer for p031-p034 and p036 (good); p013, p022 and p041 use exact lists, so check that the statement fixes the order. Wall-clock caps appear in about 25 problems: prefer step counts.

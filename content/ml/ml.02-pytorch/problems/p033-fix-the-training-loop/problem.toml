@@ -1,0 +1,7 @@
+id = "ml.02.p033"
+title = "Fix the training loop"
+tier = "applied"
+kind = "code"
+topics = ["debugging", "zero_grad", "gradient accumulation bug", ".item()", "training loop", "fix"]
+minutes = 30
+assessment = "fix"

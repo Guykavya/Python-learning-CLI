@@ -1,0 +1,6 @@
+id = "ds.06.p044"
+title = "k-means++ initialisation"
+tier = "applied"
+kind = "code"
+topics = ["k-means", "k-means++", "initialisation", "statistical test"]
+minutes = 30

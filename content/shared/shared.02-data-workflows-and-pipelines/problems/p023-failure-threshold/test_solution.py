@@ -26,7 +26,7 @@ def test_all_good():
     assert summary == {"total": 5, "loaded": 5, "bad": 0, "errors": {}, "failures": []}, (
         f"Summary {summary}. With no bad records: total 5, loaded 5, bad 0, empty errors/failures."
     )
-    assert [row[0] for row in table(conn)] == [1, 2, 3, 4, 5]
+    assert [row[0] for row in table(conn)] == [1, 2, 3, 4, 5], "With all records good, all five must be loaded in order. Check the threshold does not block a clean batch."
 
 
 def test_one_bad_in_ten_is_exactly_the_limit():
@@ -40,8 +40,8 @@ def test_one_bad_in_ten_is_exactly_the_limit():
     assert summary["failures"] == [(9, "bad status")], (
         f"failures {summary['failures']}; give the 0-based index of the record and its reason."
     )
-    assert summary["errors"] == {"bad status": 1}
-    assert len(table(conn)) == 9
+    assert summary["errors"] == {"bad status": 1}, "The summary errors must count each reason: one 'bad status'. Check you count reasons in a dict."
+    assert len(table(conn)) == 9, "Exactly the limit is allowed: one bad in ten loads the nine good rows. Check you use > for the threshold, not >=."
 
 
 def test_two_bad_in_ten_aborts_and_writes_nothing():
@@ -59,7 +59,7 @@ def test_two_bad_in_ten_aborts_and_writes_nothing():
         f"The exception's summary has total/loaded/bad = {(s['total'], s['loaded'], s['bad'])}; "
         "expected (10, 0, 2): nothing was loaded."
     )
-    assert s["failures"] == [(8, "not an object"), (9, "not an object")]
+    assert s["failures"] == [(8, "not an object"), (9, "not an object")], "The failures list must hold (position, reason) for each bad record, in input order. Check the positions and reasons."
 
 
 def test_abort_leaves_existing_rows_untouched():
@@ -104,9 +104,9 @@ def test_every_reason():
             f"Record {want[0]} ({records[want[0]]!r}) should fail with {want[1]!r}, got {got}. "
             "Check in the order: object, id, status, amount, duplicate."
         )
-    assert summary["failures"] == expected
+    assert summary["failures"] == expected, "The failures list must match every rejection reason with its position. Check each rule in problem.md."
     assert summary["errors"] == {"not an object": 2, "bad id": 4, "bad status": 2,
-                                 "bad amount": 4, "duplicate id": 1}
+                                 "bad amount": 4, "duplicate id": 1}, "The errors dict must count each reason. Check the duplicate and not-an-object rules."
     assert table(conn) == [(1, "shipped", "10.00"), (14, "pending", "0")], (
         "Only records 0 and 14 are valid. The duplicate must not overwrite the first order 1."
     )
@@ -118,14 +118,14 @@ def test_duplicate_of_a_rejected_record_is_not_a_duplicate():
     assert summary["failures"] == [(0, "bad status")], (
         "The first id 5 was rejected, so the second id 5 is the first ACCEPTED one, not a duplicate."
     )
-    assert table(conn) == [(5, "shipped", "10.00")]
+    assert table(conn) == [(5, "shipped", "10.00")], "A duplicate of a rejected record is not a duplicate. Only count a duplicate id when the first one was accepted."
 
 
 def test_existing_ids_are_updated():
     conn = fresh()
     load_with_threshold(conn, [good(1), good(2)])
     summary = load_with_threshold(conn, [good(2, status="cancelled", amount="0.00"), good(3)])
-    assert summary["loaded"] == 2
+    assert summary["loaded"] == 2, "Existing ids are updated and still count as loaded. Check you upsert, not skip them."
     assert table(conn) == [(1, "shipped", "10.00"), (2, "cancelled", "0.00"), (3, "shipped", "10.00")], (
         "An id from an EARLIER batch is not a duplicate; upsert it (ON CONFLICT DO UPDATE)."
     )
@@ -140,7 +140,7 @@ def test_empty_batch():
 
 def test_zero_tolerance():
     conn = fresh()
-    assert load_with_threshold(conn, [good(1), good(2)], max_bad_ratio=0)["loaded"] == 2
+    assert load_with_threshold(conn, [good(1), good(2)], max_bad_ratio=0)["loaded"] == 2, "With max_bad_ratio=0 a batch with no bad record must still load. Check you compare with > and not >=."
     with pytest.raises(TooManyBadRecords):
         load_with_threshold(conn, [good(3)] * 1 + [good(4, amount="x")] + [good(i) for i in range(5, 105)],
                             max_bad_ratio=0)
@@ -167,7 +167,7 @@ def test_large_batch_threshold():
     for i in range(0, 1000, 20):                  # 50 bad of 1000 = 5 %
         records[i] = good(records[i]["id"], amount="n/a")
     summary = load_with_threshold(conn, records, max_bad_ratio=0.05)
-    assert (summary["bad"], summary["loaded"]) == (50, 950)
+    assert (summary["bad"], summary["loaded"]) == (50, 950), "In a large batch, 50 bad of 1000 gives bad=50 and loaded=950. Check the threshold arithmetic."
     records[1] = None                              # 51 of 1000 = 5.1 %
     with pytest.raises(TooManyBadRecords):
         load_with_threshold(conn, records, max_bad_ratio=0.05)

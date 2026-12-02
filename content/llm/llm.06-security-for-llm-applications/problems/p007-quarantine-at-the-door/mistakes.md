@@ -1,0 +1,7 @@
+- Matching the instruction patterns on the original text: `i<zero-width>gnore previous instructions` is not found. Clean first.
+- Cleaning the text and then checking for zero-width characters in the cleaned copy: they are gone, so the reason is never reported. Check the original.
+- Judging links with `url.startswith("https://kestrel.example")` or `"kestrel.example" in url`: `https://kestrel.example.evil.com/x` and `https://kestrel.example@evil.example/` pass. Parse the host.
+- `host.endswith("kestrel.example")` without the dot: `evilkestrel.example` ends with it.
+- Reporting reasons in the order they were found, or twice (two bad links): the order and "each once" are part of the contract.
+- Putting a rejected document in `kept` with its text blanked: it must be absent, so that it can never be retrieved.
+- Treating the lack of a reason as proof of safety: the polite instruction passes, and the tests say so on purpose.

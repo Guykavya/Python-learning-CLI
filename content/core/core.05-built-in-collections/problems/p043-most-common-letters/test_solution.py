@@ -25,7 +25,7 @@ def test_example():
 
 
 def test_no_letters():
-    assert run("123 !?\n") == ["No letters"]
+    assert run("123 !?\n") == ["No letters"], "If the text has no letters, print 'No letters'. Check you skip digits and punctuation before counting."
 
 
 def test_case_ignored():
@@ -33,4 +33,4 @@ def test_case_ignored():
 
 
 def test_fewer_than_three():
-    assert run("zz\n") == ["z: 2"]
+    assert run("zz\n") == ["z: 2"], "With fewer than three distinct letters, print only those that exist. Check you do not index past the end, and that case is ignored."

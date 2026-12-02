@@ -1,0 +1,4 @@
+- **Forgetting the biases**: `[2, 8, 1]` gives 24.
+- **One bias per input** (`a*b + a`): `[2, 8, 1]` gives 34; the bias belongs to each output unit.
+- **Counting the input layer as a layer with biases**: there is nothing to learn at the input.
+- **Indexing past the end** (`sizes[i+1]` with `i` up to `len(sizes)-1`): `IndexError`. `zip` stops at the shorter list.

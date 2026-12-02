@@ -1,0 +1,5 @@
+- Giving the text column as `["description"]`: the vectoriser receives a table and raises an error.
+- Keeping `model_ohe` **and** adding `model_te` (the model column twice).
+- Forgetting `sparse_threshold=0`: the output is then sometimes sparse, sometimes dense.
+- Using a positional argument for the switches (the star in the signature makes them keyword-only on purpose).
+- Fitting the target encoder with `fit(X)` instead of `fit(X, y)`: it needs the target.

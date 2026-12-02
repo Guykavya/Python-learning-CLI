@@ -46,7 +46,7 @@ def test_key_order_matters_for_sorting():
     assert out["channel"].tolist() == ["online", "online", "store", "store", "store"], (
         "sort by the FIRST key first: all 'online' rows come before 'store'. Got %s." % out["channel"].tolist())
     assert out["store_id"].tolist() == ["S1", "S2", "S1", "S2", "S3"], "inside each channel, stores are sorted."
-    assert out["revenue"].tolist() == [7.0, 5.0, 8.0, 14.0, 32.0]
+    assert out["revenue"].tolist() == [7.0, 5.0, 8.0, 14.0, 32.0], f"revenue per (channel, store_id) is wrong, got {out['revenue'].tolist()!r}: group by both keys and sum"
 
 
 def test_index_is_0_to_n_minus_1():

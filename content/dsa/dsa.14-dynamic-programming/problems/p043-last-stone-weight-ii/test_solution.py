@@ -66,7 +66,7 @@ def test_small_cases():
 
 def test_greedy_game_is_wrong():
     stones = [31, 26, 33, 21, 40]
-    assert heaviest_two_game(stones) == 9
+    assert heaviest_two_game(stones) == 9, "The greedy heaviest-two game ends with 9 on this input, so it is not the right method: this shows greedy is wrong here."
     assert last_stone_weight_ii(list(stones)) == 5, (
         "Smashing the two heaviest stones each time gives 9 here, but 5 is reachable. "
         "Reduce the game to splitting the stones into two groups with sums as close as possible.")

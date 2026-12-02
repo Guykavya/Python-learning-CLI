@@ -22,7 +22,7 @@ def run(stdin: str) -> list[str]:
 
 
 def test_example():
-    assert run("1234567.891\n") == ["1,234,567.89", "123456789.1%", "1.235e+06", "+1234567.9"]
+    assert run("1234567.891\n") == ["1,234,567.89", "123456789.1%", "1.235e+06", "+1234567.9"], "Check each format spec: ',.2f' for separators, '.1%' for percent, '.3e' for scientific, '+.1f' for the sign."
 
 
 def test_percent_does_the_multiplying():

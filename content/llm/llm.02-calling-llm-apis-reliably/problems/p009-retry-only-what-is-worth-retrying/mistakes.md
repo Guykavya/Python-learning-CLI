@@ -1,0 +1,4 @@
+- Retrying a 401 or a 400: the same request fails again and the real bug is hidden behind a delay.
+- Sleeping after the last attempt.
+- `time.sleep` instead of `clock.sleep`: real waiting in tests, and no control over time.
+- Catching `Exception` and retrying your own programming errors.

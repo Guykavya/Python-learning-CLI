@@ -51,9 +51,9 @@ def test_integer_against_text_ids():
         "the integer 10001 is not equal to the text '10001': before cleaning nothing matches. Got %s." % r["match_before"])
     assert r["left"]["order_id"].tolist() == ["10001", "10002", "10003", "10004"], (
         "convert the key to text first (astype(str)), then strip and upper-case.")
-    assert r["right"]["order_id"].tolist() == ["10001", "10002", "10004", "10009"]
+    assert r["right"]["order_id"].tolist() == ["10001", "10002", "10004", "10009"], f"the right-hand keys must be cleaned the same way as the left, got {r['right']['order_id'].tolist()!r}"
     assert r["match_after"] == pytest.approx(0.75), "after cleaning 3 of 4 orders match."
-    assert r["unmatched"] == ["10003"]
+    assert r["unmatched"] == ["10003"], f"after cleaning the unmatched list must be ['10003'], got {r['unmatched']!r}"
 
 
 def test_cleaned_frames_now_merge():

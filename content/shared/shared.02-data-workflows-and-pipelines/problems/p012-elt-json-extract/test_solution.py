@@ -47,7 +47,7 @@ def test_load_raw_keeps_invalid_json(conn):
 
 def test_load_raw_appends_and_uses_parameters(conn):
     load_raw(conn, [json.dumps(order(1, city="O'Brien Nagar"))], "t1")
-    assert load_raw(conn, [json.dumps(order(2)), json.dumps(order(3))], "t2") == 2
+    assert load_raw(conn, [json.dumps(order(2)), json.dumps(order(3))], "t2") == 2, "load_raw must insert each payload with a parameterised query and return how many it inserted. Check the return value is the number of new rows."
     rows = conn.execute("SELECT loaded_at, COUNT(*) FROM raw_orders GROUP BY loaded_at ORDER BY loaded_at").fetchall()
     assert rows == [("t1", 1), ("t2", 2)], (
         f"Got {rows}. A second load appends (CREATE TABLE IF NOT EXISTS, not DROP), and a city with a quote "
@@ -108,7 +108,7 @@ def test_invalid_payloads_are_skipped_not_fatal(conn):
         "Only the two valid payloads become clean rows. Without WHERE json_valid(payload), "
         "json_extract raises 'malformed JSON' and the whole build fails."
     )
-    assert [r[0] for r in clean_rows(conn)] == [1, 3]
+    assert [r[0] for r in clean_rows(conn)] == [1, 3], "Payloads that are not valid JSON are skipped, not fatal. Only the valid orders must reach the clean table."
 
 
 def test_types_are_integers(conn):
@@ -120,14 +120,14 @@ def test_types_are_integers(conn):
 
 def test_rebuild_is_repeatable_and_follows_raw(conn):
     load_raw(conn, [json.dumps(order(1)), json.dumps(order(2))], "t1")
-    assert build_clean(conn) == 2
+    assert build_clean(conn) == 2, "Rebuilding the clean table must follow the raw table and return the row count. Check you drop or empty the old clean rows before rebuilding."
     assert build_clean(conn) == 2, (
         "Building twice must give the same table. DROP TABLE IF EXISTS clean_orders before CREATE TABLE ... AS SELECT "
         "(and do not INSERT into an existing clean table)."
     )
     load_raw(conn, [json.dumps(order(3, status="pending"))], "t2")
     assert build_clean(conn) == 3, "After more raw rows arrive, a rebuild includes them."
-    assert [r[3] for r in clean_rows(conn)] == ["shipped", "shipped", "pending"]
+    assert [r[3] for r in clean_rows(conn)] == ["shipped", "shipped", "pending"], "The clean table must be rebuilt from raw, so the statuses follow the raw data after the rebuild. Check you do not append twice."
 
 
 def test_build_reads_from_the_raw_table(conn):
@@ -139,7 +139,7 @@ def test_build_reads_from_the_raw_table(conn):
         "build_clean must transform whatever is in raw_orders (rows loaded months ago too), "
         "not data kept in Python from load_raw."
     )
-    assert clean_rows(conn) == [(55, "meera@example.com", "Pune", "shipped", 250, "USD", "2024-06-01T10:00:00Z", 1)]
+    assert clean_rows(conn) == [(55, "meera@example.com", "Pune", "shipped", 250, "USD", "2024-06-01T10:00:00Z", 1)], "The clean row must be extracted from the raw JSON in SQL with the exact column order and values. Compare each column with the expected row."
 
 
 def test_build_commits(tmp_path):

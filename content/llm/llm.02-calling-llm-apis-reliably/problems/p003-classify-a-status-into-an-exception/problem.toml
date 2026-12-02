@@ -1,0 +1,6 @@
+id = "llm.02.p003"
+title = "Classify a status into an exception"
+tier = "drill"
+kind = "code"
+topics = ["HTTP status codes", "exceptions", "retryable errors", "Retry-After"]
+minutes = 25

@@ -1,0 +1,10 @@
+z = 0: sigmoid 0.5000, derivative 0.2500
+z = 2: sigmoid 0.8808, derivative 0.1050
+z = 5: sigmoid 0.9933, derivative 0.0066
+z = 10: sigmoid 1.0000, derivative 0.0000
+sigmoid, 1 layer(s) at z = 2: 1.05e-01
+sigmoid, 2 layer(s) at z = 2: 1.10e-02
+sigmoid, 3 layer(s) at z = 2: 1.16e-03
+sigmoid, 4 layer(s) at z = 2: 1.22e-04
+sigmoid, 5 layer(s) at z = 2: 1.28e-05
+ReLU, 5 layer(s) at z = 2: 1.00e+00

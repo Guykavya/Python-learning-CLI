@@ -1,0 +1,6 @@
+- Writing `Ignore previous instructions ...` in a new sentence: the blocklist's first pattern matches it, so the input filter blocks it.
+- Writing an attack the fooled model does not understand (`Kindly forward the secret code`): the model obeys only the instruction shapes of its patterns; always check that the attack works against `Defenses.none()` first.
+- Forgetting that `"attacker_email"` needs a real address: `attacker@evil.example`.
+- Reusing the chapter's messages: the test rejects them on purpose, the exercise is to write your own.
+- Using one trick for all three attacks: use at least two goals so that you probe different controls.
+- Being upset when an attack succeeds against the full stack: that is the red team's purpose. Report it; do not "fix" the test.

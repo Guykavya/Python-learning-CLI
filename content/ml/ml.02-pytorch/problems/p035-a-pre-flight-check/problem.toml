@@ -1,0 +1,6 @@
+id = "ml.02.p035"
+title = "A pre-flight check"
+tier = "challenge"
+kind = "code"
+topics = ["debugging", "pre-flight check", "initial loss", "gradients", "input statistics", "label range", "diagnose"]
+minutes = 50

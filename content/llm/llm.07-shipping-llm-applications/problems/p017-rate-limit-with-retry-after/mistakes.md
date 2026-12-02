@@ -1,0 +1,8 @@
+- Using `time.time()` inside the bucket: tests cannot move the real clock, and a real sleep would make them slow.
+- Refilling a timer in the background: it needs a thread, it is hard to test, and it is unnecessary; compute the refill lazily.
+- Letting the level grow without a cap: a user who was idle for an hour could then send thousands of requests at once.
+- Charging a token for a **refused** request, or forgetting to store the new "last look" time: either way the wait the client was told becomes wrong.
+- Rounding to the nearest integer (`round(1.5)` is `2` but `round(1.4)` is `1`, too early) or truncating with `int()`: always `math.ceil`.
+- Sending `Retry-After: 0`, or a float like `1.5` (the header takes whole seconds).
+- Sharing one bucket for all users: one noisy client would block everybody, which is exactly what the limiter is meant to prevent.
+- Putting the user's id into a metric label or a log line in the 429 path without thinking: it may be an email address (llm.06).

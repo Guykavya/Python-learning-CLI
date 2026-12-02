@@ -14,8 +14,10 @@ Fixing delivery would keep about 65 customers a month (60 to 71), roughly 48,000
 but keeps every number they will measure against.
 
 **Checklist: your answer should mention**
-- [ ] the same rounded numbers in both versions (4.0% to 5.7%, 92% to 80%, about 65 customers)
-- [ ] the decision first in the CEO message
+- [ ] ★ the same rounded numbers in both versions (4.0% to 5.7%, 92% to 80%, about 65 customers)
+- [ ] ★ the decision first in the CEO message
 - [ ] no method words (model, odds, counterfactual) for the CEO
 - [ ] owner and date for the operations actions
 - [ ] a success measure and the numbers to watch for operations
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

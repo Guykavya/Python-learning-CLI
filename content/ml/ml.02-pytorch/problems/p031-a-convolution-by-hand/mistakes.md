@@ -1,0 +1,5 @@
+- **Flipping the kernel.** That is the textbook convolution; PyTorch's layers compute cross-correlation. The edge example then gives -3.
+- **Square-only code** (`k = kernel.shape[0]` for both directions): wrong for a `2 × 3` kernel.
+- **Off-by-one ranges** (`range(H - kh)`): the last row and column of the output are missing.
+- **Swapping rows and columns** in the slice (`img[j:j+kw, i:i+kh]`): the result is transposed or the shapes break.
+- **Writing into a float32 output for float64 input**: rounding errors of about 1e-7 appear; use `dtype=img.dtype`.

@@ -1,0 +1,4 @@
+- Using the coefficients without the TF-IDF value: a word that occurs twice or is rare is weighted wrongly.
+- Forgetting the intercept: the contributions do not add up to the score.
+- For a binary model, using `coef_[0]` for class 0 (it belongs to class 1): the sign is wrong.
+- Listing the words of the whole vocabulary: only the words of the text contribute.

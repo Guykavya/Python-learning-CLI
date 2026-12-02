@@ -1,0 +1,6 @@
+id = "ds.07.p025"
+title = "AR(1) from scratch"
+tier = "applied"
+kind = "code"
+topics = ["AR(1)", "autoregression", "least squares", "forecast decay"]
+minutes = 30

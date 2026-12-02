@@ -1,0 +1,6 @@
+id = "ml.01.p031"
+title = "Variance through three layers"
+tier = "applied"
+kind = "trace"
+topics = ["initialisation", "variance propagation", "He", "Xavier", "trace"]
+minutes = 15

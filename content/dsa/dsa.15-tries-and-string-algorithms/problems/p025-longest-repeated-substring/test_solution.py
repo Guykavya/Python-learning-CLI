@@ -44,7 +44,7 @@ def test_examples():
 
 
 def test_edges():
-    assert longest_repeat("") == "" and longest_repeat("x") == "" and longest_repeat("xx") == "x"
+    assert longest_repeat("") == "" and longest_repeat("x") == "" and longest_repeat("xx") == "x", "Edge cases: '' and 'x' have no repeated substring; 'xx' repeats 'x'. Check that overlapping repeats count."
 
 
 def test_random_validated():

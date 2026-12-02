@@ -1,0 +1,6 @@
+id = "llm.02.p004"
+title = "Keep untrusted text inside the data block"
+tier = "applied"
+kind = "code"
+topics = ["prompt injection", "delimiters", "untrusted input", "system prompt"]
+minutes = 35

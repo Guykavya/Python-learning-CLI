@@ -1,0 +1,4 @@
+- Sampling without replacement (`r.permutation(n)`): every tree sees the same rows, so only the feature subsets differ.
+- Averaging hard votes but calling it `predict_proba`, or averaging arrays whose columns mean different classes.
+- Computing the OOB score with all trees: rows the tree trained on make it optimistic.
+- Using `np.random.seed` inside `fit` instead of one `default_rng(seed)`.

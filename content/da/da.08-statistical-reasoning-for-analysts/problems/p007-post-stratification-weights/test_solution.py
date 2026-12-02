@@ -11,12 +11,12 @@ def test_hand_example():
 
 
 def test_equal_shares():
-    assert weighted_mean(DF, "spend", "city", {"Metro": 0.5, "Small": 0.5}) == pytest.approx(85.0)
+    assert weighted_mean(DF, "spend", "city", {"Metro": 0.5, "Small": 0.5}) == pytest.approx(85.0), "Weight each stratum mean by its share: 0.5 * 110 + 0.5 * 60 = 85."
 
 
 def test_three_strata():
     df = pd.DataFrame({"g": ["a", "b", "c", "c"], "v": [10, 20, 30, 50]})
-    assert weighted_mean(df, "v", "g", {"a": 0.2, "b": 0.3, "c": 0.5}) == pytest.approx(0.2 * 10 + 0.3 * 20 + 0.5 * 40)
+    assert weighted_mean(df, "v", "g", {"a": 0.2, "b": 0.3, "c": 0.5}) == pytest.approx(0.2 * 10 + 0.3 * 20 + 0.5 * 40), "With three strata, multiply each stratum mean by its own weight and add them up."
 
 
 def test_stratum_without_rows():

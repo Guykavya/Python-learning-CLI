@@ -1,0 +1,6 @@
+id = "llm.06.p007"
+title = "Quarantine at the door"
+tier = "applied"
+kind = "code"
+topics = ["quarantine", "ingestion", "poisoned documents", "allow-list"]
+minutes = 40

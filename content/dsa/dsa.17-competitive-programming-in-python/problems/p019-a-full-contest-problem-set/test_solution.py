@@ -64,7 +64,7 @@ def test_examples():
 
 
 def test_a_edge_cases():
-    assert run("A\n3\na\naaaa\nabba\n") == ["0", "3", "1"]
+    assert run("A\n3\na\naaaa\nabba\n") == ["0", "3", "1"], "Problem A counts positions equal to the previous character: check the three answers one by one."
 
 
 def test_b_edge_cases():
@@ -74,8 +74,8 @@ def test_b_edge_cases():
 
 
 def test_c_edge_cases():
-    assert run("C\n1 1\n#\n") == ["1"]
-    assert run("C\n2 3\n...\n...\n") == ["0"]
+    assert run("C\n1 1\n#\n") == ["1"], "Problem C counts islands of #: a single # is one island."
+    assert run("C\n2 3\n...\n...\n") == ["0"], "Problem C counts islands of #: no # means 0 islands."
     assert run("C\n2 2\n#.\n.#\n") == ["2"], "Diagonal cells are not connected."
 
 

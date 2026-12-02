@@ -1,0 +1,6 @@
+- **Using `int(...)` or `np.floor`** instead of rounding: the error can be a full step, not half.
+- **`qmax = 2**bits - 1`** (255): that is the unsigned range. Symmetric signed quantisation uses `2**(bits - 1) - 1`.
+- **Dividing by zero** on an all-zero array: the scale must stay positive.
+- **Forgetting the `clip`**: for symmetric quantisation it rarely matters, but a different peak rule would overflow `int8`.
+- **Modifying the input** (`values /= scale`): the caller's array changes; make a new array.
+- **Returning `float` integers**: the point of quantising is storing `int8`; cast with `astype(np.int8)`.

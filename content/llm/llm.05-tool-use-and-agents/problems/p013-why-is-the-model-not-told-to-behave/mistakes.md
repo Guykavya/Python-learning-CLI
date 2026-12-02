@@ -1,0 +1,4 @@
+- Claiming a stronger prompt ("NEVER, under any circumstances") fixes it: it is still text competing with other text.
+- Saying the prompt is useless: it reduces how often the guards have to act.
+- Describing least privilege as "the model is careful": it is about what the code *allows*, not what the model intends.
+- Forgetting that hidden tools are a layer too: the model cannot request what it was never offered.

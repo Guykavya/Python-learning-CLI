@@ -1,0 +1,4 @@
+- Setting the value in the original table (the next grid value then starts from a changed table).
+- Averaging over the grid instead of over the rows.
+- Changing only a few rows.
+- Treating the curve as causal: it shows the model, not the world.

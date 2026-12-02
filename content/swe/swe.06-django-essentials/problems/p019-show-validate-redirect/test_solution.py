@@ -68,7 +68,7 @@ def test_every_required_field_is_checked(client):
     token = token_of(client)
     r = client.post(URL, {"csrfmiddlewaretoken": token})
     assert r.status_code == 200 and r.content.decode().count("errorlist") >= 1, "An empty POST must re-show the form with errors."
-    assert Item.objects.count() == 0
+    assert Item.objects.count() == 0, "An invalid POST must not save any item"
 
 
 def test_a_duplicate_sku_is_a_form_error_not_a_crash(client):

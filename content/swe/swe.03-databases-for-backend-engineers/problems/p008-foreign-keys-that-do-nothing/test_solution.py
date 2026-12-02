@@ -20,7 +20,7 @@ def test_orphan_rows_are_refused():
     db.executescript(SCHEMA)
     with pytest.raises(sqlite3.IntegrityError, match="FOREIGN KEY"):
         db.execute("INSERT INTO orders VALUES (1, 99)")
-    assert db.execute("SELECT COUNT(*) FROM orders").fetchone()[0] == 0
+    assert db.execute("SELECT COUNT(*) FROM orders").fetchone()[0] == 0, "A refused insert must leave no row behind."
 
 
 def test_valid_rows_still_work():
@@ -28,7 +28,7 @@ def test_valid_rows_still_work():
     db.executescript(SCHEMA)
     db.execute("INSERT INTO customers VALUES (1, 'Asha')")
     db.execute("INSERT INTO orders VALUES (1, 1)")
-    assert db.execute("SELECT COUNT(*) FROM orders").fetchone()[0] == 1
+    assert db.execute("SELECT COUNT(*) FROM orders").fetchone()[0] == 1, "A valid order for an existing customer must be stored: connect must not break normal inserts."
 
 
 def test_every_connection_to_a_file_has_it_on(tmp_path):

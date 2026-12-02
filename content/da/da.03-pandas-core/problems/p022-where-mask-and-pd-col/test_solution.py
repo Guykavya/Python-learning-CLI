@@ -33,7 +33,7 @@ def test_shape_and_labels_are_kept():
     df = frame()
     out = cap_discounts(df, 20)
     assert out.shape == df.shape, "the table must keep every row: shape %s, expected %s. A filter drops rows; where/mask keep them." % (out.shape, df.shape)
-    assert out.index.tolist() == df.index.tolist() and out.columns.tolist() == df.columns.tolist()
+    assert out.index.tolist() == df.index.tolist() and out.columns.tolist() == df.columns.tolist(), f"labels must be kept: index {out.index.tolist()!r}, columns {out.columns.tolist()!r}"
 
 
 def test_values_match_a_loop():
@@ -41,7 +41,7 @@ def test_values_match_a_loop():
     for cap in (0, 5, 20, 20.5, 100):
         got = cap_discounts(df, cap)["discount"].tolist()
         want = slow(df["discount"].tolist(), cap)
-        assert len(got) == len(want)
+        assert len(got) == len(want), f"cap={cap}: got {len(got)} values, expected {len(want)}: where/mask keep every row"
         for g, w in zip(got, want):
             assert (math.isnan(g) and math.isnan(w)) or g == w, "cap=%s: got %s, expected %s (above the cap -> cap; missing stays missing)." % (cap, got, want)
 
@@ -49,8 +49,8 @@ def test_values_match_a_loop():
 def test_other_columns_untouched():
     df = frame()
     out = cap_discounts(df, 20)
-    assert out["price"].tolist() == df["price"].tolist() and out["item"].tolist() == df["item"].tolist()
-    assert str(out["discount"].dtype) == "float64"
+    assert out["price"].tolist() == df["price"].tolist() and out["item"].tolist() == df["item"].tolist(), f"price and item must not change, got price {out['price'].tolist()!r}"
+    assert str(out["discount"].dtype) == "float64", f"discount must stay float64, got {out['discount'].dtype}"
 
 
 def test_input_not_changed():

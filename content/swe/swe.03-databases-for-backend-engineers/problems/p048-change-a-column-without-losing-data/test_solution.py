@@ -96,7 +96,7 @@ def test_expand_adds_a_nullable_column_and_old_code_still_works(env):
     c = sqlite3.connect(db)
     c.execute("INSERT INTO products(name, price) VALUES ('written by old code', 3.5)")
     c.commit()
-    assert paise(db)[-1] is None
+    assert paise(db)[-1] is None, "The new column is empty for rows written by old code: price_paise must be NULL there until the backfill runs."
 
 
 def test_backfill_gives_exact_integers_including_late_rows(env):
@@ -121,8 +121,8 @@ def test_backfill_works_in_batches_on_many_rows(env):
     c.close()
     command.upgrade(cfg, "0003")
     assert rows(db, "SELECT COUNT(*) FROM products WHERE price_paise IS NULL") == [(0,)], "Every row (also beyond one batch of 500) must be filled."
-    assert rows(db, "SELECT price_paise FROM products WHERE name = 'bulk1300'") == [(1300,)]
-    assert rows(db, "SELECT COUNT(*) FROM products WHERE price_paise <> CAST(ROUND(price * 100) AS INTEGER)") == [(0,)]
+    assert rows(db, "SELECT price_paise FROM products WHERE name = 'bulk1300'") == [(1300,)], "Rows beyond the first batch must be backfilled too: loop until no NULL price_paise is left."
+    assert rows(db, "SELECT COUNT(*) FROM products WHERE price_paise <> CAST(ROUND(price * 100) AS INTEGER)") == [(0,)], "Every price_paise must equal round(price * 100) as an integer: do not truncate floats."
 
 
 def test_contract_drops_the_old_column(env):
@@ -130,8 +130,8 @@ def test_contract_drops_the_old_column(env):
     command.upgrade(cfg, "head")
     cols = columns(db, "products")
     assert "price" not in cols, "Contract: the old column must be gone."
-    assert cols["price_paise"]["notnull"] and cols["price_paise"]["type"] == "INTEGER"
-    assert paise(db) == [1230, 9999, 7, 100000001, 10, 1990, 500, 29, 435, 820]
+    assert cols["price_paise"]["notnull"] and cols["price_paise"]["type"] == "INTEGER", "After contract price_paise must be INTEGER and NOT NULL."
+    assert paise(db) == [1230, 9999, 7, 100000001, 10, 1990, 500, 29, 435, 820], "The data must survive the contract step unchanged."
     assert [r[0] for r in rows(db, "SELECT name FROM products ORDER BY id")][:2] == ["p0", "p1"], "Other columns survive."
 
 
@@ -145,14 +145,14 @@ def test_downgrade_restores_the_rupee_prices_exactly(env):
     command.downgrade(cfg, "0002")
     assert paise(db) == [None] * len(PRICES), "downgrade 0003 clears the backfill."
     command.downgrade(cfg, "0001")
-    assert "price_paise" not in columns(db, "products")
-    assert [r[0] for r in rows(db, "SELECT price FROM products ORDER BY id")] == PRICES
+    assert "price_paise" not in columns(db, "products"), "Downgrading to 0001 must remove price_paise again."
+    assert [r[0] for r in rows(db, "SELECT price FROM products ORDER BY id")] == PRICES, "The original rupee prices must be unchanged after downgrading all the way."
 
 
 def test_the_whole_cycle_twice(env):
     cfg, db = env
     for _ in range(2):
         command.upgrade(cfg, "head")
-        assert paise(db) == [1230, 9999, 7, 100000001, 10, 1990, 500, 29, 435, 820]
+        assert paise(db) == [1230, 9999, 7, 100000001, 10, 1990, 500, 29, 435, 820], "On every cycle the upgrade must give the same integer paise values."
         command.downgrade(cfg, "base" if False else "0001")
-        assert [r[0] for r in rows(db, "SELECT price FROM products ORDER BY id")] == PRICES
+        assert [r[0] for r in rows(db, "SELECT price FROM products ORDER BY id")] == PRICES, "On every cycle the downgrade must restore the exact rupee prices."

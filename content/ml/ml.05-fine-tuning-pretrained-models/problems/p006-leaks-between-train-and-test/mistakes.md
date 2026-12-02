@@ -1,0 +1,4 @@
+- **`text.replace("  ", " ")`**: only fixes double spaces once; three spaces or a tab survive.
+- **`strip()` only**: inner runs of spaces still differ.
+- **Counting each leaked text once in `count_overlap`**: two leaked test rows inflate two answers, so both count.
+- **A list instead of a set** for the training texts: correct but quadratic.

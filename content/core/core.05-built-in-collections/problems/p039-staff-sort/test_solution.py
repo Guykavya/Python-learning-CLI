@@ -21,7 +21,7 @@ def run(stdin: str, timeout: float = 10) -> list[str]:
 
 def test_example():
     assert run("5\nravi IT 50000\nasha HR 45000\nmeena IT 65000\njohn HR 45000\nzoe IT 50000\n") == [
-        "HR asha 45000", "HR john 45000", "IT meena 65000", "IT ravi 50000", "IT zoe 50000"]
+        "HR asha 45000", "HR john 45000", "IT meena 65000", "IT ravi 50000", "IT zoe 50000"], "Sort by department A to Z, then salary highest first, then name A to Z, and print 'dept name salary'. A tuple key with -salary does this."
 
 
 def test_salary_numeric():
@@ -36,4 +36,4 @@ def test_reverse_only_salary():
 
 
 def test_empty():
-    assert run("0\n") == []
+    assert run("0\n") == [], "With zero employees print nothing. Check you do not print a header or blank line."

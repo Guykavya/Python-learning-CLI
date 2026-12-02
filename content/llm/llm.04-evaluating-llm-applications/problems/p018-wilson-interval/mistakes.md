@@ -1,0 +1,3 @@
+- The Wald interval `p ± z·se`.
+- Forgetting to clip to [0, 1].
+- Silently returning something for `n = 0`.

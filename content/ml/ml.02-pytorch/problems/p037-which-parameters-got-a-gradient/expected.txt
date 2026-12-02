@@ -1,0 +1,10 @@
+l1.weight True True
+l1.bias True True
+l2.weight True True
+l2.bias True True
+l3.weight True False
+l3.bias False True
+skip.weight True False
+skip.bias True False
+39
+True

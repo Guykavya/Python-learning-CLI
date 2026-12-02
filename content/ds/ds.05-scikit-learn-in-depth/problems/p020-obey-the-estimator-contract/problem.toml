@@ -1,0 +1,6 @@
+id = "ds.05.p020"
+title = "Obey the estimator contract"
+tier = "deep"
+kind = "code"
+topics = ["custom estimator", "estimator checks", "validate_data", "check_is_fitted"]
+minutes = 40

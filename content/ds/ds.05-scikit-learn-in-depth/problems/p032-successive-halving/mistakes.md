@@ -1,0 +1,3 @@
+- Rounding `12 / 3 = 4` and then `4 / 3 = 1` (down) instead of up: the schedule keeps 2 candidates.
+- Forgetting that the number of rounds is the **smaller** of the two counts.
+- Writing the `(20, 2, 50, 300)` schedule with 5 rounds (the data limit stops it at 3).

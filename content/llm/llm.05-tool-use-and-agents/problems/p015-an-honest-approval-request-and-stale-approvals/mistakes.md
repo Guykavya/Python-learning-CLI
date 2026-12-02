@@ -1,0 +1,5 @@
+- Comparing previews to detect changes: an edit with the same length gives the same preview.
+- Fingerprinting only the file named first: the destination of a move and the files inside a folder are part of the action too.
+- Trusting `request.args` after the question: the dict can be changed; recompute the hash.
+- Using the model's description (`claimed`) as the preview.
+- Returning an error for a denial: a "no" is information for the model, not a failure (section 4.2, rule 6).

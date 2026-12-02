@@ -1,0 +1,6 @@
+id = "ds.10.p003"
+title = "Permutation importance on held-out data"
+tier = "drill"
+kind = "explain"
+topics = ["impurity importance", "permutation importance", "feature importance", "explain"]
+minutes = 25

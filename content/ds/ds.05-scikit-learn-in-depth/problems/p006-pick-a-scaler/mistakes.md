@@ -1,0 +1,4 @@
+- `fit_transform` on the test array: the test rows get their own mean, so a shifted test set looks normal.
+- Fitting on `np.vstack([X_train, X_test])` ("to see all the data").
+- Returning only one array, or the scaler instead of the arrays.
+- Clipping the output to 0..1 for `minmax`.

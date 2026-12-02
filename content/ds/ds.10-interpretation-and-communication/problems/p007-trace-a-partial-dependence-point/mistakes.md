@@ -1,0 +1,3 @@
+- Using each borrower's own age for the age term: the whole point is to **replace** it.
+- Averaging the ICE curves of only one borrower.
+- Forgetting the `0.5` constant, or the `/ 3`.

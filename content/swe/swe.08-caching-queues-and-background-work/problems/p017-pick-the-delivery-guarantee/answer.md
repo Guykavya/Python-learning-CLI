@@ -23,7 +23,9 @@ At-most-once can **lose** a job; at-least-once can **duplicate** it. Most seriou
 **Checklist: your answer should mention**
 - [ ] ack before the work = at-most-once: a crash before the effect loses the job
 - [ ] ack after the work = at-least-once: a crash after the effect duplicates it
-- [ ] exactly-once delivery is impossible between two independent systems (the effect and the ack cannot be one atomic step)
-- [ ] effectively once = at-least-once + idempotent handler (business key + dedupe record or provider idempotency key)
+- [ ] ★ exactly-once delivery is impossible between two independent systems (the effect and the ack cannot be one atomic step)
+- [ ] ★ effectively once = at-least-once + idempotent handler (business key + dedupe record or provider idempotency key)
 - [ ] at least four causes of duplicates: crash before ack, lease expiry with a slow worker, lost ack, producer retry, redrive, failover
 - [ ] (a) at-most-once acceptable; (b) at-least-once + idempotency key; (c) at-least-once; (d) at-least-once, naturally idempotent
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

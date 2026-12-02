@@ -1,0 +1,4 @@
+- Weighting by `1 / e` for everybody: the untreated need `1 / (1 − e)`.
+- No clipping: a unit with `e = 0.0001` gets a weight of 10,000 and decides the estimate.
+- Not checking the balance after weighting.
+- Estimating the propensity with the **outcome** among the predictors.

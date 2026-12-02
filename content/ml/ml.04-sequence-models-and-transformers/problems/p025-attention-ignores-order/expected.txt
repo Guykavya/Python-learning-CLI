@@ -1,0 +1,8 @@
+shuffled row 0 equals rows of y: [False, False, True, False]
+shuffled row 1 equals rows of y: [True, False, False, False]
+shuffled row 2 equals rows of y: [False, False, False, True]
+shuffled row 3 equals rows of y: [False, True, False, False]
+y_perm == y[perm]: True
+with positions, y_perm == y[perm]: False
+causal, y_perm == y[perm]: False
+causal, shuffled row 3 equals the NON-causal y[1]: True

@@ -1,0 +1,6 @@
+id = "ml.02.p028"
+title = "Never loop over examples"
+tier = "applied"
+kind = "code"
+topics = ["vectorisation", "batched inference", "no_grad", "eval mode", "chunks", "speed"]
+minutes = 20

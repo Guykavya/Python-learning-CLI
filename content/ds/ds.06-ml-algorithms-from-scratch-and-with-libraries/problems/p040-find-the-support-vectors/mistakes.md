@@ -1,0 +1,3 @@
+- Using `== 1`: rounding makes almost no point exactly 1.
+- Using `abs(margin) <= 1`: points far on the **wrong** side (margin −3) are support vectors too.
+- Forgetting the label conversion: class-0 points get margin 0 for every score.

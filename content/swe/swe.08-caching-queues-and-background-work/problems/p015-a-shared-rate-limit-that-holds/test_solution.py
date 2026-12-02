@@ -22,7 +22,7 @@ def test_expiry_set_once_not_extended(r, clock):
 def test_new_window_resets(r, clock):
     for _ in range(3):
         allow(r, "ada", 3, 60, clock)
-    assert allow(r, "ada", 3, 60, clock) is False
+    assert allow(r, "ada", 3, 60, clock) is False, "The fourth call in the window must be refused."
     clock.advance(60)
     assert allow(r, "ada", 3, 60, clock) is True, "A new window (window number 1) starts a fresh count."
 

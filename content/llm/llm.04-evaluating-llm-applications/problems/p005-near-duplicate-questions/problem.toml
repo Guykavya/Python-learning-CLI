@@ -1,0 +1,6 @@
+id = "llm.04.p005"
+title = "Near-duplicate questions"
+tier = "applied"
+kind = "code"
+topics = ["evaluation datasets", "duplicates", "Jaccard similarity", "synthetic data"]
+minutes = 35

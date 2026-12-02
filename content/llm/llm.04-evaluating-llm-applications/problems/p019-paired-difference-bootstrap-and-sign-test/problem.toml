@@ -1,0 +1,6 @@
+id = "llm.04.p019"
+title = "Paired difference: bootstrap and sign test"
+tier = "deep"
+kind = "code"
+topics = ["A/B comparison", "bootstrap", "sign test", "paired data"]
+minutes = 55

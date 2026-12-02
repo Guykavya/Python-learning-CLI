@@ -24,7 +24,7 @@ def test_example():
         "Plain: Fig apple date kiwi pear",
         "Ignoring case: apple date Fig kiwi pear",
         "By length: Fig pear kiwi date apple",
-        "Longest first: apple pear kiwi date Fig"]
+        "Longest first: apple pear kiwi date Fig"], "Check each of the three orderings against the example: plain sorted(), sorted with key=str.lower, and sorted by length. Longest first needs reverse ordering."
 
 
 def test_ties_keep_input_order_when_reversed():
@@ -42,4 +42,4 @@ def test_case_ties():
 
 
 def test_single_word():
-    assert run("x\n") == ["Plain: x", "Ignoring case: x", "By length: x", "Longest first: x"]
+    assert run("x\n") == ["Plain: x", "Ignoring case: x", "By length: x", "Longest first: x"], "A single word is sorted the same in all four orderings. Check you still print all four labelled lines."

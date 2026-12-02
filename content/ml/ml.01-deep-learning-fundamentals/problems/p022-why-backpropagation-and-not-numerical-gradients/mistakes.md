@@ -1,0 +1,4 @@
+- Saying the numerical gradient needs `P` passes: the central difference needs two (one up, one down) per parameter.
+- Saying backpropagation is "approximate" or "numerical": it is exact up to floating-point rounding; the finite difference is the approximation.
+- Saying the numerical check is useless once backpropagation works: every new layer or loss needs it again.
+- Forgetting the memory cost: backpropagation is cheaper in compute only because it stores the forward pass.

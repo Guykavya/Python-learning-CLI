@@ -114,12 +114,12 @@ def test_crash_on_page_two_then_resume(tmp_path):
     db, cp = tmp_path / "o.db", tmp_path / "cp.json"
     with pytest.raises(httpx.ConnectError):
         run(api, db, cp)
-    assert len(rows(db)) == 3
+    assert len(rows(db)) == 3, "After the crash on page two, only page one's rows (3) must be stored. Check you save the checkpoint after the rows are written."
     api.fail_on.clear()
     before = len(api.requests)
     assert run(api, db, cp) == 5, "Resuming at page 2 writes pages 2 and 3: 3 + 2 = 5 orders."
-    assert cursors(api.requests[before:]) == [token(3), token(6)]
-    assert len(rows(db)) == 8
+    assert cursors(api.requests[before:]) == [token(3), token(6)], "On resume, the first request must use the saved cursor and continue from there. Check the cursors of the requests."
+    assert len(rows(db)) == 8, "After the resume all 8 rows must be stored once. Check no page was skipped and none was duplicated."
 
 
 def test_crash_on_the_first_request(tmp_path):
@@ -171,7 +171,7 @@ def test_crash_while_saving_the_checkpoint(tmp_path, monkeypatch):
     )
     before = len(api.requests)
     assert run(api, db, cp) == 5, "The resume starts at page 2 again and writes pages 2 and 3."
-    assert cursors(api.requests[before:]) == [token(3), token(6)]
+    assert cursors(api.requests[before:]) == [token(3), token(6)], "If the crash happens while saving the checkpoint, the page is fetched again from the old cursor. Check the cursors of the requests."
     assert [i for i, _ in rows(db)] == list(range(201, 209)), (
         "Page 2 was loaded twice (once before the crash, once on resume). The upsert must make "
         "that harmless: 8 orders, no duplicates, no IntegrityError."
@@ -185,11 +185,11 @@ def test_replayed_page_updates_changed_orders(tmp_path):
     run(api, db, cp)
     orders[4]["status"] = "cancelled"              # order 205 changes on the server
     cp.write_text(json.dumps({"cursor": token(3)}), encoding="utf-8")   # an old checkpoint
-    assert run(api, db, cp) == 5
+    assert run(api, db, cp) == 5, "A replayed page must update changed orders and the run must return how many it loaded. Check you upsert, not insert."
     assert (205, "cancelled") in rows(db), (
         "A re-fetched page must UPDATE existing rows (ON CONFLICT DO UPDATE), not ignore them."
     )
-    assert len(rows(db)) == 8
+    assert len(rows(db)) == 8, "After the replay the table must hold all 8 rows, with no duplicates. Check you use upsert by id."
 
 
 def test_two_crashes_in_a_row(tmp_path):
@@ -206,7 +206,7 @@ def test_two_crashes_in_a_row(tmp_path):
     assert cursors(api.requests) == [None, token(3), token(3), token(6), token(6)], (
         f"Requests over the three runs: {cursors(api.requests)}."
     )
-    assert len(rows(db)) == 8
+    assert len(rows(db)) == 8, "After two crashes in a row all 8 rows must still be there once each. Check the checkpoint moves only after a page is saved."
 
 
 def test_next_run_after_success_is_a_fresh_full_run(tmp_path):
@@ -224,8 +224,8 @@ def test_other_page_size(tmp_path):
     db, cp = tmp_path / "o.db", tmp_path / "cp.json"
     with pytest.raises(httpx.ConnectError):
         run(api, db, cp, limit=4)
-    assert len(rows(db)) == 8
+    assert len(rows(db)) == 8, "With another page size all 8 rows must still be stored. Check you pass limit to the API on every request."
     api.fail_on.clear()
-    assert run(api, db, cp, limit=4) == 2
-    assert [i for i, _ in rows(db)] == list(range(1, 11))
+    assert run(api, db, cp, limit=4) == 2, "The run must return how many rows it loaded in this call. Check you count rows after resume."
+    assert [i for i, _ in rows(db)] == list(range(1, 11)), "All ids 1 to 10 must be stored in order after the run. Check no page was skipped."
     assert all(r["limit"] == "4" for r in api.requests), "Pass the limit argument to the API."

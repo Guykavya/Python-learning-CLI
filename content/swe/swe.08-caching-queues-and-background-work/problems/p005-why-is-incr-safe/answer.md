@@ -21,9 +21,11 @@ Both servers read before either wrote, so B overwrote A's work: a **lost update*
 
 **Checklist: your answer should mention**
 - [ ] a timeline where both servers read 41 before either writes, ending at 42 instead of 43
-- [ ] the name: read-modify-write across two commands causes a lost update
-- [ ] Redis runs one command at a time (single-threaded), so one command is atomic
+- [ ] ★ the name: read-modify-write across two commands causes a lost update
+- [ ] ★ Redis runs one command at a time (single-threaded), so one command is atomic
 - [ ] `INCR` does the read, the add and the write inside one command
 - [ ] an in-process lock cannot coordinate separate processes or machines
 - [ ] SQL `SET n = n + 1` and Django `F("n") + 1` are the same idea
 - [ ] `INCR` + `EXPIRE` can be split by a crash; `SET ... NX EX` first (or Lua / `MULTI`) closes the gap
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

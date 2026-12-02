@@ -60,10 +60,10 @@ def test_expired_lease_gives_the_job_back(db_path, clock):
     taken = q.reserve("worker-B", lease=30)
     assert taken is not None and taken["id"] == mine["id"], \
         "When lease_until <= now, the running job is ready again (its worker probably died)."
-    assert taken["attempts"] == 2 and taken["worker"] == "worker-B"
+    assert taken["attempts"] == 2 and taken["worker"] == "worker-B", "A reclaimed job must show attempts 2 and the new worker."
     assert q.complete(mine["id"], "worker-A") is False, "A's late complete must be refused: B holds the lease now."
-    assert q.complete(taken["id"], "worker-B") is True
-    assert q.get(taken["id"])["state"] == "done"
+    assert q.complete(taken["id"], "worker-B") is True, "The new worker must be able to complete the job."
+    assert q.get(taken["id"])["state"] == "done", "A completed job must have state 'done'."
 
 
 def test_complete_rules(db_path, clock):
@@ -71,7 +71,7 @@ def test_complete_rules(db_path, clock):
     jid = q.enqueue("x", {})
     q.reserve("w1")
     clock.advance(5)
-    assert q.complete(jid, "w1") is True
+    assert q.complete(jid, "w1") is True, "The right worker must be able to complete its job."
     job = q.get(jid)
     assert (job["state"], job["finished_at"], job["lease_until"]) == ("done", 1005.0, None), \
         "complete sets state 'done', finished_at = now and clears lease_until."
@@ -85,7 +85,7 @@ def test_dedupe_key(db_path, clock):
     b = q.enqueue("invoice", {"order": 7}, dedupe_key="invoice:order-7")
     c = q.enqueue("invoice", {"order": 8}, dedupe_key="invoice:order-8")
     assert a == b, "The same dedupe key must return the SAME job id, not create a second job."
-    assert c != a
+    assert c != a, "A different dedupe key (or none) must create a new job with a different id."
     with sqlite3.connect(db_path) as db:
         n = db.execute("SELECT COUNT(*) FROM jobs").fetchone()[0]
     assert n == 2, f"Two distinct dedupe keys = 2 jobs, got {n}."
@@ -100,13 +100,13 @@ def test_fail_retry_later(db_path, clock):
     q = JobQueue(db_path, now=clock)
     jid = q.enqueue("x", {}, max_attempts=3)
     job = q.reserve("w1")
-    assert q.fail(job, "ConnectionError: timeout", retry_in=10) is True
+    assert q.fail(job, "ConnectionError: timeout", retry_in=10) is True, "fail with retry_in must return True."
     row = q.get(jid)
     assert (row["state"], row["run_at"], row["last_error"], row["lease_until"]) == ("queued", 1010.0, "ConnectionError: timeout", None), \
         f"A retryable failure puts the job back: queued, run_at = now + retry_in, last_error stored; got {row}"
     assert q.reserve("w1") is None, "Not before run_at."
     clock.advance(10)
-    assert q.reserve("w1")["attempts"] == 2
+    assert q.reserve("w1")["attempts"] == 2, "A retried job must show attempts 2."
 
 
 def test_fail_until_dead(db_path, clock):
@@ -118,7 +118,7 @@ def test_fail_until_dead(db_path, clock):
     row = q.get(jid)
     assert row["state"] == "dead" and row["attempts"] == 2 and row["last_error"] == "boom", \
         f"After max_attempts failures the job is dead with the last error; got {(row['state'], row['attempts'], row['last_error'])}"
-    assert row["finished_at"] == 1000.0
+    assert row["finished_at"] == 1000.0, "finished_at must be set to the current time when the job finishes."
     assert q.reserve("w1") is None, "A dead job is never reserved again."
 
 
@@ -137,7 +137,7 @@ def test_fail_by_stale_worker_is_refused(db_path, clock):
     clock.advance(31)
     q.reserve("worker-B", lease=30)
     assert q.fail(old, "late error", retry_in=5) is False, "fail() from a worker that lost the lease must change nothing."
-    assert q.get(jid)["worker"] == "worker-B" and q.get(jid)["state"] == "running"
+    assert q.get(jid)["worker"] == "worker-B" and q.get(jid)["state"] == "running", "After a lease takeover the job must belong to the new worker and be 'running'."
 
 
 def test_get_missing(db_path, clock):

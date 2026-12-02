@@ -22,7 +22,7 @@ def run(stdin: str) -> list[str]:
 
 
 def test_example():
-    assert run("1E90ff\n") == ["rgb(30, 144, 255)", "#1e90ff"]
+    assert run("1E90ff\n") == ["rgb(30, 144, 255)", "#1e90ff"], "Accept upper and lower case hex: convert each pair with int(pair, 16) and print the hex lowercase with a '#'."
 
 
 def test_with_hash():
@@ -34,4 +34,4 @@ def test_small_values_keep_zero():
 
 
 def test_black_and_spaces():
-    assert run("  #000000 \n") == ["rgb(0, 0, 0)", "#000000"]
+    assert run("  #000000 \n") == ["rgb(0, 0, 0)", "#000000"], "Strip spaces and an optional '#' first: black gives rgb(0, 0, 0) and #000000."

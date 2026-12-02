@@ -1,0 +1,4 @@
+- Comparing the raw strings, so "ACME   Ltd" does not match "Acme Ltd".
+- Comparing numbers as strings: "1234.5" does not appear in "1,234.50".
+- Exact float equality instead of a tolerance.
+- Treating a grounded invoice as a correct invoice.

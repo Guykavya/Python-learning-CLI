@@ -1,0 +1,5 @@
+- **Gate order `i, f, o, g`** (the order of many textbooks): every output differs from `nn.LSTM`. PyTorch's order is `i, f, g, o`.
+- **Sigmoid on `g`**: the candidate can only add positive amounts; outputs differ slightly, often by `1e-2`.
+- **`h = o * c`** without the tanh, or **`tanh` of the old cell**: use the *new* `c_t`.
+- **Updating `h` before `c`** in a way that uses the new `h` to compute the gates of the same step.
+- **Ignoring `state`**: the test with an initial `(h0, c0)` fails.

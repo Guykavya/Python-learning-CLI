@@ -20,3 +20,14 @@
 write, so you want hundreds of them. End-to-end tests are slow, break for unrelated reasons and
 tell you only "something is wrong", so you keep a handful for the critical paths and let the
 layers below do the detailed checking.
+
+**Checklist: your answer should mention**
+- [ ] 1: unit, many cheap cases, nothing to fake
+- [ ] 2: integration, real disk in `tmp_path`, checks save and load agree
+- [ ] 3: unit, with a fake gateway recording the charged amount
+- [ ] 4: end-to-end, almost everything real (payment test mode), only a few such tests
+- [ ] 5: integration via `main(argv)` and `tmp_path`; 6: separate contract test on the real service
+- [ ] ★ A level, a reason and what is faked or real for each of the six situations
+- [ ] ★ Pyramid: unit tests are fast and precise; e2e tests are slow and flaky, so few of them
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

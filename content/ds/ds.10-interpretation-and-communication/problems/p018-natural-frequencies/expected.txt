@@ -1,0 +1,5 @@
+Out of 100 people like this, about 12 are expected to default.
+Out of 100 people like this, about 12 are expected to default (somewhere between 10 and 15).
+Out of 100 people like this, about 12 are expected to default.
+Out of 1000 people like this, about 4 are expected to default.
+error: p must be a probability between 0 and 1

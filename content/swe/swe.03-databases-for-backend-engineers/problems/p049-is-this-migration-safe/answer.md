@@ -8,9 +8,12 @@
 6. **Unsafe.** One statement over 50 million rows holds locks for a long time, bloats the log and may time out or replicate slowly. *Safe:* update in **batches** (for example 1,000 to 10,000 rows per transaction), with a pause, until no row is left.
 
 **Checklist: your answer should mention**
-- [ ] the **old code is still running** during a deploy
+- [ ] ★ a verdict and a reason for each of the six, and a safe sequence for each unsafe one
+- [ ] ★ the **old code is still running** during a deploy
 - [ ] **rename and drop** are done in several steps (expand, migrate, contract)
 - [ ] **NOT NULL** is added **last**, after a backfill
 - [ ] a nullable new column is **safe**
 - [ ] **CREATE INDEX CONCURRENTLY** for a busy PostgreSQL table
 - [ ] big data changes in **batches**, not one statement
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

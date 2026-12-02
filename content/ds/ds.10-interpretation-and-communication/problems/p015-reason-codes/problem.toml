@@ -1,0 +1,6 @@
+id = "ds.10.p015"
+title = "Reason codes"
+tier = "applied"
+kind = "code"
+topics = ["reason codes", "adverse action", "Shapley values", "sensitive features"]
+minutes = 30

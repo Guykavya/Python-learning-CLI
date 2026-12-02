@@ -1,0 +1,6 @@
+id = "ds.06.p027"
+title = "Depth and overfitting"
+tier = "drill"
+kind = "code"
+topics = ["decision trees", "overfitting", "max_depth", "validation"]
+minutes = 20

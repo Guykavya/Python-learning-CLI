@@ -1,0 +1,4 @@
+- Indexing only the text, so "Summit 4" (only in the title) is never found.
+- Keeping vector results with similarity 0 or below (a zero query vector "finds" arbitrary chunks).
+- Sorting the reranked list with `sorted(..., reverse=True)` on tuples, which breaks ties by position the wrong way round.
+- Adding BM25 scores and cosines directly instead of fusing ranks.

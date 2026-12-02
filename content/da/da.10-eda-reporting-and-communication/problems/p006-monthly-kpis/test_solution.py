@@ -41,5 +41,5 @@ def test_weekly_revenue():
 def test_february():
     feb = k().loc[pd.Period("2024-02")]
     assert feb["opening_actives"] == 2 and feb["churned"] == 1, "February: customers 2 and 3 open the month, customer 3 leaves in it."
-    assert feb["churn_rate_pct"] == pytest.approx(50.0)
+    assert feb["churn_rate_pct"] == pytest.approx(50.0), "February churn is 1 of 2 opening customers = 50.0 percent: divide churned by opening actives."
     assert feb["on_time_pct"] == pytest.approx(50.0), "one of the two February boxes was late."

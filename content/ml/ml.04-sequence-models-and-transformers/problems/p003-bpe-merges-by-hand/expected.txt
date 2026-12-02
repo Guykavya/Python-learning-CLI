@@ -1,0 +1,8 @@
+words: ['hug', ' hug', ' pug', ' pun', ' bun', ' hugs']
+merge 1: ('u', 'g') seen 4 times
+merge 2: ('h', 'ug') seen 3 times
+merge 3: ('u', 'n') seen 2 times
+vocabulary size: 11
+' hugs' -> [' ', 'hug', 's']
+' bun' -> [' ', 'b', 'un']
+'puns' -> ['p', 'un', 's']

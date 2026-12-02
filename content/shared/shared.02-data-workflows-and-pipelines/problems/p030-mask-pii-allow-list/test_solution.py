@@ -109,5 +109,5 @@ def test_export_does_not_change_the_input():
 
 
 def test_empty_input():
-    assert prepare_export([], ["id"]) == []
+    assert prepare_export([], ["id"]) == [], "An empty input must give an empty list. Check you do not fail on no rows."
     assert select_columns({"id": 1}, []) == {}, "An empty allow-list allows nothing."

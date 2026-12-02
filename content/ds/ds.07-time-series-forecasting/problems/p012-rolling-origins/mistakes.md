@@ -1,0 +1,3 @@
+- `range(initial, n - h, step)`: the origin `n − h` is dropped (an off-by-one).
+- `range(initial, n, step)`: the last forecasts run past the end of the series.
+- Treating an origin as a date index instead of a count of observations.

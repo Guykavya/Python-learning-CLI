@@ -1,0 +1,6 @@
+id = "ds.07.p024"
+title = "Backtest Holt-Winters"
+tier = "applied"
+kind = "code"
+topics = ["Holt-Winters", "backtest", "log scale", "damped trend", "baseline"]
+minutes = 35

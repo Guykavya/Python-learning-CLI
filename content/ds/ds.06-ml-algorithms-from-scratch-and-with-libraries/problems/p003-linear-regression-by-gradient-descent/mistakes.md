@@ -1,0 +1,4 @@
+- Running on raw columns: with a column around 50 ± 10 a step of 0.1 diverges at once.
+- Converting the weights back but forgetting the intercept correction `− Σ w_z μ / σ`.
+- Dividing by `σ` that is 0 for a constant column (inf and NaN everywhere).
+- Counting epochs from 0 so that `epochs=7` reports 6.

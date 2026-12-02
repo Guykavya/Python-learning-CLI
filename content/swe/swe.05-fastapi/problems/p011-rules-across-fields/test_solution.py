@@ -23,10 +23,10 @@ def errors(response):
 def test_good_bookings(client):
     r = client.post("/bookings", json=booking(guests=4))
     assert r.status_code == 201, f"4 guests in a double for 3 nights is fine; got {r.status_code}: {r.text}"
-    assert r.json() == {"room": "double", "guests": 4, "nights": 3}
+    assert r.json() == {"room": "double", "guests": 4, "nights": 3}, f"The response must echo room, guests and nights (3); got {r.json()}"
     r = client.post("/bookings", json=booking(end="2026-03-02", guests=2, room="single"))
     assert r.status_code == 201, f"2 guests in a single for 1 night is fine (the limits are inclusive); got {r.text}"
-    assert r.json()["nights"] == 1
+    assert r.json()["nights"] == 1, "A one-night stay (2026-03-01 to 2026-03-02) has nights = 1: compute end minus start."
 
 
 @pytest.mark.parametrize("end, why", [

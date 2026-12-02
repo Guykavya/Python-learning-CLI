@@ -137,7 +137,7 @@ def test_non_canonical_signature_text_is_refused():
     head, body, sig = sign(PAYLOAD, KEY).split(".")
     last = ALPHABET.index(sig[-1])
     twin = sig[:-1] + ALPHABET[last ^ 1]          # the last character holds 2 unused bits: this decodes to the SAME bytes
-    assert twin != sig
+    assert twin != sig, "Test setup: the altered last character must change the signature text; if this fails the test data was changed."
     reject(f"{head}.{body}.{twin}", "The same signature bytes written with another last character. Compare the ENCODED text of the signature, not the decoded bytes")
 
 

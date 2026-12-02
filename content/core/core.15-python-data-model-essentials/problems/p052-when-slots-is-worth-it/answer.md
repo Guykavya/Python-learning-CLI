@@ -14,3 +14,13 @@ print(tracemalloc.get_traced_memory()[0])
 ```
 
 Run it for both classes and compare. Without a measurement you do not know that memory is your problem, and the extra rules of `__slots__` cost readability. Also consider alternatives: a tuple or `NamedTuple` for read-only records, or a dataclass with `slots=True`.
+
+**Checklist: your answer should mention**
+- [ ] ★ A plain object keeps attributes in a per-object `__dict__`; slots use fixed storage, no `__dict__`
+- [ ] So `b.z = 3` fails (nowhere to store it) while `a.z = 3` works
+- [ ] Two gains: much less memory, slightly faster access, typos become errors
+- [ ] Two limits: no new attributes, no `vars()`, weakref needs a slot, multiple-inheritance trouble
+- [ ] ★ Worth it for very many small objects; not for a handful of objects
+- [ ] Measure first, e.g. `tracemalloc` while building 100,000 objects of each class
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

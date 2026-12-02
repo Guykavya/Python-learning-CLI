@@ -1,0 +1,6 @@
+id = "ml.04.p016"
+title = "An LSTM cell by hand"
+tier = "deep"
+kind = "code"
+topics = ["LSTM", "gates", "cell state", "forget gate", "nn.LSTM", "gate order"]
+minutes = 35

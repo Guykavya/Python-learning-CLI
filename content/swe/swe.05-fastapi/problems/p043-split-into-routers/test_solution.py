@@ -33,9 +33,9 @@ def test_the_flow_with_a_user(client):
     r = client.post("/api/tasks", json={"title": "write"}, headers=USER)
     assert r.status_code == 201 and r.json() == {"id": 1, "title": "write"}, f"POST /api/tasks: got {r.status_code} {r.text}"
     client.post("/api/tasks", json={"title": "test"}, headers=USER)
-    assert client.get("/api/tasks", headers=USER).json() == [{"id": 1, "title": "write"}, {"id": 2, "title": "test"}]
-    assert client.get("/api/tasks/2", headers=USER).json() == {"id": 2, "title": "test"}
-    assert client.get("/api/tasks/9", headers=USER).status_code == 404
+    assert client.get("/api/tasks", headers=USER).json() == [{"id": 1, "title": "write"}, {"id": 2, "title": "test"}], "GET /api/tasks must list both tasks in id order."
+    assert client.get("/api/tasks/2", headers=USER).json() == {"id": 2, "title": "test"}, "GET /api/tasks/2 must return the second task."
+    assert client.get("/api/tasks/9", headers=USER).status_code == 404, "An unknown task id must answer 404."
 
 
 def test_auth_runs_before_body_validation(client):

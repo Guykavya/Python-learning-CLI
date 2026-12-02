@@ -1,0 +1,6 @@
+id = "ds.06.p024"
+title = "Trace the first split"
+tier = "drill"
+kind = "trace"
+topics = ["decision trees", "Gini", "split search", "trace"]
+minutes = 25

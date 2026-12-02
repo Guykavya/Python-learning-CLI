@@ -1,0 +1,6 @@
+1 u+g
+2 ug+_
+3 h+ug_
+4 p+ug_
+['hug_', 'p', 'u', 'n', '_']
+7 tokens after one merge

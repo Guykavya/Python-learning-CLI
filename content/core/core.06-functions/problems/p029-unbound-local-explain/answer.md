@@ -30,5 +30,12 @@ function did not need to change the global at all, a third fix is a different lo
 the object the name refers to. So the name is not local, LEGB finds the global list, and the
 list is mutated. `global` is only needed to **rebind** a global name.
 
-Key ideas to check: locality decided at compile time for the whole body; no fallback to global;
-`co_varnames`; prefer parameters and return values; mutation does not need `global`.
+**Checklist: your answer should mention**
+- [ ] `show` never assigns `visits`, so LEGB finds the global
+- [ ] ★ A name assigned anywhere in a function is local for the whole body, decided at compile time
+- [ ] So the `print` reads an unset local; Python never falls back to the global
+- [ ] `record.__code__.co_varnames` shows `('visits',)`
+- [ ] Fixes: pass in and return the value (preferred, testable) or `global visits`
+- [ ] ★ `visits_list.append(1)` mutates without assigning the name, so no error and no `global`
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

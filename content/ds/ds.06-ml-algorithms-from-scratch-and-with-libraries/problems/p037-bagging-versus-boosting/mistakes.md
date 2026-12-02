@@ -1,0 +1,3 @@
+- Saying both methods reduce variance.
+- Saying a forest overfits as trees are added (its test error flattens, it does not rise).
+- Reading the rate-0.03 row as "worse": it had not finished improving after 400 trees.

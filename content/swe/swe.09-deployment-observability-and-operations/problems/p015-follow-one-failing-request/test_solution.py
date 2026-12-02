@@ -57,7 +57,7 @@ def test_no_error():
 
 def test_critical_counts_as_error():
     lines = [line("2026-11-09T07:00:01.000Z", "web", "CRITICAL", "disk full")]
-    assert trace_request(lines, RID)["first_error"]["msg"] == "disk full"
+    assert trace_request(lines, RID)["first_error"]["msg"] == "disk full", "CRITICAL must count as an error level: first_error must be this record and carry its message."
 
 
 def test_unknown_request_id():
@@ -76,7 +76,7 @@ def test_missing_fields_get_defaults():
     result = trace_request(lines, RID)
     assert result["events"][0] == {"ts": "", "service": "unknown", "level": "", "msg": ""}, \
         "Missing fields: service becomes 'unknown', the others ''. A missing ts sorts first."
-    assert result["services"] == ["unknown", "web"]
+    assert result["services"] == ["unknown", "web"], "Records with no service field must be grouped under 'unknown', and services must be sorted and unique."
 
 
 def test_same_timestamp_keeps_input_order():

@@ -1,0 +1,4 @@
+- **16 bytes for every parameter** in the LoRA case: frozen weights have no gradient and no Adam state.
+- **Rounding before subtracting**: `1.07 - 0.28 = 0.79`, but the program subtracts the unrounded values (0.7968 → 0.80).
+- **`0.005 * 7e9 = 3.5e9`**: it is 35 million (0.5%), not 3.5 billion.
+- **Printing `112.0`**: the format `:.2f` gives two decimals.

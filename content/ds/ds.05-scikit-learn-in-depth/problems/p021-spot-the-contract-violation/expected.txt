@@ -1,0 +1,5 @@
+Scale: init changes a parameter
+Center: fit does not return self
+Level: learned attribute without trailing underscore: mean
+Refit: transform changes learned state
+Good: ok

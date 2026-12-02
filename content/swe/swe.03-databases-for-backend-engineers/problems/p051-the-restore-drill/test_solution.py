@@ -30,7 +30,7 @@ def test_fingerprint_contents(tmp_path):
     fp = fingerprint(live)
     assert set(fp) == {"users", "orders", "empty"}, "Every user table, and no sqlite_* tables."
     assert fp["users"] == {"rows": 2, "sums": {"id": 3, "age": 30}}, f"Got {fp['users']}: sum the INTEGER/REAL columns, NULL counts as 0."
-    assert fp["orders"] == {"rows": 3, "sums": {"id": 6, "user_id": 4, "total_paise": 1500, "weight": 3.75}}
+    assert fp["orders"] == {"rows": 3, "sums": {"id": 6, "user_id": 4, "total_paise": 1500, "weight": 3.75}}, f"orders fingerprint wrong: got {fp['orders']}. Count rows and sum every INTEGER/REAL column (including id)."
     assert fp["empty"] == {"rows": 0, "sums": {"id": 0}}, "An empty table has 0 rows and sums of 0, not None."
 
 
@@ -46,7 +46,7 @@ def test_a_good_restore_returns_the_fingerprint(tmp_path):
     expected = fingerprint(live)
     make_backup(live, str(tmp_path / "b.bak"))
     got = restore_and_verify(str(tmp_path / "b.bak"), expected, str(tmp_path / "restored.db"))
-    assert got == expected
+    assert got == expected, "A good restore must return the fingerprint of the restored copy, equal to the expected one."
     r = sqlite3.connect(str(tmp_path / "restored.db"))
     assert r.execute("SELECT COUNT(*) FROM orders").fetchone() == (3,), "The data must really be restored in dest_path."
 
@@ -105,4 +105,4 @@ def test_restore_goes_into_a_fresh_file_only(tmp_path):
     open(dest, "wb").write(b"mine")
     with pytest.raises(FileExistsError):
         restore_and_verify(str(tmp_path / "b.bak"), expected, dest)
-    assert open(dest, "rb").read() == b"mine"
+    assert open(dest, "rb").read() == b"mine", "A refused restore must not touch the file already at dest_path."

@@ -1,0 +1,13 @@
+shown: 'The '
+shown: 'invoice '
+shown: 'total '
+interrupted: stream interrupted | partial: 'The invoice total '
+retry silently? no: the user already saw text
+interrupted: stream interrupted | partial: ''
+retry silently? yes: nothing reached the user
+shown: 'The '
+shown: 'invoice '
+shown: 'total '
+shown: 'is '
+shown: '42.'
+complete: 'The invoice total is 42.'

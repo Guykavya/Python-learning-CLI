@@ -1,0 +1,6 @@
+id = "ml.05.p024"
+title = "Is A really better than B?"
+tier = "applied"
+kind = "code"
+topics = ["paired comparison", "bootstrap", "confidence interval", "McNemar", "model comparison"]
+minutes = 30

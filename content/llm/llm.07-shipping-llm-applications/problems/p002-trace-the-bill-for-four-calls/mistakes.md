@@ -1,0 +1,6 @@
+- Using 900 output tokens for call 3: the cap `max_tokens=300` applies before latency and cost are computed.
+- Billing call 4 as if it had finished (`$0.004500`-ish) or showing its full 10.40 s: the caller gives up at the timeout and the fake bills nothing.
+- Dividing by `1e6` too early or too late: the prices are dollars **per million** tokens, so tokens x price / 1,000,000.
+- Mixing up the two prices (input tokens use `price_in`, output tokens use `price_out`).
+- Padding mistakes: `{latency:6.2f}` gives `  2.40`, so after `ok` padded to 8 characters the number sits right-aligned; copy the spaces exactly.
+- Adding the rounded numbers for the `total` line (13.95 happens to be exact here, but the program adds the unrounded values).

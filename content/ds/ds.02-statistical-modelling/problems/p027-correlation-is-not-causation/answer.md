@@ -6,10 +6,12 @@
 4. Adding a control can hurt when it is a **mediator** (caused by the treatment and on the path to the outcome: controlling removes part of the effect you want) or a **collider** (caused by both the treatment and the outcome: controlling for it creates a false association). Which variables are good controls is a question about the causal story, which statistics alone cannot answer.
 
 **Checklist: your answer should mention**
-- [ ] `ability` is a confounder related to both hours and score
+- [ ] ★ `ability` is a confounder related to both hours and score
 - [ ] the bias formula: the omitted variable's effect times its slope on the included variable
 - [ ] more data does not fix omitted-variable bias
-- [ ] randomisation breaks the link between treatment and confounders, so omitting ability only costs precision
+- [ ] ★ randomisation breaks the link to confounders, so omitting ability only costs precision
 - [ ] random walks violate independence of errors, so p-values are invalid
 - [ ] a mediator and a collider as bad controls
 - [ ] the wording "associated with" unless the design supports "causes"
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

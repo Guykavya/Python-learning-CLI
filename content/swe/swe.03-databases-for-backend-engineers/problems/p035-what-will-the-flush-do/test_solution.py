@@ -18,7 +18,7 @@ def session():
 
 
 def test_a_clean_session(session):
-    assert pending(session) == EMPTY
+    assert pending(session) == EMPTY, "A session with nothing changed must report empty new, dirty and deleted lists."
 
 
 def test_new_objects(session):
@@ -36,17 +36,17 @@ def test_flush_empties_new(session):
 def test_dirty_objects(session):
     asha = session.query(Customer).filter_by(name="Asha").one()
     asha.name = "Asha K."
-    assert pending(session) == {"new": [], "dirty": ["Asha K."], "deleted": []}
+    assert pending(session) == {"new": [], "dirty": ["Asha K."], "deleted": []}, "A renamed, loaded object is dirty: report its new name under dirty."
     session.flush()
-    assert pending(session) == EMPTY
+    assert pending(session) == EMPTY, "After flush the UPDATE has run: nothing is pending."
 
 
 def test_deleted_objects(session):
     ravi = session.query(Customer).filter_by(name="Ravi").one()
     session.delete(ravi)
-    assert pending(session) == {"new": [], "dirty": [], "deleted": ["Ravi"]}
+    assert pending(session) == {"new": [], "dirty": [], "deleted": ["Ravi"]}, "An object passed to session.delete is pending deletion: report its name under deleted."
     session.flush()
-    assert pending(session) == EMPTY
+    assert pending(session) == EMPTY, "After flush the DELETE has run: nothing is pending."
 
 
 def test_all_three_at_once(session):
@@ -55,4 +55,4 @@ def test_all_three_at_once(session):
     session.add(Customer(name="New"))
     meena.name = "M2"
     session.delete(asha)
-    assert pending(session) == {"new": ["New"], "dirty": ["M2"], "deleted": ["Asha"]}
+    assert pending(session) == {"new": ["New"], "dirty": ["M2"], "deleted": ["Asha"]}, "One new, one modified and one deleted object must each appear under the right key."

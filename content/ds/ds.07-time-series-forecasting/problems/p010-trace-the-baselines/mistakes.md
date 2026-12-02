@@ -1,0 +1,3 @@
+- Taking `y[:m]` (the first week) instead of `y[-m:]` (the last one).
+- Forgetting that drift's slope divides by `n − 1 = 9`, not `n`.
+- Printing `5` instead of `5.000`.

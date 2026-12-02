@@ -1,0 +1,6 @@
+id = "llm.02.p020"
+title = "Grounding: every value must be in the document"
+tier = "applied"
+kind = "code"
+topics = ["grounding", "hallucination", "validation", "normalisation"]
+minutes = 40

@@ -59,11 +59,11 @@ def test_parent_directory_beats_a_negation():
 
 def test_order_matters_last_rule_wins():
     assert is_ignored("a.log", ["!a.log", "*.log"]) is True, "The ignore comes last, so it wins."
-    assert is_ignored("a.log", ["*.log", "!a.log"]) is False
+    assert is_ignored("a.log", ["*.log", "!a.log"]) is False, "A later negated pattern (!a.log) must un-ignore the file: the last matching rule wins."
 
 
 def test_returns_a_bool():
-    assert is_ignored("x", []) is False
+    assert is_ignored("x", []) is False, "With no patterns nothing is ignored."
 
 
 CHECK = [(P1, "src/pkg/a.pyc"), (P1, "keep.pyc"), (P1, "docs/build/a.html"), (P1, "sub/todo.txt"),

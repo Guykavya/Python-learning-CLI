@@ -1,0 +1,6 @@
+age: confounder: adjust
+income: confounder: adjust
+engagement: mediator: do not adjust
+refund: collider: do not adjust
+region: predicts the outcome only: adjust (harmless, reduces variance)
+ad: affects the treatment only: no need to adjust

@@ -1,0 +1,3 @@
+- Taking min-max scaling for "as good as standardising": the measured condition number (163) says otherwise, because the columns are not centred.
+- Applying the rules out of order (a diverged run is not a "slow valley").
+- Writing `42.0`: `//` on two integers gives an integer.

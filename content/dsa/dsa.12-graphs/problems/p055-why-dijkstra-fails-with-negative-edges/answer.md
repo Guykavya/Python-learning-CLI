@@ -16,9 +16,11 @@ print(dijkstra_done_set(3, edges, 0), bellman_ford(3, edges, 0))   # [0, 1, 3] [
 **5. The lazy version.** It is not "safe": it lets a vertex be popped again when its distance drops, so it often gives the right distances on graphs with negative edges and no negative cycle. But then a vertex is no longer final when it is popped, and it can be re-processed many times: on bad graphs the number of pops grows **exponentially**. With a negative cycle it never stops. Dijkstra's guarantee (each vertex settled once, `O((V + E) log V)`) holds only for non-negative weights; for negative edges use Bellman-Ford.
 
 **Checklist: your answer should mention**
-- [ ] a 3-vertex graph with one negative edge, no negative cycle, and two different results (true vs done-set Dijkstra)
+- [ ] ★ a 3-vertex graph, one negative edge, no negative cycle, and two different results
 - [ ] the vertex that was settled too early, and the edge that would have improved it
-- [ ] the proof step "the rest of the route can only add" (non-negative weights) is what breaks
+- [ ] ★ the proof step "the rest of the route can only add" (non-negative weights) is what breaks
 - [ ] adding a constant changes routes with different numbers of edges by different amounts
 - [ ] Bellman-Ford: relax all edges `V - 1` times, `O(V * E)`, works with negative edges
-- [ ] the lazy version may re-process vertices; its running time is no longer guaranteed (and it loops forever on a negative cycle)
+- [ ] the lazy version may re-process vertices: no time guarantee (forever on a negative cycle)
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

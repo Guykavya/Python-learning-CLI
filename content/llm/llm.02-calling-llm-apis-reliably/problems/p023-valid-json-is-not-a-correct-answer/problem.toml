@@ -1,0 +1,6 @@
+id = "llm.02.p023"
+title = "Valid JSON is not a correct answer"
+tier = "deep"
+kind = "explain"
+topics = ["structured output", "validation", "grounding", "evaluation", "explain"]
+minutes = 30

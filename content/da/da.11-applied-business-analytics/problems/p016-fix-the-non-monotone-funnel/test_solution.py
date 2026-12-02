@@ -20,9 +20,9 @@ def test_no_step_exceeds_the_previous_one():
 def test_percentages_and_dropped():
     t, _ = funnel_table(DF, STEPS)
     assert t["% of previous step"].iloc[1:].tolist() == pytest.approx([62.5, 60.0, 200 / 3]), "5/8, 3/5, 2/3."
-    assert t["% of all sessions"].tolist() == pytest.approx([100.0, 62.5, 37.5, 25.0])
-    assert t["dropped"].iloc[1:].tolist() == [3, 2, 1] and pd.isna(t.loc[0, "dropped"])
-    assert list(t.columns) == ["step", "sessions", "% of previous step", "% of all sessions", "dropped"]
+    assert t["% of all sessions"].tolist() == pytest.approx([100.0, 62.5, 37.5, 25.0]), "% of all sessions is each step divided by all sessions times 100: 100, 62.5, 37.5, 25."
+    assert t["dropped"].iloc[1:].tolist() == [3, 2, 1] and pd.isna(t.loc[0, "dropped"]), "dropped is the previous step minus this step: 3, 2, 1, and the first row has no value (NaN)."
+    assert list(t.columns) == ["step", "sessions", "% of previous step", "% of all sessions", "dropped"], "The columns must be step, sessions, % of previous step, % of all sessions, dropped, in that order."
 
 
 def test_number_of_inconsistent_sessions():

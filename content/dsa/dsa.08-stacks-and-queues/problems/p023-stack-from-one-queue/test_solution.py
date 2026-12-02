@@ -49,7 +49,7 @@ def test_example():
         s.push(x)
     got = (s.pop(), s.pop(), s.top())
     assert got == (3, 2, 1), f"Push 1, 2, 3 then pop, pop, top should give (3, 2, 1), got {got}."
-    assert s.empty() is False
+    assert s.empty() is False, "empty() must be False while items remain in the queue: check you did not lose items while rotating."
 
 
 def test_uses_the_factory():

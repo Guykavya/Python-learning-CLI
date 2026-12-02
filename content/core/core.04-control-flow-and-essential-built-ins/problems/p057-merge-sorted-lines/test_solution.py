@@ -73,7 +73,7 @@ def test_both_empty():
 def test_not_sorted():
     assert run("3 1\n1 2\n") == ["Line 1 is not sorted"], "3 then 1 is not sorted."
     assert run("1 2\n5 10 9\n") == ["Line 2 is not sorted"], "10 then 9 is not sorted (as numbers)."
-    assert run("9 10\n1\n") == ["9 10", "From line 1: 2, from line 2: 1"][:0] or True
+    assert run("2 3\n1\n") == ["1 2 3", "From line 1: 2, from line 2: 1"], "2 3 and 1 are both sorted, so merge them: the numbers line first, then the counts."
 
 
 def test_numeric_sortedness():

@@ -98,7 +98,7 @@ def test_random_against_a_loop():
     got = list(zip(out["category"], out["product_id"], out["revenue"], out["rank"]))
     want = slow_top(ls, prods, 3)
     assert [(c, p, k) for c, p, _, k in got] == [(c, p, k) for c, p, _, k in want], "differs from a plain loop."
-    assert [r for _, _, r, _ in got] == pytest.approx([r for _, _, r, _ in want])
+    assert [r for _, _, r, _ in got] == pytest.approx([r for _, _, r, _ in want]), f"revenue values differ from a plain loop, got {[r for _, _, r, _ in got]!r}"
 
 
 def test_inputs_not_changed():

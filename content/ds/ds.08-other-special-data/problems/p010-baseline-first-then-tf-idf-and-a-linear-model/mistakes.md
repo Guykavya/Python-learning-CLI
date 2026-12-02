@@ -1,0 +1,3 @@
+- Vectorising all the texts first and cross-validating the classifier alone: the vocabulary and idf have seen the validation rows.
+- Forgetting `max_iter`: the default may stop early with a convergence warning.
+- Returning a fitted pipeline: the test (and `cross_val_score`) clones and fits it.

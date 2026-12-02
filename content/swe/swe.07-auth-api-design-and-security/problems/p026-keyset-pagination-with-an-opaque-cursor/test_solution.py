@@ -45,7 +45,7 @@ def test_cursor_is_url_safe_base64_of_json_without_padding():
 
 def test_decode_accepts_both_padded_and_unpadded_input():
     raw = json.dumps({"created": 7, "id": 3}).encode()
-    assert decode_cursor(b64(raw, pad=True)) == (7, 3)
+    assert decode_cursor(b64(raw, pad=True)) == (7, 3), "decode_cursor must accept base64 with padding and return the (sort value, id) pair."
     assert decode_cursor(b64(raw, pad=False)) == (7, 3), "Add the missing '=' before decoding: base64 needs a length that is a multiple of 4."
 
 
@@ -90,27 +90,27 @@ def test_first_page_is_newest_first_with_a_cursor():
 
 def test_walking_all_pages_gives_every_row_once():
     rows = make_rows(10)
-    assert walk(rows, 3) == [10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
+    assert walk(rows, 3) == [10, 9, 8, 7, 6, 5, 4, 3, 2, 1], "Walking all pages must visit every row once in order."
 
 
 def test_exactly_full_last_page_has_no_cursor():
     page = page_after(make_rows(6), None, 3)
     page2 = page_after(make_rows(6), page["next_cursor"], 3)
-    assert [r["id"] for r in page2["items"]] == [3, 2, 1]
+    assert [r["id"] for r in page2["items"]] == [3, 2, 1], "The second page must continue after the cursor."
     assert page2["next_cursor"] is None, "No rows are left after this page, so next_cursor is None (look at limit + 1 rows to know)."
 
 
 def test_empty_and_small_inputs():
-    assert page_after([], None, 3) == {"items": [], "next_cursor": None}
+    assert page_after([], None, 3) == {"items": [], "next_cursor": None}, "An empty list must give no items and no next cursor."
     one = page_after(make_rows(1), None, 5)
-    assert [r["id"] for r in one["items"]] == [1] and one["next_cursor"] is None
+    assert [r["id"] for r in one["items"]] == [1] and one["next_cursor"] is None, "A last page smaller than the limit must have next_cursor None."
 
 
 def test_input_order_does_not_matter_and_rows_are_not_modified():
     rows = make_rows(8)
     shuffled = [rows[i] for i in (3, 0, 7, 1, 5, 2, 6, 4)]
     snapshot = copy.deepcopy(shuffled)
-    assert walk(shuffled, 3) == [8, 7, 6, 5, 4, 3, 2, 1]
+    assert walk(shuffled, 3) == [8, 7, 6, 5, 4, 3, 2, 1], "Rows given in a shuffled order must still be walked in sorted order."
     assert shuffled == snapshot, "page_after must not sort or change the list it was given (use sorted(), not .sort())."
 
 
@@ -148,4 +148,4 @@ def test_deleting_the_cursor_row_between_pages_is_harmless():
 def test_a_cursor_forged_by_hand_works_as_a_position():
     rows = make_rows(6)
     c = encode_cursor(1030, 3)                                    # "everything older than id 3"
-    assert [r["id"] for r in page_after(rows, c, 5)["items"]] == [2, 1]
+    assert [r["id"] for r in page_after(rows, c, 5)["items"]] == [2, 1], "Pages after a cursor must contain only rows past the cursor."

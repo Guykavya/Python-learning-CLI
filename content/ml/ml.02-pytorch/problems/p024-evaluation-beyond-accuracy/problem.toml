@@ -1,0 +1,6 @@
+id = "ml.02.p024"
+title = "Evaluation beyond accuracy"
+tier = "drill"
+kind = "code"
+topics = ["confusion matrix", "recall", "precision", "bincount", "division by zero"]
+minutes = 20

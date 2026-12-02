@@ -46,5 +46,5 @@ def test_ttl_kept(db, r):
 
 def test_product_info_still_shared(db, r):
     for user in (ASHA, RAVI, SAM):
-        assert product_info(r, db, 2) == {"id": 2, "name": "Monitor"}
+        assert product_info(r, db, 2) == {"id": 2, "name": "Monitor"}, "Each product must be cached under its own key, not shared."
     assert db.info_reads == 1, "Product info is the same for everyone: keep ONE shared key, so only one database read."

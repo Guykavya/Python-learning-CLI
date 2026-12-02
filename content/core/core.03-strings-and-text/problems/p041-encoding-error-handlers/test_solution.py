@@ -35,8 +35,8 @@ def test_plain_ascii_unchanged():
 def test_rupee():
     out = run("₹99\n")
     assert out[2] == "xml: &#8377;99", "xmlcharrefreplace writes the code point in decimal: &#8377;."
-    assert out[3] == "backslash: \\u20b999"
-    assert out[4] == "Lost: 1"
+    assert out[3] == "backslash: \\u20b999", "backslashreplace writes the escape \\u20b9 in place of the character."
+    assert out[4] == "Lost: 1", "Lost counts how many characters could not be encoded as ASCII: one here (the rupee sign)."
 
 
 def test_not_bytes_repr():
@@ -46,4 +46,4 @@ def test_not_bytes_repr():
 
 
 def test_empty():
-    assert run("\n") == ["ignore:", "replace:", "xml:", "backslash:", "Lost: 0"]
+    assert run("\n") == ["ignore:", "replace:", "xml:", "backslash:", "Lost: 0"], "Empty input gives empty results for every handler and Lost: 0."

@@ -11,11 +11,12 @@
 **5. The memo key.** The key must identify the state completely: it must contain **everything the answer depends on** and nothing it does not. `(len(coins), amount)` drops the coin values, so `[1, 2]` and `[1, 5]` get the **same key** and the second call reads the stale answer of the first. On top of that, the default dictionary `memo={}` is created once and shared between calls with different inputs. The fixes: a key with the real state (the coins themselves as a tuple, or an index into one fixed list), and a fresh memo per top-level call (a closure, chapter section 3).
 
 **Checklist: your answer should mention**
-- [ ] concrete **repeated** calls with counts (for example `fib(3)` 3 times, `fib(2)` 5 times)
-- [ ] the two properties: **overlapping** sub-problems and optimal substructure
-- [ ] overlapping sub-problems is what the notebook exploits
+- [ ] concrete **repeated** calls with counts (e.g. `fib(3)` 3 times, `fib(2)` 5 times)
+- [ ] **overlapping** sub-problems (what the notebook exploits) and optimal substructure
 - [ ] a repeated call is the **same state**, so it has the same answer
-- [ ] work happens once per distinct state; later calls are `O(1)` lookups
+- [ ] ★ work happens once per distinct state; later calls are `O(1)` lookups
 - [ ] time = states x work per transition; `fib(n)` becomes `O(n)`
-- [ ] `perms` has no repeated states (every prefix differs), so a cache never hits
-- [ ] the memo key must contain everything the answer depends on; a shared default dict leaks between inputs
+- [ ] ★ `perms` has no repeated states (every prefix differs), so a cache never hits
+- [ ] the memo key must contain everything the answer depends on; a shared default dict leaks
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

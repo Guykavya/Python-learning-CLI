@@ -23,7 +23,7 @@ def test_text_tokens_become_missing():
 def test_other_values_are_unchanged():
     clean, _ = to_missing(frame())
     assert clean["city"].dropna().tolist() == ["Pune", "Delhi"], "real words such as 'Pune' must stay exactly as they are."
-    assert clean["note"].dropna().tolist() == ["ok", "fine", "x"]
+    assert clean["note"].dropna().tolist() == ["ok", "fine", "x"], f"note values that are real text must stay: got {clean['note'].dropna().tolist()!r}"
     assert clean["n"].tolist() == [1, 2, 3, 4, 5, 6], "numeric columns are not touched."
     assert clean.index.tolist() == [5, 6, 7, 8, 9, 10], "keep the index."
 
@@ -40,7 +40,7 @@ def test_case_is_ignored_and_custom_tokens():
     clean, counts = to_missing(d, tokens=("n/a", "NA", "none", "unknown"))
     assert clean["a"].isna().tolist() == [True, True, True, False, True], (
         "token comparison ignores case: 'N/A', 'na', 'None', 'Unknown' all match. Got %s." % clean["a"].isna().tolist())
-    assert counts == {"a": 4}
+    assert counts == {"a": 4}, f"counts must be 4 for column a, got {counts!r}"
 
 
 def test_default_tokens_do_not_catch_other_words():

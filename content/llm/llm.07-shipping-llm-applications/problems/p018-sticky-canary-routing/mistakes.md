@@ -1,0 +1,8 @@
+- Using `random.random() < percent / 100` per request: a user flips between models from one question to the next, and the two cohorts are not stable groups.
+- Using Python's built-in `hash()`: for strings it is randomised per process, so every restart reshuffles the users (and two servers disagree).
+- Using `bucket <= percent`: a 0 % canary would still catch bucket 0 (1 % of users), and every percentage would be one point too high.
+- Forgetting the salt in `model_for`: two experiments with different salts would then split users identically.
+- Using `hash % percent` or `user_number % 100` on numeric ids: ids that were handed out in a pattern (every 10th user is a bot) would land in the same bucket.
+- Letting `promote()` leave `percent` at its old value: after the next `start_canary` the old percentage would silently apply.
+- Not refusing `start_canary(stable, 10)` or `percent=150`: a typo should be an error, not an experiment.
+- Reading the realised share of a small canary as exact: 20 % of 30 users is anything from 4 to 9.

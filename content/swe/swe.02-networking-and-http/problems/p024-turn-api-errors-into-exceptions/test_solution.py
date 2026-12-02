@@ -6,7 +6,7 @@ from solution import ApiError, raise_for_api
 
 def test_success_returns_the_response():
     r = httpx.Response(200, json={"ok": True})
-    assert raise_for_api(r) is r
+    assert raise_for_api(r) is r, "When the response is OK, return the same response object."
     r = httpx.Response(302, headers={"Location": "/x"})
     assert raise_for_api(r) is r, "Only 400 and above are errors."
 
@@ -16,8 +16,8 @@ def test_json_error_body():
     with pytest.raises(ApiError) as e:
         raise_for_api(r)
     err = e.value
-    assert (err.status, err.code, err.message) == (404, "no-book", "No book 7")
-    assert str(err) == "404 no-book: No book 7"
+    assert (err.status, err.code, err.message) == (404, "no-book", "No book 7"), "The error must have the status, the code and the message from the JSON body."
+    assert str(err) == "404 no-book: No book 7", "str(error) must be 'status code: message'."
 
 
 def test_html_proxy_page_falls_back_on_the_status():
@@ -40,7 +40,7 @@ def test_fallback_codes_and_messages(status, code, message):
         raise_for_api(httpx.Response(status, content=b""))
     got = (e.value.code, e.value.message)
     if status == 422:   # the phrase differs between Python versions
-        assert got[0] == code
+        assert got[0] == code, f"For status {status!r} the fallback code must be {code!r}."
     else:
         assert got == (code, message), f"Status {status}: expected {(code, message)}, got {got}."
 
@@ -51,16 +51,16 @@ def test_partial_json_error():
     assert (e.value.code, e.value.message) == ("conflict", "Version conflict"), "A missing code falls back to the status code."
     with pytest.raises(ApiError) as e:
         raise_for_api(httpx.Response(400, json={"error": {"code": "bad-date"}}))
-    assert (e.value.code, e.value.message) == ("bad-date", "Bad Request")
+    assert (e.value.code, e.value.message) == ("bad-date", "Bad Request"), "If the body has code and message, use them (a missing message falls back to the reason phrase)."
 
 
 def test_string_error_and_detail():
     with pytest.raises(ApiError) as e:
         raise_for_api(httpx.Response(403, json={"error": "not allowed"}))
-    assert (e.value.code, e.value.message) == ("forbidden", "not allowed")
+    assert (e.value.code, e.value.message) == ("forbidden", "not allowed"), "The code and message from the error body must be used."
     with pytest.raises(ApiError) as e:
         raise_for_api(httpx.Response(404, json={"detail": "Item not found"}))
-    assert e.value.message == "Item not found"
+    assert e.value.message == "Item not found", "The message must come from the body: 'Item not found'."
 
 
 def test_json_of_the_wrong_shape():
@@ -72,5 +72,5 @@ def test_json_of_the_wrong_shape():
 
 def test_api_error_is_an_exception_with_attributes():
     err = ApiError(418, "teapot", "short and stout")
-    assert isinstance(err, Exception) and (err.status, err.code, err.message) == (418, "teapot", "short and stout")
-    assert str(err) == "418 teapot: short and stout"
+    assert isinstance(err, Exception) and (err.status, err.code, err.message) == (418, "teapot", "short and stout"), "ApiError must be an Exception with status, code and message."
+    assert str(err) == "418 teapot: short and stout", "str(error) must be 'status code: message'."

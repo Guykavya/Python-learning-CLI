@@ -50,7 +50,7 @@ def test_unannotated_is_free():
         return f"{label}={value}"
 
     assert show(3.5, 2) == "3.5=2", "A parameter without a hint is not checked."
-    assert show(label=[1], value=7) == "[1]=7"
+    assert show(label=[1], value=7) == "[1]=7", "Parameters without hints are not checked: keyword arguments must work too."
 
 
 def test_none_hint():
@@ -78,7 +78,7 @@ def test_generic_checks_outer_class():
     with pytest.raises(TypeError) as info:
         first(("a",))
     assert "'items'" in str(info.value) and "tuple" in str(info.value), "A tuple is not a list."
-    assert first(["x"], {"a": 1}) == "x"
+    assert first(["x"], {"a": 1}) == "x", "A valid list and dict must pass and the function's result must come back."
     assert first(["x"], None) == "x", "dict[str, int] | None: None matches the None member of the union."
     with pytest.raises(TypeError):
         first(["x"], [("a", 1)])
@@ -92,7 +92,7 @@ def test_union():
     assert label(3) == "3" and label("a") == "a", "A union matches if ANY member matches (typing.get_args)."
     with pytest.raises(TypeError) as info:
         label(2.5)
-    assert "float" in str(info.value)
+    assert "float" in str(info.value), "The error message must name the wrong type that was given: float."
 
 
 def test_bad_call_shape_still_type_error():

@@ -53,7 +53,7 @@ def test_nested_object_becomes_a_nested_model():
     out = convert(FakeUser(1, "Asha", "a@x.io", team=FakeTeam(7, "Platform")))
     assert isinstance(out.team, TeamOut), (
         f"The nested team object must become a TeamOut; got {type(out.team).__name__}. TeamOut needs from_attributes too.")
-    assert (out.team.id, out.team.name) == (7, "Platform")
+    assert (out.team.id, out.team.name) == (7, "Platform"), "The nested team must keep its id and name."
 
 
 def test_dicts_still_work():
@@ -78,7 +78,7 @@ def test_endpoint_returns_filtered_object(client):
 def test_endpoint_user_without_team(client):
     r = client.get("/users/2")
     assert r.status_code == 200, r.text
-    assert r.json() == {"id": 2, "name": "Ravi", "email": "ravi@example.com", "team": None}
+    assert r.json() == {"id": 2, "name": "Ravi", "email": "ravi@example.com", "team": None}, f"A user without a team must give team null; got {r.json()}"
 
 
 def test_unknown_user_is_404(client):

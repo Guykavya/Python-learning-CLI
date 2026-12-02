@@ -28,7 +28,7 @@ def test_empty_pipeline_is_identity():
 
 
 def test_one_step():
-    assert pipeline(len)("abc") == 3
+    assert pipeline(len)("abc") == 3, "A pipeline of one step just applies that step: len('abc') is 3."
 
 
 def test_reusable_and_nested():
@@ -53,5 +53,5 @@ def test_does_not_call_steps_while_building():
 
     p = pipeline(spy, spy)
     assert calls == [], "Building the pipeline must not call any step."
-    assert p(7) == 7
+    assert p(7) == 7, "Each step must receive the previous step's result and return it on: 7 passes through both steps unchanged."
     assert calls == [7, 7], "Each step runs once per use."

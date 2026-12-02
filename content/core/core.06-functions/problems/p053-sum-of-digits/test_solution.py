@@ -29,7 +29,7 @@ def has_loop(name):
 
 @pytest.mark.parametrize("n, expected", [(4729, 22), (5, 5), (0, 0), (10, 1), (999, 27), (10**30, 1)])
 def test_values(n, expected):
-    assert sum_digits(n) == expected
+    assert sum_digits(n) == expected, f"sum_digits({n!r}) should be {expected!r}: add up each digit once, and handle 0 and very large numbers."
 
 
 @pytest.mark.parametrize("n, expected", [(-305, 8), (-7, 7), (-10, 1)])

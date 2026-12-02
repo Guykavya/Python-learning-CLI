@@ -1,0 +1,6 @@
+id = "llm.04.p018"
+title = "Wilson interval"
+tier = "drill"
+kind = "code"
+topics = ["confidence intervals", "proportions", "small samples", "Wilson score"]
+minutes = 25

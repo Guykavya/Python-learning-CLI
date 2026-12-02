@@ -126,13 +126,13 @@ def test_the_on_key_is_true_in_yaml_1_1():
 
 def test_pull_request_target_only_in_a_mapping():
     workflow = load("on:\n  pull_request_target:\n    types: [opened]\njobs: {}")
-    assert ("error", "pull_request_target") in keywords(check(workflow))
+    assert ("error", "pull_request_target") in keywords(check(workflow)), "pull_request_target must be reported as an error."
     assert ("error", "pull_request_target") not in keywords(check(load("on: pull_request\njobs: {}"))), "A plain string trigger is not pull_request_target."
 
 
 def test_permissions_rule():
-    assert ("warning", "permissions") in keywords(check(one_job("- run: echo hi", top="")))
-    assert ("warning", "permissions") not in keywords(check(one_job("- run: echo hi")))
+    assert ("warning", "permissions") in keywords(check(one_job("- run: echo hi", top=""))), "A workflow without a permissions key must give a 'permissions' warning."
+    assert ("warning", "permissions") not in keywords(check(one_job("- run: echo hi"))), "A workflow that sets permissions must not get the permissions warning."
 
 
 def test_job_rules():
@@ -166,7 +166,7 @@ def test_uses_rules(uses, expected):
 
 
 def test_secret_in_run():
-    assert ("error", "secret") in keywords(check(one_job('- run: curl -H "token=${{ secrets.KEY }}" x')))
+    assert ("error", "secret") in keywords(check(one_job('- run: curl -H "token=${{ secrets.KEY }}" x'))), "A secret placed inline in a run command must be reported as a 'secret' error."
     assert ("error", "secret") in keywords(check(one_job('- run: echo ${{secrets.KEY}}'))), "Optional spaces inside the braces."
     ok = one_job("- run: ./deploy.sh\n  env:\n    KEY: ${{ secrets.KEY }}")
     assert check(ok) == [], "A secret passed through env: is the safe way and is not a finding."
@@ -176,7 +176,7 @@ def test_cache_key_must_hash_the_lock_file():
     bad = one_job("- uses: actions/cache@v4\n  with:\n    path: ~/.cache/pip\n    key: pip-cache")
     good = one_job("- uses: actions/cache@v4\n  with:\n    path: ~/.cache/pip\n    key: pip-${{ hashFiles('requirements.txt') }}")
     assert keywords(check(bad)) == [("warning", "hashFiles")], "A constant cache key never changes when dependencies do."
-    assert check(good) == []
+    assert check(good) == [], "A clean workflow must give an empty list of findings: check you do not flag good practice."
     nokey = one_job("- uses: actions/cache@v4\n  with:\n    path: x")
     assert ("warning", "hashFiles") in keywords(check(nokey)), "A cache step without a key is also a finding."
 
@@ -184,7 +184,7 @@ def test_cache_key_must_hash_the_lock_file():
 def test_ci_must_run_make_test():
     workflow = load("on: push\npermissions: {}\njobs:\n  t:\n    runs-on: x\n    timeout-minutes: 1\n    steps:\n      - run: pytest -q\n")
     assert keywords(check(workflow)) == [("warning", "make test")], "Running pytest directly means CI and developers run different commands."
-    assert check(load("on: push\npermissions: {}\njobs:\n  t:\n    runs-on: x\n    timeout-minutes: 1\n    steps:\n      - run: |\n          pip install .\n          make test\n")) == []
+    assert check(load("on: push\npermissions: {}\njobs:\n  t:\n    runs-on: x\n    timeout-minutes: 1\n    steps:\n      - run: |\n          pip install .\n          make test\n")) == [], "This clean workflow must produce no findings."
 
 
 def test_no_jobs():

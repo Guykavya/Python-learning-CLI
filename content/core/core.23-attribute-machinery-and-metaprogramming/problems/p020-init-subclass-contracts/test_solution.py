@@ -70,7 +70,7 @@ def test_abstract_skips_the_check_but_is_not_inherited():
         table = "events"
         fields = ("at", "what")
 
-    assert repr(Event(at=1, what="x")) == "Event(at=1, what='x')"
+    assert repr(Event(at=1, what="x")) == "Event(at=1, what='x')", "repr must list the fields in order as name=value using repr of each value."
     with pytest.raises(TypeError):
         class Forgot(Timestamped):
             pass

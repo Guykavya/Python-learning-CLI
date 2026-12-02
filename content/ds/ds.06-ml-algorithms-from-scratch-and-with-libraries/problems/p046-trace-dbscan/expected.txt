@@ -1,0 +1,10 @@
+0: 2 in reach, border
+1: 3 in reach, core
+2: 3 in reach, core
+3: 2 in reach, border
+6: 2 in reach, noise
+7: 2 in reach, noise
+10: 2 in reach, border
+11: 3 in reach, core
+12: 2 in reach, border
+labels: [0, 0, 0, 0, -1, -1, 1, 1, 1]

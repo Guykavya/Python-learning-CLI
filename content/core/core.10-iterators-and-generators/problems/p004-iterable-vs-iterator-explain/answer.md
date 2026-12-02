@@ -5,3 +5,12 @@
 **3. What `for` does.** `for x in obj` calls `iter(obj)` once, then calls `next()` on the result again and again, and stops quietly when `StopIteration` is raised.
 
 **4. Consequence.** A generator is an iterator. If I write `total = sum(gen)` and later `count = len(list(gen))`, the second line sees an empty generator and gives `0`. I must either make a new generator, or keep a list.
+
+**Checklist: your answer should mention**
+- [ ] ★ An iterable gives an iterator via `iter()` (`nums`); an iterator does one pass (`it`)
+- [ ] An iterator remembers a forward-only position; at the end it keeps raising `StopIteration`
+- [ ] ★ Each `list(nums)` calls `iter(nums)` and gets a new iterator starting at the beginning
+- [ ] `for` calls `iter(obj)` once, then `next()` repeatedly, and stops at `StopIteration`
+- [ ] Consequence: looping over a generator twice gives nothing the second time
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -1,0 +1,4 @@
+spam: -4.330
+ham: -4.269
+predicted: ham
+P(spam) = 0.485

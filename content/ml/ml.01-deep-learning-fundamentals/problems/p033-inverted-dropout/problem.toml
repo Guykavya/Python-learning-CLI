@@ -1,0 +1,6 @@
+id = "ml.01.p033"
+title = "Inverted dropout"
+tier = "applied"
+kind = "code"
+topics = ["dropout", "regularisation", "train and eval mode", "backward pass"]
+minutes = 25

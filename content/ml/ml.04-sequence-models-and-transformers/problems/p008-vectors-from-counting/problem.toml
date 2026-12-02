@@ -1,0 +1,6 @@
+id = "ml.04.p008"
+title = "Vectors from counting"
+tier = "applied"
+kind = "code"
+topics = ["co-occurrence", "PPMI", "cosine similarity", "word vectors", "distributional hypothesis", "NumPy"]
+minutes = 35

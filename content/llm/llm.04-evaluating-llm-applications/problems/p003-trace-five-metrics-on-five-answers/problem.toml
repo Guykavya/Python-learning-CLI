@@ -1,0 +1,7 @@
+id = "llm.04.p003"
+title = "Trace five metrics on five answers"
+tier = "drill"
+kind = "trace"
+topics = ["answer metrics", "token F1", "blind spots", "trace"]
+minutes = 35
+assessment = "trace"

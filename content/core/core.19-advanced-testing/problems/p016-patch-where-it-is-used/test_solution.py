@@ -64,7 +64,7 @@ def test_greeting_target_controls_the_clock():
             "app_greet did 'from clock import now', so it uses its OWN name 'now'. "
             "Patch that name (module app_greet), not the module where now() is defined.")
     with patch(target, return_value=15):
-        assert app_greet.greeting() == "afternoon"
+        assert app_greet.greeting() == "afternoon", "With the clock patched to 15 the greeting must be afternoon: patch the name inside app_greet, as in the first check."
 
 
 def test_stamp_target_controls_the_clock():
@@ -81,7 +81,7 @@ def test_has_config_target_controls_exists():
         assert app_files.has_config() is True, (
             "app_files did 'from os.path import exists': patch the name exists inside app_files.")
     with patch(target, return_value=False):
-        assert app_files.has_config() is False
+        assert app_files.has_config() is False, "With exists patched to False has_config() must be False: patch the name exists inside app_files."
 
 
 def test_welcome_target_replaces_the_mailer():

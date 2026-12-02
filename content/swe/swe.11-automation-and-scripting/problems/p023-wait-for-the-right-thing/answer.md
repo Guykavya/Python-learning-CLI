@@ -11,9 +11,11 @@
 **5. More safety.** Set `page.set_default_timeout(15_000)` so a hung page fails in 15 seconds instead of blocking the scheduled job; record a trace on failure (`context.tracing.start(screenshots=True, snapshots=True)`, saved when an exception happens) so you can see what the page looked like; take credentials from the environment and reuse a saved login state (`storage_state`) protected like a password; check the row count is above zero and exit non-zero otherwise (fail loudly); and first look for an API or export URL, because a browser is the slowest and most fragile option (section 10).
 
 **Checklist: your answer should mention**
-- [ ] a sleep is a guess: too short gives wrong results, too long wastes time
-- [ ] wait for a condition: element visible (`wait_for_selector` / `expect(...).to_be_visible()`) or a network response
+- [ ] ★ a sleep is a guess: too short gives wrong results, too long wastes time
+- [ ] ★ wait for a condition: element visible (`wait_for_selector` / `expect(...).to_be_visible()`) or a network response
 - [ ] `count()` does not wait; actions and `expect` do
 - [ ] role, label, text or `data-testid` locators survive redesigns; CSS layout paths do not
 - [ ] `expect_download()` ties the file to the click and fixes the stale-file bug
 - [ ] at least two of: timeouts, trace on failure, credentials from the environment, failing loudly on 0 rows, prefer an API
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

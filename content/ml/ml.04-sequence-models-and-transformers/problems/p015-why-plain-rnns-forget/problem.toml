@@ -1,0 +1,6 @@
+id = "ml.04.p015"
+title = "Why plain RNNs forget"
+tier = "deep"
+kind = "explain"
+topics = ["vanishing gradients", "backpropagation through time", "LSTM", "cell state", "forget gate", "explain"]
+minutes = 35

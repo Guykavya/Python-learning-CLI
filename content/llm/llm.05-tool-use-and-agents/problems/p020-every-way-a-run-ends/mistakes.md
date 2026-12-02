@@ -1,0 +1,5 @@
+- Looping: counting 3 steps because the chapter's default is 3; this run sets `max_repeats=2`.
+- Looping: `executed=2`: the repeat that stops the run is refused before it runs.
+- Stubborn: `steps=3`: the error guard fires before the third call.
+- Slow: `t=60`: the clock moves in steps of 25 and the check happens before the call, so it reads 75.
+- User aborts: `executed=2`: the first trash was approved and ran.

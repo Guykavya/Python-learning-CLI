@@ -1,0 +1,6 @@
+id = "ds.10.p010"
+title = "Exact Shapley by enumeration"
+tier = "applied"
+kind = "code"
+topics = ["Shapley values", "coalitions", "efficiency", "interventional value function"]
+minutes = 45

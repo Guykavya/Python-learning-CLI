@@ -1,0 +1,6 @@
+- **Storing `mean`/`std` as plain attributes** (`self.mean = mean`): they are not saved, not moved to a device, and not exported as constants.
+- **Using `nn.Parameter`**: an optimiser would update them; they would also appear in `parameters()`.
+- **Leaving them as float64** (NumPy's default): the subtraction promotes the input to float64 and the exported graph breaks or slows down.
+- **Dividing before subtracting**: `(x - mean) / std`, not `x / std - mean`.
+- **Normalising in the test but not in the model** (so the golden test passes by accident): feed RAW values to the exported file.
+- **Believing the model "does not care about scale"**: the chapter's MLP happened to be almost scale-invariant; a model with a sigmoid or large biases is not.

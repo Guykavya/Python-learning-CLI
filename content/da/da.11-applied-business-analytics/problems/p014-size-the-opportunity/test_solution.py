@@ -18,7 +18,7 @@ def test_plain_numbers():
     r = opportunity(make(), 0.55, n_boot=300)
     assert r["carts"] == 1000, "only mobile sessions with a cart: 1,000 (not the desktop ones, not the sessions without a cart)."
     assert r["now_rate"] == pytest.approx(0.40) and r["pay_rate"] == pytest.approx(0.75), f"now 40%, pay 75%; got {r['now_rate']}, {r['pay_rate']}"
-    assert set(r) == {"carts", "now_rate", "pay_rate", "low", "mid", "high"}
+    assert set(r) == {"carts", "now_rate", "pay_rate", "low", "mid", "high"}, "The result must have exactly the keys carts, now_rate, pay_rate, low, mid and high."
 
 
 def test_point_estimate_and_ordering():

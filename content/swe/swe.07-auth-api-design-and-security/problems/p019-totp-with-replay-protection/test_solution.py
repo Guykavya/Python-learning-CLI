@@ -36,7 +36,7 @@ def test_a_code_is_constant_inside_one_30_second_slot():
 
 
 def test_step_parameter():
-    assert totp(KEY, 100, step=60) == hotp(KEY, 1)
+    assert totp(KEY, 100, step=60) == hotp(KEY, 1), "totp(key, 100, step=60) must use time step 100 // 60 = 1."
 
 
 NOW = 1_700_000_010          # slot 56666667, inside the slot
@@ -55,7 +55,7 @@ def test_one_slot_of_drift_each_way_is_accepted():
 
 def test_two_slots_away_is_refused():
     assert verify_totp(KEY, hotp(KEY, SLOT - 2), NOW) is None, "Only +-1 slot is allowed; wider windows make guessing easier."
-    assert verify_totp(KEY, hotp(KEY, SLOT + 2), NOW) is None
+    assert verify_totp(KEY, hotp(KEY, SLOT + 2), NOW) is None, "A code from 2 steps ahead must be rejected: only allow the small window."
 
 
 def test_replay_of_the_same_code_is_refused():
@@ -79,12 +79,12 @@ def test_a_later_slot_is_accepted_after_an_earlier_use():
 def test_wrong_codes_give_none():
     right = totp(KEY, NOW)
     wrong = "000000" if right != "000000" else "000001"
-    assert verify_totp(KEY, wrong, NOW) is None
+    assert verify_totp(KEY, wrong, NOW) is None, "A wrong code must give None."
 
 
 @pytest.mark.parametrize("junk", ["", "12345", "1234567", "abcdef", "12 456", " 123456", "12345é", "١٢٣٤٥٦", "-12345", None, 123456])
 def test_malformed_codes_give_none_and_never_raise(junk):
-    assert verify_totp(KEY, junk, NOW) is None
+    assert verify_totp(KEY, junk, NOW) is None, "Non-numeric or junk input must give None, not raise."
 
 
 def test_a_code_with_a_leading_zero_works():

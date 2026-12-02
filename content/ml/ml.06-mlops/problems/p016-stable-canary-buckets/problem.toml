@@ -1,0 +1,6 @@
+id = "ml.06.p016"
+title = "Stable canary buckets"
+tier = "applied"
+kind = "code"
+topics = ["canary release", "hashing", "sticky routing", "sha256", "PYTHONHASHSEED"]
+minutes = 25

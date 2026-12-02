@@ -1,0 +1,6 @@
+id = "ml.04.p001"
+title = "A character tokeniser"
+tier = "drill"
+kind = "code"
+topics = ["tokenisation", "character tokeniser", "vocabulary", "encode", "decode", "unknown token"]
+minutes = 15

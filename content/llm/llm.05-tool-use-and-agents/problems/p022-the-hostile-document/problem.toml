@@ -1,0 +1,6 @@
+id = "llm.05.p022"
+title = "The hostile document"
+tier = "deep"
+kind = "code"
+topics = ["prompt injection", "least privilege", "approval", "defence in depth"]
+minutes = 50

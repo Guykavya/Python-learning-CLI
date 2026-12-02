@@ -31,11 +31,11 @@ def test_jpeg_four_letters():
 
 
 def test_hidden_backup():
-    assert run(".bashrc.bak\n") == ["Image: False", "Hidden: True", "Backup: True"]
+    assert run(".bashrc.bak\n") == ["Image: False", "Hidden: True", "Backup: True"], "A name can be hidden and a backup at once: check startswith('.') and endswith('.bak') separately, and Image must stay False here."
 
 
 def test_tilde_backup():
-    assert run("notes.txt~\n") == ["Image: False", "Hidden: False", "Backup: True"]
+    assert run("notes.txt~\n") == ["Image: False", "Hidden: False", "Backup: True"], "A trailing '~' also marks a backup, but the name does not start with '.', so Hidden must be False."
 
 
 def test_png_in_middle_is_not_image():
@@ -43,8 +43,8 @@ def test_png_in_middle_is_not_image():
 
 
 def test_empty():
-    assert run("\n") == ["Image: False", "Hidden: False", "Backup: False"]
+    assert run("\n") == ["Image: False", "Hidden: False", "Backup: False"], "An empty name must give three False values: startswith and endswith on an empty string are False, nothing should crash."
 
 
 def test_unicode_name():
-    assert run("café.Gif\n")[0] == "Image: True"
+    assert run("café.Gif\n")[0] == "Image: True", "Ignore case: 'café.Gif' ends with '.gif' once lowered, so Image must be True."

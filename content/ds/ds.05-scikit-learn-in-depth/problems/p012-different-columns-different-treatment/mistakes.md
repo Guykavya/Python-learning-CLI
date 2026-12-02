@@ -1,0 +1,4 @@
+- Scaling the one-hot columns together with the numbers (one transformer for all columns).
+- Forgetting the imputer in the categorical branch: `OneHotEncoder` then has a NaN level or raises.
+- Imputing before the split (outside the pipeline) instead of inside the branch.
+- Forgetting `handle_unknown="ignore"`: a new city at predict time raises an error.

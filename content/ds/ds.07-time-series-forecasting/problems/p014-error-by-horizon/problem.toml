@@ -1,0 +1,6 @@
+id = "ds.07.p014"
+title = "Error by horizon"
+tier = "applied"
+kind = "code"
+topics = ["backtest", "horizon", "forecast error", "random walk"]
+minutes = 25

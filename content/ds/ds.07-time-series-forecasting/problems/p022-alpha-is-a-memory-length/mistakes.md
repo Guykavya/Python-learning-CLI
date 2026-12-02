@@ -1,0 +1,3 @@
+- Starting the loop from `y[1]`: the first printed level would be 11.000.
+- Forgetting that the first update uses `y[0]` again (the level starts at `y[0]`).
+- Printing `2` instead of `2.0` for the average age.

@@ -1,0 +1,6 @@
+id = "ml.01.p005"
+title = "Activations and their derivatives"
+tier = "drill"
+kind = "code"
+topics = ["activation functions", "derivatives", "finite differences", "numerical stability"]
+minutes = 25

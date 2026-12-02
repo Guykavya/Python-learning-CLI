@@ -26,7 +26,7 @@ def order():
 
 
 def test_found():
-    assert dig(order(), ["customer", "name"]) == "Asha"
+    assert dig(order(), ["customer", "name"]) == "Asha", "Follow each key in turn: customer, then name, must give 'Asha'."
     assert dig(order(), ["items", 1, "name"]) == "vada", "Follow every key in turn: data = data[key]."
     assert dig(order(), ["items", -1, "qty"]) == 1, "Negative indexes are valid list positions."
 
@@ -49,7 +49,7 @@ def test_empty_keys():
 
 def test_found_value_none_or_falsy():
     assert dig({"a": 0}, ["a"], 99) == 0, "A found value of 0 must be returned, not replaced by the default."
-    assert dig({"a": None}, ["a"], 99) is None
+    assert dig({"a": None}, ["a"], 99) is None, "A found value of None is still found: return it, not the default."
 
 
 def test_type_mismatch_propagates():

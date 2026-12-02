@@ -1,0 +1,6 @@
+id = "ds.05.p005"
+title = "clone gives an unfitted copy"
+tier = "drill"
+kind = "trace"
+topics = ["clone", "fitted attributes", "trace"]
+minutes = 15

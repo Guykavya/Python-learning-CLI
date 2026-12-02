@@ -1,0 +1,6 @@
+id = "ds.06.p059"
+title = "PCA estimator class with inverse transform"
+tier = "challenge"
+kind = "code"
+topics = ["PCA", "inverse_transform", "reconstruction", "estimator class"]
+minutes = 45

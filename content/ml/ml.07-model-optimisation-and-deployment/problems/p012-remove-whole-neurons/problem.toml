@@ -1,0 +1,6 @@
+id = "ml.07.p012"
+title = "Remove whole neurons"
+tier = "applied"
+kind = "code"
+topics = ["structured pruning", "neurons", "Linear", "parameter count", "PyTorch"]
+minutes = 35

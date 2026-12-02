@@ -1,0 +1,6 @@
+id = "ml.07.p016"
+title = "The preprocessing contract"
+tier = "deep"
+kind = "code"
+topics = ["preprocessing", "ONNX", "training-serving skew", "buffers", "golden test"]
+minutes = 35

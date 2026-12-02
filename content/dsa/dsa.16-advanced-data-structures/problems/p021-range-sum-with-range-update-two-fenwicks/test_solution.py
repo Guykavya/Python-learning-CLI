@@ -10,12 +10,12 @@ HERE = pathlib.Path(__file__).parent
 
 def test_example():
     rr = RangeAddSum([5, 3, 8, 6, 2, 7, 4, 1])
-    assert (rr.range_sum(0, 8), rr.range_sum(2, 7)) == (36, 27)
+    assert (rr.range_sum(0, 8), rr.range_sum(2, 7)) == (36, 27), "Before range updates the range sums must be the plain sums: check range_sum with two Fenwick trees."
     rr.add(2, 6, 10)
     assert (rr.range_sum(0, 8), rr.range_sum(2, 7), rr.range_sum(0, 2)) == (76, 67, 8), (
         "prefix(p) = base[p] + p * b1.prefix(p) - b2.prefix(p), with b2 over j * d[j].")
     rr.add(0, 8, -1)
-    assert (rr.range_sum(0, 8), rr.range_sum(3, 5)) == (68, 26)
+    assert (rr.range_sum(0, 8), rr.range_sum(3, 5)) == (68, 26), "After the range update range_sum must include the added value for the overlap only: check the formula with both trees."
 
 
 def test_random_ops_against_list():

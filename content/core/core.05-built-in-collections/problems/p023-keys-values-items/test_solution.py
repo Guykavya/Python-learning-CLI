@@ -21,7 +21,7 @@ def run(stdin: str, timeout: float = 10) -> list[str]:
 
 def test_example():
     assert run("3\nAsha 82\nRavi 91\nMeena 77\n") == [
-        "Names: Asha Ravi Meena", "Scores: 82 91 77", "Total: 250", "Best: Ravi (91)"]
+        "Names: Asha Ravi Meena", "Scores: 82 91 77", "Total: 250", "Best: Ravi (91)"], "Check the names in input order, then the scores, then the (name, score) pairs, and the best name with its score. Compare each line with the example."
 
 
 def test_best_is_by_score_not_name():
@@ -40,4 +40,4 @@ def test_repeated_name():
 
 
 def test_negative_scores():
-    assert run("2\nX -5\nY -2\n")[3] == "Best: Y (-2)"
+    assert run("2\nX -5\nY -2\n")[3] == "Best: Y (-2)", "With negative scores the best is the largest, so -2 beats -5. Check you did not start the best score at 0."

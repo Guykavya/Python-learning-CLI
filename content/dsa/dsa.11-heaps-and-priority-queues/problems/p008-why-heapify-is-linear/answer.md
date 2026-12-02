@@ -17,9 +17,10 @@
 **Checklist: your answer should mention**
 - [ ] the counts 8, 4, 2, 1 for heights 0, 1, 2, 3 and the total of 11
 - [ ] the pushes in the worst case cost 34 (depths), more than heapify's 11
-- [ ] `sift_down` costs at most the **height** of its start node: it only moves down
-- [ ] most nodes are near the bottom: `n/2` have height 0, `n/4` height 1, `n/8` height 2 ...
-- [ ] the sum `n/4*1 + n/8*2 + ...` stays below `n` (cheap nodes are many, expensive nodes are few)
+- [ ] ★ `sift_down` costs at most the **height** of its start node: it only moves down
+- [ ] ★ `n/2` nodes of height 0, `n/4` of height 1, ...: `n/4*1 + n/8*2 + ...` stays below `n`
 - [ ] a push pays the **depth**, and most nodes have a large depth: `n log n`
 - [ ] `O(n log n)` for heapify is a correct but loose upper bound; `O(n)` is the tight one
 - [ ] heap sort is still `O(n log n)` because of the `n` pops
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

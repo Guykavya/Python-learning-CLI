@@ -1,0 +1,5 @@
+- **Clipping after `opt.step()`.** The step already used the huge gradient; clipping then only changes gradients that are about to be zeroed.
+- **Clipping before `backward()`.** There is nothing (or last step's gradient) to clip.
+- **Returning the norm after clipping.** That is always `<= max_norm`, so it hides the spikes you wanted to log.
+- **Clipping each parameter separately** (one call per tensor): every tensor gets its own scale and the overall direction changes.
+- **Returning a tensor.** The problem asks for a float; a tensor kept in a log list also keeps memory alive.

@@ -51,7 +51,7 @@ def test_equal_timestamp_keeps_the_stored_row():
 def test_running_the_same_batch_twice_changes_nothing():
     conn = sqlite3.connect(":memory:")
     batch = [row(i, "shipped", f"2024-06-0{i}T08:00:00Z") for i in range(1, 6)]
-    assert upsert_if_newer(conn, batch) == 5
+    assert upsert_if_newer(conn, batch) == 5, "Running the same batch twice must report the same count and change nothing. Check the return value counts rows that were applied."
     before = table(conn)
     n = upsert_if_newer(conn, batch)
     assert table(conn) == before, "Loading the same batch again must leave the table identical."
@@ -105,7 +105,7 @@ def test_mixed_counts():
         row(5, "new", "2024-06-01T10:00:00Z"),   # insert
     ])
     assert n == 3, f"Returned {n}; 1 update + 2 inserts = 3 rows written, 2 rows ignored."
-    assert [s for _, s, _, _ in table(conn)] == ["new", "old", "old", "new", "new"]
+    assert [s for _, s, _, _ in table(conn)] == ["new", "old", "old", "new", "new"], "Only rows with a newer updated_at replace stored ones. Check the comparison is strictly newer and per id."
 
 
 def test_empty_batch():

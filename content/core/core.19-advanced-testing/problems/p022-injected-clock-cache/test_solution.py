@@ -66,11 +66,11 @@ def test_len_counts_only_live_entries(cache, clock):
     cache.set("a", 1)
     clock.advance(6)
     cache.set("b", 2)
-    assert len(cache) == 2
+    assert len(cache) == 2, "After 6 s both entries are still live: len must count entries that have not expired."
     clock.advance(5)
     assert len(cache) == 1, "len must not count expired entries."
     clock.advance(10)
-    assert len(cache) == 0
+    assert len(cache) == 0, "After 21 s everything has expired: len must be 0, not the number of stored keys."
 
 
 @pytest.mark.parametrize("ttl", [0, -1])
@@ -85,5 +85,5 @@ def test_real_time_is_never_used(cache, clock, monkeypatch):
     for name in ("time", "monotonic", "perf_counter"):
         monkeypatch.setattr(time, name, boom)
     cache.set("a", 1)
-    assert cache.get("a") == 1
-    assert len(cache) == 1
+    assert cache.get("a") == 1, "Reading a fresh entry must not change it: get must return the stored value while it is alive."
+    assert len(cache) == 1, "One live entry must give len 1: check that the clock-patched cache counts only live keys."

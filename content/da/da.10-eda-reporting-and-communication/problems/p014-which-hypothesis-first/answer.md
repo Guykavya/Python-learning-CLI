@@ -11,9 +11,11 @@
 **5th: the checkout page (2).** It went to everyone on 3 June, close to the other changes, so there is no clean comparison group in our data. Check the checkout funnel (share of started baskets completed) before and after 3 June. Refuted if completion did not change. The next release should be A/B-tested.
 
 **Checklist: your answer should mention**
-- [ ] season checked first against last June (cheap, possibly large)
+- [ ] ★ season checked first against last June (cheap, possibly large)
 - [ ] the crash can only explain a short dip
 - [ ] small baskets vs large baskets as a comparison group for the minimum order value
 - [ ] cities without the competitor as a comparison group
 - [ ] the checkout change has no comparison group: look at the funnel, test next time
-- [ ] for each: what you expect to see if true, and what would refute it
+- [ ] ★ for each: what you expect to see if true, and what would refute it
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

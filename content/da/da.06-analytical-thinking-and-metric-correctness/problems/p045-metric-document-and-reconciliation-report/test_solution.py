@@ -158,4 +158,4 @@ def test_tables_are_not_changed(tables, specs):
     reconciliation_report(tables, FEB)
     for name in before:
         pd.testing.assert_frame_equal(tables[name], before[name])
-    assert re.search(r"^# QuickFix", definition_doc(specs)) is not None
+    assert re.search(r"^# QuickFix", definition_doc(specs)) is not None, "The definition document must start with a heading line '# QuickFix' at the beginning of a line."

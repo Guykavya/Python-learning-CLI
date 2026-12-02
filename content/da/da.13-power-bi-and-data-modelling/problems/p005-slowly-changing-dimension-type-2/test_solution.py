@@ -33,7 +33,7 @@ def test_history_is_kept_and_lookup_by_date():
     out = scd2_apply(DIM, CHANGES, AS_OF)
     assert lookup_key(out, "C1", "2024-03-01") == 1, "an order from March still belongs to the North version."
     assert lookup_key(out, "C1", "2024-06-30") == 1 and lookup_key(out, "C1", "2024-07-01") == 3, "the day of the move belongs to the new version."
-    assert lookup_key(out, "C2", "2030-01-01") == 2
+    assert lookup_key(out, "C2", "2030-01-01") == 2, "A customer with no change keeps their original key: C2 must stay at key 2."
     with pytest.raises(ValueError, match="no version valid on that date"):
         lookup_key(out, "C1", "2019-12-31")
     assert out["IsCurrent"].astype(bool).groupby(out["CustomerID"]).sum().eq(1).all(), "exactly one current row per customer."
@@ -42,4 +42,4 @@ def test_history_is_kept_and_lookup_by_date():
 def test_two_moves_in_a_row():
     once = scd2_apply(DIM, CHANGES, AS_OF)
     twice = scd2_apply(once, pd.DataFrame({"CustomerID": ["C1"], "Region": ["West"]}), "2025-01-01")
-    assert twice["SurrogateKey"].tolist() == [1, 2, 3, 4, 5] and lookup_key(twice, "C1", "2024-12-31") == 3 and lookup_key(twice, "C1", "2025-01-01") == 5
+    assert twice["SurrogateKey"].tolist() == [1, 2, 3, 4, 5] and lookup_key(twice, "C1", "2024-12-31") == 3 and lookup_key(twice, "C1", "2025-01-01") == 5, "After a second move there must be five rows and each date must map to the version valid on that day: the move day belongs to the new version."

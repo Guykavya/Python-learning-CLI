@@ -19,7 +19,7 @@ def test_simple_message():
 def test_no_arguments():
     got = describe_error(ValueError())
     assert got == "ValueError", f"Got {got!r}. With no args, return just the type name, no colon."
-    assert describe_error(ZeroDivisionError()) == "ZeroDivisionError"
+    assert describe_error(ZeroDivisionError()) == "ZeroDivisionError", "A ZeroDivisionError with no arguments must also give just the type name, no colon."
 
 
 def test_key_error_without_quotes():
@@ -35,9 +35,9 @@ def test_several_arguments():
 
 
 def test_real_caught_exceptions():
-    assert describe_error(caught(lambda: 1 / 0)) == "ZeroDivisionError: division by zero"
-    assert describe_error(caught(lambda: {}["x"])) == "KeyError: missing key x"
-    assert describe_error(caught(lambda: [][0])) == "IndexError: list index out of range"
+    assert describe_error(caught(lambda: 1 / 0)) == "ZeroDivisionError: division by zero", "For ZeroDivisionError the message is 'division by zero': join the type name and str(error) with ': '."
+    assert describe_error(caught(lambda: {}["x"])) == "KeyError: missing key x", "For KeyError use the exact format 'KeyError: missing key x': the key is in the error's args."
+    assert describe_error(caught(lambda: [][0])) == "IndexError: list index out of range", "For IndexError the message is the error's own text: 'IndexError: list index out of range'."
 
 
 def test_type_name_not_repr():

@@ -20,10 +20,12 @@
 **6. Both.** A list of **sets** (`adj[u]` is a set): `v in adj[u]` is `O(1)` on average, iterating over `adj[u]` is `O(degree)`, and the memory is `O(V + E)`. If the neighbour **order** matters, keep a list next to the set (problem p004).
 
 **Checklist: your answer should mention**
-- [ ] list: about `V + 2E` entries (700,000); matrix: `V^2` cells (10 billion) for the road map
+- [ ] ★ list: about `V + 2E` entries (700,000); matrix: `V^2` cells (10 billion) for the road map
 - [ ] for a dense graph the two sizes are similar, so a matrix is acceptable
 - [ ] the matrix has `O(1)` edge tests but `O(V)` neighbour scans
 - [ ] the list has `O(degree)` neighbours and `O(V + E)` traversal
-- [ ] sparse means `E = O(V)`, dense means `E` near `V^2`; a grid is sparse (at most 4 neighbours per cell)
-- [ ] BFS/DFS on a matrix is `O(V^2)` whatever `E` is
+- [ ] sparse means `E = O(V)`, dense means `E` near `V^2`; a grid is sparse (at most 4 neighbours)
+- [ ] ★ BFS/DFS on a matrix is `O(V^2)` whatever `E` is
 - [ ] a list of sets gives both fast edge tests and `O(V + E)` memory
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

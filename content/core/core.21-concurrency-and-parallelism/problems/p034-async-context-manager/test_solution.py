@@ -88,4 +88,4 @@ def test_each_use_gets_its_own_state():
         return log1, log2
 
     log1, log2 = asyncio.run(main())
-    assert log1 == ["open", "close"] and log2 == ["open", "close"]
+    assert log1 == ["open", "close"] and log2 == ["open", "close"], f"Got {log1} and {log2}: each use of the session must log open and then close on its own log."

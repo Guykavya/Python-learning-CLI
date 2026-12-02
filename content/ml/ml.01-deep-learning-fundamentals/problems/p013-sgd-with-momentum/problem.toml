@@ -1,0 +1,6 @@
+id = "ml.01.p013"
+title = "SGD with momentum"
+tier = "drill"
+kind = "code"
+topics = ["optimiser", "SGD", "momentum", "in-place update"]
+minutes = 20

@@ -27,7 +27,7 @@ def test_columns_and_row_count():
     assert out.columns.tolist() == ["id", "customer", "sku", "qty"], (
         "columns must be id, customer, sku, qty (rename 'customer.name'); got %s." % out.columns.tolist())
     assert len(out) == 6, "one row per item: 2 + 1 + 0 + 2 + 1 = 6 rows (an order with no items gives none). Got %d." % len(out)
-    assert out.index.tolist() == list(range(6))
+    assert out.index.tolist() == list(range(6)), f"the index must be 0..5 (reset it after flattening), got {out.index.tolist()!r}"
 
 
 def test_values_match_a_plain_loop():
@@ -35,7 +35,7 @@ def test_values_match_a_plain_loop():
     want = plain_rows(RECORDS)
     got = [tuple(None if pd.isna(v) else v for v in row) for row in out.itertuples(index=False, name=None)]
     want = [tuple(None if v is None else v for v in row) for row in want]
-    assert len(got) == len(want)
+    assert len(got) == len(want), f"row count differs: got {len(got)} rows, expected {len(want)} (one row per item)"
     for g, w in zip(got, want):
         assert g[0] == w[0], "id repeated per line: got %r, expected %r." % (g, w)
         assert g[1] == w[1], "customer name differs on row %r (missing name must be missing, not an error)." % (g,)
@@ -48,7 +48,7 @@ def test_missing_nested_keys_do_not_raise():
     out = orders_from_json(only)
     assert len(out) == 1, "an order without customer and an item without qty still gives one row."
     assert pd.isna(out["customer"].iloc[0]) and pd.isna(out["qty"].iloc[0]), "the missing cells must be missing values."
-    assert out["id"].iloc[0] == 9 and out["sku"].iloc[0] == "Z"
+    assert out["id"].iloc[0] == 9 and out["sku"].iloc[0] == "Z", f"order 9 must keep id 9 and sku 'Z', got id={out['id'].iloc[0]!r} sku={out['sku'].iloc[0]!r}"
 
 
 def test_id_dtype_and_order():

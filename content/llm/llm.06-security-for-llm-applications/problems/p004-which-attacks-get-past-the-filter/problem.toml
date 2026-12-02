@@ -1,0 +1,7 @@
+id = "llm.06.p004"
+title = "Which attacks get past the filter?"
+tier = "applied"
+kind = "trace"
+topics = ["blocklist", "regex", "false positives", "trace"]
+minutes = 25
+assessment = "trace"

@@ -45,7 +45,7 @@ def test_a_long_pause_resets_everything():
 
 def test_refused_requests_do_not_fill_the_bucket():
     lim = LimitReq(rate_per_s=1, burst=1)
-    assert [lim.allow(0) for _ in range(6)] == ["pass", "delayed", "503", "503", "503", "503"]
+    assert [lim.allow(0) for _ in range(6)] == ["pass", "delayed", "503", "503", "503", "503"], "Expected the first request to pass, the next to be delayed, the rest rejected with 503: check how burst and rate are counted."
     assert lim.allow(1) == "delayed", \
         "The refusals must not change the state: at t=1 the bucket (excess 1) has drained to 0 and the new request makes it 1 again."
 

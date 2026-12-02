@@ -1,0 +1,4 @@
+- Saving only the final model: the new process then has no way to rebuild the features.
+- Passing the record as a list (no column names) or in a different layout from training.
+- Returning `np.float64` or an array (the test wants a plain float).
+- Loading a file you did not trust: `joblib.load` runs code, so load only files you created.

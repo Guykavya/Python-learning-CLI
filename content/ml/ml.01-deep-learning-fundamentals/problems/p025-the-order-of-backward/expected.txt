@@ -1,0 +1,9 @@
+e = 8
+order: a b ab c s e
+visit e: its grad 1 | a.grad so far 4
+visit s: its grad 2 | a.grad so far 4
+visit c: its grad 2 | a.grad so far 4
+visit ab: its grad 2 | a.grad so far -2
+visit b: its grad 4 | a.grad so far -2
+visit a: its grad -2 | a.grad so far -2
+de/da, de/db, de/dc = -2 4 2

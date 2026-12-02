@@ -99,7 +99,7 @@ def test_empty_rooms_are_deleted_and_unknown_rooms_are_not_created():
     m.disconnect("r1", a)
     assert "r1" not in m.rooms, f"When the last socket leaves, delete the room (rooms is {m.rooms!r})."
     asyncio.run(m.broadcast("ghost", {"n": 1}))
-    assert m.count("ghost") == 0
+    assert m.count("ghost") == 0, "Counting an unknown room must give 0."
     assert "ghost" not in m.rooms, (
         "broadcast() or count() created an empty room 'ghost'. With a defaultdict, self.rooms[room] creates "
         "the key; use self.rooms.get(room, []).")
@@ -113,9 +113,9 @@ def test_three_sockets_in_two_rooms():
             assert receive_json(asha) == {"event": "joined", "user": "asha"}, "The newcomer hears their own 'joined' event."
             with client.websocket_connect("/ws/rooms/team-7?user=ben") as ben:
                 assert receive_json(asha) == {"event": "joined", "user": "ben"}, "Asha must hear that Ben joined."
-                assert receive_json(ben) == {"event": "joined", "user": "ben"}
+                assert receive_json(ben) == {"event": "joined", "user": "ben"}, "Ben must hear his own joined event."
                 with client.websocket_connect("/ws/rooms/team-9?user=dina") as dina:
-                    assert receive_json(dina) == {"event": "joined", "user": "dina"}
+                    assert receive_json(dina) == {"event": "joined", "user": "dina"}, "Dina must hear her own joined event."
                     ben.send_json({"task": 5})
                     expected = {"event": "message", "user": "ben", "data": {"task": 5}}
                     assert receive_json(asha) == expected, "A message must reach everyone in the room."
@@ -137,7 +137,7 @@ def test_announce_from_http():
             r = client.post("/rooms/team-7/announce", params={"text": "standup"})
             assert r.json() == {"delivered_to": 2}, f"Two sockets are in team-7, got {r.json()}"
             for ws in (asha, ben):
-                assert receive_json(ws) == {"event": "announcement", "text": "standup"}
+                assert receive_json(ws) == {"event": "announcement", "text": "standup"}, "Every socket in the room must receive the announcement event."
         r = client.post("/rooms/empty/announce", params={"text": "anyone?"})
         assert r.json() == {"delivered_to": 0}, "An unknown room delivers to nobody."
         assert "empty" not in manager.rooms, "Announcing to an unknown room must not create it."

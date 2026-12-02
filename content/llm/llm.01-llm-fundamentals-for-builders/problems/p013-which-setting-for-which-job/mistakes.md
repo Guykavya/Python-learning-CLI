@@ -1,0 +1,3 @@
+- Saying "temperature 0 is always best": for brainstorming it removes the variety you want.
+- Claiming that temperature 0 makes outputs identical for sure.
+- Testing application logic against a real model instead of a fake.

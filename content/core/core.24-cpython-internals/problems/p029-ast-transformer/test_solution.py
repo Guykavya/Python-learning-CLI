@@ -27,7 +27,7 @@ def test_bottom_up():
         "Visit the children first (self.generic_visit(node)), then fold the node: the inner sums become "
         "literals, and only then is the multiplication foldable."
     )
-    assert folds == 3
+    assert folds == 3, f"{folds} fold(s) counted: the three additions and multiplications of (1 + 2) * (3 + 4) must be counted once each."
 
 
 def test_left_associativity():
@@ -69,7 +69,7 @@ def test_negative_result_keeps_precedence():
         "'-3 ** 2', which Python reads as -(3 ** 2). Build a negative result as UnaryOp(USub, Constant(3)), "
         "the same shape the parser uses."
     )
-    assert same_code(source, "y = (-3) ** 2")
+    assert same_code(source, "y = (-3) ** 2"), "The result must be the same code as y = (-3) ** 2."
 
 
 def test_folds_inside_any_node():

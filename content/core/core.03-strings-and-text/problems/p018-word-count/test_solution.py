@@ -31,7 +31,7 @@ def test_empty():
 
 
 def test_only_spaces():
-    assert run("     \n") == ["Words: 0", "Spaces: 5"]
+    assert run("     \n") == ["Words: 0", "Spaces: 5"], "A line of only spaces has 0 words but you must still count its 5 spaces: split() gives no words."
 
 
 def test_tabs_separate_words():
@@ -39,8 +39,8 @@ def test_tabs_separate_words():
 
 
 def test_unicode_words():
-    assert run("café crème 🙂\n") == ["Words: 3", "Spaces: 2"]
+    assert run("café crème 🙂\n") == ["Words: 3", "Spaces: 2"], "The emoji counts as a word and accented letters are normal characters: split() on whitespace gives 3 words and 2 spaces."
 
 
 def test_long():
-    assert run(" ".join(["word"] * 2000) + "\n") == ["Words: 2000", "Spaces: 1999"]
+    assert run(" ".join(["word"] * 2000) + "\n") == ["Words: 2000", "Spaces: 1999"], "A long line must still work: 2000 words are separated by 1999 spaces."

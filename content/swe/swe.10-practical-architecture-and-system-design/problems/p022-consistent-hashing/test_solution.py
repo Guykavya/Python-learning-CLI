@@ -28,7 +28,7 @@ def test_the_mapping_is_the_same_in_every_process():
 
 def test_a_key_always_goes_to_the_same_node():
     ring = Ring(["A", "B", "C"])
-    assert all(ring.node_for("user:42") == ring.node_for("user:42") for _ in range(5))
+    assert all(ring.node_for("user:42") == ring.node_for("user:42") for _ in range(5)), "The same key must always map to the same node: do not use randomness or the order of calls."
 
 
 def test_adding_a_fifth_node_moves_about_a_fifth_of_the_keys():
@@ -59,7 +59,7 @@ def test_the_order_of_adding_does_not_matter():
     ring = Ring()
     for node in "CABD":
         ring.add(node)
-    assert owners(ring) == owners(Ring(list("ABCD")))
+    assert owners(ring) == owners(Ring(list("ABCD"))), "Two rings built from the same nodes must give the same owners: check that the ring does not depend on insertion order."
 
 
 def test_remove_puts_the_keys_back():
@@ -74,7 +74,7 @@ def test_remove_moves_only_the_keys_of_the_removed_node():
     ring.remove("B")
     after = owners(ring)
     assert all(before[k] == after[k] for k in KEYS if before[k] != "B"), "Keys of the nodes that stay must not move."
-    assert all(after[k] != "B" for k in KEYS)
+    assert all(after[k] != "B" for k in KEYS), "After removing node B no key may still belong to B."
 
 
 def test_add_and_remove_are_inverses():
@@ -82,7 +82,7 @@ def test_add_and_remove_are_inverses():
     before = owners(ring)
     ring.add("D")
     ring.remove("D")
-    assert owners(ring) == before
+    assert owners(ring) == before, "Adding a node and removing it again must restore the original owners."
 
 
 def test_errors():
@@ -100,7 +100,7 @@ def test_errors():
 
 def test_a_single_node_owns_everything():
     ring = Ring(["only"])
-    assert {ring.node_for(k) for k in KEYS[:500]} == {"only"}
+    assert {ring.node_for(k) for k in KEYS[:500]} == {"only"}, "With a single node every key must belong to that node."
 
 
 def test_wrap_around():

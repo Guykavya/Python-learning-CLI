@@ -24,7 +24,7 @@ def test_bug1_values_are_per_instance():
         f"a.name is {a.name!r} after creating b. Bug 1: Field stores the value on the descriptor "
         "(self.value), and one descriptor serves EVERY instance. Store it in instance.__dict__ instead."
     )
-    assert b.name == "ink"
+    assert b.name == "ink", "b must keep its own name 'ink': store each instance's value separately (bug 1)."
 
 
 def test_bug1_two_fields_in_one_object_are_separate():
@@ -38,7 +38,7 @@ def test_bug1_default_is_per_instance():
     a = Product(name="a")
     b = Product(name="b", price=5.0)
     assert a.price == 0.0, "a never set price, so it must get the default 0.0 even after b set its own price."
-    assert b.price == 5.0
+    assert b.price == 5.0, "b's own price must stay 5.0 and not be shared with a: store the value per instance."
 
 
 def test_unset_field_without_default_raises_attribute_error():
@@ -62,7 +62,7 @@ def test_bug2_error_message_names_the_field():
 
 def test_bug2_field_knows_its_name():
     assert Product.__dict__["price"].name == "price", "Field.name must be the attribute name, set by __set_name__."
-    assert Point.__dict__["y"].name == "y"
+    assert Point.__dict__["y"].name == "y", "Point's field y must know its name 'y': set it in __set_name__."
 
 
 def test_type_check_still_works_and_keeps_old_value():
@@ -122,4 +122,4 @@ def test_bug4_blank_object_answers_hasattr():
         pytest.fail("hasattr on an object whose __init__ never ran must return False, not recurse (bug 4).")
     except KeyError:
         pytest.fail("Missing names must raise AttributeError, not KeyError: hasattr only understands AttributeError.")
-    assert result is False
+    assert result is False, "A missing attribute on an uninitialised object must give False: raise AttributeError and avoid recursion."

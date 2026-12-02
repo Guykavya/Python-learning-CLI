@@ -1,0 +1,6 @@
+id = "ds.08.p022"
+title = "Offline evaluation is biased"
+tier = "applied"
+kind = "explain"
+topics = ["offline evaluation", "exposure bias", "missing not at random", "popularity baseline", "explain"]
+minutes = 30

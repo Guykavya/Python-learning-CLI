@@ -20,18 +20,18 @@ def cols(engine, table):
 
 def test_tables_are_on_the_given_metadata_and_created(setup):
     engine, customers, orders = setup
-    assert set(inspect(engine).get_table_names()) == {"customers", "orders"}
-    assert customers.name == "customers" and orders.name == "orders"
+    assert set(inspect(engine).get_table_names()) == {"customers", "orders"}, "make_tables must create the tables customers and orders on the given metadata."
+    assert customers.name == "customers" and orders.name == "orders", "The Table objects must be named customers and orders."
 
 
 def test_customer_columns(setup):
     engine, *_ = setup
     c = cols(engine, "customers")
-    assert set(c) == {"id", "name", "city", "email"}
-    assert isinstance(c["name"]["type"], String) and c["name"]["type"].length == 100 and not c["name"]["nullable"]
+    assert set(c) == {"id", "name", "city", "email"}, f"customers needs exactly the columns id, name, city, email; got {sorted(c)}"
+    assert isinstance(c["name"]["type"], String) and c["name"]["type"].length == 100 and not c["name"]["nullable"], "name must be String(100) and NOT NULL."
     assert c["city"]["nullable"] and c["city"]["type"].length == 50, "city may be NULL."
-    assert not c["email"]["nullable"] and c["email"]["type"].length == 200
-    assert inspect(engine).get_pk_constraint("customers")["constrained_columns"] == ["id"]
+    assert not c["email"]["nullable"] and c["email"]["type"].length == 200, "email must be String(200) and NOT NULL."
+    assert inspect(engine).get_pk_constraint("customers")["constrained_columns"] == ["id"], "id must be the primary key of customers."
 
 
 def test_email_is_unique(setup):
@@ -46,11 +46,11 @@ def test_email_is_unique(setup):
 def test_order_columns_and_foreign_key(setup):
     engine, *_ = setup
     c = cols(engine, "orders")
-    assert set(c) == {"id", "customer_id", "total_paise", "status"}
-    assert isinstance(c["total_paise"]["type"], Integer) and not c["total_paise"]["nullable"]
-    assert not c["customer_id"]["nullable"]
+    assert set(c) == {"id", "customer_id", "total_paise", "status"}, f"orders needs exactly the columns id, customer_id, total_paise, status; got {sorted(c)}"
+    assert isinstance(c["total_paise"]["type"], Integer) and not c["total_paise"]["nullable"], "total_paise must be an Integer and NOT NULL."
+    assert not c["customer_id"]["nullable"], "customer_id must be NOT NULL."
     fks = inspect(engine).get_foreign_keys("orders")
-    assert [(f["constrained_columns"], f["referred_table"], f["referred_columns"]) for f in fks] == [(["customer_id"], "customers", ["id"])]
+    assert [(f["constrained_columns"], f["referred_table"], f["referred_columns"]) for f in fks] == [(["customer_id"], "customers", ["id"])], "orders.customer_id must be a ForeignKey to customers.id."
 
 
 def test_status_has_a_server_default(setup):

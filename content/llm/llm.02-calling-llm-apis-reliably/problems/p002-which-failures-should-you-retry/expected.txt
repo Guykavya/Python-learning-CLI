@@ -1,0 +1,11 @@
+400 BadRequestError fail
+400 ContextLengthError fail
+401 AuthError fail
+403 AuthError fail
+404 NotFoundError fail
+413 BadRequestError fail
+429 RateLimitError retry
+500 ServerError retry
+503 ServerError retry
+529 ServerError retry
+200 MalformedResponse retry

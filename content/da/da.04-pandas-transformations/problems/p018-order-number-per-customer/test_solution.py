@@ -19,8 +19,8 @@ def test_number_orders_keeps_row_order_and_index():
     assert out.index.tolist() == df.index.tolist(), (
         "number_orders must keep the input's rows in the same order with the same index. Sort a copy to compute "
         "the numbers, then assign them back: pandas aligns by index label.")
-    assert out["order_id"].tolist() == df["order_id"].tolist()
-    assert list(out.columns) == ["order_id", "customer_id", "order_date", "order_no"]
+    assert out["order_id"].tolist() == df["order_id"].tolist(), f"order_id values must stay in the input order, got {out['order_id'].tolist()!r}"
+    assert list(out.columns) == ["order_id", "customer_id", "order_date", "order_no"], f"columns must be order_id, customer_id, order_date, order_no, got {list(out.columns)!r}"
 
 
 def test_order_numbers():

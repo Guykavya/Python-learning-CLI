@@ -1,0 +1,6 @@
+id = "ml.07.p001"
+title = "Back-of-envelope budget"
+tier = "drill"
+kind = "trace"
+topics = ["parameters", "model size", "multiply-accumulates", "memory-bound"]
+minutes = 15

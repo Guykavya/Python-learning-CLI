@@ -23,3 +23,13 @@ def save_scores(path, scores):
         for s in scores:
             f.write(f"{s}\n")
 ```
+
+**Checklist: your answer should mention**
+- [ ] ★ Buffering: `write()` puts text in a memory buffer; it reaches the OS on full, `flush()` or close
+- [ ] Never closed + crash or kill: the end of the buffer is lost, the file is empty or cut off
+- [ ] Garbage-collection closing in CPython cannot be relied on
+- [ ] ★ `with` calls `close()` (flushing) at the block's end, also when an exception leaves it
+- [ ] Other problems: too many open file handles, and open files may be locked for other programs
+- [ ] Fixed code: `with open(path, "w", encoding="utf-8") as f:` around the loop
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

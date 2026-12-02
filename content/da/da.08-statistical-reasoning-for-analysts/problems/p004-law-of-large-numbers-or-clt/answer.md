@@ -15,7 +15,9 @@ approximation is good.
 
 **Checklist: your answer should mention**
 - [ ] the average settles near the true mean (law of large numbers)
-- [ ] the shape of the sampling distribution becomes normal (CLT)
-- [ ] the data themselves do not become normal
+- [ ] ★ the shape of the sampling distribution of the mean becomes normal (CLT)
+- [ ] ★ the data themselves do not become normal
 - [ ] n is the sample size, not the population size
 - [ ] skewed data need a larger n
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

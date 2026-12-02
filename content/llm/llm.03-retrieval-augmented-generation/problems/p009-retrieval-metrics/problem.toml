@@ -1,0 +1,6 @@
+id = "llm.03.p009"
+title = "Retrieval metrics"
+tier = "drill"
+kind = "code"
+topics = ["evaluation", "recall@k", "MRR", "nDCG"]
+minutes = 30

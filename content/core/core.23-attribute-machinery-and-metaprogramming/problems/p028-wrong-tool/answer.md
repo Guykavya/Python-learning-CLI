@@ -67,3 +67,13 @@ the class creation. An enum is the classic case: `len(Color)`, `for c in Color`,
 `__iter__`, `__call__` and `__setattr__` defined on the metaclass. Another case is `__prepare__`,
 when the class body must run in a special namespace (for example to detect a name defined twice).
 Neither `__init_subclass__` nor a decorator can do this.
+
+**Checklist: your answer should mention**
+- [ ] ★ A: `@dataclass`; B: `property`; C: `__init_subclass__` (or a class decorator), with key lines
+- [ ] Costs of A: IDEs and type checkers cannot see fields; extra args silently dropped; no `__hash__`
+- [ ] Costs of B: attributes invisible to `dir()`/IDE; a growing `if` chain
+- [ ] Costs of C: metaclass conflicts (e.g. with `ABC`); fragile `if bases:` trick
+- [ ] ★ B's hidden bug: `return None` for unknown names, so `p.frist` gives `None` instead of `AttributeError`
+- [ ] Metaclass is justified for behaviour on the class itself (enum `len`/iter/call) or `__prepare__`
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

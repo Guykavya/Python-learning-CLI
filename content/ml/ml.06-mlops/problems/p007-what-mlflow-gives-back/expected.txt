@@ -1,0 +1,7 @@
+second log_param: MlflowException
+[('epochs', '3'), ('lr', '0.1'), ('use_bias', 'True')]
+{'loss': 0.2}
+dev
+[(0, 1.0), (1, 0.5), (2, 0.333), (3, 0.25), (4, 0.2)]
+str False True 6 0.3
+RUNNING FINISHED

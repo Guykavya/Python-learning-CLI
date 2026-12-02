@@ -1,0 +1,3 @@
+- Using `hash(word)`: vectors change between runs and stored indexes stop matching.
+- Normalising before adding all the words.
+- Dividing a zero row by zero.

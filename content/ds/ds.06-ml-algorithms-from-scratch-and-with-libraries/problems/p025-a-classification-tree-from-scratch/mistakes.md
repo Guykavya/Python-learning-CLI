@@ -1,0 +1,5 @@
+- Thresholds at a data value instead of the midpoint, or computing the midpoint in float32 (`(a + b) / 2` with float32 `a`, `b` rounds differently).
+- Comparing `x < threshold` instead of `x <= threshold`.
+- Checking `min_samples_leaf` only on the left child.
+- Building `splits()` in breadth-first order: same tree, different fingerprint.
+- Keeping the **last** of two equal gains (`>=`): on a tie the first feature should win.

@@ -1,0 +1,6 @@
+id = "ds.07.p027"
+title = "Turning a series into a table"
+tier = "applied"
+kind = "code"
+topics = ["lag features", "rolling features", "feature table", "leakage"]
+minutes = 35

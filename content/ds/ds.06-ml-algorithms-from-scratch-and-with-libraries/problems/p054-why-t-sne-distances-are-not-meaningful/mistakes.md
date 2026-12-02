@@ -1,0 +1,4 @@
+- "t-SNE distances are random": they are systematically distorted by known mechanisms; say which.
+- Recommending the perplexity that "looked right" on this data: with real data the truth is unknown.
+- Saying UMAP fixes the problem.
+- Clustering the t-SNE coordinates with k-means and reporting the clusters as findings.

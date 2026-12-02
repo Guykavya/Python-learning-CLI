@@ -49,8 +49,8 @@ def test_organize_moves(runner, messy):
     assert r.exit_code == 0 and (messy / "a.pdf").exists(), "-n is the short form of --dry-run."
     r = runner.invoke(cli, ["organize", str(messy)])
     assert r.exit_code == 0, r.output
-    assert "moved: a.pdf -> documents/a.pdf" in r.output.splitlines()
-    assert (messy / "documents" / "a.pdf").read_bytes() == b"pdf"
+    assert "moved: a.pdf -> documents/a.pdf" in r.output.splitlines(), "The command must print 'moved: a.pdf -> documents/a.pdf' for each move."
+    assert (messy / "documents" / "a.pdf").read_bytes() == b"pdf", "The file must really be moved into documents/ with its content intact."
 
 
 def test_missing_folder_or_a_file_is_a_usage_error(runner, messy):
@@ -74,7 +74,7 @@ def test_undo_with_yes(runner, messy):
     runner.invoke(cli, ["organize", str(messy)])
     r = runner.invoke(cli, ["undo", str(messy), "--yes"])
     assert r.exit_code == 0, r.output
-    assert "restored 3 file(s)" in r.output
+    assert "restored 3 file(s)" in r.output, "undo must report 'restored 3 file(s)'."
     assert snapshot(messy) == before, "Undo with --yes restores the folder exactly (the library does it; call solution.undo)."
 
 
@@ -95,7 +95,7 @@ def test_commands_call_the_library(runner, messy, monkeypatch):
     assert r.exit_code == 0, r.output
     assert calls == ["plan", ("apply", True)], \
         "The command must call the SAME library functions (plan_moves, then apply_moves with dry_run): keep the CLI layer thin."
-    assert r.output.strip() == "would move: a.pdf -> documents/a.pdf"
+    assert r.output.strip() == "would move: a.pdf -> documents/a.pdf", "A dry run must print only 'would move: a.pdf -> documents/a.pdf'."
 
 
 def test_as_a_real_program(messy):

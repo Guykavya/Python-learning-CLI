@@ -1,0 +1,6 @@
+id = "ds.09.p010"
+title = "CUPED"
+tier = "applied"
+kind = "code"
+topics = ["CUPED", "variance reduction", "pre-experiment data", "covariate", "bias"]
+minutes = 40

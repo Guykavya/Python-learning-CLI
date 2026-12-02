@@ -1,0 +1,3 @@
+- Keeping the last alpha: on small or easy data it can win a tie and you return a one-leaf "tree".
+- Computing the path inside each fold and comparing alphas from different paths (each path belongs to its own data).
+- Choosing the alpha on the test set.

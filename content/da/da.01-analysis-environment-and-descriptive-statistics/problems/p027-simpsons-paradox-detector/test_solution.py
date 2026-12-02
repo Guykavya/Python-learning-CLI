@@ -32,7 +32,7 @@ def test_no_paradox_when_the_total_agrees():
     counts = {("x", "A"): (90, 100), ("x", "B"): (80, 100), ("y", "A"): (50, 100), ("y", "B"): (40, 100)}
     got = rates_by_group(rows_from(counts))
     assert got["paradox"] is False, "A wins both groups and overall: no paradox."
-    assert got["overall"]["A"] > got["overall"]["B"]
+    assert got["overall"]["A"] > got["overall"]["B"], "The overall rate of A must also beat B here: check you compute overall rates from pooled counts, not from the group rates."
 
 
 def test_no_paradox_when_groups_disagree():

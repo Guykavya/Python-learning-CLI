@@ -25,9 +25,12 @@
    with its total. A rewrite that skips these checks is fast and wrong.
 
 **Checklist: your answer should mention**
-- [ ] measure on your data (one benchmark is a hint; answers equal first)
+- [ ] ★ measure on your data (one benchmark is a hint; answers equal first)
 - [ ] lazy optimisation (plan, optimiser, read only needed columns)
 - [ ] expressions (and parallel execution on several cores)
 - [ ] pandas ecosystem (libraries expect pandas; team knowledge)
 - [ ] no index (fewer alignment bugs)
+- [ ] a middle way: heavy work in Polars, then `.to_pandas()` the small result
 - [ ] the habits that stay: validate, row counts, reconcile
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

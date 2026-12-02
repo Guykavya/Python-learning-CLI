@@ -1,0 +1,6 @@
+id = "llm.06.p002"
+title = "Trace the normaliser"
+tier = "drill"
+kind = "trace"
+topics = ["obfuscation", "normalisation", "worst-case model", "trace"]
+minutes = 25

@@ -8,4 +8,6 @@ For the first loop, what are `5207 % 10` and `5207 // 10`? Write both down befor
 
 ## Hint 3
 
-In the second loop, the `if` checks the last digit *before* `m` is shortened, but `print` runs *after*. So the first line shows `100`, not `1000`. Count how many times `m % 10 == 0` is true while `m` takes the values 1000, 100, 10, 1.
+In the second loop, look at the order of the actions inside one turn: the `if` that checks the last digit, the line that
+shortens `m`, and the `print`. Which value of `m` does each of them see? Write down `m` at the check and at the print for the
+first turn only. Then count how many turns have a true check before `m` reaches 0.

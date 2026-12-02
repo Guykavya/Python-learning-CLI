@@ -60,7 +60,7 @@ def test_status_follows_the_target_margin():
     orders, products = make_data(seed=5, n=120)
     high, low = build_report(orders, products, target_margin=0.99), build_report(orders, products, target_margin=0.0)
     assert Book(high).value("Summary", "B6") == "below target" and Book(low).value("Summary", "B6") == "on target", "the status compares the margin % with the Inputs cell."
-    assert verify_report(high, orders, products, 0.99) == [] and verify_report(low, orders, products, 0.0) == []
+    assert verify_report(high, orders, products, 0.99) == [] and verify_report(low, orders, products, 0.0) == [], "The report must agree with pandas for both targets: verify_report must find no problems."
 
 
 def test_conditional_format_and_speed():

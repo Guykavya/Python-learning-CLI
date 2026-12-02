@@ -1,0 +1,6 @@
+id = "llm.03.p016"
+title = "Chunk by section, with titles"
+tier = "applied"
+kind = "code"
+topics = ["chunking", "metadata", "contextual chunks", "documents"]
+minutes = 40

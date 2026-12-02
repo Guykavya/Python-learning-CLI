@@ -12,11 +12,13 @@ With repeated values the inorder list cannot locate the root. For preorder `[1, 
 
 A tree with `n` nodes has `n + 1` empty child slots, because every node has two child slots and `n - 1` of the `2n` slots are filled by the other nodes: `2n - (n - 1) = n + 1`. The text has one token per node and one marker per empty slot, so `n + (n + 1) = 2n + 1` tokens.
 
-Checklist: your answer should mention
-- [ ] two (or three) different trees with the preorder `[1, 2, 3]`, written as level-order lists
-- [ ] the preorder loses where the left subtree ends (the boundary between left and right)
-- [ ] extra information 1: the inorder list (distinct values); extra information 2: markers for missing children
-- [ ] the example `[1, 2]` and `[1, None, 2]`: same preorder, inorders `[2, 1]` and `[1, 2]`, texts `1,2,#,#,#` and `1,#,2,#,#`
-- [ ] a BST needs one traversal because the order rule (smaller left, larger right, with bounds) gives the boundary
-- [ ] repeated values break preorder + inorder (for example preorder `[1, 1]` and inorder `[1, 1]` fit two trees)
+**Checklist: your answer should mention**
+- [ ] two (or three) different trees with the preorder `[1, 2, 3]`, as level-order lists
+- [ ] ★ the preorder loses where the left subtree ends (the boundary between left and right)
+- [ ] ★ extra information: the inorder list (distinct values), or markers for missing children
+- [ ] `[1, 2]` and `[1, None, 2]`: inorders `[2, 1]` and `[1, 2]`, texts `1,2,#,#,#` and `1,#,2,#,#`
+- [ ] a BST needs one traversal: the order rule (smaller left, larger right) gives the boundary
+- [ ] repeated values break preorder + inorder (preorder `[1, 1]`, inorder `[1, 1]` fit two trees)
 - [ ] `n` nodes have `n + 1` empty slots, so the serialisation has `2n + 1` tokens
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

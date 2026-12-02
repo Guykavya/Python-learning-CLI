@@ -1,0 +1,6 @@
+id = "llm.07.p006"
+title = "One computation for many simultaneous misses"
+tier = "challenge"
+kind = "code"
+topics = ["single flight", "threads", "cache stampede"]
+minutes = 50

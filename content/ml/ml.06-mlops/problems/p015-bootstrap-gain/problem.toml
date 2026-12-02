@@ -1,0 +1,6 @@
+id = "ml.06.p015"
+title = "Bootstrap gain"
+tier = "deep"
+kind = "code"
+topics = ["paired bootstrap", "confidence interval", "AUC", "promotion", "should_promote"]
+minutes = 40

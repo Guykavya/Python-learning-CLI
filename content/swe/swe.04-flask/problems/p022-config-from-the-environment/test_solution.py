@@ -11,7 +11,7 @@ def clean_environment(monkeypatch):
 
 def test_defaults():
     app = create_app()
-    assert app.config["PER_PAGE"] == 10 and app.config["TITLE"] == "My Blog" and app.config["DEBUG"] is False
+    assert app.config["PER_PAGE"] == 10 and app.config["TITLE"] == "My Blog" and app.config["DEBUG"] is False, "Without environment variables the defaults must be PER_PAGE 10, TITLE 'My Blog', DEBUG False"
 
 
 def test_numbers_become_ints(monkeypatch):
@@ -22,7 +22,7 @@ def test_numbers_become_ints(monkeypatch):
 
 def test_booleans_become_bools(monkeypatch):
     monkeypatch.setenv("BLOG_DEBUG", "true")
-    assert create_app().config["DEBUG"] is True
+    assert create_app().config["DEBUG"] is True, "The DEBUG env value must be turned into a real True, not left as a string"
     monkeypatch.setenv("BLOG_DEBUG", "false")
     assert create_app().config["DEBUG"] is False, "The string 'false' is truthy in Python; from_prefixed_env parses it as JSON to a real False."
 
@@ -34,7 +34,7 @@ def test_text_stays_text(monkeypatch):
 
 def test_double_underscore_makes_a_nested_key(monkeypatch):
     monkeypatch.setenv("BLOG_FEATURES__beta", "true")
-    assert create_app().config["FEATURES"] == {"beta": True}
+    assert create_app().config["FEATURES"] == {"beta": True}, "The FEATURES env value must be parsed from JSON into the dict {'beta': True}"
 
 
 def test_variables_without_the_prefix_are_ignored(monkeypatch):

@@ -1,0 +1,4 @@
+- Fitting the vocabulary on the query instead of the library.
+- Not sorting the vocabulary, so columns differ between runs and saved models break.
+- Comparing SVD components directly in tests (their signs can flip).
+- Dividing a zero row by zero.

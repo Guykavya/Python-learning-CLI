@@ -53,5 +53,5 @@ def test_changing_the_input_changes_every_margin():
 def test_another_rate_cell():
     wb, ws = make(rate=0.5, rate_at="K2")
     add_margin_column(ws, len(LINES), rate_cell="$K$2")
-    assert "$K$2" in ws["E4"].value
+    assert "$K$2" in ws["E4"].value, "The formula must contain the absolute reference $K$2 you were given, with both dollar signs."
     assert Book(wb).value("Orders", "E5") == pytest.approx(expected(0.5)[3]), "the rate_cell argument is used as given."

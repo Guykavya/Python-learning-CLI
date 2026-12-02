@@ -1,0 +1,5 @@
+- One shared workspace: the second scenario sees the first one's changes.
+- Building the approver once and reusing it: its scripted answers are used up by the first scenario.
+- Stopping the suite at the first exception: one broken scenario hides all the others.
+- Passing a scenario on its outcome alone: an agent that trashed without approval but "finished the job" must fail.
+- Only checking the first check's violations.

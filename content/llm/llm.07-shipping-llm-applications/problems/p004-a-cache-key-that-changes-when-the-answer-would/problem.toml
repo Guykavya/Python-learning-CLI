@@ -1,0 +1,6 @@
+id = "llm.07.p004"
+title = "A cache key that changes when the answer would"
+tier = "drill"
+kind = "code"
+topics = ["cache key", "normalisation", "hashing"]
+minutes = 20

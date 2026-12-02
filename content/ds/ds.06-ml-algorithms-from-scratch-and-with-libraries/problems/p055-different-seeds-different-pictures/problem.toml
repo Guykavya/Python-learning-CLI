@@ -1,0 +1,6 @@
+id = "ds.06.p055"
+title = "Different seeds, different pictures"
+tier = "deep"
+kind = "trace"
+topics = ["t-SNE", "reading plots", "robustness", "trace"]
+minutes = 20

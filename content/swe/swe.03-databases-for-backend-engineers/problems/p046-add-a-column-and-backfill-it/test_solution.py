@@ -88,7 +88,7 @@ def test_the_column_is_not_null_afterwards(tmp_path):
     command.upgrade(cfg, "head")
     cols = columns(db, "products")
     assert cols["slug"]["notnull"], "After the backfill the column must be NOT NULL (batch mode alter_column)."
-    assert cols["slug"]["type"].startswith("VARCHAR")
+    assert cols["slug"]["type"].startswith("VARCHAR"), "slug must be a string column (VARCHAR) after the batch alter_column."
     c = sqlite3.connect(db)
     with pytest.raises(sqlite3.IntegrityError, match="NOT NULL"):
         c.execute("INSERT INTO products(name) VALUES ('no slug')")
@@ -97,16 +97,16 @@ def test_the_column_is_not_null_afterwards(tmp_path):
 def test_upgrade_works_on_an_empty_table(tmp_path):
     cfg, db = make_config(tmp_path, [("0001", None, REV1), ("0002", "0001", from_solution(("upgrade_0002", "downgrade_0002")))])
     command.upgrade(cfg, "head")
-    assert rows(db, "SELECT COUNT(*) FROM products") == [(0,)] and columns(db, "products")["slug"]["notnull"]
+    assert rows(db, "SELECT COUNT(*) FROM products") == [(0,)] and columns(db, "products")["slug"]["notnull"], "On an empty table the upgrade must still work and leave slug NOT NULL."
 
 
 def test_downgrade_removes_the_column_and_keeps_the_rows(tmp_path):
     cfg, db = setup(tmp_path)
     command.upgrade(cfg, "head")
     command.downgrade(cfg, "-1")
-    assert "slug" not in columns(db, "products")
-    assert rows(db, "SELECT id, name FROM products ORDER BY id") == [(1, "Green Tea"), (2, "  Big   Mug "), (3, "Cup")]
-    assert rows(db, "SELECT version_num FROM alembic_version") == [("0001",)]
+    assert "slug" not in columns(db, "products"), "Downgrade must remove the slug column."
+    assert rows(db, "SELECT id, name FROM products ORDER BY id") == [(1, "Green Tea"), (2, "  Big   Mug "), (3, "Cup")], "Downgrade must keep every row and the original columns: only drop slug."
+    assert rows(db, "SELECT version_num FROM alembic_version") == [("0001",)], "After downgrade -1 the recorded revision must be 0001."
 
 
 def test_upgrade_downgrade_upgrade(tmp_path):
@@ -114,4 +114,4 @@ def test_upgrade_downgrade_upgrade(tmp_path):
     command.upgrade(cfg, "head")
     command.downgrade(cfg, "-1")
     command.upgrade(cfg, "head")
-    assert rows(db, "SELECT slug FROM products ORDER BY id") == [("green-tea",), ("big-mug",), ("cup",)]
+    assert rows(db, "SELECT slug FROM products ORDER BY id") == [("green-tea",), ("big-mug",), ("cup",)], "After upgrade, downgrade, upgrade the slugs must be filled in again."

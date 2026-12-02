@@ -1,0 +1,4 @@
+- **A new generator per class with the same seed**: classes of the same size get the same *positions*, a hidden correlation.
+- **`replace=True`**: duplicate indices, so the subset is smaller than it looks and some examples count twice.
+- **`int(...)` instead of `round(...)`**: always rounds down, so a 15% class can lose an example.
+- **Forgetting `max(1, ...)`**: a rare class can disappear from a small subset.

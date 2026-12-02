@@ -18,4 +18,4 @@ def test_on_the_simulated_world(world_factory):
     assert r["naive_diff"] >= 1.5 * 150, "The naive difference is much larger than the true effect (150): the groups are different people."
     assert r["engagement_gap"] > 0.5 and r["income_gap"] > 0.2, "App users are more engaged and richer."
     g = w.groupby("app")["spend"].mean()
-    assert r["naive_diff"] == pytest.approx(g[True] - g[False])
+    assert r["naive_diff"] == pytest.approx(g[True] - g[False]), "naive_diff must be the plain difference of mean spend, app users minus non-users, with no adjustment."

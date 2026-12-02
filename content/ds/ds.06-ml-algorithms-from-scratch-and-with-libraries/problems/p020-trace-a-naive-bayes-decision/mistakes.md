@@ -1,0 +1,3 @@
+- Forgetting the prior term.
+- Dividing by the class total without adding `α · |vocabulary|` to it.
+- Taking the larger absolute value as the winner: −4.269 is larger than −4.330.

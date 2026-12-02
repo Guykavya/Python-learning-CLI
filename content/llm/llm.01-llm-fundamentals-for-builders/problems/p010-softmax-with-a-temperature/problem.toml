@@ -1,0 +1,6 @@
+id = "llm.01.p010"
+title = "Softmax with a temperature"
+tier = "drill"
+kind = "code"
+topics = ["sampling", "softmax", "temperature", "numerical stability"]
+minutes = 25

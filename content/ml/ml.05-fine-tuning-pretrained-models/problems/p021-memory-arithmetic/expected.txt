@@ -1,0 +1,7 @@
+full 1.07
+lora 0.28
+saved 0.80
+ratio 3.9
+7B full 112.00
+7B lora 28.42
+bytes per trainable 16

@@ -35,3 +35,13 @@ whose sum is 0 and does not make the total "too big". So it counts 2.
 **Common traps.** Thinking the window "just needs a `while` instead of an `if`": the problem is the missing
 monotonicity, not the loop. Forgetting that zeros are harmless (sums stay monotonic, only not strictly) while a single
 negative number can break it.
+
+**Checklist: your answer should mention**
+- [ ] ★ positive numbers: growing always raises the sum, shrinking always lowers it
+- [ ] the trace of `5 -10 3 4`: totals 5, -5, -2, 2; prints 0, right answer 2 (`3 4`)
+- [ ] ★ the bad prefix `5 -10` should be dropped, but the code drops only when sum `>= s`
+- [ ] `1 -1 1` with `k = 1`: the window counts 2, the right count is 3
+- [ ] (a) and (b): prefix sums with a dictionary, O(n); (c): monotonic deque, O(n)
+- [ ] (d): Kadane's algorithm, O(n)
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -1,0 +1,6 @@
+id = "llm.03.p020"
+title = "Vector index with a filter"
+tier = "applied"
+kind = "code"
+topics = ["vector search", "nearest neighbours", "metadata filters", "NumPy"]
+minutes = 35

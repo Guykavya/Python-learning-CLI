@@ -17,4 +17,12 @@
 
 **5. Normalisation.** NFC combines `e` + U+0301 into the single code point `é` (U+00E9), so the word becomes 4 code points and 5 bytes, matching what a user sees. A flag or a family has no single precomposed code point, so normalisation leaves them as they are. They remain several code points that display as one picture.
 
-Key ideas to check: code points versus bytes versus graphemes; `len` counts code points; regional indicators and ZWJ sequences; combining marks; byte limits versus user-visible limits; slicing can break graphemes and byte cuts can break code points; NFC only fixes composable characters.
+**Checklist: your answer should mention**
+- [ ] ★ Three lengths: code points, bytes, grapheme clusters; `len()` counts code points
+- [ ] Flag = 2 regional indicators (8 bytes); family = 5 code points joined by ZWJ (18 bytes)
+- [ ] `café` here is 5 code points (combining accent U+0301), 6 bytes
+- [ ] A real use for each: byte-limited DB column, user-visible limit, Python slicing
+- [ ] ★ `s[:10]` can split a grapheme; cutting UTF-8 bytes can split a code point (decode error)
+- [ ] NFC joins `e` + accent into `é`, but flags and families have no single code point
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

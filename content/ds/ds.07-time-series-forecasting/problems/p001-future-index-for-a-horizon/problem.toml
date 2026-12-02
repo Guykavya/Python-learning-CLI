@@ -1,0 +1,6 @@
+id = "ds.07.p001"
+title = "Future index for a horizon"
+tier = "drill"
+kind = "code"
+topics = ["time index", "horizon", "pandas dates", "forecast dates"]
+minutes = 15

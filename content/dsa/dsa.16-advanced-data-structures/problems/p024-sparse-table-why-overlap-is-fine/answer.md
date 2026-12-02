@@ -12,8 +12,10 @@
 
 **Checklist: your answer should mention**
 - [ ] the two blocks `a[1:5]` and `a[3:7]`, overlapping at positions 3 and 4
-- [ ] the word **idempotent** and `f(x, x) = x`
-- [ ] `min`, `max`, `gcd`, `and`, `or` are idempotent; `+`, `*`, `xor` are not
+- [ ] ★ the word **idempotent** and `f(x, x) = x`
+- [ ] ★ `min`, `max`, `gcd`, `and`, `or` are idempotent; `+`, `*`, `xor` are not
 - [ ] `xor`: `x ^ x = 0`, an element counted twice cancels out
 - [ ] 38 = 30 + the overlap `6 + 2` counted twice
 - [ ] disjoint power-of-two blocks (`O(log n)`) or prefix sums (`O(1)`) for sums
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

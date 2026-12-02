@@ -1,0 +1,7 @@
+id = "llm.03.p031"
+title = "When should the system say 'not available'?"
+tier = "deep"
+kind = "explain"
+topics = ["refusal", "thresholds", "evaluation", "untrusted input", "explain"]
+minutes = 35
+assessment = "explain"

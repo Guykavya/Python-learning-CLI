@@ -1,0 +1,6 @@
+id = "ml.07.p003"
+title = "A fair benchmark"
+tier = "applied"
+kind = "code"
+topics = ["benchmark", "latency", "percentiles", "warm-up", "injected clock"]
+minutes = 25

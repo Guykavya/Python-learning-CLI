@@ -1,0 +1,7 @@
+id = "ds.06.p054"
+title = "Why t-SNE distances are not meaningful"
+tier = "deep"
+kind = "explain"
+topics = ["t-SNE", "UMAP", "perplexity", "embeddings", "explain"]
+minutes = 35
+assessment = "explain"

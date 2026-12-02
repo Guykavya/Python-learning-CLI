@@ -59,7 +59,7 @@ def auto(status_dir, *argv, **kwargs):
 def test_help_lists_the_tasks(capsys):
     with pytest.raises(SystemExit) as e:
         main(["--help"], env={})
-    assert e.value.code == 0
+    assert e.value.code == 0, "Asking for help must exit with code 0."
     out = capsys.readouterr().out
     for name in ("tidy", "report", "cleanup"):
         assert name in out, f"--help must list the task {name!r}."
@@ -74,22 +74,22 @@ def test_usage_error_is_2():
 # ------------------------------------------------------------------ tidy
 def test_tidy_dry_run_changes_nothing(messy, status_dir, capsys):
     before = snapshot(messy)
-    assert auto(status_dir, "tidy", str(messy), "--dry-run") == 0
+    assert auto(status_dir, "tidy", str(messy), "--dry-run") == 0, "A tidy dry run must return exit code 0."
     assert snapshot(messy) == before, "tidy --dry-run must not touch the folder."
-    assert "would move: a.pdf -> documents/a.pdf" in capsys.readouterr().out
+    assert "would move: a.pdf -> documents/a.pdf" in capsys.readouterr().out, "A tidy dry run must print 'would move: a.pdf -> documents/a.pdf'."
     s = status(status_dir, "tidy")
     assert s["ok"] is True and s["result"] == {"moved": 3, "dry_run": True}, f"Status file of the run; got {s}"
 
 
 def test_tidy_and_undo(messy, status_dir, capsys):
     before = snapshot(messy)
-    assert auto(status_dir, "tidy", str(messy)) == 0
-    assert (messy / "documents" / "a.pdf").read_bytes() == b"pdf" and (messy / ".hidden").exists()
-    assert auto(status_dir, "tidy", str(messy)) == 0
+    assert auto(status_dir, "tidy", str(messy)) == 0, "tidy must return exit code 0."
+    assert (messy / "documents" / "a.pdf").read_bytes() == b"pdf" and (messy / ".hidden").exists(), "tidy must move a.pdf into documents/ and leave hidden files alone."
+    assert auto(status_dir, "tidy", str(messy)) == 0, "Running tidy again must be harmless and return exit code 0."
     assert status(status_dir, "tidy")["result"]["moved"] == 0, "A second tidy finds nothing to move."
-    assert auto(status_dir, "tidy", str(messy), "--undo") == 0
+    assert auto(status_dir, "tidy", str(messy), "--undo") == 0, "tidy --undo must return exit code 0."
     assert snapshot(messy) == before, "tidy --undo restores the folder exactly."
-    assert "restored 3 file(s)" in capsys.readouterr().out
+    assert "restored 3 file(s)" in capsys.readouterr().out, "tidy --undo must print 'restored 3 file(s)'."
 
 
 def test_tidy_missing_folder_fails(tmp_path, status_dir):
@@ -118,27 +118,27 @@ def config(tmp_path):
 def test_report_sends_through_the_transport(export, status_dir, config):
     transport = FakeTransport()
     cfg = config('to = "boss@example.com"\nsender = "reports@example.com"\n')
-    assert auto(status_dir, "--config", str(cfg), "report", str(export), transport=transport) == 0
+    assert auto(status_dir, "--config", str(cfg), "report", str(export), transport=transport) == 0, "report must return exit code 0."
     assert len(transport.sent) == 1, "Exactly one e-mail through the transport you were given."
     msg = transport.sent[0]
     assert msg["To"] == "boss@example.com" and msg["From"] == "reports@example.com", "Recipient and sender come from the settings."
-    assert msg["Subject"] == "Weekly sales: 2,540.25"
+    assert msg["Subject"] == "Weekly sales: 2,540.25", "The report subject must be 'Weekly sales: <total>' with thousands separators."
     assert "could not read line(s) [5]" in msg.get_content(), "Bad rows are reported in the e-mail."
-    assert status(status_dir, "report")["ok"] is True
+    assert status(status_dir, "report")["ok"] is True, "A successful report must be recorded as ok True in the status file."
 
 
 def test_report_dry_run_sends_nothing(export, status_dir, capsys):
     transport = FakeTransport()
-    assert auto(status_dir, "report", str(export), "--to", "me@example.com", "--dry-run", transport=transport) == 0
+    assert auto(status_dir, "report", str(export), "--to", "me@example.com", "--dry-run", transport=transport) == 0, "A report dry run must return exit code 0."
     assert transport.sent == [], "A dry run prints the e-mail and sends nothing."
-    assert "Weekly sales: 2,540.25" in capsys.readouterr().out
+    assert "Weekly sales: 2,540.25" in capsys.readouterr().out, "A report dry run must print the subject instead of sending."
 
 
 def test_report_without_transport_fails(export, status_dir):
     assert auto(status_dir, "report", str(export), "--to", "me@example.com") == 1, \
         "No transport and not a dry run: the task must fail (exit 1), never pretend it sent."
     s = status(status_dir, "report")
-    assert s["ok"] is False and "transport" in s["error"]
+    assert s["ok"] is False and "transport" in s["error"], "A failed send must be recorded as ok False with the transport error."
 
 
 def test_report_recipient_precedence(export, status_dir, config):
@@ -171,23 +171,23 @@ def cache(tmp_path):
 
 def test_cleanup_is_a_dry_run_by_default(cache, status_dir, capsys):
     before = snapshot(cache)
-    assert auto(status_dir, "cleanup", str(cache), now=NOW) == 0
+    assert auto(status_dir, "cleanup", str(cache), now=NOW) == 0, "cleanup without --yes must return exit code 0 and delete nothing."
     assert snapshot(cache) == before, "cleanup without --yes deletes nothing."
     assert capsys.readouterr().out.splitlines() == ["would delete: old.log"], "Default keep_days is 30: only old.log is older."
 
 
 def test_cleanup_yes_uses_settings_precedence(cache, status_dir, config):
     cfg = config("keep_days = 10\n")
-    assert auto(status_dir, "--config", str(cfg), "cleanup", str(cache), "--yes", now=NOW, env={"AUTO_KEEP_DAYS": "30"}) == 0
+    assert auto(status_dir, "--config", str(cfg), "cleanup", str(cache), "--yes", now=NOW, env={"AUTO_KEEP_DAYS": "30"}) == 0, "cleanup must read keep_days from the environment and return exit code 0."
     assert not (cache / "old.log").exists() and (cache / "mid.log").exists(), "AUTO_KEEP_DAYS=30 beats keep_days=10 in the file."
     assert auto(status_dir, "--config", str(cfg), "cleanup", str(cache), "--yes", "--days", "5", now=NOW,
-                env={"AUTO_KEEP_DAYS": "30"}) == 0
+                env={"AUTO_KEEP_DAYS": "30"}) == 0, "The flag --days must beat the environment value."
     assert not (cache / "mid.log").exists() and (cache / "new.log").exists(), "--days 5 beats the environment."
-    assert status(status_dir, "cleanup")["ok"] is True
+    assert status(status_dir, "cleanup")["ok"] is True, "A successful cleanup must be recorded as ok True."
 
 
 def test_cleanup_of_a_missing_folder_fails(tmp_path, status_dir):
-    assert auto(status_dir, "cleanup", str(tmp_path / "nope"), "--yes", now=NOW) == 1
+    assert auto(status_dir, "cleanup", str(tmp_path / "nope"), "--yes", now=NOW) == 1, "cleanup of a missing folder must return exit code 1."
 
 
 # ------------------------------------------------------------------ shared machinery
@@ -200,25 +200,25 @@ def test_second_instance_exits_3(messy, status_dir, capsys):
     assert snapshot(messy) == before, "The refused run must not do any work."
     assert lock.read_text(encoding="utf-8") == str(os.getpid()), "...and must not remove the other run's lock."
     assert not (status_dir / "tidy.json").exists(), "A refused run records no status."
-    assert "already running" in capsys.readouterr().err
+    assert "already running" in capsys.readouterr().err, "A second run must say 'already running' on stderr."
 
 
 def test_lock_is_released(messy, status_dir):
     auto(status_dir, "tidy", str(messy), "--dry-run")
     assert not (status_dir / "auto.lock").exists(), "Release the lock after the task, also when it fails."
     auto(status_dir, "tidy", str(messy / "nope"))
-    assert not (status_dir / "auto.lock").exists()
+    assert not (status_dir / "auto.lock").exists(), "The lock file must be removed after the run."
 
 
 def test_status_dir_from_the_config(messy, tmp_path, config):
     cfg = config(f'status_dir = "{(tmp_path / "from-file").as_posix()}"\n')
-    assert main(["--config", str(cfg), "tidy", str(messy), "-n"], env={}) == 0
+    assert main(["--config", str(cfg), "tidy", str(messy), "-n"], env={}) == 0, "A short flag -n must work as --dry-run."
     assert (tmp_path / "from-file" / "tidy.json").exists(), "status_dir comes from the settings when --status-dir is not given."
 
 
 def test_unknown_setting_is_reported(messy, status_dir, config, capsys):
     cfg = config("kep_days = 7\n")
-    assert auto(status_dir, "--config", str(cfg), "tidy", str(messy), "-n") == 0
+    assert auto(status_dir, "--config", str(cfg), "tidy", str(messy), "-n") == 0, "A config file must be honoured and -n must work as a dry run."
     assert "kep_days" in capsys.readouterr().err, "Warn (on stderr, through logging) about unknown keys in the config file."
 
 
@@ -234,7 +234,7 @@ def test_as_a_real_program(messy, status_dir):
     r = subprocess.run([sys.executable, solution.__file__, "--status-dir", str(status_dir), "tidy", str(messy), "--dry-run"],
                        capture_output=True, text=True, timeout=60)
     assert r.returncode == 0, f"The real program must exit 0. stderr: {r.stderr}"
-    assert "would move: a.pdf -> documents/a.pdf" in r.stdout
+    assert "would move: a.pdf -> documents/a.pdf" in r.stdout, "The installed script must print 'would move: a.pdf -> documents/a.pdf'."
     r = subprocess.run([sys.executable, solution.__file__, "--status-dir", str(status_dir), "tidy", str(messy / "nope")],
                        capture_output=True, text=True, timeout=60)
     assert r.returncode == 1, "A failing task is exit code 1 for the real program (keep sys.exit(main()))."

@@ -1,0 +1,6 @@
+id = "ds.08.p005"
+title = "Zipf's law, measured"
+tier = "deep"
+kind = "code"
+topics = ["Zipf's law", "word frequencies", "heavy tail", "log-log fit"]
+minutes = 35

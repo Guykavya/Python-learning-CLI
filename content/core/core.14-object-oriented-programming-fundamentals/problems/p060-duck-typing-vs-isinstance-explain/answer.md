@@ -49,3 +49,14 @@ describe behaviour, not a concrete class.
   you branch on your own class hierarchy (`isinstance(err, TemporaryError)` to decide to retry).
 
 Prefer ABCs (`Iterable`, `Mapping`, `Sequence`) over concrete classes (`list`, `dict`) in those checks.
+
+**Checklist: your answer should mention**
+- [ ] ★ A accepts only a real file; `StringIO` and `Shout` are rejected though their `write` works
+- [ ] B and C accept all three
+- [ ] Duck typing: anything with a working `write` is a valid target; used by B and C
+- [ ] LBYL (B) checks first with `hasattr`; EAFP (C) acts and handles the failure; an advantage of each
+- [ ] ★ C's hidden bug: an `AttributeError` inside `write` is reported as "needs write()"; shrink the `try`
+- [ ] `exists()` then read can race; `try` + `FileNotFoundError` is correct every time
+- [ ] Fix `total` with no check or an ABC (`Iterable`); `isinstance` fits `str` tags, edge checks
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -13,9 +13,11 @@
 **When the inverse is justified.** When you need the inverse matrix itself as a result, for example the diagonal of `inv(X.T @ X)` for the standard errors of regression coefficients (ds.02). Even then, solving with a factorisation is often preferred.
 
 **Checklist: your answer should mention**
-- [ ] `inv` then `@` is **slower** (extra work, the whole inverse) than **solving directly**
+- [ ] ★ `inv` then `@` is **slower** (extra work, the whole inverse) than **solving directly**
 - [ ] `inv` is **less accurate** (the Hilbert errors: 1.69e-04 vs 5.55e-03)
-- [ ] the **condition number** = amplification of input errors; large for nearly **singular** matrices
+- [ ] ★ the **condition number** = how much input errors are amplified; large when nearly **singular**
 - [ ] about 16 digits in float64 minus about 13 lost for cond ≈ 10^13
-- [ ] **check the residual**, but a small residual does not prove accuracy when the condition number is large
+- [ ] **check the residual**, but a small residual does not prove accuracy when cond is large
 - [ ] compute an inverse only when the inverse itself is needed
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

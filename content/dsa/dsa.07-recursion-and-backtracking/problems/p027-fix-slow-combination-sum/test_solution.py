@@ -50,7 +50,7 @@ def test_counter_still_used():
 def test_small_case_is_pruned():
     counter = Counter()
     got = combination_sum([2, 3, 6, 7], 7, counter)
-    assert norm(got) == [[2, 2, 3], [7]]
+    assert norm(got) == [[2, 2, 3], [7]], "The pruned search must still find exactly [2, 2, 3] and [7] for target 7: pruning must not drop valid answers."
     assert counter.calls <= 12, (
         f"combination_sum([2, 3, 6, 7], 7) made {counter.calls} calls; a pruned search needs 10 (the starter makes 28). "
         "Check candidates[i] > remaining BEFORE recursing, not after.")

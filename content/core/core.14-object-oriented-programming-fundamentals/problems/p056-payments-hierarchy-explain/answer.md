@@ -70,3 +70,14 @@ the top would swallow all the others.
 really *is* a wrong value, and code that already handles `ValueError` keeps working. But it must stay a
 `PaykitError` too, so `except PaykitError` still catches it. What you must not do is raise a bare
 `ValueError`, which escapes `except PaykitError` completely.
+
+**Checklist: your answer should mention**
+- [ ] One base `PaykitError(Exception)`: `except PaykitError` catches paykit errors, not caller bugs
+- [ ] ★ Hierarchy grouped by what the caller does: retry later, tell the customer, developer must fix
+- [ ] Named groups, e.g. `TemporaryGatewayError`, `CardDeclined`, `InvalidRequest`, `ConfigurationError`
+- [ ] Attributes such as `decline_code`, `amount`, `retry_after`; stable, unlike parsing `str(e)`
+- [ ] Chaining with `raise ... from e` keeps the low-level cause; `from None` only when it adds nothing
+- [ ] ★ Rewritten caller with specific `except` clauses first, `except PaykitError` last
+- [ ] Invalid amount may also inherit `ValueError`, but must stay a `PaykitError` (never a bare one)
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

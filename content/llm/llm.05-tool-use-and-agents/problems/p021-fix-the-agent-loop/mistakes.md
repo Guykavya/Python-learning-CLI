@@ -1,0 +1,4 @@
+- Fixing bug 1 by raising `max_consecutive_errors`: the stubborn model then runs longer, and the bug is still there.
+- Fixing bug 2 by treating every approval answer as "continue": `abort` must still stop the run.
+- Fixing bug 3 by slicing `reply.tool_calls[:4]`: the extra calls then get no result, and the model's call ids go unanswered.
+- Rewriting the loop from scratch: a fix should be small enough to review.

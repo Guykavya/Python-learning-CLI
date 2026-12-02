@@ -61,7 +61,7 @@ def test_falsy_values_are_real_items():
     s.push(0)
     assert s.is_empty() is False, "A stack holding 0 and None is NOT empty: test len, not the value on top."
     assert s.pop() == 0 and s.pop() is None, "0 and None are ordinary items."
-    assert s.is_empty() is True
+    assert s.is_empty() is True, "is_empty() must return True (not just a falsy value) once every item has been popped."
 
 
 def test_random_operations_against_a_list():

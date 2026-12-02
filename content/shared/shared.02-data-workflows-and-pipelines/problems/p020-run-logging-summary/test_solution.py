@@ -114,7 +114,7 @@ def test_one_summary_line_for_a_big_batch(logs):
     records = [order(i, f"{i}.50") for i in range(1, 1001)]
     count = []
     process_batch(records, count.append, run_id="big", clock=fake_clock(0.0, 2.0))
-    assert len(count) == 1000
+    assert len(count) == 1000, "The record handler must be called once for each of the 1000 records. Check the loop does not stop early or skip records."
     info = pipeline_lines(logs, "INFO")
     assert len(info) == 2, (
         f"{len(info)} INFO lines for 1000 records. Only start + summary are INFO; per-record "
@@ -142,7 +142,7 @@ def test_validation_rules(logs):
     )
     reasons = [m.split(": ")[-1] for _, m in pipeline_lines(logs, "WARNING")]
     assert reasons == ["bad id"] * 3 + ["bad amount"] * 4, f"Reasons were {reasons}."
-    assert result["skipped"] == 7 and result["loaded"] == 2
+    assert result["skipped"] == 7 and result["loaded"] == 2, "Invalid rows must be skipped and counted: check each validation rule from problem.md."
 
 
 def test_sink_failure_logs_an_error_and_reraises(logs):
@@ -163,5 +163,5 @@ def test_sink_failure_logs_an_error_and_reraises(logs):
 
 def test_empty_batch(logs):
     result = process_batch([], lambda r: None, run_id="e", clock=fake_clock(5.0, 5.0))
-    assert result == {"run_id": "e", "read": 0, "loaded": 0, "skipped": 0, "duration": 0.0}
-    assert pipeline_lines(logs, "INFO")[-1][1] == "run e finished: read=0 loaded=0 skipped=0 duration=0.000s"
+    assert result == {"run_id": "e", "read": 0, "loaded": 0, "skipped": 0, "duration": 0.0}, "An empty batch must return all zero counts with a duration of 0.0. Check the exact dict."
+    assert pipeline_lines(logs, "INFO")[-1][1] == "run e finished: read=0 loaded=0 skipped=0 duration=0.000s", "The summary line format must match exactly, even for an empty batch, for example 'duration=0.000s'."

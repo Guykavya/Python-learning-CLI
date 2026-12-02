@@ -36,7 +36,7 @@ def test_bye_says_goodbye_and_closes_with_1000(client, word):
 def test_the_client_can_leave_first(client):
     with client.websocket_connect("/ws/echo") as ws:
         ws.send_text("one")
-        assert ws.receive_text() == "ONE"
+        assert ws.receive_text() == "ONE", "The echo must reply in upper case."
     # leaving the "with" block disconnects; the endpoint must catch WebSocketDisconnect quietly
     with client.websocket_connect("/ws/echo") as ws:
         ws.send_text("two")

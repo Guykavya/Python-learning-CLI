@@ -1,0 +1,7 @@
+id = "ml.04.p020"
+title = "Attention by hand"
+tier = "drill"
+kind = "trace"
+topics = ["attention", "scaled dot-product", "softmax", "queries keys values", "causal mask", "trace"]
+minutes = 25
+assessment = "trace"

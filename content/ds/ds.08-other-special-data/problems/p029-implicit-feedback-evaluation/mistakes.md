@@ -1,0 +1,4 @@
+- Not masking the seen items: a popular held-out item the user already has "hits" trivially.
+- `np.argsort(scores)[-k:]`: ascending order, ties reversed.
+- Counting users with no held-out item as misses: they have nothing to find.
+- Using `seen[u].sum() < max_train` instead of `<=`.

@@ -31,3 +31,14 @@ orders could be merged into "other" so a single customer cannot be singled out.
 of candidate emails can hash them and match the results (a dictionary attack), so the "anonymous"
 export is still personal data. Use an HMAC with a secret key kept away from the data, and still
 only share it with people who need customer-level data.
+
+**Checklist: your answer should mention**
+- [ ] ★ at least five problems, each with who can see the data and a fix
+- [ ] secret in the code and git history: env var or secret store, and rotate the token
+- [ ] token and full orders in the logs: log ids and counts only, never headers
+- [ ] raw PII readable by everyone with access to /srv/shared: restrict the file, pseudonymise
+- [ ] no retention: delete raw bodies after a set period
+- [ ] ★ export rewritten as `city, orders, revenue` only: no personal data (data minimisation)
+- [ ] plain sha256 hashing is not enough (dictionary attack); use an HMAC and still limit access
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

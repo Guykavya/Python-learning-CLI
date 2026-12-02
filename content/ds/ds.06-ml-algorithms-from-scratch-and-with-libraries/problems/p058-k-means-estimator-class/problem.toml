@@ -1,0 +1,6 @@
+id = "ds.06.p058"
+title = "k-means estimator class"
+tier = "challenge"
+kind = "code"
+topics = ["k-means", "k-means++", "restarts", "estimator class"]
+minutes = 50

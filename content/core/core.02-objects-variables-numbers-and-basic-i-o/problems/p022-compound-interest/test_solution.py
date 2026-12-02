@@ -21,7 +21,7 @@ def expected(p, r, t, n):
 
 
 def test_example():
-    assert run("1000\n10\n5\n1\n") == ["Amount: 1,610.51", "Interest: 610.51"]
+    assert run("1000\n10\n5\n1\n") == ["Amount: 1,610.51", "Interest: 610.51"], "Case run('1000\\n10\\n5\\n1\\n'): Check the compound interest lines: use the formula for the given years, add thousands separators and keep 2 decimals."
 
 
 @pytest.mark.parametrize("p, r, t, n", [(1000, 10, 5, 4), (50000, 7.5, 10, 12), (2500.5, 0, 3, 1), (100, 5, 0, 1)])

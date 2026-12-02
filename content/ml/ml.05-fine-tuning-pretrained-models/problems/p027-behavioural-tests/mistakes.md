@@ -1,0 +1,4 @@
+- **Calling the model once per text**: correct, but `2n` calls; with a real model that is slow, and the tests count calls.
+- **Passing a single string** to `predict`: many models then treat the string as a list of characters.
+- **`>=` for "up"**: an unchanged score is not a movement in the right direction.
+- **Comparing probabilities for invariance**: invariance is about the predicted label; tiny probability changes are expected.

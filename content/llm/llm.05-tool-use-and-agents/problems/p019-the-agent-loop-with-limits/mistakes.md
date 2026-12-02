@@ -1,0 +1,6 @@
+- Checking the limits after the model call: the run spends one call beyond every budget.
+- Using `time.time()`: deadlines become untestable and flaky; use the injected clock.
+- Executing every call in a reply: `max_calls_per_reply` exists so one reply cannot do 50 moves.
+- Treating a denied approval as an error (or ending the run): the model should hear "no" and continue.
+- Never resetting the error counter: a model that recovers is still stopped (problem p021).
+- Forgetting a result for ignored calls: the model's call ids must each be answered.

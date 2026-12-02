@@ -37,11 +37,11 @@ def test_smallest_i():
 
 
 def test_empty():
-    assert run("\n0\n") == ["No pair"]
+    assert run("\n0\n") == ["No pair"], "With no numbers there is no pair, so print 'No pair'. Check the empty list before looping."
 
 
 def test_negatives():
-    assert run("-3 4 13\n10\n") == ["1 3"]
+    assert run("-3 4 13\n10\n") == ["1 3"], "Negative numbers can be part of the pair (-3 + 13 = 10). Print 1-based positions i then j, choosing the smallest j."
 
 
 def test_large_is_fast():

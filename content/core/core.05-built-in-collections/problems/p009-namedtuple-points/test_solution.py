@@ -27,7 +27,7 @@ def test_example():
 
 def test_single_point():
     assert run("1\n0 0\n") == [
-        "Points: 1", "Farthest: Point(x=0, y=0)", "Moved: Point(x=1, y=0)", "Sum of x: 0"]
+        "Points: 1", "Farthest: Point(x=0, y=0)", "Moved: Point(x=1, y=0)", "Sum of x: 0"], "With one point, the farthest point is that point, the moved point is shifted by one in x, and the sum of x is its own x. Check Point(x=..., y=...) formatting."
 
 
 def test_negative_far():

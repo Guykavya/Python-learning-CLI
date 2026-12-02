@@ -1,0 +1,6 @@
+id = "ml.01.p023"
+title = "Value: add, mul, backward"
+tier = "drill"
+kind = "code"
+topics = ["autograd", "computation graph", "topological order", "chain rule", "gradient accumulation"]
+minutes = 30

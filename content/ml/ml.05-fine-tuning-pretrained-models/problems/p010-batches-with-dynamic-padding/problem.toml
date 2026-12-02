@@ -1,0 +1,6 @@
+id = "ml.05.p010"
+title = "Batches with dynamic padding"
+tier = "drill"
+kind = "code"
+topics = ["dynamic padding", "attention mask", "batching", "tensors", "make_batch"]
+minutes = 20

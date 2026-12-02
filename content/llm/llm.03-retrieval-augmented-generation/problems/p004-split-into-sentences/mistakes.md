@@ -1,0 +1,3 @@
+- Splitting on every `". "`, which cuts after `Dr.` and keeps `$6.95.Next` together in other places.
+- Splitting at a dot inside a number.
+- Checking the whole previous piece instead of its last word for the abbreviation.

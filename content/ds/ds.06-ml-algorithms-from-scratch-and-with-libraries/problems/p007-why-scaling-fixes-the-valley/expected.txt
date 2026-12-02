@@ -1,0 +1,5 @@
+raw columns lr=0.0002: slow valley (5000 epochs, cond 257300)
+standardised lr=0.1: round bowl (119 epochs, cond 1.061)
+min-max scaled lr=0.5: slow valley (1759 epochs, cond 163.1)
+min-max scaled lr=0.9: step too big (801 epochs, cond 163.1)
+speed-up from standardising: 42 times fewer epochs (at least)

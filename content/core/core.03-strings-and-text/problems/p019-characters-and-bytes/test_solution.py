@@ -35,8 +35,8 @@ def test_emoji_four_bytes():
 
 
 def test_rupee_three_bytes():
-    assert run("₹5\n") == ["Characters: 2", "UTF-8 bytes: 4", "Hex: e2 82 b9 35"]
+    assert run("₹5\n") == ["Characters: 2", "UTF-8 bytes: 4", "Hex: e2 82 b9 35"], "₹ is one character but 3 bytes in UTF-8: count characters with len(text) and bytes with len(text.encode('utf-8'))."
 
 
 def test_empty():
-    assert run("\n") == ["Characters: 0", "UTF-8 bytes: 0", "Hex:"]
+    assert run("\n") == ["Characters: 0", "UTF-8 bytes: 0", "Hex:"], "An empty line has 0 characters, 0 bytes and an empty Hex line: do not crash on empty input."

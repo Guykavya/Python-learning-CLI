@@ -37,9 +37,9 @@ def test_list_returns_stored_tasks(client):
     client.post("/tasks", json={"title": "a"})
     client.post("/tasks", json={"title": "b", "tags": ["x"]})
     r = client.get("/tasks")
-    assert r.status_code == 200
+    assert r.status_code == 200, f"GET /tasks must answer 200, got {r.status_code}"
     assert [t["title"] for t in r.json()] == ["a", "b"], f"GET /tasks must return the stored tasks in id order, got {r.json()}"
-    assert r.json()[1]["tags"] == ["x"]
+    assert r.json()[1]["tags"] == ["x"], "The tags that were sent must be stored and returned."
 
 
 def test_default_list_is_not_shared():

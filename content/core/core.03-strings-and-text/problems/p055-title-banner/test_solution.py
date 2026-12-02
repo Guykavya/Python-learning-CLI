@@ -22,7 +22,7 @@ def run(stdin: str) -> list[str]:
 
 
 def test_example():
-    assert run("Strings & Text\n22\n") == ["+--------------------+", "|   Strings & Text   |", "+--------------------+"]
+    assert run("Strings & Text\n22\n") == ["+--------------------+", "|   Strings & Text   |", "+--------------------+"], "The banner has a top line, the centred title between '|' and a bottom line, all with the same width."
 
 
 def test_every_line_is_w_wide():
@@ -51,8 +51,8 @@ def test_spaces_collapsed():
 
 
 def test_empty_title():
-    assert run("\n10\n") == ["+--------+", "|        |", "+--------+"]
+    assert run("\n10\n") == ["+--------+", "|        |", "+--------+"], "An empty title still gets a full-width box with only spaces between the bars."
 
 
 def test_unicode_title():
-    assert run("Café 🙂\n12\n")[1] == "|  Café 🙂  |"
+    assert run("Café 🙂\n12\n")[1] == "|  Café 🙂  |", "Centre by characters, not bytes: the emoji and the accent are one character each."

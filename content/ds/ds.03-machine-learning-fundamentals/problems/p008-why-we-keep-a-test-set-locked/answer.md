@@ -5,8 +5,10 @@
 3. Split the data into three parts: training (fit), validation (compare models and tune, or use cross-validation on the training data), and a **test set that is opened once**, for the single chosen model. Report that one number, with its uncertainty. If a second look is needed, collect new data.
 
 **Checklist: your answer should mention**
-- [ ] the test set was used for selection, so it is no longer independent
+- [ ] ★ the test set was used for selection, so it is no longer independent
 - [ ] "best of many" is biased upwards (winner's curse)
-- [ ] the best of 30 equally good models scores above the true value
+- [ ] ★ the best of 30 equally good models scores above the true value
 - [ ] use a validation set (or cross-validation) for choosing
 - [ ] open the test set once, at the end, for one model
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

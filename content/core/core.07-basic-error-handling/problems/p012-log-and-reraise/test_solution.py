@@ -22,7 +22,7 @@ def expect_raise(exc_type, func, *args, match=None, why=""):
 
 def test_found():
     log = []
-    assert load_score({"asha": 82}, "asha", log) == 82
+    assert load_score({"asha": 82}, "asha", log) == 82, "When the name is found, return its score: do not touch the log."
     assert log == [], "Nothing went wrong, so nothing should be logged."
 
 

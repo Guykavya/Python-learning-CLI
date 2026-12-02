@@ -1,0 +1,4 @@
+lr=1.0: [8.0, 8.0, 8.0], gap left 0.0
+lr=0.5: [4.0, 6.0, 7.0], gap left 1.0
+lr=0.1: [0.8, 1.52, 2.168], gap left 5.832
+gap after n stages = 8 * (1 - lr) ** n, so lr=0.5 after 10 stages: 0.0078

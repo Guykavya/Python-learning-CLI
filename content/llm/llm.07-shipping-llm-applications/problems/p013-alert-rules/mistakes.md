@@ -1,0 +1,8 @@
+- Counting refusals and failed requests in the citation rate: a refusal has no citation by design, so the rate would fall whenever users ask unanswerable questions.
+- Excluding failed requests from the latency percentiles: the 30-second timeouts are the slowest requests and the whole point of a p99.
+- Returning `0.0` for the citation rate of an empty population: during an outage every "below 0.9" alert would fire on top of the real one.
+- Using `>=` and `<=`: a value exactly on the threshold would fire.
+- Ignoring `min_requests`: five requests on a quiet night make a p95 that means nothing.
+- Dividing by zero on an empty window instead of returning `{"n": 0}`.
+- Skipping a rule with an unknown metric instead of raising: the typo hides a broken alert.
+- Computing `cost_per_1k` from the answered requests only: the cache hits (cost 0) are the whole saving and belong in the average.

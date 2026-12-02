@@ -25,7 +25,7 @@ def test_defaults(client):
 def test_good_values(client):
     r = client.get("/shops/3/products", params={"q": "red shoe", "page": 2, "size": 50})
     assert r.status_code == 200, f"q='red shoe', page=2, size=50 are all allowed, got {r.status_code}: {r.text}"
-    assert r.json() == {"shop_id": 3, "q": "red shoe", "page": 2, "size": 50, "tags": []}
+    assert r.json() == {"shop_id": 3, "q": "red shoe", "page": 2, "size": 50, "tags": []}, f"The response must echo shop_id, q, page, size and an empty tags list; got {r.json()}"
 
 
 def test_tag_list_collects_every_value(client):

@@ -1,0 +1,4 @@
+- Listing the region or any sensitive feature because it appears in the table.
+- Pasting "+0.72 log-odds" to the applicant.
+- Promising approval ("you will be approved if you ...").
+- Advice the applicant cannot follow (undo the delinquencies) or that is not in the explanation (raise your income by 40%).

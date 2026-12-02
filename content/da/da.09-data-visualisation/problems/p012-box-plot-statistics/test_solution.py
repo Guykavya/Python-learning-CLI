@@ -21,7 +21,7 @@ def test_hand_example():
     assert got["q1"] == pytest.approx(3.25) and got["median"] == pytest.approx(5.5) and got["q3"] == pytest.approx(7.75), (
         f"quartiles should be 3.25, 5.5, 7.75 (np.percentile, linear), got {got['q1']}, {got['median']}, {got['q3']}.")
     assert got["whisker_high"] == 9.0, f"the upper whisker is the highest value INSIDE the fence (14.5), that is 9, got {got['whisker_high']}."
-    assert got["whisker_low"] == 1.0
+    assert got["whisker_low"] == 1.0, "The lower whisker is the smallest value inside the fence: 1.0 here."
     assert got["outliers"] == [100.0], f"100 lies above the fence 14.5, got outliers {got['outliers']}."
 
 
@@ -42,7 +42,7 @@ def test_value_on_the_fence_is_not_an_outlier():
     got = box_stats(x)
     assert got["outliers"] == [0.0, 20.0], f"values outside the fences are outliers, got {got['outliers']}."
     y = [1, 2, 3, 4, 5, 6, 7, 8]                    # q1 = 2.75, q3 = 6.25, fences -2.5 and 11.5 (no value on a fence)
-    assert box_stats(y)["outliers"] == []
+    assert box_stats(y)["outliers"] == [], "No value lies outside the fences here, so outliers must be an empty list: a value exactly on a fence is not an outlier."
 
 
 @pytest.mark.parametrize("seed", [0, 1, 2, 3])

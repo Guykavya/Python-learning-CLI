@@ -30,3 +30,13 @@ which cases are specialised all change between versions, so never test against t
 a JIT: no machine code is generated, it still interprets bytecode, just more specific bytecode.
 The experimental JIT in 3.13+ is a separate, later stage that can compile hot traces of this
 specialised code to machine code.
+
+**Checklist: your answer should mention**
+- [ ] ★ After warm-up, `BINARY_OP` is replaced by a specialised `BINARY_OP_ADD_INT` that assumes ints
+- [ ] The specialised instruction uses a cheap guard; its data lives in inline `CACHE` entries
+- [ ] ★ With floats the guard fails: it falls back to the generic path, then re-specialises to `ADD_FLOAT`
+- [ ] Cost: failed checks and the slow path; constantly changing types stay at generic speed
+- [ ] Type-stable hot loops benefit; mixed-type code or time spent in C functions gains little
+- [ ] Observe with `dis.dis(func, adaptive=True)`; names and details vary by version; it is not a JIT
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

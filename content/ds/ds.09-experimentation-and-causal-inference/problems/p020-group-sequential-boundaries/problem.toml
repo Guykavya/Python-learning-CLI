@@ -1,0 +1,6 @@
+id = "ds.09.p020"
+title = "Group-sequential boundaries"
+tier = "challenge"
+kind = "code"
+topics = ["group-sequential", "O'Brien-Fleming", "boundaries", "simulation", "error control"]
+minutes = 50

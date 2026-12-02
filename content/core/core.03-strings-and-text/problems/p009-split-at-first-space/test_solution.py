@@ -41,4 +41,4 @@ def test_empty():
 
 
 def test_unicode():
-    assert run("dîner à huit 🙂\n") == ["Command: dîner", "Rest: à huit 🙂"]
+    assert run("dîner à huit 🙂\n") == ["Command: dîner", "Rest: à huit 🙂"], "Accents and emoji are single characters: split only at the first space and keep the rest exactly as typed."

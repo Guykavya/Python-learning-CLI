@@ -1,0 +1,5 @@
+- **A loop over rows.** Correct and 50–100 times slower; the time test catches it.
+- **One call on all of `X`** with no chunking: fine for 10,000 rows of 64 features, a memory error for a million images.
+- **Forgetting `eval()`.** Dropout makes every prediction random.
+- **`torch.stack` on chunk results.** Chunks have different lengths at the end; `torch.cat` joins along the existing dimension.
+- **Off-by-one slicing** (`range(0, N - batch_size, ...)`): the last chunk is lost.

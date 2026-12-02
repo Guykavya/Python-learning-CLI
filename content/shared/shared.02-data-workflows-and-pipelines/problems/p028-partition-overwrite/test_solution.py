@@ -33,7 +33,7 @@ def test_first_write_creates_the_day(tmp_path):
     root = tmp_path / "orders"
     n = write_day([order(1, "2024-06-01"), order(2, "2024-06-01")], root, "2024-06-01")
     assert n == 2, "write_day returns the number of rows written."
-    assert day_ids(root, "2024-06-01") == [1, 2]
+    assert day_ids(root, "2024-06-01") == [1, 2], "The first write must create the day with those ids. Check the folder name order_date=YYYY-MM-DD."
 
 
 def test_rewriting_a_day_replaces_it(tmp_path):
@@ -76,7 +76,7 @@ def test_other_days_are_not_touched(tmp_path):
         "The files of 2024-06-02 changed while rewriting 2024-06-01. Only the folder of the day "
         "being written may change (do not delete or rewrite the whole dataset)."
     )
-    assert day_ids(root, "2024-06-01") == [7]
+    assert day_ids(root, "2024-06-01") == [7], "Overwriting one day must replace its rows only: other days stay untouched."
 
 
 def test_no_leftover_temporary_files(tmp_path):
@@ -112,7 +112,7 @@ def test_row_from_another_day_is_refused(tmp_path):
     with pytest.raises(ValueError):
         write_day([order(2, "2024-06-01"), order(3, "2024-06-02")], root, "2024-06-01")
     assert day_ids(root, "2024-06-01") == [1], "A refused write must not change the day."
-    assert not (root / "order_date=2024-06-02").exists()
+    assert not (root / "order_date=2024-06-02").exists(), "A row from another day must be refused before any folder is created. Check you validate first."
 
 
 def test_day_is_the_utc_date(tmp_path):
@@ -129,11 +129,11 @@ def test_empty_rows_remove_the_day(tmp_path):
     root = tmp_path / "orders"
     write_day([order(1, "2024-06-01")], root, "2024-06-01")
     write_day([order(2, "2024-06-02")], root, "2024-06-02")
-    assert write_day([], root, "2024-06-01") == 0
+    assert write_day([], root, "2024-06-01") == 0, "Writing no rows must remove the day and return 0. Check you delete the folder."
     assert not (root / "order_date=2024-06-01").exists(), (
         "Re-running a day that now has no orders must leave no data for that day."
     )
-    assert day_ids(root, "2024-06-02") == [2]
+    assert day_ids(root, "2024-06-02") == [2], "Removing one day must leave other days unchanged. Check you only delete that day's folder."
     assert write_day([], root, "2024-06-09") == 0, "Emptying a day that never existed is fine."
 
 
@@ -145,4 +145,4 @@ def test_dataset_reads_back_correctly(tmp_path):
     table = ds.dataset(root, format="parquet", partitioning="hive").to_table()
     got = sorted((r["id"], str(r["order_date"])) for r in table.to_pylist())
     assert got == [(2, "2024-06-01"), (3, "2024-06-02")], f"The whole dataset reads as {got}."
-    assert table.schema.field("amount").type == pa.decimal128(10, 2)
+    assert table.schema.field("amount").type == pa.decimal128(10, 2), "The amount column must keep its decimal128(10, 2) type after reading. Check you pass the schema when you read and write."

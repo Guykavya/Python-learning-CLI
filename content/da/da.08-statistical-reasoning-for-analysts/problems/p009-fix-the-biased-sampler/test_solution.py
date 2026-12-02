@@ -22,7 +22,7 @@ def test_exactly_n_distinct_rows():
 
 def test_rows_come_from_pop():
     s = draw(POP, 50, np.random.default_rng(2))
-    assert s["customer_id"].isin(POP["customer_id"]).all() and (POP.set_index("customer_id").loc[s["customer_id"], "spend"].to_numpy() == s["spend"].to_numpy()).all()
+    assert s["customer_id"].isin(POP["customer_id"]).all() and (POP.set_index("customer_id").loc[s["customer_id"], "spend"].to_numpy() == s["spend"].to_numpy()).all(), "The sample must be real rows of pop (same ids and spend values): do not invent or alter rows."
 
 
 def test_reproducible_and_uses_rng():

@@ -1,0 +1,4 @@
+- `np.linalg.inv(H) @ grad`: slower and less accurate than `solve`.
+- Forgetting `C` in the Hessian while keeping it in the gradient: the steps are the wrong length and convergence is slow or fails.
+- Adding 1 to `H[0, 0]`: the intercept is penalised and drifts towards 0.
+- Updating before checking the stopping rule, so a converged start still makes a step.

@@ -1,0 +1,5 @@
+- **Padding to a global maximum** (e.g. 64): correct results, but most of the work is spent on padding.
+- **Building the mask from `x != pad_id`**: wrong if the padding id is a real token id in some vocabulary.
+- **Labels in the wrong order**: `labels[idx]` on a Python list fails; on a list of labels you must follow `idx` exactly.
+- **Padding on the left**: BERT expects real tokens first; the position embeddings would then shift.
+- **`dtype` float for `x`**: embedding layers need integer ids.

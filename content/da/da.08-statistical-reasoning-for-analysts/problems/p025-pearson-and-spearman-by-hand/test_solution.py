@@ -13,8 +13,8 @@ def test_matches_scipy_random():
     rng = np.random.default_rng(0)
     x = rng.normal(size=60)
     y = 0.5 * x + rng.normal(size=60)
-    assert pearson(x, y) == pytest.approx(stats.pearsonr(x, y)[0])
-    assert spearman(x, y) == pytest.approx(stats.spearmanr(x, y)[0])
+    assert pearson(x, y) == pytest.approx(stats.pearsonr(x, y)[0]), "Pearson r must match scipy: covariance divided by the product of the standard deviations."
+    assert spearman(x, y) == pytest.approx(stats.spearmanr(x, y)[0]), "Spearman is Pearson on the ranks: check you rank both variables first."
 
 
 def test_ties_use_average_ranks():
@@ -25,7 +25,7 @@ def test_ties_use_average_ranks():
 
 def test_negative_and_monotone_curve():
     x = np.arange(1, 8)
-    assert pearson(x, -x) == pytest.approx(-1.0)
+    assert pearson(x, -x) == pytest.approx(-1.0), "A perfectly decreasing line must give -1.0: check the sign is kept."
     assert spearman(x, x ** 3) == pytest.approx(1.0) and pearson(x, x ** 3) < 1.0, "A monotone curve: Spearman is 1, Pearson is below 1."
 
 

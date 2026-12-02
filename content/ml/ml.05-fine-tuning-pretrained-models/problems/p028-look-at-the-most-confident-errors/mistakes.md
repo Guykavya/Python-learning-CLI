@@ -1,0 +1,4 @@
+- **Sorting all examples** and taking the top `k`: correct predictions crowd out the errors.
+- **Ascending order**: the least confident errors are the boring ones (the model was unsure anyway).
+- **Unstable tie order**: the result changes between runs or NumPy versions; tests and reports become flaky.
+- **Confidence of the true class** instead of the predicted class: for an error that is the *small* probability.

@@ -21,7 +21,7 @@ import pytest
     ("1234", "10"), ("7", "7"), ("1000", "1"), ("99999", "45"),
 ])
 def test_positive(given, expected):
-    assert run(given + "\n") == [expected]
+    assert run(given + "\n") == [expected], f"digit sum of {given!r}: expected {expected!r}, check you add every digit and print one line."
 
 
 def test_zero():
@@ -35,7 +35,7 @@ def test_negative():
 
 
 def test_big_number():
-    assert run("123456789123456789\n") == ["90"]
+    assert run("123456789123456789\n") == ["90"], "A big number must still work: read it as text or use % 10 and // 10, and print only the sum."
 
 
 def test_no_string_conversion():

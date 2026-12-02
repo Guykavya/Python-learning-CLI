@@ -60,7 +60,7 @@ def test_chapter_table(con):
 def test_cutoff_removes_later_logins(con):
     got = norm(retention_on(con, CH_U, CH_E, "2025-03-01"))
     assert ("2025-01-01", 2, 1, 3) not in got, "The March login is on or after the cutoff 2025-03-01: it must not count."
-    assert got == [("2025-01-01", 0, 3, 3), ("2025-01-01", 1, 1, 3), ("2025-02-01", 0, 1, 1)]
+    assert got == [("2025-01-01", 0, 3, 3), ("2025-01-01", 1, 1, 3), ("2025-02-01", 0, 1, 1)], "The retention rows must match the tiny table by hand: check the cohort date, the month offset and the cohort size columns."
 
 
 def test_user_without_login_counts_in_size(con):

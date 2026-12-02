@@ -1,0 +1,7 @@
+id = "ds.05.p010"
+title = "When does encoding order matter?"
+tier = "deep"
+kind = "explain"
+topics = ["ordinal encoding", "one-hot", "target encoding", "trees vs linear", "explain"]
+minutes = 30
+assessment = "explain"

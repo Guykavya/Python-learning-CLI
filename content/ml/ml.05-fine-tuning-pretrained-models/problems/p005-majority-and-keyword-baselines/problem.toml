@@ -1,0 +1,6 @@
+id = "ml.05.p005"
+title = "Majority and keyword baselines"
+tier = "drill"
+kind = "code"
+topics = ["baselines", "majority class", "keyword rules", "accuracy", "honest evaluation"]
+minutes = 20

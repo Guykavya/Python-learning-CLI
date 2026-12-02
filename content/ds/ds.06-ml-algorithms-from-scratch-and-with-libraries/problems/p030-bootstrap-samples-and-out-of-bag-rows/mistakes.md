@@ -1,0 +1,3 @@
+- Expecting every row to appear once: that is a permutation, not a bootstrap.
+- Thinking the OOB share is 50%.
+- Rounding `0.34359…` to `0.343`.

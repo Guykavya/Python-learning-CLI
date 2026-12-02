@@ -1,0 +1,6 @@
+id = "ds.09.p017"
+title = "Holm and Benjamini-Hochberg"
+tier = "drill"
+kind = "code"
+topics = ["multiple testing", "Holm", "Benjamini-Hochberg", "FWER", "FDR"]
+minutes = 35

@@ -6,8 +6,10 @@
 4. Give the second team a **more flexible model** (a higher-degree polynomial, a spline, extra features) and check the learning curve again. Collecting data for a model that has already plateaued is wasted effort.
 
 **Checklist: your answer should mention**
-- [ ] variance falls as the number of rows grows
-- [ ] bias does not fall with more data
+- [ ] ★ variance falls as the number of rows grows
+- [ ] ★ bias does not fall with more data
 - [ ] for the flexible model the gap between validation and training error shrinks
 - [ ] for the straight line the learning curve plateaus at a high error
 - [ ] more capacity or better features is the remedy for high bias
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -11,7 +11,9 @@ nobody knows which cells were overwritten, and the check "does the report equal 
 **When to open an existing file.** To **read** numbers someone else produced (with `data_only=True` and an awareness that they may be stale), or to fill a **simple template** whose layout is stable and whose result you verify against pandas after every build.
 
 **Checklist: your answer should mention**
-- [ ] formulas have no cached value until Excel calculates; readers that do not calculate see empty cells; set fullCalcOnLoad
+- [ ] ★ formulas have no cached value until Excel calculates: other readers see empty cells
 - [ ] a load and save round trip silently loses features openpyxl does not model
-- [ ] a generated workbook can be verified against pandas and linted; an edited one cannot
+- [ ] ★ a generated workbook can be verified against pandas and linted; an edited one cannot
 - [ ] reading someone's workbook (or a simple tested template) is the exception
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

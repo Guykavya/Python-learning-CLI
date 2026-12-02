@@ -1,0 +1,3 @@
+- Printing `False` for `m.fit(X, y) is m`: `fit` returns `self` by convention.
+- Believing the clone keeps the learned coefficients.
+- Thinking `set_params` on the clone also changes `m`.

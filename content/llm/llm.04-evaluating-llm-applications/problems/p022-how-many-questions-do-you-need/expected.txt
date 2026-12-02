@@ -1,0 +1,5 @@
+sd 0.45 effect 0.10 -> 159 questions
+sd 0.45 effect 0.05 -> 636 questions
+sd 0.30 effect 0.10 -> 71 questions
+halving the effect needs 4.00x the questions
+a less noisy comparison (sd 0.30) needs 71 instead of 159

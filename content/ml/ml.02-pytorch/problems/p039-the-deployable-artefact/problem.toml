@@ -1,0 +1,6 @@
+id = "ml.02.p039"
+title = "The deployable artefact"
+tier = "applied"
+kind = "code"
+topics = ["artefact", "state_dict", "normalisation", "input validation", "weights_only", "Predictor", "classmethod"]
+minutes = 40

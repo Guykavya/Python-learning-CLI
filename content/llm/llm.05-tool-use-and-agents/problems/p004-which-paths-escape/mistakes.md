@@ -1,0 +1,4 @@
+- Answering `outside` for `/etc/passwd`: the `absolute` check runs first.
+- Answering `ok .trash/manifest.jsonl` for path 9: it does stay inside the root, but the trash check refuses it.
+- Answering `ok` for path 7 because "this is Linux": the second-character `:` test does not ask the operating system.
+- Printing the full path for path 3 (`ok ws`) instead of the root-relative `.`.

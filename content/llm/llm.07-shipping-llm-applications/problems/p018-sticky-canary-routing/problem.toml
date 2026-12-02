@@ -1,0 +1,6 @@
+id = "llm.07.p018"
+title = "Sticky canary routing"
+tier = "deep"
+kind = "code"
+topics = ["canary", "sticky routing", "hashing", "rollback"]
+minutes = 40

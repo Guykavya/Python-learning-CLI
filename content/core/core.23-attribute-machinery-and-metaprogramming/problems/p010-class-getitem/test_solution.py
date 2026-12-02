@@ -15,7 +15,7 @@ def test_subscription_returns_a_real_subclass():
 
 def test_subclass_name():
     assert TypedList[int].__name__ == "TypedList[int]", "Name the new class 'TypedList[<type name>]'."
-    assert TypedList[str].__name__ == "TypedList[str]"
+    assert TypedList[str].__name__ == "TypedList[str]", "TypedList[str] must also be named 'TypedList[str]': build the name from the type's __name__ every time."
 
 
 def test_same_parameter_gives_the_same_class():

@@ -1,0 +1,6 @@
+id = "ml.04.p021"
+title = "Scaled dot-product attention"
+tier = "drill"
+kind = "code"
+topics = ["attention", "scaled dot-product", "masks", "F.scaled_dot_product_attention", "broadcasting", "shapes"]
+minutes = 25

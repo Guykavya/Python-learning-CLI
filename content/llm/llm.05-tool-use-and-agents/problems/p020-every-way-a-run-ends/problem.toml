@@ -1,0 +1,6 @@
+id = "llm.05.p020"
+title = "Every way a run ends"
+tier = "deep"
+kind = "trace"
+topics = ["agent loop", "stopping conditions", "guards", "trace"]
+minutes = 40

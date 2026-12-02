@@ -1,0 +1,6 @@
+- **Saving only the model**: the tokeniser is part of the model; loading another one with a different vocabulary gives nonsense.
+- **Not passing `attention_mask`**: a text's probabilities change with the length of the other texts in the batch.
+- **No truncation**: a text longer than `max_position_embeddings` crashes with an index error.
+- **Labels not saved**: the service answers `1` instead of `"positive"`, and nobody knows what `1` meant.
+- **`json.dumps` of NumPy floats or tensors**: not serialisable; convert to Python `float` first.
+- **Validating after tokenising**: an empty string tokenises fine (`[CLS] [SEP]`) and gets a confident, meaningless answer.

@@ -1,0 +1,6 @@
+id = "ds.06.p030"
+title = "Bootstrap samples and out-of-bag rows"
+tier = "drill"
+kind = "trace"
+topics = ["bootstrap", "bagging", "out-of-bag", "trace"]
+minutes = 15

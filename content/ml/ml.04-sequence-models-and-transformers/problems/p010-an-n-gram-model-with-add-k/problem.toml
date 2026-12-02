@@ -1,0 +1,6 @@
+id = "ml.04.p010"
+title = "An n-gram model with add-k"
+tier = "applied"
+kind = "code"
+topics = ["n-gram", "additive smoothing", "add-k", "cross-entropy", "baseline", "language modelling"]
+minutes = 35

@@ -1,0 +1,3 @@
+- Coding the sizes alphabetically (large 0, medium 1, small 2) and forgetting the explicit `categories=`.
+- Writing the one-hot columns in order of first appearance instead of alphabetical order.
+- Printing integers (`1`) where NumPy prints floats (`1.0`).

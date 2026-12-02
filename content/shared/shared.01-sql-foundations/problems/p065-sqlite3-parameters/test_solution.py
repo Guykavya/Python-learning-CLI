@@ -36,7 +36,7 @@ def test_apostrophe_and_sql_in_values(con):
     add_customer(con, "O'Brien", "Cork")
     add_customer(con, nasty, None)
     assert find_customer(con, "O'Brien") == (1, "O'Brien", "Cork"), "Values with quotes must work: pass them as parameters."
-    assert find_customer(con, nasty) == (2, nasty, None)
+    assert find_customer(con, nasty) == (2, nasty, None), "A name that looks like SQL must be stored and found as plain text: pass it as a parameter"
     assert con.execute("SELECT COUNT(*) FROM customers").fetchone()[0] == 2, "The customers table must survive."
 
 
@@ -56,7 +56,7 @@ def test_books_between(con):
     assert books_between(con, 20, 30) == ["Go Tour", "Tales", "Epic", "Rust Basics"], \
         "BETWEEN is inclusive; order by price, then title."
     assert books_between(con, 20, 30, "Tech") == ["Go Tour", "Rust Basics"], "Filter by category when it is given."
-    assert books_between(con, 0, 100, category="Maps") == ["Atlas"]
+    assert books_between(con, 0, 100, category="Maps") == ["Atlas"], "Filtering by category 'Maps' with a price range must return only ['Atlas']"
     assert books_between(con, 31, 40) == [], "No books in range: empty list."
     assert books_between(con, 0, 100, None) == ["Go Tour", "Tales", "Epic", "Rust Basics", "Atlas"], \
         "category=None means every category (use :category IS NULL OR ...)."

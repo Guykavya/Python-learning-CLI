@@ -41,7 +41,7 @@ class Same:
 
 
 def test_check_hashable_builtins():
-    assert check_hashable(42) and check_hashable("text") and check_hashable(None)
+    assert check_hashable(42) and check_hashable("text") and check_hashable(None), "42, 'text' and None are hashable: check_hashable must return True for them."
     assert check_hashable(frozenset({1, 2})), "frozenset is the hashable, immutable set."
     assert not check_hashable([1]), "Lists are mutable, so hash() raises TypeError: return False."
     assert not check_hashable({}), "dicts are unhashable."
@@ -68,8 +68,8 @@ def test_point_as_key():
     assert d[Point(1, 2)] == "here", (
         "A NEW Point(1, 2) must find the entry: equal points need equal hashes (hash the tuple (x, y))."
     )
-    assert Point(1, 2) == Point(1, 2) and Point(1, 2) != Point(2, 1)
-    assert hash(Point(3, 4)) == hash(Point(3, 4))
+    assert Point(1, 2) == Point(1, 2) and Point(1, 2) != Point(2, 1), "Points with equal coordinates must be equal and different ones not: define __eq__ on (x, y) and hash the same tuple."
+    assert hash(Point(3, 4)) == hash(Point(3, 4)), "Equal points must have equal hashes: hash the tuple (x, y)."
     assert len({Point(0, 0), Point(0, 0), Point(0, 1)}) == 2, "Duplicates collapse in a set."
 
 
@@ -120,7 +120,7 @@ def test_equal_values_are_one_value():
     assert hash_collisions([1, 1.0, True]) == [], (
         "1 == 1.0 == True and they share a hash: that is the equal-objects rule, not a collision."
     )
-    assert hash_collisions([1, -1, 1.0, True, -2, 5]) == [[-1, -2]]
+    assert hash_collisions([1, -1, 1.0, True, -2, 5]) == [[-1, -2]], "Only -1 and -2 collide (both have hash -2): group values that have the same hash but are not equal."
 
 
 def test_custom_collisions_and_order():
@@ -133,4 +133,4 @@ def test_custom_collisions_and_order():
 
 
 def test_no_collisions():
-    assert hash_collisions([]) == [] and hash_collisions([1, 2, 3]) == []
+    assert hash_collisions([]) == [] and hash_collisions([1, 2, 3]) == [], "Without equal hashes of different values there are no collisions: return an empty list."

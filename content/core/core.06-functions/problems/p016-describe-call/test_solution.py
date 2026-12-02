@@ -16,8 +16,8 @@ def test_keyword_and_repr():
 
 
 def test_builtins():
-    assert describe_call(len, [1, 2]) == "len([1, 2]) -> 2"
-    assert describe_call(sorted, [3, 1], reverse=True) == "sorted([3, 1], reverse=True) -> [3, 1]"
+    assert describe_call(len, [1, 2]) == "len([1, 2]) -> 2", "describe_call(len, [1, 2]) should build 'len([1, 2]) -> 2': use func.__name__ and the repr of the arguments."
+    assert describe_call(sorted, [3, 1], reverse=True) == "sorted([3, 1], reverse=True) -> [3, 1]", "Keyword arguments belong in the text as name=value, after the positional ones: sorted([3, 1], reverse=True)."
 
 
 def test_no_arguments():
@@ -39,7 +39,7 @@ def test_called_exactly_once():
         return len(calls)
     out = describe_call(record, "go")
     assert calls == ["go"], f"func must be called exactly once, but it was called {len(calls)} times."
-    assert out == "record('go') -> 1"
+    assert out == "record('go') -> 1", "The text must be function name, arguments and result, for example record('go') -> 1 (the function name is func.__name__)."
 
 
 def test_forwards_not_packed():

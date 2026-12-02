@@ -1,0 +1,3 @@
+- Counting each point as its own neighbour: every score is inflated by `1/k`.
+- Comparing distances in `X` and `Y` directly: they are in different units and spaces.
+- Concluding from one t-SNE run that a gap ratio is "about right": nothing in the picture tells you which settings happen to land near the truth.

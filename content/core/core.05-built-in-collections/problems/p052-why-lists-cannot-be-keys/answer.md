@@ -28,5 +28,12 @@ not hashable: the list inside could change, and with it the tuple's value.
 immutable set, so it is hashable, and `frozenset({"Ravi", "Asha"})` is equal to it. A sorted
 tuple like `tuple(sorted(["Ravi", "Asha"]))` also works.
 
-Key ideas to check: hash table and slots; O(1) lookup; the two hashability rules; a changed key
-would be lost; tuples are hashable only if their items are; frozenset for unordered keys.
+**Checklist: your answer should mention**
+- [ ] ★ A dict is a hash table: `hash(key)` picks a slot, `==` confirms; O(1) on average
+- [ ] Hashable: hash never changes, and equal objects have equal hashes
+- [ ] ★ A mutated list key would sit in the slot of its old hash and could never be found again
+- [ ] That is why mutable built-ins (list, dict, set) have no hash
+- [ ] `(2, 5)` is safe because tuple and items are immutable; `(2, [5])` holds a list, so no hash
+- [ ] Unordered pair key: `frozenset({"Asha", "Ravi"})` (or a sorted tuple)
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -1,0 +1,6 @@
+id = "ds.08.p011"
+title = "Tune text step and model together"
+tier = "applied"
+kind = "code"
+topics = ["GridSearchCV", "TF-IDF", "n-grams", "hyperparameters", "pipeline"]
+minutes = 35

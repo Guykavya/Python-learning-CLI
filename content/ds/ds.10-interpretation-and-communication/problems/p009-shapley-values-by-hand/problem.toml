@@ -1,0 +1,6 @@
+id = "ds.10.p009"
+title = "Shapley values by hand"
+tier = "drill"
+kind = "trace"
+topics = ["Shapley values", "coalitions", "marginal contribution", "trace"]
+minutes = 25

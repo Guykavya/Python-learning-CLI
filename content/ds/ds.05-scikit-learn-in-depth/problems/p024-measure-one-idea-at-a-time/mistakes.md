@@ -1,0 +1,4 @@
+- Calling `cross_val_score(..., cv=5)` instead of using the folds passed in: each model then sees different folds and the table compares noise.
+- Turning switches on cumulatively (`brand` then `brand+fuel`): that is a different experiment (a forward build-up), not an ablation.
+- Returning the negative scores.
+- Re-using one model object for every row: some objects keep state between calls.

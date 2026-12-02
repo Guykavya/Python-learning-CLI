@@ -37,8 +37,8 @@ def test_values_and_order():
         % [r["region"] for r in got])
     by = {r["region"]: r for r in got}
     assert by["north"]["orders"] == 2, "north has 3 lines but only 2 distinct orders: use n_unique, not a line count"
-    assert by["west"]["orders"] == 2 and by["east"]["orders"] == 2
-    assert by["north"]["revenue"] == pytest.approx(300.0)
+    assert by["west"]["orders"] == 2 and by["east"]["orders"] == 2, f"west and east must each have 2 distinct orders, got west={by['west']['orders']!r} east={by['east']['orders']!r}"
+    assert by["north"]["revenue"] == pytest.approx(300.0), f"north revenue must be 300.0, got {by['north']['revenue']!r}"
 
 
 def test_equals_pandas_answer():

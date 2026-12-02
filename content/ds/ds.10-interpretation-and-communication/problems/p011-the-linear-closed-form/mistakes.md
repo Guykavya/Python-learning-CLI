@@ -1,0 +1,3 @@
+- Forgetting to subtract the background mean (that would explain the prediction versus zero, not versus the average).
+- Using the coefficients of a **standardised** model with unstandardised features.
+- Applying the formula to probabilities instead of log-odds.

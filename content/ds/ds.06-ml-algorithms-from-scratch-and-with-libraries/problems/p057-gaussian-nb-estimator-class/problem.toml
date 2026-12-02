@@ -1,0 +1,6 @@
+id = "ds.06.p057"
+title = "Gaussian NB estimator class"
+tier = "applied"
+kind = "code"
+topics = ["naive Bayes", "estimator class", "check_is_fitted", "GridSearchCV"]
+minutes = 30

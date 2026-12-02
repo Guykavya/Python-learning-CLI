@@ -1,0 +1,6 @@
+id = "llm.06.p005"
+title = "Measure a filter honestly"
+tier = "applied"
+kind = "code"
+topics = ["blocklist", "catch rate", "false positives", "denominators"]
+minutes = 30

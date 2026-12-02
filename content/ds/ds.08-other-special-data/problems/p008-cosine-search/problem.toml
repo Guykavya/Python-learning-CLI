@@ -1,0 +1,6 @@
+id = "ds.08.p008"
+title = "Cosine search"
+tier = "applied"
+kind = "code"
+topics = ["TF-IDF", "cosine similarity", "search engine", "fit versus transform"]
+minutes = 35

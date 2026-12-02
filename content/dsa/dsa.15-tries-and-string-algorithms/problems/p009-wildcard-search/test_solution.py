@@ -39,7 +39,7 @@ def test_dot_must_try_every_child():
 
 def test_prefix_and_longer_words():
     wd = build(["a", "abc"])
-    assert wd.search("a") and wd.search(".") and wd.search("..c")
+    assert wd.search("a") and wd.search(".") and wd.search("..c"), "'.' must match exactly one letter: check words of length 1, a lone '.', and '..c'."
     assert wd.search("..") is False, "'ab' is only a prefix of 'abc', not a word."
 
 

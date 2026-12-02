@@ -7,7 +7,7 @@ COMMITS = [("a1", "Add login"), ("b2", "Add search"), ("c3", "fixup! Add login")
 
 def test_apply_pick_reword_drop():
     todo = [("pick", "a1"), ("reword", "b2", "Add full-text search"), ("pick", "c3"), ("drop", "d4")]
-    assert apply_todo(COMMITS, todo) == ["Add login", "Add full-text search", "fixup! Add login"]
+    assert apply_todo(COMMITS, todo) == ["Add login", "Add full-text search", "fixup! Add login"], "The todo must be applied in order: pick keeps the commit, drop removes it, and so on."
 
 
 def test_fixup_and_squash_meld_into_the_previous_commit():
@@ -27,7 +27,7 @@ def test_commits_missing_from_the_todo_are_lost():
 
 def test_squash_into_a_reworded_commit_keeps_the_new_subject():
     todo = [("reword", "a1", "Login page"), ("squash", "c3")]
-    assert apply_todo(COMMITS, todo) == ["Login page"]
+    assert apply_todo(COMMITS, todo) == ["Login page"], "Only the commits kept by the todo may remain, with the message that the todo gives."
 
 
 def test_squash_first_is_an_error():
@@ -45,7 +45,7 @@ def test_unknown_command_or_sha():
 
 
 def test_autosquash_moves_the_fixup_after_its_target():
-    assert autosquash(COMMITS) == [("pick", "a1"), ("fixup", "c3"), ("pick", "b2"), ("pick", "d4")]
+    assert autosquash(COMMITS) == [("pick", "a1"), ("fixup", "c3"), ("pick", "b2"), ("pick", "d4")], "autosquash must place the fixup right after the commit it names and mark it 'fixup'."
 
 
 def test_autosquash_several_and_squash_and_no_target():
@@ -59,10 +59,10 @@ def test_autosquash_several_and_squash_and_no_target():
 
 
 def test_autosquash_without_fixups_is_all_pick():
-    assert autosquash([("a", "One"), ("b", "Two")]) == [("pick", "a"), ("pick", "b")]
-    assert autosquash([]) == []
+    assert autosquash([("a", "One"), ("b", "Two")]) == [("pick", "a"), ("pick", "b")], "Commits that are not fixups must all stay as 'pick', in order."
+    assert autosquash([]) == [], "An empty list of commits must give an empty list."
 
 
 def test_autosquash_then_apply():
     todo = autosquash(COMMITS)
-    assert apply_todo(COMMITS, todo) == ["Add login", "Add search", "Add docs"]
+    assert apply_todo(COMMITS, todo) == ["Add login", "Add search", "Add docs"], "The commit list must be changed in the order given by the todo."

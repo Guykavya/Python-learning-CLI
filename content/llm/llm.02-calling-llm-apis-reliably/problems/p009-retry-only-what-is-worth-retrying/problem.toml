@@ -1,0 +1,6 @@
+id = "llm.02.p009"
+title = "Retry only what is worth retrying"
+tier = "applied"
+kind = "code"
+topics = ["retries", "exponential backoff", "error classes", "virtual clock"]
+minutes = 35

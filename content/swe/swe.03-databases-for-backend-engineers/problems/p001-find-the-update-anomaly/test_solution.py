@@ -9,12 +9,12 @@ ROWS = [
 
 
 def test_the_example():
-    assert conflicting_facts(ROWS, "customer", "email") == {"c2": ["b@x.com", "bee@x.com"]}
+    assert conflicting_facts(ROWS, "customer", "email") == {"c2": ["b@x.com", "bee@x.com"]}, "The example has c2 with two different e-mails: return only conflicting keys, each with its distinct values."
 
 
 def test_no_conflict_means_empty_dict():
     assert conflicting_facts(ROWS[:2], "customer", "email") == {}, "Same value on many rows is not a conflict."
-    assert conflicting_facts([], "customer", "email") == {}
+    assert conflicting_facts([], "customer", "email") == {}, "An empty list of rows has no conflicts: return an empty dict."
 
 
 def test_other_fields_and_several_conflicts():
@@ -28,4 +28,4 @@ def test_other_fields_and_several_conflicts():
 def test_the_input_is_not_changed():
     rows = [dict(r) for r in ROWS]
     conflicting_facts(rows, "customer", "email")
-    assert rows == ROWS
+    assert rows == ROWS, "conflicting_facts must not modify the rows it was given: work on copies or build new structures."

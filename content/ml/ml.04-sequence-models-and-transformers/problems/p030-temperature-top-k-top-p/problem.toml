@@ -1,0 +1,6 @@
+id = "ml.04.p030"
+title = "Temperature, top-k, top-p"
+tier = "applied"
+kind = "code"
+topics = ["sampling", "temperature", "top-k", "top-p", "nucleus sampling", "softmax"]
+minutes = 35

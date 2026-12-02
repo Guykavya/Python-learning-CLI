@@ -1,0 +1,6 @@
+id = "llm.02.p006"
+title = "Prompts are code: version and test them"
+tier = "applied"
+kind = "code"
+topics = ["prompt versioning", "templates", "hashing", "testing prompts"]
+minutes = 30

@@ -1,0 +1,6 @@
+id = "llm.06.p016"
+title = "Canaries: notice a leak"
+tier = "applied"
+kind = "code"
+topics = ["canary", "leak detection", "encodings", "random.Random"]
+minutes = 40

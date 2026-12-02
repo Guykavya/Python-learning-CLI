@@ -1,0 +1,6 @@
+id = "ds.09.p029"
+title = "Difference in differences"
+tier = "applied"
+kind = "code"
+topics = ["difference in differences", "natural experiment", "parallel trends", "panel data"]
+minutes = 35

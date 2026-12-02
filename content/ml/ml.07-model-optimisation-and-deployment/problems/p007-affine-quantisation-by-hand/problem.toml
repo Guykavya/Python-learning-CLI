@@ -1,0 +1,6 @@
+id = "ml.07.p007"
+title = "Affine quantisation by hand"
+tier = "applied"
+kind = "trace"
+topics = ["affine quantisation", "zero point", "uint8", "symmetric", "scale"]
+minutes = 30

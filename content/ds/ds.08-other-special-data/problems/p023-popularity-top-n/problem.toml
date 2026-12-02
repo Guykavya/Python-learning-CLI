@@ -1,0 +1,6 @@
+id = "ds.08.p023"
+title = "Popularity top-N"
+tier = "drill"
+kind = "code"
+topics = ["recommender baseline", "popularity", "top-N", "seen items"]
+minutes = 25

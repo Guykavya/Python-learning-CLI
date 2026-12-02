@@ -17,7 +17,7 @@ def test_threaded_multiplies_by_four_threads():
 def test_memory_caps_the_workers():
     assert worker_plan(8, "sync", 1024, 300)["workers"] == 3, \
         "2 * 8 + 1 = 17 workers would need 5100 MB; with 1024 MB and 300 MB per worker only 3 fit (use integer division)."
-    assert worker_plan(8, "threaded", 1024, 300) == {"server": "gunicorn", "workers": 3, "threads": 4, "concurrent": 12}
+    assert worker_plan(8, "threaded", 1024, 300) == {"server": "gunicorn", "workers": 3, "threads": 4, "concurrent": 12}, "For the 'threaded' kind, workers come from the CPU count and the memory limit, then concurrent is workers * threads: recheck the memory division."
 
 
 def test_async_is_one_process_per_core():

@@ -1,0 +1,6 @@
+id = "llm.03.p018"
+title = "Cosine similarity, safely"
+tier = "drill"
+kind = "code"
+topics = ["embeddings", "cosine similarity", "NumPy", "normalisation"]
+minutes = 20

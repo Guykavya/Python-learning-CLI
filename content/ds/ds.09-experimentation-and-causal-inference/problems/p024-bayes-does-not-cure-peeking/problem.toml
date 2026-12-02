@@ -1,0 +1,6 @@
+id = "ds.09.p024"
+title = "Bayes does not cure peeking"
+tier = "deep"
+kind = "explain"
+topics = ["Bayesian A/B testing", "peeking", "stopping rules", "error rates", "explain"]
+minutes = 30

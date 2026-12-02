@@ -30,7 +30,7 @@ def test_fewer_than_three():
 
 
 def test_none():
-    assert run("0\n") == ["No scores."]
+    assert run("0\n") == ["No scores."], "With no scores print only 'No scores.'. Check the empty case before slicing the top three."
 
 
 def test_numbers_not_text():
@@ -39,4 +39,4 @@ def test_numbers_not_text():
 
 
 def test_negative_scores():
-    assert run("3\na -1\nb -5\nc 0\n") == ["1. c 0", "2. a -1", "3. b -5"]
+    assert run("3\na -1\nb -5\nc 0\n") == ["1. c 0", "2. a -1", "3. b -5"], "Sort the scores highest first. With negatives, 0 is bigger than -1 and -1 bigger than -5; check reverse=True and the numbering from 1."

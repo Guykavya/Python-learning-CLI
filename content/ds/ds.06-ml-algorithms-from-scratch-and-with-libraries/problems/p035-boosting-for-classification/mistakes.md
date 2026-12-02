@@ -1,0 +1,4 @@
+- Boosting on probabilities instead of log-odds: the sum of trees can leave [0, 1].
+- Keeping the tree's own leaf values (mean residuals): close at learning rate 0.1, clearly wrong at 0.5.
+- Using `tree.predict` for new rows instead of looking up the replaced leaf values via `tree.apply`.
+- Starting at `F = 0` (probability 0.5) instead of the log-odds of the class share.

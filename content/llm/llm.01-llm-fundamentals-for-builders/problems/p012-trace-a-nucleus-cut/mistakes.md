@@ -1,0 +1,3 @@
+- Stopping **before** the token that crosses `p`.
+- Forgetting to renormalise (printing 0.4, 0.3, 0.15).
+- Rounding the renormalised values wrongly: 0.1765 rounds to 0.18.

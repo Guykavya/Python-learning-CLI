@@ -1,0 +1,4 @@
+- Shuffling each column of the group with its own permutation: the copies no longer agree, which adds a different kind of damage.
+- Computing the baseline on the shuffled data.
+- Shuffling `X` in place and returning with the caller's table changed.
+- Computing the importance on training data, where a deep forest has memorised everything.

@@ -1,0 +1,3 @@
+- "Averaging always helps": the table shows two averages that are worse than the best member.
+- Recommending weights chosen to minimise the backtest error with no held-out check.
+- Forgetting that the comparison to the best single model has an interval that contains 0.

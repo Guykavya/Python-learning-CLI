@@ -1,0 +1,6 @@
+id = "ds.08.p010"
+title = "Baseline first, then TF-IDF + a linear model"
+tier = "applied"
+kind = "code"
+topics = ["text classification", "pipeline", "baseline", "TF-IDF", "logistic regression"]
+minutes = 25

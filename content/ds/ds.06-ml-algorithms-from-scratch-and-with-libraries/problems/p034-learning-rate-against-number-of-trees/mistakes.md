@@ -1,0 +1,3 @@
+- Adding `lr · y` instead of `lr · residual` (the step would not shrink).
+- Rounding: `round(2.168, 3)` stays `2.168`; `round(1.52, 3)` prints `1.52`, not `1.520`.
+- Printing `8.0` as `8`: the list holds floats.

@@ -15,3 +15,14 @@ The note "or any other generated value" means `size` does not matter: `items=[0]
 `range` is wrong: it should be `len(items)`, because a piece starts at every index `i = 0, size, 2*size, ...` that is **less than the length**. Subtracting `size` stops
 one piece too early, and the last piece (or the only one) is lost. Corrected: `range(0, len(items), size)`. To keep the bug away, keep this property test (it is
 the one that found it) and add one example test for the exact case `chunk([0], 1) == [[0]]`: a regression test with the minimal input hypothesis gave us.
+
+**Checklist: your answer should mention**
+- [ ] The length test passed and the joining test failed
+- [ ] The passing test only checks existing pieces, so dropping pieces still passes
+- [ ] ★ Shrinking reduces a failing input to the smallest one that still fails, making the cause clear
+- [ ] `chunk([], 1)` is correct, so the minimal failure has one item; any `size` fails
+- [ ] ★ Trace: `range(0, 1 - 1, 1)` is empty, so no piece is made; the `- size` in the range is wrong
+- [ ] Fix: `range(0, len(items), size)`
+- [ ] Keep the property test and add a regression test `chunk([0], 1) == [[0]]`
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

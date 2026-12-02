@@ -36,7 +36,7 @@ def test_omitting_due_keeps_the_date(client):
     r = client.patch("/tasks/1", json={"title": "write the report"})
     assert r.json()["due"] == "2026-12-01", (
         f"'due' was not sent, so the date must be kept; got {r.json()['due']!r}. Use model_dump(exclude_unset=True).")
-    assert r.json()["title"] == "write the report"
+    assert r.json()["title"] == "write the report", "The title that was sent must be updated."
 
 
 def test_sending_due_null_clears_the_date(client):

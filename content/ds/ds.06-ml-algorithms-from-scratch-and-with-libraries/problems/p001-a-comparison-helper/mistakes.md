@@ -1,0 +1,4 @@
+- Comparing a `(n, 1)` column with an `(n,)` vector: broadcasting makes an `(n, n)` table and the "difference" is nonsense, often large, sometimes small.
+- Returning `np.float64` and formatting it differently, or forgetting the absolute value.
+- Letting a NaN through: `nan <= tol` is False, but the printed line says `nan` and nobody looks twice.
+- Using a relative difference without saying so: the module's tolerances are absolute.

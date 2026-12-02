@@ -1,0 +1,7 @@
+id = "ml.06.p030"
+title = "Build: model service with drift monitoring"
+tier = "challenge"
+kind = "code"
+topics = ["MLOps", "MLflow", "FastAPI", "prediction log", "drift monitoring", "reproducibility", "project", "build"]
+minutes = 90
+assessment = "build"

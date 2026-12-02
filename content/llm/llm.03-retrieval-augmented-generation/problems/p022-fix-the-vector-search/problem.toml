@@ -1,0 +1,7 @@
+id = "llm.03.p022"
+title = "Fix the vector search"
+tier = "deep"
+kind = "code"
+topics = ["vector search", "debugging", "metadata filters", "NumPy"]
+minutes = 35
+assessment = "fix"

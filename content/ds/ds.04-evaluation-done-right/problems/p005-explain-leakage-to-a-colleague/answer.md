@@ -11,10 +11,12 @@ On future customers the column is 0 for everyone. AUC only looks at order, and a
 Next, check the other families: preprocessing fitted on all rows, duplicates or the same customer on both sides of the split, and time order (train on the past, test on the future).
 
 **Checklist: your answer should mention**
-- [ ] leakage = information not available at prediction time used in training or evaluation
-- [ ] the offer column is written after the outcome (timeline)
+- [ ] ★ leakage = information not available at prediction time used in training or evaluation
+- [ ] ★ the offer column is written after the outcome (timeline)
 - [ ] the 0.968 measured an easier question; the honest skill is about 0.76
 - [ ] on the future the AUC falls back, and the probabilities collapse (mean 0.024, recall 0)
 - [ ] the golden rule: learn only from training rows, only from information known at prediction time
 - [ ] the question "who writes this column and when?"
 - [ ] at least one other leakage family named
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -1,0 +1,6 @@
+id = "ml.04.p009"
+title = "Batches for next-token prediction"
+tier = "drill"
+kind = "code"
+topics = ["language modelling", "next-token prediction", "get_batch", "torch.Generator", "shifted targets", "reproducibility"]
+minutes = 15

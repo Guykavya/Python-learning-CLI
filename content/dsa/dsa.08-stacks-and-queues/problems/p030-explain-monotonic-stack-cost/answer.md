@@ -10,11 +10,13 @@ This is **amortised analysis** (the "accounting" or "each element enters once an
 
 The stack can hold all `n` indices: a non-increasing input like `[5, 4, 3, 2, 1]` never pops, so memory is `O(n)` in the worst case.
 
-Checklist: your answer should mention
-- [ ] one `while` loop CAN run about `n` times (an example like a decreasing list followed by a large number)
-- [ ] each index is **pushed once** and **popped at most once**
-- [ ] each `while` iteration is exactly **one pop**, so the total is at most `n`
+**Checklist: your answer should mention**
+- [ ] one `while` loop CAN run about `n` times (e.g. a decreasing list, then a large number)
+- [ ] ★ each index is **pushed once** and **popped at most once**
+- [ ] ★ each `while` iteration is exactly **one pop**, so the total is at most `n`
 - [ ] total time **O(n)**, not `O(n^2)`
 - [ ] the name **amortised** analysis
 - [ ] another use: **queue from two stacks** or the sliding-window **deque**
 - [ ] worst-case stack size `n` for a non-increasing input
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

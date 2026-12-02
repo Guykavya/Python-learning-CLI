@@ -14,7 +14,7 @@ def frame():
 def test_existing_pairs():
     df = frame()
     assert sales_for(df, "N", "Feb") == 12, "(N, Feb) is 12: .loc[(region, month), 'sales'] on the two-level index."
-    assert sales_for(df, "S", "Jan") == 7
+    assert sales_for(df, "S", "Jan") == 7, f"(S, Jan) must be 7 using .loc on the two-level index, got {sales_for(df, 'S', 'Jan')!r}"
     assert type(sales_for(df, "W", "Mar")) is int, "return int(...), not a numpy integer."
 
 
@@ -46,7 +46,7 @@ def test_matches_plain_masks_on_bigger_data():
     for r in "EWNS":
         assert got[r] == int(df.loc[df["region"] == r, "sales"].sum()), "total for region %s differs from the filter-and-sum answer." % r
     for r, m, v in rows:
-        assert sales_for(df, r, m) == v
+        assert sales_for(df, r, m) == v, f"sales_for({r!r}, {m!r}) should be {v}, got {sales_for(df, r, m)!r}"
 
 
 def test_input_not_changed():

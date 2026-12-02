@@ -1,0 +1,6 @@
+id = "ml.03.p013"
+title = "Read the curves"
+tier = "applied"
+kind = "code"
+topics = ["learning curves", "overfitting", "underfitting", "divergence", "diagnosis", "rules"]
+minutes = 25

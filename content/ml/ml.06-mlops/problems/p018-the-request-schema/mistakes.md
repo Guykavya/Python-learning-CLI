@@ -1,0 +1,6 @@
+- **`gt=0` instead of `ge=0`**: a brand-new customer with tenure 0 is rejected.
+- **`plan: str`**: `"gold"` passes the contract and reaches the model, which then silently one-hot encodes it as all zeros.
+- **`support_tickets: float`**: `2.5` tickets is accepted. Use `int`.
+- **No `extra="forbid"`**: a typo in a field name is ignored and the field is "missing" only if it has no default.
+- **Giving a field a default** (`= 0`): a request without `support_tickets` is scored as if the customer had none.
+- **`max_length` on the wrong thing**: put `Field(min_length=1, max_length=1000)` on the list, not on `Customer`.

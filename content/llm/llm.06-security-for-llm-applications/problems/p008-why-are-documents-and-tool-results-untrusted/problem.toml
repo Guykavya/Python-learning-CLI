@@ -1,0 +1,7 @@
+id = "llm.06.p008"
+title = "Why are documents and tool results untrusted?"
+tier = "drill"
+kind = "explain"
+topics = ["indirect injection", "provenance", "untrusted content", "explain"]
+minutes = 25
+assessment = "explain"

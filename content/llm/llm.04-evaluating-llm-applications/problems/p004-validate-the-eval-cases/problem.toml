@@ -1,0 +1,6 @@
+id = "llm.04.p004"
+title = "Validate the eval cases"
+tier = "applied"
+kind = "code"
+topics = ["evaluation datasets", "validation", "gold answers", "data quality"]
+minutes = 40

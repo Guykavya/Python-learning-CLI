@@ -1,0 +1,4 @@
+- A trailing window instead of a centred one: the trend is then shifted by half a season.
+- Forgetting the half weights for an even season length.
+- Not removing the mean of the seasonal pattern: the level then leaks into the seasonal part.
+- Using `np.mean` instead of `np.nanmean` on the detrended values: one `NaN` ruins every position.

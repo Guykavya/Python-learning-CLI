@@ -1,0 +1,3 @@
+- Treating the 0.61 as one number that a better model would raise.
+- Forgetting that the unanswerable cases are not in this table.
+- Saying retrieval needs a judge model to be scored.

@@ -1,0 +1,7 @@
+id = "llm.05.p021"
+title = "Fix the agent loop"
+tier = "deep"
+kind = "code"
+topics = ["debugging", "agent loop", "stopping conditions", "approval"]
+minutes = 40
+assessment = "fix"

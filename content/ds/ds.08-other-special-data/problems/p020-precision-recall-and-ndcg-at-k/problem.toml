@@ -1,0 +1,6 @@
+id = "ds.08.p020"
+title = "Precision, recall and NDCG at k"
+tier = "drill"
+kind = "code"
+topics = ["precision@k", "recall@k", "NDCG", "top-N metrics", "ranking"]
+minutes = 30

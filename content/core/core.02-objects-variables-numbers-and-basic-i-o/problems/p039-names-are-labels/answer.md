@@ -27,5 +27,12 @@ That gives the right answer for ints by luck, but it predicts the wrong thing fo
 objects: with `a = [1]; b = a; a.append(2)`, `b` also shows `[1, 2]`, because there was only one
 list all along. The label (sticky note) picture explains both cases.
 
-Key ideas to check: names refer to objects; assignment binds and never copies; `is` / `id` show
-identity; ints are immutable so arithmetic makes new objects; rebinding one name does not affect others.
+**Checklist: your answer should mention**
+- [ ] ★ A name is a label that refers to an object; `b = a` binds a second label, copying nothing
+- [ ] `a is b` is `True` because both names refer to the same `10` object (same `id`)
+- [ ] ★ `a = a + 1` makes a new int `11` and rebinds only `a`; `b` still refers to `10`
+- [ ] `id(a)` changes after the rebinding while `id(b)` stays the same
+- [ ] Ints are immutable, so arithmetic builds new objects
+- [ ] Box picture fails for lists (`b = a; a.append(2)` changes `b` too); labels explain both
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

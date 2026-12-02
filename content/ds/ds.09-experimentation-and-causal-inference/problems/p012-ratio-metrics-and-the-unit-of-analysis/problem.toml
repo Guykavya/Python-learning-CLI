@@ -1,0 +1,6 @@
+id = "ds.09.p012"
+title = "Ratio metrics and the unit of analysis"
+tier = "deep"
+kind = "code"
+topics = ["ratio metrics", "delta method", "unit of randomisation", "bootstrap", "click-through rate"]
+minutes = 40

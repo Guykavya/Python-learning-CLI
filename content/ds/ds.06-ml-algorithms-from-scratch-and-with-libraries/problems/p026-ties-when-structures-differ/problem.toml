@@ -1,0 +1,6 @@
+id = "ds.06.p026"
+title = "Ties: when structures differ"
+tier = "deep"
+kind = "trace"
+topics = ["decision trees", "ties", "Gini", "trace"]
+minutes = 25

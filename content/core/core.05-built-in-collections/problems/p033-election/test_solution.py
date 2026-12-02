@@ -21,11 +21,11 @@ def run(stdin: str, timeout: float = 10) -> list[str]:
 
 def test_example():
     assert run("5\nravi\nasha\nravi\nasha\nmeena\n") == [
-        "asha: 2", "ravi: 2", "meena: 1", "Tie: asha, ravi"]
+        "asha: 2", "ravi: 2", "meena: 1", "Tie: asha, ravi"], "Count each vote, print the counts as the example orders them, then the winner. Check the order for equal counts."
 
 
 def test_winner():
-    assert run("3\nb\na\nb\n") == ["b: 2", "a: 1", "Winner: b"]
+    assert run("3\nb\na\nb\n") == ["b: 2", "a: 1", "Winner: b"], "The winner is the name with the most votes. Check the counts printed are descending, then the 'Winner:' line."
 
 
 def test_no_votes():
@@ -33,7 +33,7 @@ def test_no_votes():
 
 
 def test_three_way_tie():
-    assert run("3\nz\ny\nx\n")[-1] == "Tie: x, y, z"
+    assert run("3\nz\ny\nx\n")[-1] == "Tie: x, y, z", "A three-way tie prints 'Tie: ' followed by all tied names in alphabetical order, separated by comma and space."
 
 
 def test_large_is_fast():

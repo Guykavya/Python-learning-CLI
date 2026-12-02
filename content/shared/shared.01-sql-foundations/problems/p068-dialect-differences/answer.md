@@ -19,3 +19,14 @@ order. These are the dangerous ones, because nobody sees an error message.
 - Keep a small shared subset of SQL and keep dialect-specific parts (dates, concatenation, upserts) in one place, or let a query builder generate them.
 - Be explicit: `CAST(x AS NUMERIC)` before dividing, `LOWER(a) LIKE LOWER(b)` for case-insensitive matching, `ORDER BY city IS NULL, city`, every non-aggregated column in `GROUP BY`.
 - Run the same test suite with the same fixture data on every target database (for example in CI containers) and compare results, not only "no error".
+
+**Checklist: your answer should mention**
+- [ ] ★ five differences: `strftime`, `||` in MySQL, division, `LIKE` case, GROUP BY, NULL order
+- [ ] ★ errors (missing function, strict GROUP BY) versus silent differences (the rest)
+- [ ] silent differences are the dangerous kind: no error, different rows or numbers
+- [ ] SQLite's loose GROUP BY returns an arbitrary value; the others reject it
+- [ ] keep dialect-specific parts in one place, or let a query builder generate them
+- [ ] be explicit: CAST before dividing, LOWER for LIKE, NULL ordering, full GROUP BY
+- [ ] run the same tests and fixtures on every database and compare results
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

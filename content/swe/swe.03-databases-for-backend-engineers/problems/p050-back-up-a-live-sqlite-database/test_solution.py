@@ -20,8 +20,8 @@ def test_backup_of_a_quiet_database(tmp_path):
     make(src, 50)
     backup(src, dst)
     c = sqlite3.connect(dst)
-    assert c.execute("SELECT COUNT(*) FROM t").fetchone() == (50,)
-    assert c.execute("PRAGMA integrity_check").fetchall() == [("ok",)]
+    assert c.execute("SELECT COUNT(*) FROM t").fetchone() == (50,), "The backup must contain all 50 committed rows."
+    assert c.execute("PRAGMA integrity_check").fetchall() == [("ok",)], "The backup must pass PRAGMA integrity_check."
 
 
 def test_existing_destination_is_never_overwritten(tmp_path):
@@ -30,7 +30,7 @@ def test_existing_destination_is_never_overwritten(tmp_path):
     open(dst, "wb").write(b"precious")
     with pytest.raises(FileExistsError):
         backup(src, dst)
-    assert open(dst, "rb").read() == b"precious"
+    assert open(dst, "rb").read() == b"precious", "Refuse to overwrite: the existing destination file must stay as it was."
 
 
 def test_uncommitted_work_of_another_connection_is_not_in_the_backup(tmp_path):
@@ -51,7 +51,7 @@ def test_uncommitted_work_of_another_connection_is_not_in_the_backup(tmp_path):
 
     t = threading.Thread(target=writer)
     t.start()
-    assert started.wait(20)
+    assert started.wait(20), "The writer thread did not start its transaction in time; run the test again."
     timer = threading.Timer(1.0, finish.set)      # the writer ends its transaction (rollback) after one second
     timer.start()
     try:
@@ -93,7 +93,7 @@ def test_backup_while_another_connection_commits(tmp_path):
     c = sqlite3.connect(dst)
     ids = [r[0] for r in c.execute("SELECT id FROM t ORDER BY id")]
     assert ids == list(range(1, len(ids) + 1)) and len(ids) >= 10, "A consistent snapshot has the ids 1..n without gaps."
-    assert c.execute("PRAGMA integrity_check").fetchall() == [("ok",)]
+    assert c.execute("PRAGMA integrity_check").fetchall() == [("ok",)], "The backup must pass PRAGMA integrity_check even while another connection commits."
 
 
 def test_files_are_not_left_locked(tmp_path):

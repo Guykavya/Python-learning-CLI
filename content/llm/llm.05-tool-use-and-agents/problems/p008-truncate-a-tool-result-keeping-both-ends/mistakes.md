@@ -1,0 +1,4 @@
+- Forgetting the marker's own length: the result is longer than the limit.
+- Reporting `len(text) - limit` as the count: wrong by the marker's length.
+- `text[-0:]` when the tail is empty returns the whole text: use `text[len(text) - tail:]`.
+- Keeping only the head: the end of a log or an error trace is often the useful part.

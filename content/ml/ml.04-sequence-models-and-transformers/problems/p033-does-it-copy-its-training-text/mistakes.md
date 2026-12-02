@@ -1,0 +1,5 @@
+- **Not capping at `cap`**: a text copied from `train` gives the whole remaining length instead of `cap`.
+- **Counting matches shorter than 5** as their length: real and generated text both look like copies.
+- **`range(0, len(s), step)`**: the chapter stops `cap` characters before the end so that every window is full; the averages differ.
+- **`np.mean([])`** on a short text: `nan` and a warning instead of `0.0`.
+- **Returning the last match instead of the mean**.

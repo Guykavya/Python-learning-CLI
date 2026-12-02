@@ -21,7 +21,7 @@ def test_all_ways_of_splitting():
 def test_partial_results_are_independent():
     v = curry(volume)
     base = v(2)
-    assert base(3)(4) == 24
+    assert base(3)(4) == 24, "Giving the arguments one at a time must give the same result as one call: 2 * 3 * 4 is 24."
     assert base(5)(1) == 10, (
         "base must not remember arguments from an earlier use. Build a NEW tuple of arguments on "
         "each call (saved + new) instead of appending to a shared list."
@@ -42,8 +42,8 @@ def test_curry_does_not_call_early():
     assert calls == [], "curry(func) itself must not call func."
     half = c(1)
     assert calls == [] and callable(half), "With too few arguments, return a function; do not call func."
-    assert half(2) == 3
-    assert calls == [(1, 2)]
+    assert half(2) == 3, "The curried function must return the sum once all arguments are given: 1 + 2 is 3."
+    assert calls == [(1, 2)], "The original function must be called exactly once, with the full arguments."
 
 
 def test_defaults_and_keywords():
@@ -61,7 +61,7 @@ def test_no_required_parameters():
         return x
 
     assert curry(answer)() == 42, "With no required parameters, the first call calls func."
-    assert curry(answer)(7) == 7
+    assert curry(answer)(7) == 7, "A function with a default for every parameter is called on the first call: the given 7 must be used."
 
 
 def test_metadata():

@@ -1,0 +1,7 @@
+id = "ds.09.p019"
+title = "Explain why peeking breaks a test"
+tier = "deep"
+kind = "explain"
+topics = ["peeking", "multiple looks", "sequential testing", "O'Brien-Fleming", "explain"]
+minutes = 35
+assessment = "explain"

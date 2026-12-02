@@ -1,0 +1,6 @@
+id = "ml.04.p032"
+title = "A KV cache"
+tier = "challenge"
+kind = "code"
+topics = ["KV cache", "generation", "attention", "positional embedding", "greedy decoding", "inference"]
+minutes = 50

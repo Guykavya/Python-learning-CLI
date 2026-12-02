@@ -1,0 +1,7 @@
+id = "ds.09.p011"
+title = "Trace CUPED by hand"
+tier = "drill"
+kind = "trace"
+topics = ["CUPED", "variance reduction", "covariate adjustment", "trace"]
+minutes = 25
+assessment = "trace"

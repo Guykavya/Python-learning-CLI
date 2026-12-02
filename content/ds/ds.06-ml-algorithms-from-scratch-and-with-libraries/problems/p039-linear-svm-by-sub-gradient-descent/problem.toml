@@ -1,0 +1,6 @@
+id = "ds.06.p039"
+title = "Linear SVM by sub-gradient descent"
+tier = "challenge"
+kind = "code"
+topics = ["SVM", "sub-gradient", "iterate averaging", "approximate match"]
+minutes = 45

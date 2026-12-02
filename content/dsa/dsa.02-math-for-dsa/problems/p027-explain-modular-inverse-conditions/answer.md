@@ -8,8 +8,8 @@ modulo `m` is always a multiple of `d`: `a * x = k * m + r` gives `r = a * x - k
 
 **3. Fermat.** Fermat's little theorem says `a^(m-1) = 1 (mod m)` only when `m` is **prime** and `m` does not divide
 `a`. Then `a * a^(m-2) = 1`, so `a^(m-2)` is the inverse. For a composite `m` the theorem does not apply. Example:
-`a = 3`, `m = 10`: `3^8 = 6561`, and `6561 % 10 = 1`, which happens to work here, but `a = 5`, `m = 12`... use
-`a = 2`, `m = 9` (inverse 5 since `2 * 5 = 10`): `2^7 = 128`, `128 % 9 = 2`, which is wrong. The formula silently gives
+`a = 2`, `m = 9`: the inverse is 5 (`2 * 5 = 10`, and `10 % 9 = 1`), but `2^7 = 128` and `128 % 9 = 2`, which is wrong.
+The same happens for `a = 3`, `m = 10`: the inverse is 7, but `3^8 % 10 = 1`. The formula silently gives
 garbage, with no error.
 
 **4. Extended Euclid.** It finds integers `x, y` with `a*x + b*y = gcd(a, b)`. Call it with `b = m`:
@@ -25,3 +25,12 @@ that without a special case.
 
 **Common traps.** Using Fermat with a composite modulus. Forgetting that `a = 0` has no inverse (`gcd(0, m) = m`, which
 is 1 only for `m = 1`). Returning a negative `x` from extended Euclid; always reduce with `x % m`.
+
+**Checklist: your answer should mention**
+- [ ] ★ an inverse exists exactly when `gcd(a, m) = 1`; `4x % 10` never gives 1
+- [ ] ★ reason: `d = gcd(a, m) > 1` divides every `a * x % m`, so it can never be 1
+- [ ] Fermat `a^(m-2)` needs `m` prime; composite example is wrong (`2^7 % 9 = 2`)
+- [ ] extended Euclid gives `a*x + m*y = g`; if `g = 1`, `x % m` is the inverse, for any `m`
+- [ ] choices: (a) Fermat or inverse factorials, (b) extended Euclid, (c) inverse 0 for `m = 1`
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

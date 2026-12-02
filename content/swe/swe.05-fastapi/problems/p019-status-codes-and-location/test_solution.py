@@ -59,7 +59,7 @@ def test_delete_is_204_with_an_empty_body(client):
 def test_delete_missing_is_404(client):
     r = client.delete("/notes/1")
     assert r.status_code == 404, f"Deleting a note that does not exist is 404, got {r.status_code}"
-    assert r.json() == {"detail": "Note not found"}
+    assert r.json() == {"detail": "Note not found"}, f"The 404 body must be the detail 'Note not found'; got {r.json()}"
 
 
 def test_get_after_delete_is_404(client):

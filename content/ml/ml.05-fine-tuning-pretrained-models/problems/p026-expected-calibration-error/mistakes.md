@@ -1,0 +1,5 @@
+- **`conf <= hi` for every bin**: a confidence on an inner edge counts twice.
+- **`conf < hi` for the last bin too**: predictions with confidence exactly 1.0 fall out of every bin.
+- **An unweighted mean of the gaps**: a bin with 2 examples counts as much as one with 400.
+- **Including empty bins** with `nan` means: the ECE becomes `nan`.
+- **Edges from 0 to 1** for a two-class model: half the bins are always empty.

@@ -1,0 +1,6 @@
+id = "ds.05.p030"
+title = "Grid search over alpha and a preprocessing choice"
+tier = "applied"
+kind = "code"
+topics = ["GridSearchCV", "param_grid", "swapping a step", "Pipeline"]
+minutes = 35

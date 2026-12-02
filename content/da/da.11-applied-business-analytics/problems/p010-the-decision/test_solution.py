@@ -8,7 +8,7 @@ OK = {"returns": (-0.4, 0.3, -1.0), "on_time": (-0.2, 0.1, -0.5)}
 
 
 def test_ship():
-    assert decide((0.8, 1.9), OK, 0.5) == ("ship", "the whole interval is above the minimum effect and the guardrails hold")
+    assert decide((0.8, 1.9), OK, 0.5) == ("ship", "the whole interval is above the minimum effect and the guardrails hold"), "When the whole interval is above the minimum effect and the guardrails hold, return 'ship' with the exact reason text."
 
 
 def test_whole_interval_below_the_minimum_effect():

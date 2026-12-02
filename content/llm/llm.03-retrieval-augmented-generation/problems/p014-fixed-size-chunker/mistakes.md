@@ -1,0 +1,3 @@
+- `range(0, len(text), size)`: no overlap at all.
+- A last chunk that only repeats the overlap of the previous one.
+- An endless loop when `overlap == size`.

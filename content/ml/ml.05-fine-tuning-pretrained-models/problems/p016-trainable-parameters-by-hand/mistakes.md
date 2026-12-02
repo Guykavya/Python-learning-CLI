@@ -1,0 +1,5 @@
+- **Forgetting the biases** of the Linear layers or the LayerNorm parameters: the layer would be 8,192 + ... instead of 8,544.
+- **Forgetting the token-type embeddings** `(2, C)`: embeddings 1,216 instead of 1,280.
+- **Counting `key` in LoRA**: the targets are query and value only.
+- **`r · d_in · d_out`** for LoRA: the two thin matrices add, they do not multiply.
+- **The share relative to `total + lora`**: the program divides by `total`.

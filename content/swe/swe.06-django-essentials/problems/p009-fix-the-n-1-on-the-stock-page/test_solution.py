@@ -48,7 +48,7 @@ def test_at_most_three_queries_for_40_items(client):
     make_items(0, 40)
     with CaptureQueriesContext(connection) as ctx:
         r = client.get("/stock/")
-    assert r.status_code == 200
+    assert r.status_code == 200, "The stock page must return 200"
     assert len(ctx) <= 3, (
         f"The page ran {len(ctx)} queries for 40 items (limit 3). "
         "Use select_related('category') for the forward foreign key and prefetch_related('tags') for the many-to-many.")

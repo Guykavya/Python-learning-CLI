@@ -10,9 +10,12 @@
 8. **`git reset --soft HEAD~1`**: the branch moves back one commit and the changes stay staged. `--hard` would discard them; `--mixed` would unstage them.
 
 **Checklist: your answer should mention**
+- [ ] ★ for each of the eight situations: a command and why the risky alternative is wrong
 - [ ] `commit --amend` for an unpushed commit message
-- [ ] `revert` for a pushed commit; never rewrite shared history
+- [ ] ★ `revert` for a pushed commit; never rewrite shared history
 - [ ] `reflog` to recover a commit lost after `reset --hard`
 - [ ] `restore` throws edits away for good; `restore --staged` only unstages
 - [ ] a branch at the tip saves commits made on the wrong branch
 - [ ] `stash` for unfinished work; `reset --soft` keeps changes staged
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

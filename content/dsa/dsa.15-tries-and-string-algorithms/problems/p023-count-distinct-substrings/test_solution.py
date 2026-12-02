@@ -15,7 +15,7 @@ def slow(s):
 def test_examples():
     assert count_distinct("aba") == 5, "a, b, ab, ba, aba: 5."
     assert count_distinct("abc") == 6, "All 6 substrings differ."
-    assert count_distinct("") == 0 and count_distinct("z") == 1
+    assert count_distinct("") == 0 and count_distinct("z") == 1, "The empty string has 0 distinct substrings and one character has exactly 1."
 
 
 def test_repeats_count_once():

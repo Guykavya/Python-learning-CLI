@@ -1,0 +1,4 @@
+- Counting the window instead of `window − max_tokens`: the reply then has no room.
+- Skipping a message that does not fit and continuing with older ones: the history is no longer contiguous.
+- Dropping the newest user message to make room.
+- Returning a history that starts with an assistant message.

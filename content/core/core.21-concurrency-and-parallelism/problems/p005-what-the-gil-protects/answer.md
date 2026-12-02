@@ -30,3 +30,14 @@ threads really do run at the same time.
 **5. Advice.** Never rely on the GIL for correctness: protect every shared read-modify-write
 with a lock (or avoid sharing, and pass data through a `queue.Queue`), and choose threads for
 waiting and processes (or the free-threaded build) for computing.
+
+**Checklist: your answer should mention**
+- [ ] ★ The GIL protects interpreter internals; a thread needs it to run bytecode
+- [ ] It is released when blocking on I/O and forcibly about every 5 ms between bytecodes
+- [ ] ★ `counter += 1` is read-add-store; a switch between read and store loses an increment
+- [ ] Protect read-modify-write with a `threading.Lock`
+- [ ] CPU-bound threads take turns on the GIL; I/O-bound threads overlap their waits
+- [ ] Free-threaded `3.14t`: no GIL, real parallelism, `sys._is_gil_enabled()`; the race gets worse
+- [ ] Advice: never rely on the GIL for correctness; lock shared state or use a queue
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -1,0 +1,5 @@
+- Call 3 as `ask`: the file does not exist yet, so writing it is `write`, not `destructive`.
+- Call 6 as "outside the writable folders": the limit check runs first.
+- Call 7 as `allow` because `"notes2".startswith("notes")`: `_inside` compares parts.
+- Call 8 as a `deny` line: `decide` never returns, `resolve` raises.
+- Forgetting the padding: tool names to 10 characters and kinds to 5.

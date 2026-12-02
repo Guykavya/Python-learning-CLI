@@ -1,0 +1,6 @@
+id = "ml.01.p010"
+title = "The gradient is softmax minus one-hot"
+tier = "applied"
+kind = "code"
+topics = ["cross-entropy", "gradient", "softmax", "finite differences"]
+minutes = 20

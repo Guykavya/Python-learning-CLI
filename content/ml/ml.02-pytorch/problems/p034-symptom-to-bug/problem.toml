@@ -1,0 +1,7 @@
+id = "ml.02.p034"
+title = "Symptom to bug"
+tier = "deep"
+kind = "explain"
+topics = ["debugging", "training bugs", "symptoms", "checks", "explain"]
+minutes = 30
+assessment = "explain"

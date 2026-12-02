@@ -103,7 +103,7 @@ def test_the_counter_is_not_before_the_priority():
 def test_the_counter_never_repeats_after_pops():
     q = TaskQueue()
     add_all(q, [(1, {"n": "a"}), (1, {"n": "b"})])
-    assert q.pop()["n"] == "a"
+    assert q.pop()["n"] == "a", "Equal priorities must come out in insertion order: keep a counter that never repeats, even after pops, so dicts are never compared."
     add_all(q, [(1, {"n": "c"}), (1, {"n": "d"})])
     assert [t["n"] for t in drain(q)] == ["b", "c", "d"], (
         "After a pop, new tasks must still come after the older ones with the same priority. "

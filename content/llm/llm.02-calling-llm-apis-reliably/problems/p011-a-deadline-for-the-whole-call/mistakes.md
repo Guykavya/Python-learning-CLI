@@ -1,0 +1,3 @@
+- Passing the full `request_timeout_s` to the last attempt, so the call ends at 40 s instead of 30 s.
+- Sleeping first and checking the deadline afterwards.
+- Measuring the deadline per attempt instead of from the start of the whole call.

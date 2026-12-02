@@ -17,3 +17,13 @@ the middle, and is not atomic. `os.replace` also overwrites an existing target o
 **4. More safety and limits.** Call `f.flush()` and `os.fsync(f.fileno())` before the replace, so the data is on
 the disk and not only in a memory buffer. The pattern still cannot help if two programs write the same file at
 the same time and each replaces the other's work (lost update), or if the new content itself is wrong.
+
+**Checklist: your answer should mention**
+- [ ] ★ `open(path, "w")` empties the file at once; a crash mid-write leaves it empty or half written
+- [ ] Write the full new content to a temp file next to the real one, leaving `path` untouched
+- [ ] ★ `os.replace(temp, path)` swaps in one step: readers see the whole old or the whole new file
+- [ ] Atomic = all or nothing, no half-done state visible
+- [ ] Same folder/disk so the replace is a rename, not a slow, non-atomic copy
+- [ ] Extra safety `flush()` + `os.fsync`; still no protection against two writers or wrong content
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

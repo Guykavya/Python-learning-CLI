@@ -1,0 +1,5 @@
+- `answer != "n"` means yes: an empty Enter, a typo or a closed input approves.
+- `answer.startswith("y")`: "yes please" and "yeah, no" approve.
+- Letting `EOFError` crash the agent mid-run (or, worse, catching it as yes).
+- Asking before showing the preview.
+- Not copying `request.action_hash` into the answer: the yes is no longer bound to one action.

@@ -54,9 +54,9 @@ def test_labels_and_formula_shape():
 def test_other_position():
     wb = make()
     ws = add_grid(wb, ["North", "South"], ["Kitchen"], top=2, left=3)
-    assert ws["C2"].value == "Region" and ws["D2"].value == "Kitchen" and ws["C3"].value == "North"
+    assert ws["C2"].value == "Region" and ws["D2"].value == "Kitchen" and ws["C3"].value == "North", "The grid headers must sit at the given top and left position: Region at C2, Kitchen at D2, North at C3."
     assert ws["D4"].value.replace(" ", "") == "=SUMIFS(Rev,Region,$C4,Category,D$2)", f"the label column is C here, got {ws['D4'].value!r}"
-    assert Book(wb).value("Summary", "D4") == pytest.approx(70.0)
+    assert Book(wb).value("Summary", "D4") == pytest.approx(70.0), "The SUMIFS grid cell D4 must calculate to 70.0: check the mixed references."
 
 
 def test_existing_summary_sheet_is_reused():

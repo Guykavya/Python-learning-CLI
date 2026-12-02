@@ -1,0 +1,6 @@
+id = "ml.07.p005"
+title = "Symmetric int8 quantisation"
+tier = "drill"
+kind = "code"
+topics = ["quantisation", "int8", "scale", "rounding error", "NumPy"]
+minutes = 25

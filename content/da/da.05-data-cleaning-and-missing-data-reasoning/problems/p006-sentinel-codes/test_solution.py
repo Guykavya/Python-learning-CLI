@@ -44,7 +44,7 @@ def test_already_missing_values_are_not_counted():
     df = pd.DataFrame({"age": [999, None, 30.0, None, 999]})
     out, counts = replace_sentinels(df, {"age": [999]})
     assert counts == {"age": 2}, "only the 999s count, not the values that were already missing. Got %s." % counts
-    assert out["age"].isna().sum() == 4
+    assert out["age"].isna().sum() == 4, f"the 999s and the original gaps must all be missing now (4 in total), got {out['age'].isna().sum()}"
 
 
 def test_input_frame_is_not_changed():
@@ -56,7 +56,7 @@ def test_input_frame_is_not_changed():
 def test_mean_is_repaired():
     df = sample()
     out, _ = replace_sentinels(df, {"age": [-1, 999]})
-    assert round(df["age"].mean(), 1) == 412.4
+    assert round(df["age"].mean(), 1) == 412.4, f"the original table must not be changed by replace_sentinels, its mean must stay 412.4, got {round(df['age'].mean(), 1)}"
     assert round(out["age"].mean(), 1) == 32.5, "after the replacement the mean of age is (25+40)/2 = 32.5. Got %s." % out["age"].mean()
 
 

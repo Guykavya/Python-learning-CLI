@@ -1,0 +1,4 @@
+- Imputing or encoding with `pandas` before calling the pipeline: it works on the training table but breaks on a new one.
+- Forgetting `handle_unknown="ignore"`.
+- Putting the date or description columns into the one-hot branch (thousands of columns).
+- Returning a `ColumnTransformer` instead of a full pipeline that ends in the model.

@@ -1,0 +1,7 @@
+id = "llm.07.p007"
+title = "Trace a cache over traffic"
+tier = "drill"
+kind = "trace"
+topics = ["cache", "TTL", "LRU", "trace"]
+minutes = 25
+assessment = "trace"

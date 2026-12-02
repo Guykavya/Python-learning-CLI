@@ -1,0 +1,6 @@
+id = "ds.06.p051"
+title = "Compress digits"
+tier = "applied"
+kind = "code"
+topics = ["PCA", "compression", "reconstruction error", "explained variance"]
+minutes = 25

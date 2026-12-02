@@ -1,0 +1,3 @@
+- Comparing the two counts with a z-test of proportions (similar, but not what the field uses).
+- A threshold of 0.05: SRM is checked at 0.001, because a false alarm only costs a look at the logs but a missed bug ruins the decision.
+- Forgetting to pass the planned share when the split is not 50/50.

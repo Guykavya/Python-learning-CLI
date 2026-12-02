@@ -1,0 +1,7 @@
+id = "ds.05.p004"
+title = "Which object is it?"
+tier = "drill"
+kind = "trace"
+topics = ["transform", "predict", "hasattr", "Pipeline", "trace"]
+minutes = 20
+assessment = "trace"

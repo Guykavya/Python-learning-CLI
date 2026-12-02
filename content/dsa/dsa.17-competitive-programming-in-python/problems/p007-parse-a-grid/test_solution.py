@@ -57,7 +57,7 @@ import random
 
 
 def test_example():
-    assert run("3 4\n#..S\n.#..\nE..#\n") == ["1 4 3 1 3"]
+    assert run("3 4\n#..S\n.#..\nE..#\n") == ["1 4 3 1 3"], "Grid parsing is wrong: rows and columns are 1-indexed and walls are the number of # cells (expected 1 4 3 1 3)."
 
 
 def test_windows_line_endings():
@@ -66,7 +66,7 @@ def test_windows_line_endings():
 
 
 def test_one_row_and_no_walls():
-    assert run("1 2\nSE\n") == ["1 1 1 2 0"]
+    assert run("1 2\nSE\n") == ["1 1 1 2 0"], "A 1x2 grid 'SE' must give S at row 1 col 1, E at row 1 col 2 and 0 walls."
     assert run("2 1\nE\nS\n") == ["2 1 1 1 0"], "A column grid: n != m."
 
 

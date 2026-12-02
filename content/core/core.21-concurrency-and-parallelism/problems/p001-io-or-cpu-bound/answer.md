@@ -27,3 +27,14 @@
 when the library is blocking); computing → processes; a mix → a pipeline that uses both.
 On a free-threaded build (`python3.14t`) threads can also run Python code in parallel, but the
 I/O-or-CPU question still decides how many workers make sense.
+
+**Checklist: your answer should mention**
+- [ ] ★ An I/O- or CPU-bound verdict plus a tool and a reason for each of the eight workloads
+- [ ] Downloads and the chat server: I/O-bound, asyncio (or threads)
+- [ ] Photos, log parsing, primes: CPU-bound, processes
+- [ ] Blocking weather library: threads (blocking calls would freeze asyncio)
+- [ ] Small config file: no concurrency needed
+- [ ] Download then extract: both in stages, async/threads then a process pool
+- [ ] ★ Rule: waiting -> threads/asyncio; computing -> processes
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -40,7 +40,7 @@ def test_valid_post_works(client, app):
     token = token_from(client)
     r = client.post("/deposit", data={"amount": "50", "csrf_token": token})
     assert r.status_code == 200 and r.get_data(as_text=True) == "Deposited 50", f"A POST with the right token must work, got {r.status_code}."
-    assert balance(app) == 50
+    assert balance(app) == 50, "A deposit of 50 must change the balance to 50"
 
 
 def test_missing_token_is_400(client, app):
@@ -67,7 +67,7 @@ def test_wrong_token_is_400(client, app, wrong):
     assert r.status_code == 400, (
         f"A wrong token must give 400, got {r.status_code}. "
         "If it is 500, hmac.compare_digest raised TypeError on a non-ASCII str: compare .encode() bytes.")
-    assert balance(app) == 0
+    assert balance(app) == 0, "A rejected request must leave the balance at 0"
 
 
 def test_token_from_another_session_is_refused(app):
@@ -94,6 +94,6 @@ def test_every_unsafe_method_is_checked(client, method):
 def test_get_never_changes_data(client, app):
     token_from(client)
     for _ in range(3):
-        assert client.get("/balance").get_data(as_text=True) == "0"
+        assert client.get("/balance").get_data(as_text=True) == "0", "GET /balance must still show '0' after the failed requests"
     assert client.get("/deposit?amount=99").status_code == 405, "Deposits must exist only as POST; a GET must not be able to change the balance."
-    assert balance(app) == 0
+    assert balance(app) == 0, "A rejected request must leave the balance at 0"

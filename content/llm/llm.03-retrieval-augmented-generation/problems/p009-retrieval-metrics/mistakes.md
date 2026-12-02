@@ -1,0 +1,3 @@
+- Ranks starting at 0 in the reciprocal rank (division by zero or a wrong value).
+- An ideal DCG with `len(relevant)` items even when `k` is smaller.
+- Dividing by zero when no item is relevant.

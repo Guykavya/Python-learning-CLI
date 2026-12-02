@@ -22,3 +22,13 @@ separate iterator class.
 iterator, so you can loop over them twice, nest loops over the same object, and call `max` and `min` on them.
 Mixing both roles into one object (like `CountDown`) is only right for a one-shot stream such as a file
 or a generator.
+
+**Checklist: your answer should mention**
+- [ ] Iterable: `__iter__` returns an iterator; iterator: `__next__`, and `__iter__` returns self
+- [ ] `for` calls `iter()` once, then `next()` until `StopIteration`
+- [ ] ★ `CountDown.__iter__` returns `self`, so the second `list(c)` gets the same used-up object
+- [ ] ★ `Range3.__iter__` is a generator function: each `iter(r)` makes a fresh generator
+- [ ] Fix: make `CountDown.__iter__` return a new iterator (generator) each time
+- [ ] Containers should be re-iterable; self-iterators only fit one-shot streams
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

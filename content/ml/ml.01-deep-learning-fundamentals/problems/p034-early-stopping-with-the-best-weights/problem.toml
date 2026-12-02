@@ -1,0 +1,6 @@
+id = "ml.01.p034"
+title = "Early stopping with the best weights"
+tier = "drill"
+kind = "code"
+topics = ["early stopping", "patience", "validation loss", "regularisation"]
+minutes = 15

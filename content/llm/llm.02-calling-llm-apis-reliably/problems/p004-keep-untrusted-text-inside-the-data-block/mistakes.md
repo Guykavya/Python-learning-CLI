@@ -1,0 +1,4 @@
+- Putting the instructions inside the user message next to the data, or the data inside the system prompt.
+- Changing the document text (escaping, trimming): extraction needs the exact text.
+- Drawing the tag once and never checking the document for it.
+- Believing the wrapper makes injection impossible.

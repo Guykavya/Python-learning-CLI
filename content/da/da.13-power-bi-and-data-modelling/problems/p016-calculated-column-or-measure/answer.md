@@ -10,7 +10,10 @@
 The rule: **columns slice, measures calculate**; row context for what belongs to one row, filter context for totals.
 
 **Checklist: your answer should mention**
-- [ ] price band and age group: columns (property of one row, used to slice)
-- [ ] margin %, running total, distinct customers, revenue per store: measures
-- [ ] a column is stored at load time with a row context; a measure is computed at query time in the filter context
+- [ ] ★ columns: price band, age group; measures: margin %, running total, distinct count, revenue
+- [ ] ★ column: stored at load time, row context; measure: computed at query time, filter context
+- [ ] a running total depends on the dates in the current filter context
 - [ ] ratios and distinct counts are not additive: never stored per row
+- [ ] the rule: columns slice, measures calculate
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

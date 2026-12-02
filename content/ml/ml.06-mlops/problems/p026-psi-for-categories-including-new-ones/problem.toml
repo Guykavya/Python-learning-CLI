@@ -1,0 +1,6 @@
+id = "ml.06.p026"
+title = "PSI for categories, including new ones"
+tier = "applied"
+kind = "code"
+topics = ["drift", "PSI", "categorical features", "unseen categories", "epsilon clipping"]
+minutes = 30

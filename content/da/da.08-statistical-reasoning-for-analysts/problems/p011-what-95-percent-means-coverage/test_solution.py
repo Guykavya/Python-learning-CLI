@@ -19,7 +19,7 @@ def sampler(rng):
 
 
 def test_constant_interval():
-    assert coverage(lambda s: (0, 1), lambda rng: rng.random(3), 0.5, 20, np.random.default_rng(0)) == 1.0
+    assert coverage(lambda s: (0, 1), lambda rng: rng.random(3), 0.5, 20, np.random.default_rng(0)) == 1.0, "An interval (0, 1) always contains 0.5, so coverage must be exactly 1.0: count intervals that contain the true value."
     assert coverage(lambda s: (0, 1), lambda rng: rng.random(3), 5, 20, np.random.default_rng(0)) == 0.0, "Truth outside every interval: coverage 0."
 
 

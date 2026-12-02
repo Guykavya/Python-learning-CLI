@@ -16,21 +16,21 @@ def test_float_with_gap_becomes_nullable_int():
     out = to_nullable_ints(frame(), ["qty"])
     assert str(out["qty"].dtype) == "Int64", "qty dtype is %s; the nullable integer dtype is 'Int64' (capital I)." % out["qty"].dtype
     assert out["qty"].isna().tolist() == [False, True, False, False], "the gap must stay missing."
-    assert [None if pd.isna(v) else int(v) for v in out["qty"]] == [1, None, 3, 4]
+    assert [None if pd.isna(v) else int(v) for v in out["qty"]] == [1, None, 3, 4], f"values must be 1, missing, 3, 4 as Int64, got {out['qty'].tolist()!r}"
     assert all(type(v) is int for v in out["qty"].dropna().tolist()), "the values should be whole numbers (1, not 1.0)."
 
 
 def test_several_columns_and_plain_ints():
     out = to_nullable_ints(frame(), ["qty", "stock"])
     assert str(out["stock"].dtype) == "Int64", "an int64 column listed in cols also becomes Int64."
-    assert out["stock"].tolist() == [10, 20, 30, 40]
+    assert out["stock"].tolist() == [10, 20, 30, 40], f"stock values must not change when converted to Int64, got {out['stock'].tolist()!r}"
 
 
 def test_unlisted_columns_untouched():
     out = to_nullable_ints(frame(), ["qty"])
-    assert str(out["price"].dtype) == "float64" and out["price"].tolist() == [1.5, 2.5, 3.5, 4.5]
+    assert str(out["price"].dtype) == "float64" and out["price"].tolist() == [1.5, 2.5, 3.5, 4.5], f"price was not listed: it must stay float64 with the same values, got {out['price'].dtype} {out['price'].tolist()!r}"
     assert str(out["stock"].dtype) == "int64", "stock was not listed: it stays int64."
-    assert out.index.tolist() == [5, 6, 7, 8]
+    assert out.index.tolist() == [5, 6, 7, 8], f"the index must be unchanged, got {out.index.tolist()!r}"
 
 
 def test_non_whole_number_raises_valueerror_naming_the_column():

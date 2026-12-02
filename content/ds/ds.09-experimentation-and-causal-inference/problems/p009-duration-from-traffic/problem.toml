@@ -1,0 +1,6 @@
+id = "ds.09.p009"
+title = "Duration from traffic"
+tier = "applied"
+kind = "trace"
+topics = ["experiment duration", "full weeks", "traffic", "sample size", "trace"]
+minutes = 20

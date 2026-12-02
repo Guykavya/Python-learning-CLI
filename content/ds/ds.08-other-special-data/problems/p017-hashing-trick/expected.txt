@@ -1,0 +1,9 @@
+cat: 312 -> bucket 0
+act: 312 -> bucket 0
+dog: 314 -> bucket 2
+log: 322 -> bucket 2
+bug: 318 -> bucket 6
+help: 425 -> bucket 1
+collision in bucket 0 : ['cat', 'act']
+collision in bucket 2 : ['dog', 'log']
+buckets used: 4 of 8

@@ -1,0 +1,3 @@
+- Returning a fitted model: the test (and `cross_val_score`) must fit it per fold.
+- Leaving out the scaler: the RBF kernel uses distances, so units matter.
+- Passing `K(train, new)` instead of `K(new, train)` to a precomputed SVC at prediction time.

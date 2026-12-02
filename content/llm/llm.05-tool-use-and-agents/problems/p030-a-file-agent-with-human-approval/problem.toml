@@ -1,0 +1,8 @@
+id = "llm.05.p030"
+title = "A file agent with human approval"
+tier = "challenge"
+kind = "code"
+topics = ["agents", "tool use", "approval", "least privilege", "command line", "project"]
+minutes = 180
+difficulty = 1800
+assessment = "build"

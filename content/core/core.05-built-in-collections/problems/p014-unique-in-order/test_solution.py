@@ -29,7 +29,7 @@ def test_zero():
 
 
 def test_all_same():
-    assert run("3\nx\nx\nx\n") == ["Unique: 1", "x"]
+    assert run("3\nx\nx\nx\n") == ["Unique: 1", "x"], "Three copies of 'x' give one unique item. Keep the first time you see each item, and print the count of unique items."
 
 
 def test_case_matters():

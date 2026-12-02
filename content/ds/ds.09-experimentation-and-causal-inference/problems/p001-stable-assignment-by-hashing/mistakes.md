@@ -1,0 +1,4 @@
+- `hash()`: different in every Python process (and so a user changes arm after each deploy).
+- The same salt for two experiments: the two splits are identical, so the experiments are secretly one.
+- Taking all 64 digits as an integer and forgetting the modulo, or `%` before `int(..., 16)`.
+- `<=` instead of `<` in `arm`: the share is off by one bucket.

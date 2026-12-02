@@ -25,15 +25,15 @@ def test_blinker_one_step():
 
 
 def test_blinker_two_steps():
-    assert run("5 5 2\n.....\n..#..\n..#..\n..#..\n.....\n") == [".....", "..#..", "..#..", "..#..", "....."]
+    assert run("5 5 2\n.....\n..#..\n..#..\n..#..\n.....\n") == [".....", "..#..", "..#..", "..#..", "....."], "A blinker oscillates: after 2 steps it returns to its start. Compute each step from a copy of the old grid, not from the grid you are changing."
 
 
 def test_zero_generations():
-    assert run("2 3 0\n#.#\n...\n") == ["#.#", "..."]
+    assert run("2 3 0\n#.#\n...\n") == ["#.#", "..."], "With 0 generations print the starting grid unchanged."
 
 
 def test_block_is_stable():
-    assert run("4 4 3\n....\n.##.\n.##.\n....\n") == ["....", ".##.", ".##.", "...."]
+    assert run("4 4 3\n....\n.##.\n.##.\n....\n") == ["....", ".##.", ".##.", "...."], "A 2x2 block is stable: each live cell has 3 neighbours and no dead cell has exactly 3. Check you count neighbours from the old grid and handle edges."
 
 
 def test_edges_are_dead():

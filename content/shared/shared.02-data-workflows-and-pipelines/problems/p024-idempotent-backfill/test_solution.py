@@ -127,7 +127,7 @@ def test_running_twice_gives_the_same_table(tmp_path):
         "The second backfill of the same range changed the table. Delete + insert per day must "
         "be idempotent."
     )
-    assert second == first
+    assert second == first, "Running twice must give the same table. Check you delete the day's rows before inserting them."
 
 
 def test_crash_while_fetching_a_day_keeps_its_old_rows(tmp_path):
@@ -164,7 +164,7 @@ def test_crash_while_writing_a_day_rolls_it_back(tmp_path):
         "ONE transaction ('with conn:'), so a failure rolls the delete back. Also store amount as "
         "given (None must reach SQLite as NULL, not the string 'None')."
     )
-    assert [row[0] for row in dump(conn) if row[1] == "2024-06-01"] == [1, 2, 3]
+    assert [row[0] for row in dump(conn) if row[1] == "2024-06-01"] == [1, 2, 3], "If the day write crashes, the old rows of that day must be there after rollback. Check you use one transaction per day."
 
 
 def test_start_after_end(tmp_path):
@@ -179,8 +179,8 @@ def test_single_day(tmp_path):
     conn, path = seeded(tmp_path)
     api = FakeAPI(default_pages())
     counts = backfill(api.client(), conn, date(2024, 6, 2), date(2024, 6, 2))
-    assert counts == {"2024-06-02": 3}
-    assert {day for day, _ in api.requests} == {"2024-06-02"}
+    assert counts == {"2024-06-02": 3}, "A single-day backfill must load 3 rows for that day. Check the counts per day."
+    assert {day for day, _ in api.requests} == {"2024-06-02"}, "A single-day backfill must request only that day from the API. Check the request days."
     table = committed(path)
     assert (2, "2024-06-01", "pending", "5.00") in table and (90, "2024-06-03", "shipped", "1.00") in table, (
         "Only the requested day may change."
@@ -199,7 +199,7 @@ def test_order_moved_to_another_day(tmp_path):
         "06-01. A plain INSERT fails on the primary key and INSERT OR IGNORE keeps the old day: "
         "upsert it (ON CONFLICT DO UPDATE, including order_date) or INSERT OR REPLACE."
     )
-    assert counts == {"2024-06-01": 4}
+    assert counts == {"2024-06-01": 4}, "An order that moved to another day must be removed from the old day. Check you replace the whole day each time."
 
 
 def test_month_boundary_and_empty_days(tmp_path):

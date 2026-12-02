@@ -1,0 +1,6 @@
+id = "ds.06.p007"
+title = "Why scaling fixes the valley"
+tier = "drill"
+kind = "trace"
+topics = ["gradient descent", "condition number", "scaling", "trace"]
+minutes = 15

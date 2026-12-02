@@ -1,0 +1,5 @@
+- `rel.startswith(folder)`: lets `notes2/` and `notesbook` through.
+- Checking only `dst` of a move: moving a file **out of** a protected folder changes that folder.
+- Checking the model's spelling instead of the resolved path: `notes/../notes2/x` passes a naive check.
+- Asking a person about an action outside the scope: the answer is always no; deny it by rule.
+- Counting the limit with `>` instead of `>=`: one call too many.

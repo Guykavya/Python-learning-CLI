@@ -1,3 +1,5 @@
-- Rounding `mid` the wrong way: `(lo + hi) // 2` rounds down, so with two candidates `mid` is `lo`.
-- Moving `lo` to `mid` instead of `mid + 1` (or `hi` to `mid - 1` instead of `mid`), which belongs to a different template.
-- Stopping the trace one step early or late: write the loop condition next to every line.
+- Starting `days` at 0: the first day exists from the start, so `d` begins at 1.
+- Forgetting that a new day starts with the current package: `load` goes to 0 and then the package is added.
+- Using `d < days` for ok: the program uses `d <= days`.
+- Moving the wrong end: when ok is `True` the answer can be `mid`, so `hi = mid`, not `mid + 1`.
+- Printing `lo` and `hi` after the update, or writing `true` instead of `True`.

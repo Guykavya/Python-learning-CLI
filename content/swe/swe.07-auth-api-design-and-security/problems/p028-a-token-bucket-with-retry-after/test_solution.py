@@ -44,7 +44,7 @@ def test_retry_after_shrinks_as_time_passes_and_the_token_comes_back():
 def test_retry_after_is_rounded_up_never_zero():
     clock = Clock()
     b = TokenBucket(1, 2.0, clock)
-    assert b.take() == (True, 0)
+    assert b.take() == (True, 0), "The first take from a full bucket must give (True, 0)."
     allowed, wait = b.take()
     assert allowed is False and wait == 1, (
         f"Rate 2/s: the missing token needs 0.5 s. Retry-After is a whole number, rounded UP to 1 (math.ceil); got {wait!r}")
@@ -67,7 +67,7 @@ def test_refused_requests_use_nothing_up():
     b.take()
     b.take()
     for _ in range(20):
-        assert b.take()[0] is False
+        assert b.take()[0] is False, "Refused takes must not use anything up: take() must keep returning False while empty."
     clock.t = 2.0
     assert b.take() == (True, 0), (
         "20 refused calls must not make the wait longer: at t=2 s one token exists and the request must pass. "
@@ -92,7 +92,7 @@ def test_partial_refill_is_remembered_between_calls():
     b.take()
     b.take()
     clock.t = 1.0
-    assert b.take()[0] is False
+    assert b.take()[0] is False, "Half a token is not enough: refill by elapsed time times rate, and take only when at least 1 whole token is there."
     clock.t = 2.0
     assert b.take()[0] is True, (
         "Half a token at t=1 plus half a token at t=2 makes one whole token. Update `last` after every call, "
@@ -120,8 +120,8 @@ def make_client(capacity, rate, clock):
 def test_http_429_with_retry_after_header():
     clock = Clock()
     with make_client(2, 0.5, clock) as client:
-        assert client.get("/ping").status_code == 200
-        assert client.get("/ping").status_code == 200
+        assert client.get("/ping").status_code == 200, "The first request must pass."
+        assert client.get("/ping").status_code == 200, "The second request must pass while tokens remain."
         r = client.get("/ping")
         assert r.status_code == 429, f"The third request in a burst of capacity 2 must be refused with 429, got {r.status_code}"
         assert r.headers.get("retry-after") == "2", (
@@ -131,8 +131,8 @@ def test_http_429_with_retry_after_header():
 def test_http_recovers_after_the_wait():
     clock = Clock()
     with make_client(1, 0.5, clock) as client:
-        assert client.get("/ping").status_code == 200
-        assert client.get("/ping").status_code == 429
+        assert client.get("/ping").status_code == 200, "Requests inside the capacity must pass."
+        assert client.get("/ping").status_code == 429, "The request after the bucket is empty must get 429."
         clock.t = 1.0
         r = client.get("/ping")
         assert r.status_code == 429 and r.headers["retry-after"] == "1", "After 1 s the wait is down to 1 s"

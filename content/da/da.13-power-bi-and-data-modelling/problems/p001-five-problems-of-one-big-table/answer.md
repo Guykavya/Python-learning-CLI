@@ -11,8 +11,11 @@
 **5. Size and gaps.** The wide table is several times bigger in memory than the separate tables, so the report is slower. And a chart of one product at one store from the flat table has rows only for the weeks with a sale, so the line is drawn straight across the missing weeks.
 
 **Checklist: your answer should mention**
+- [ ] ★ a BrightMart example for each of the five problems
 - [ ] repeated attributes (storage and consistency)
 - [ ] the update anomaly with a concrete update
 - [ ] unclear grain: what a row means
-- [ ] freight double counted because it sits at order level
+- [ ] ★ freight double counted because it sits at order level
 - [ ] size/speed and the missing weeks in charts
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

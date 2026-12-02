@@ -45,7 +45,7 @@ def test_results_in_job_order():
 
 def test_jobs_run_concurrently():
     result, elapsed, _ = run_with_heartbeat(list(range(8)), blocking_double, workers=4)
-    assert result == [2 * i for i in range(8)]
+    assert result == [2 * i for i in range(8)], f"Got {result}: each job must be doubled and results kept in job order."
     assert elapsed < 0.5, (
         f"8 jobs of 0.1s on 4 workers took {elapsed:.2f}s (one by one would be 0.8s). Start "
         "every run_in_executor call first, then await them all with asyncio.gather."

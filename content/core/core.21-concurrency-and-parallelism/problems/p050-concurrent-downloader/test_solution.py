@@ -138,7 +138,7 @@ def test_file_name_is_last_path_segment():
     assert file_name("https://x.test/docs/") == "index.html", (
         "A path ending in '/' has an empty last segment: use 'index.html'."
     )
-    assert file_name("https://x.test") == "index.html"
+    assert file_name("https://x.test") == "index.html", "A URL with no path at all also gives 'index.html'."
 
 
 # ---------------------------------------------------------------- happy path
@@ -158,7 +158,7 @@ def test_downloads_exact_bytes(tmp_path):
 def test_creates_missing_destination(tmp_path):
     dest = tmp_path / "new" / "folder"
     report, _, _, _, _ = download({"/a.txt": [ok(b"A")]}, [url("a.txt")], str(dest))
-    assert report[url("a.txt")] == "ok"
+    assert report[url("a.txt")] == "ok", f"Got {report}: a successful download must be reported as 'ok'."
     assert (dest / "a.txt").read_bytes() == b"A", (
         "dest may be a str and may not exist yet: Path(dest).mkdir(parents=True, exist_ok=True)."
     )
@@ -219,7 +219,7 @@ def test_retries_5xx_with_backoff(tmp_path):
         f"Backoff delays were {sleep.delays}; expected [0.1, 0.2] (0.1 * 2**attempt), done "
         "with the injected sleep parameter, not asyncio.sleep."
     )
-    assert (tmp_path / "r.txt").read_bytes() == b"finally"
+    assert (tmp_path / "r.txt").read_bytes() == b"finally", "The saved file must hold the bytes of the successful third attempt."
 
 
 def test_gives_up_after_retries(tmp_path):
@@ -240,14 +240,14 @@ def test_4xx_not_retried(tmp_path):
     report, server, sleep, _, _ = download(routes, [url("secret.txt")], tmp_path)
     assert report[url("secret.txt")] == "failed: HTTP 403", f"Got {report}."
     assert server.calls["/secret.txt"] == 1, "4xx is permanent: do not retry it."
-    assert sleep.delays == []
+    assert sleep.delays == [], f"sleep was used {sleep.delays}: a 4xx must not be retried, so no waiting."
 
 
 def test_transport_errors_are_retried(tmp_path):
     routes = {"/net.txt": [network_error(httpx.ConnectError), ok(b"back")]}
     report, server, _, _, _ = download(routes, [url("net.txt")], tmp_path)
     assert report[url("net.txt")] == "ok", "httpx.TransportError (e.g. ConnectError) is temporary: retry."
-    assert server.calls["/net.txt"] == 2
+    assert server.calls["/net.txt"] == 2, f"The server was asked {server.calls['/net.txt']} times: a ConnectError then a success needs exactly 2 requests."
 
 
 def test_transport_error_reason_is_the_type_name(tmp_path):
@@ -256,7 +256,7 @@ def test_transport_error_reason_is_the_type_name(tmp_path):
     assert report[url("net.txt")] == "failed: ConnectError", (
         f"Got {report[url('net.txt')]!r}; report 'failed: ' + type(error).__name__."
     )
-    assert server.calls["/net.txt"] == 2
+    assert server.calls["/net.txt"] == 2, f"The server was asked {server.calls['/net.txt']} times: retries=1 means one first try and one retry."
 
 
 def test_one_failure_does_not_stop_the_others(tmp_path):
@@ -284,7 +284,7 @@ def test_broken_body_leaves_no_files(tmp_path):
 def test_retry_after_broken_body_starts_fresh(tmp_path):
     routes = {"/big.bin": [broken_stream(b"GARBAGE-"), ok(b"complete body")]}
     report, _, _, _, _ = download(routes, [url("big.bin")], tmp_path)
-    assert report[url("big.bin")] == "ok"
+    assert report[url("big.bin")] == "ok", f"Got {report}: a fresh retry after a broken body must succeed."
     content = (tmp_path / "big.bin").read_bytes()
     assert content == b"complete body", (
         f"The file holds {content!r}. Each attempt must start from an empty file: open the "
@@ -313,9 +313,9 @@ def test_final_name_appears_only_when_complete(tmp_path):
         "movie.mp4 existed while the download was still running. Write to 'movie.mp4.part' and "
         "rename it (Path.replace) only after the last byte, so a reader never sees half a file."
     )
-    assert report[url("movie.mp4")] == "ok"
-    assert (tmp_path / "movie.mp4").read_bytes() == b"part one|part two"
-    assert part_files(tmp_path) == []
+    assert report[url("movie.mp4")] == "ok", f"Got {report}: the download must be reported as 'ok'."
+    assert (tmp_path / "movie.mp4").read_bytes() == b"part one|part two", "The file must be the parts joined in order, with nothing from a half-written attempt."
+    assert part_files(tmp_path) == [], f"Left behind: {part_files(tmp_path)}: the .part file must be renamed away after success."
 
 
 # ---------------------------------------------------------------- timeouts
@@ -336,12 +336,12 @@ def test_timeout_mid_body_removes_part_file(tmp_path):
     routes = {"/stuck.bin": [paused_stream(b"some bytes", b"never", wait_seconds=5.0)]}
     report, _, _, elapsed, _ = download(routes, [url("stuck.bin")], tmp_path, timeout=0.2)
     assert report[url("stuck.bin")] == "timeout", f"Got {report}."
-    assert elapsed < 1.5
+    assert elapsed < 1.5, f"Took {elapsed:.2f}s: a stuck body must be cut off by the timeout (cancel the download)."
     assert part_files(tmp_path) == [], (
         f"Left behind: {part_files(tmp_path)}. A timeout arrives as a cancellation inside your "
         "code: clean up in 'finally' or 'except BaseException', not only 'except Exception'."
     )
-    assert not (tmp_path / "stuck.bin").exists()
+    assert not (tmp_path / "stuck.bin").exists(), "A timed-out download must not leave the final file."
 
 
 # ---------------------------------------------------------------- cancellation

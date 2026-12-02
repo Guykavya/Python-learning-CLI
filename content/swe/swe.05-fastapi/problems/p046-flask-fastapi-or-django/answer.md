@@ -9,12 +9,12 @@
 **What transfers.** HTTP itself (methods, status codes, headers, cookies), validation at the boundary, dependency-style setup and teardown of resources, ORM sessions and transactions, hashing passwords and token or session authentication, and testing through a test client are the same ideas in all three. Learning one framework well makes the next one a matter of new names for known concepts.
 
 **Checklist: your answer should mention**
-- [ ] brief 1: Django, because of the built-in **admin** (forms, search, filters, permissions) and the ORM with migrations
-- [ ] brief 1: a beginner **team** benefits from "batteries included" conventions
-- [ ] brief 2: FastAPI, because it is **ASGI**/**async** (waiting on other services, many open connections) with built-in **WebSockets**
-- [ ] brief 2: Pydantic **validation** and generated **OpenAPI** for the mobile team's client
-- [ ] brief 2: the trade-off: no admin or built-in ORM/auth; you choose and wire them
-- [ ] brief 3: Flask, because of **team skills** and the existing Flask **ecosystem** (shared login, deployment) in the company
-- [ ] brief 3: async is not needed; the smallest thing one person can maintain wins
-- [ ] each choice names something given up or added by hand
+- [ ] ★ brief 1: Django, for the built-in **admin** (forms, search, filters, permissions) and migrations
+- [ ] brief 1: a beginner **team** gains from "batteries included" conventions
+- [ ] ★ brief 2: FastAPI: **ASGI**/**async**, built-in **WebSockets**, Pydantic **validation**, **OpenAPI**
+- [ ] ★ brief 3: Flask, for **team skills** and the company's Flask **ecosystem** (shared login, deploy)
+- [ ] brief 3: no async needed; the smallest thing one person can maintain wins
+- [ ] each choice names something given up or added by hand (FastAPI: no admin, ORM or auth built in)
 - [ ] what transfers: HTTP, validation, sessions/transactions, auth, testing
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

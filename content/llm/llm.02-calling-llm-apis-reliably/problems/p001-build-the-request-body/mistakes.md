@@ -1,0 +1,4 @@
+- Putting the system prompt into `messages` with role `system`.
+- Accepting `True` or `2.5` as `max_tokens`.
+- Returning the caller's list itself, so later changes leak into the request.
+- An error message that does not say which message is wrong.

@@ -57,7 +57,7 @@ def test_it_does_not_merge(monkeypatch):
     monkeypatch.setattr(pd, "merge", boom)
     a = pd.DataFrame({"k": [1, 1]})
     b = pd.DataFrame({"k": [1]})
-    assert rows_after_join(a, b, "k") == 2
+    assert rows_after_join(a, b, "k") == 2, "Key 1 appears 2 times on the left and 1 on the right, so 2 * 1 = 2 rows: multiply the key counts of both sides."
 
 
 def test_frames_are_not_changed():

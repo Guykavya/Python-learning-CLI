@@ -1,0 +1,6 @@
+id = "llm.02.p019"
+title = "An invoice schema in Pydantic"
+tier = "drill"
+kind = "code"
+topics = ["Pydantic", "schema validation", "model_validator", "structured output"]
+minutes = 35

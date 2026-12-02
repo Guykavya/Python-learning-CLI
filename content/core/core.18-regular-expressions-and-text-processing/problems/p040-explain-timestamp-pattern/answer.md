@@ -51,3 +51,14 @@ the meaning check in code: convert the groups with `int()` and build
 accept `'2025-03-01T09:15:02Z\n'`. `\Z` means only the true end of the string. (`\A` and `^`
 are the same without `re.MULTILINE`, but `\A` can never be changed by a flag.) `fullmatch`
 would do the same job as the two anchors.
+
+**Checklist: your answer should mention**
+- [ ] Each part from `\A` to `\Z` explained in plain English
+- [ ] Month `0[1-9]|1[0-2]` and hour `[01]\d|2[0-3]`: regex compares characters, so ranges are spelled out
+- [ ] Fraction nested inside the optional seconds block, because it only makes sense after seconds
+- [ ] Verbose mode ignores spaces outside classes; `\x20` makes the space explicit
+- [ ] ★ Correct verdict for all eight strings, with `None` groups or the exact failing part
+- [ ] ★ Accepts `2025-02-31`; check meaning in code with `datetime(...)` or `fromisoformat`
+- [ ] `$` also matches before a final newline; `\Z` rejects the `...Z\n` input
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

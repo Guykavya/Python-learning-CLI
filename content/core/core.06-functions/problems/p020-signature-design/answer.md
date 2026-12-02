@@ -37,6 +37,13 @@ transfer(250, source="SAV-1", target="CUR-9", fee=10)
 obvious from the function name; make everything else, especially flags and several values of the
 same type, keyword-only; and never use a mutable default.
 
-Key ideas to check: same-typed positionals can be swapped silently; boolean flags by position are
-unreadable; mutable default is shared; `/` and `*` enforce the design; defaults should be
-immutable.
+**Checklist: your answer should mention**
+- [ ] ★ Swapping `from_acct`/`to_acct` (both strings) is a valid call that moves money wrongly
+- [ ] A bare positional `True`/`False` for `notify` is unreadable and easy to misplace
+- [ ] `fee=[]` is created once and shared by every call; use `None` or `fee=0` instead
+- [ ] ★ New signature like `transfer(amount, /, *, source, target, notify=False, fee=0)`
+- [ ] Each choice justified: `amount` positional-only, accounts keyword-only and required
+- [ ] The three calls rewritten with `source=`, `target=`, `notify=`, `fee=`
+- [ ] Rule: positional only for obvious args; flags and same-typed values keyword-only
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -22,7 +22,7 @@ def run(stdin: str) -> list[str]:
 
 
 def test_example():
-    assert run("2026-01-05\n") == ["05/01/2026", "5 Jan 2026", "20260105"]
+    assert run("2026-01-05\n") == ["05/01/2026", "5 Jan 2026", "20260105"], "Check the three formats: day/month/year with zeros, day with the month name without a leading zero, and YYYYMMDD."
 
 
 def test_december():

@@ -1,0 +1,3 @@
+- Recording only the last (successful) call of a request.
+- Dividing by 1,000 instead of 1,000,000.
+- Storing the row before validating, so a duplicate id leaves a half-recorded entry.

@@ -18,3 +18,13 @@ is still inside the dictionary. It is lost (and also appears under a stale hash)
 
 **5. Your own data.** A `(row, col)` tuple of two ints is a perfect key. For "a set of letters" use a `frozenset(letters)`,
 or a sorted string such as `"".join(sorted(letters))` (the anagram key from this module).
+
+**Checklist: your answer should mention**
+- [ ] ★ `d[[1, 2]]` raises `TypeError`: a list can change, so its hash could change
+- [ ] a tuple is hashable only if every item is, so `(1, [2])` fails too
+- [ ] ★ `len(d)` is 2: `1 == 1.0 == True` with equal hashes, so they are one key
+- [ ] the rule: if `a == b` then `hash(a) == hash(b)`
+- [ ] a changed list key would sit in the wrong bucket, so its entry is lost
+- [ ] a tuple for `(row, col)`; a `frozenset` (or sorted string) for a set of letters
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

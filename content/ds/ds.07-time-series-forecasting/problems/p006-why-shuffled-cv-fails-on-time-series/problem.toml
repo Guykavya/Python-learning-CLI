@@ -1,0 +1,6 @@
+id = "ds.07.p006"
+title = "Why shuffled CV fails on time series"
+tier = "deep"
+kind = "explain"
+topics = ["cross-validation", "leakage", "autocorrelation", "rolling origin", "explain"]
+minutes = 25

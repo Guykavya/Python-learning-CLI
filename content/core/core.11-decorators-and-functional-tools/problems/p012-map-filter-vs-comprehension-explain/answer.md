@@ -14,3 +14,12 @@ transform and a condition, the comprehension is easier to read, because it shows
 condition directly, with no extra function. Rule of thumb: use `map`/`filter` with an existing function
 name; use a comprehension when you would have to write `lambda`. If you only loop once over a big input,
 the lazy `map` or a generator expression `(n * n for n in nums)` also saves memory.
+
+**Checklist: your answer should mention**
+- [ ] `filter` keeps items where the predicate is true; `map` applies a function to each item
+- [ ] The comprehension does both: `if` is the filter, the front expression is the map
+- [ ] ★ `map` returns a lazy iterator; the first `list()` used it up, so the second gives `[]`
+- [ ] `map` reads better with an existing named function (`map(str.strip, words)`)
+- [ ] ★ Rule: `map`/`filter` with a named function; a comprehension when you would need `lambda`
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

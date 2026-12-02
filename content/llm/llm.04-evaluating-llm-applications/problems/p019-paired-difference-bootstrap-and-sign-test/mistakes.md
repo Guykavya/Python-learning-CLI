@@ -1,0 +1,4 @@
+- Comparing the two averages over **different** question sets (problem p021).
+- Counting ties in the sign test.
+- Drawing the bootstrap sample once and reusing it for all metrics without a seed.
+- Reporting a one-sided p-value for a two-sided question.

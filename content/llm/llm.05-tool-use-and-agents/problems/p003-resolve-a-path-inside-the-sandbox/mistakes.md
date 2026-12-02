@@ -1,0 +1,5 @@
+- Checking the string (`".." in rel`, `rel.startswith("..")`) instead of the resolved destination: refuses harmless paths and lets `notes/../../x` out.
+- Comparing strings with `str(target).startswith(str(root))`: `/home/me/ws2/x` starts with `/home/me/ws`. Use `relative_to` (path parts), not string prefixes.
+- Forgetting Windows forms: `C:x` and `\\server\share` are absolute; `\` is a separator.
+- Using `os.path.abspath` or `normpath`: they do not follow symlinks.
+- Putting `self.root` (the real absolute folder) in the error message.

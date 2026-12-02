@@ -1,0 +1,10 @@
+1. ok notes/ideas.txt
+2. ok notes/diary.txt
+3. ok .
+4. PathEscape outside
+5. PathEscape outside
+6. PathEscape absolute
+7. PathEscape absolute
+8. PathEscape absolute
+9. PathEscape trash
+10. PathEscape invalid

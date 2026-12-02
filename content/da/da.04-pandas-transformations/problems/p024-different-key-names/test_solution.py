@@ -48,7 +48,7 @@ def test_cities_not_mixed_up():
         "city_customer must be the order table's city (the customer's), unchanged.")
     assert out["city_store"].tolist()[:3] == ["Agra", "Pune", "Delhi"], (
         "city_store must come from stores: S3 is in Agra, S1 in Pune, S2 in Delhi.")
-    assert out["region"].tolist()[:3] == ["north", "west", "north"]
+    assert out["region"].tolist()[:3] == ["north", "west", "north"], f"region must come from the stores table (S3 north, S1 west, S2 north), got {out['region'].tolist()[:3]!r}"
 
 
 def test_unknown_store_kept():

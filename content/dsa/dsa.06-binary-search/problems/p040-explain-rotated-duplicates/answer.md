@@ -7,3 +7,12 @@
 **4. Worst case.** In `[1, 1, 1, 1, 0, 1, 1]` almost every step has `a[mid] == a[hi]`, and each such step removes only one element, so about `n` steps are needed: `O(n)`. No algorithm can do better in general: the single 0 can be at any position, and an algorithm that skips a position cannot know whether the 0 is there.
 
 **5. Typical case.** With few repeated values the equal case is rare and the search is still about `log2 n` steps.
+
+**Checklist: your answer should mention**
+- [ ] ★ same `lo`/`mid`/`hi` values, minimum on different sides (`[3,3,3,1,3]`, `[3,1,3,3,3]`)
+- [ ] ★ `hi -= 1` is safe: a copy of `a[hi]` stays at `mid`, so the minimum value is kept
+- [ ] `hi = mid` throws away the `1` in `[3, 3, 3, 1, 3]`
+- [ ] an input like `[1, 1, 1, 1, 0, 1, 1]` needs about `n` steps: O(n), no algorithm beats it
+- [ ] with few repeated values it is still about `log2 n` steps
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

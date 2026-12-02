@@ -1,0 +1,5 @@
+- **No shift**: `[1000, 1001]` gives `nan` (overflow to `inf`, then `inf / inf`).
+- **Global maximum on a 2-D input** (`z.max()` without an axis): a row far below the maximum underflows to all zeros and becomes `0/0 = nan`.
+- **Summing over `axis=0`**: the columns sum to 1 instead of the rows. Rows are examples (batch-first shapes).
+- **Forgetting `keepdims=True`**: `(N, C) − (N,)` either fails or, when `N == C`, broadcasts along the wrong axis without an error.
+- **`z -= z.max(...)`**: changes the caller's array in place.

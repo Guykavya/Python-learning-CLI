@@ -1,0 +1,4 @@
+- Recommending without filtering the seen items: users are offered what they already rated, and the hit rate is inflated.
+- A non-stable sort: ties are then broken arbitrarily.
+- Counting the **sum** of ratings instead of their number: the "popular" list becomes the "generous raters" list.
+- Using the test data to compute the counts.

@@ -1,0 +1,4 @@
+- Using `text.find("{")` and `text.rfind("}")`: two objects, or a brace in a later sentence, break it.
+- Counting braces inside strings.
+- Not handling escaped quotes, so `"he said \"hi}\""` ends the string too early. (Careful: decide whether the **current** character is escaped from the **previous** one before you update the flag; the chapter's version of 4.2 updates the flag first and has exactly this bug.)
+- Catching the `json.JSONDecodeError` and returning `{}` instead of reporting the problem.

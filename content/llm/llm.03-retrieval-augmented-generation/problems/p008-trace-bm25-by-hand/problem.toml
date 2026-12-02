@@ -1,0 +1,6 @@
+id = "llm.03.p008"
+title = "Trace BM25 by hand"
+tier = "drill"
+kind = "trace"
+topics = ["BM25", "IDF", "ranking", "trace"]
+minutes = 20

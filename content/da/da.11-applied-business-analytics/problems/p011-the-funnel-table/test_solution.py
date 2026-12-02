@@ -16,7 +16,7 @@ def test_columns_and_rows():
     t = funnel_table(DF, STEPS)
     assert list(t.columns) == ["step", "sessions", "% of previous step", "% of all sessions", "dropped"], f"columns, got {list(t.columns)}"
     assert list(t["step"]) == ["sessions", "viewed", "carted", "bought"], "one row for all sessions and one per step, in the given order."
-    assert list(t.index) == [0, 1, 2, 3]
+    assert list(t.index) == [0, 1, 2, 3], "The table must have a clean index 0, 1, 2, 3: reset the index."
 
 
 def test_counts_and_percentages():
@@ -35,5 +35,5 @@ def test_first_row_has_nan_where_there_is_no_previous_step():
 def test_step_with_zero_sessions():
     df = pd.DataFrame({"a": [True, False], "b": [False, False], "c": [False, False]})
     t = funnel_table(df, ["a", "b", "c"])
-    assert t["sessions"].tolist() == [2, 1, 0, 0]
+    assert t["sessions"].tolist() == [2, 1, 0, 0], "A step nobody reached must show 0 sessions, and the steps after it 0 too."
     assert pd.isna(t.loc[3, "% of previous step"]), "no sessions at the previous step: the rate is undefined (NaN), not a crash."

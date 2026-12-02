@@ -1,0 +1,4 @@
+- Scaling `X_train` and `X_test` together before the search: the scaler sees the test rows.
+- Fitting the scaler once on the training rows outside the pipeline: no test leak, but each CV fold's validation rows are inside its scaler.
+- Keeping the loop that scores on `X_test`: the reported accuracy is a maximum over six tries, not an estimate.
+- Returning `search` instead of `search.best_estimator_` (it works for `predict`, but the test expects the pipeline).

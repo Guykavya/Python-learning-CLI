@@ -1,0 +1,4 @@
+- `greater_is_better=False` for a share: the scorer returns negative numbers and grid search picks the worst model.
+- Using `<` instead of `<=` for the 10 percent limit.
+- Dividing by `y_pred` instead of `y_true`.
+- Forgetting that the metric receives `y_true` first.

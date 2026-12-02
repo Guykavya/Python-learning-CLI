@@ -1,0 +1,6 @@
+id = "llm.06.p006"
+title = "Provenance and taint"
+tier = "drill"
+kind = "code"
+topics = ["provenance", "taint", "argument provenance", "trust labels"]
+minutes = 30

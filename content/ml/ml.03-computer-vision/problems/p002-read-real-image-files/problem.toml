@@ -1,0 +1,6 @@
+id = "ml.03.p002"
+title = "Read real image files"
+tier = "applied"
+kind = "code"
+topics = ["Pillow", "image modes", "convert", "resize", "(W, H) vs (H, W)", "CHW tensor"]
+minutes = 25

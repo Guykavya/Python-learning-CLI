@@ -1,0 +1,5 @@
+in-bag counts: [2, 1, 0, 3, 0, 1, 0, 1]
+out-of-bag rows: [2, 4, 6]
+share out of bag: 0.375
+expected share, n = 8: 0.344
+limit for large n: 0.368

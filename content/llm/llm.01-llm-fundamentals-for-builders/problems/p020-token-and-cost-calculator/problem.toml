@@ -1,0 +1,7 @@
+id = "llm.01.p020"
+title = "Token and cost calculator"
+tier = "challenge"
+kind = "code"
+topics = ["project", "token estimation", "cost model", "TOML", "command line", "capacity"]
+minutes = 150
+assessment = "build"

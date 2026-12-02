@@ -1,3 +1,5 @@
-- Rounding `mid` the wrong way: `(lo + hi) // 2` rounds down, so with two candidates `mid` is `lo`.
-- Moving `lo` to `mid` instead of `mid + 1` (or `hi` to `mid - 1` instead of `mid`), which belongs to a different template.
-- Stopping the trace one step early or late: write the loop condition next to every line.
+- Using `hi = mid - 1` in the falling branch: that is not what the program does, and `mid` can be the peak.
+- Printing the wrong sign: `<` goes with `go right`, `>` goes with `go left`.
+- Printing `a[mid - 1]` instead of `a[mid + 1]`: the program compares with the right neighbour.
+- Continuing when `lo == hi`: the condition is `lo < hi`, so the loop has already stopped.
+- Giving the value of the peak from the wrong index: the last line uses the final `lo`.

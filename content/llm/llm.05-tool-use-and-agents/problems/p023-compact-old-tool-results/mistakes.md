@@ -1,0 +1,4 @@
+- Changing `m["content"]` in place: the stored transcript (and the next checkpoint) loses the full results forever.
+- Dropping old messages instead of shortening them: tool results without their calls (or calls without results) confuse the model.
+- `messages[:-keep]` with `keep=0`: `messages[:-0]` is the empty list, so nothing is compacted.
+- Shortening the task (index 0): the model forgets what it is doing.

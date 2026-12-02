@@ -16,7 +16,7 @@ def test_upper_cases_the_message():
             "Return the real port: bind to port 0 and read it back with getsockname()[1].")
         with connect(port) as c:
             c.sendall(b"hello")
-            assert c.recv(100) == b"HELLO"
+            assert c.recv(100) == b"HELLO", "The server must send back the message in upper case: did you call upper() on the received bytes?"
             c.sendall(b"again")
             assert c.recv(100) == b"AGAIN", "The same connection must keep working for more messages."
     finally:
@@ -29,12 +29,12 @@ def test_two_clients_at_the_same_time():
         a, b = connect(port), connect(port)
         try:
             a.sendall(b"first")
-            assert a.recv(100) == b"FIRST"
+            assert a.recv(100) == b"FIRST", "The first client must get its own message upper-cased."
             b.sendall(b"second")
             assert b.recv(100) == b"SECOND", (
                 "The second client got no answer while the first is still connected: serve each client in its own thread.")
             a.sendall(b"more")
-            assert a.recv(100) == b"MORE"
+            assert a.recv(100) == b"MORE", "The first client must still be served after the second one connected."
         finally:
             a.close()
             b.close()

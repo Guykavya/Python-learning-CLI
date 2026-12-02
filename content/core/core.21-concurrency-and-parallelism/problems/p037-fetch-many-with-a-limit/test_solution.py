@@ -105,4 +105,4 @@ def test_concurrent_is_faster_than_serial():
 def test_empty_list():
     result, server = run([], limit=3)
     assert result == {}, "No urls means an empty dict (and no requests)."
-    assert server.seen == []
+    assert server.seen == [], f"server saw {server.seen}: with no urls no request may be made."

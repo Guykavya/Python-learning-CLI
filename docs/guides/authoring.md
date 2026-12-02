@@ -35,6 +35,26 @@ that `reference.py` passes the tests, and that `starter.py` does **not** pass th
 - `solution.md` holds the walkthrough: approach, code, complexity, another way.
 - `mistakes.md` holds the common mistakes and why they are wrong.
 
+## The rubric at the end of every explain `answer.md`
+
+The learner rates their own explanation 1/2/3 against `answer.md`. So that the rating is honest, the model
+answer always ends with this block, and nothing after it:
+
+```
+**Checklist: your answer should mention**
+- [ ] ★ <the core idea the problem exists to teach>
+- [ ] <a supporting point>
+- [ ] <a supporting point>
+- [ ] <a supporting point>
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing
+```
+
+- 4 to 7 points, each one short, concrete line (name the idea, term or verdict; never "explains it well").
+- Mark 1 or 2 points with `★` (3 only when the task has three separate questions that are each the point).
+  An answer without a ★ point has "missed key ideas".
+- Every point must appear in the model answer above it. Labs use the same block after their self-check list.
+
 ## Tiers
 
 | Tier | Meaning |
@@ -75,6 +95,27 @@ the 60 s / 1 GiB limits, seeds, version traps). Read these first:
 - [validation-triage.md](validation-triage.md): what to do when `learn validate` fails
 - [../plans/README.md](../plans/README.md): rules R1-R5, status table, and the plan for every unwritten module
 - Capstones: `capstone-<track>.md` in this folder
+
+## Lab problems: things a test cannot run
+
+Some skills need a real outside program: Postgres, Redis, Docker, Nginx, Excel, Power BI, a browser,
+cron, GitHub Actions, a real LLM. A test must never run them (see R2 in `docs/plans/README.md`), and a
+fake would teach the wrong thing. For the real hands-on step, write a **lab problem**. It is a normal
+`kind = "explain"` problem (self-rated, no engine change), laid out like this:
+
+- `problem.md`: **Goal** (one sentence), **Source** (the files, data, commands or config the learner
+  starts from, pasted in full so nothing has to be downloaded), **Task** (numbered steps), and **What to
+  write in `answer.md`** (for example the final command or file, and the one line of output that proves it worked).
+- `answer.md`: the expected solution (the finished config, query, command or file) and a
+  **self-check list** of observable results ("the container listens on 8080", "the second run prints
+  `0 rows`"). Give exact tool output only when the chapter captured it or you ran the tool yourself and
+  pasted the real output. If neither is true, describe the result in words. Never invent output.
+- `hints.md`: at least 2 hints, from a guiding question to the one line of pseudocode or the one
+  command that unblocks the learner. `solution.md` and `mistakes.md` as usual (mistakes = the errors the
+  real tool really gives, if you have seen them).
+- Do not set `assessment` on a lab (that is for the one explain problem of the module). Plans mark them
+  `LAB`; keep them to about 2-4 per module and write a testable text or model-based problem first
+  whenever one exists. A lab is the last step, not a replacement for tests.
 
 ## DSA site problems
 

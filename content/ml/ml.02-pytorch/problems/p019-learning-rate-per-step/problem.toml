@@ -1,0 +1,6 @@
+id = "ml.02.p019"
+title = "Learning rate per step"
+tier = "drill"
+kind = "trace"
+topics = ["StepLR", "scheduler", "param_groups", "learning rate", "trace"]
+minutes = 15

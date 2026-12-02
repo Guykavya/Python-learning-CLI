@@ -36,7 +36,7 @@ def test_example():
 
 def test_new_queue_is_empty():
     q = QueueFromStacks()
-    assert q.empty() is True
+    assert q.empty() is True, "empty() must be True only when both the in-stack and the out-stack are empty."
     q.push(None)
     assert q.empty() is False, "A queue holding None is not empty."
 

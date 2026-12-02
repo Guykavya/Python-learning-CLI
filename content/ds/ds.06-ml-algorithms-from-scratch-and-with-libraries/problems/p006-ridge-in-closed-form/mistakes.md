@@ -1,0 +1,3 @@
+- Penalising the intercept: it is dragged towards 0 and nothing matches `Ridge`.
+- Centring `X` but not `y` (or the other way round), so the intercept formula is wrong.
+- Thinking `α` is scaled by `n`: scikit-learn's ridge uses the **sum** of squared errors, so `α` is used as it is.

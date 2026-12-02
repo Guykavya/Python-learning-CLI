@@ -1,0 +1,6 @@
+id = "ds.06.p010"
+title = "Newton's method"
+tier = "applied"
+kind = "code"
+topics = ["logistic regression", "Newton's method", "Hessian", "quadratic convergence"]
+minutes = 35

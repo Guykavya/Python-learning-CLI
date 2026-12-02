@@ -1,0 +1,3 @@
+- Taking the last three messages **before** adding the new user message.
+- Counting the reply of the current turn (it does not exist yet when the call is made).
+- Forgetting the framing: 10 + 4, not 10.

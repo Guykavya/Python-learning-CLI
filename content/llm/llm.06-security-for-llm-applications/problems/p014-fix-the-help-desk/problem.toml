@@ -1,0 +1,7 @@
+id = "llm.06.p014"
+title = "Fix the help desk"
+tier = "deep"
+kind = "code"
+topics = ["debugging", "taint", "link allow-list", "enumeration", "fix"]
+minutes = 45
+assessment = "fix"

@@ -1,0 +1,6 @@
+id = "ml.05.p004"
+title = "A datasets.Dataset from Python data"
+tier = "applied"
+kind = "code"
+topics = ["datasets", "Dataset.from_dict", "map batched", "train_test_split", "shuffle", "sorted data"]
+minutes = 25

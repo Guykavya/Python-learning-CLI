@@ -1,0 +1,6 @@
+id = "llm.01.p019"
+title = "Review a cost estimate"
+tier = "deep"
+kind = "explain"
+topics = ["cost estimate", "review", "assumptions", "conversation history", "peak load", "explain"]
+minutes = 35

@@ -22,7 +22,7 @@ def soup(r):
 
 def test_form_page(client):
     s = soup(client.get("/feedback"))
-    assert s.find("input", attrs={"name": "name"}) and s.find("textarea", attrs={"name": "message"})
+    assert s.find("input", attrs={"name": "name"}) and s.find("textarea", attrs={"name": "message"}), "The form must contain an input named 'name' and a textarea named 'message'"
 
 
 def test_valid_post_redirects(client, app):
@@ -38,12 +38,12 @@ def test_flash_is_shown_once(client):
     assert [p.get_text() for p in first.select("p.flash")] == ["Thanks, Asha!"], "The flashed message must appear on /thanks."
     second = soup(client.get("/thanks"))
     assert second.select("p.flash") == [], "A flashed message is removed from the session after it is read once."
-    assert "Nothing to see" in second.get_text()
+    assert "Nothing to see" in second.get_text(), "After the flashed message is shown once, it must be gone on the next page (flash messages are read once)"
 
 
 def test_following_the_redirect(client):
     r = client.post("/feedback", data=GOOD, follow_redirects=True)
-    assert r.status_code == 200 and "Thanks, Asha!" in r.get_data(as_text=True)
+    assert r.status_code == 200 and "Thanks, Asha!" in r.get_data(as_text=True), "After a valid POST and redirect, the page must show the flashed 'Thanks, Asha!'"
 
 
 def test_refreshing_does_not_submit_again(client, app):
@@ -60,13 +60,13 @@ def test_invalid_post_shows_errors_and_keeps_values(client, app):
     errors = [p.get_text() for p in s.select("p.error")]
     assert errors == ["Name is required", "Message must have at least 10 characters"], f"got {errors}"
     assert s.find("textarea").get_text() == "short <b>", "Keep what the user typed (the template escapes it)."
-    assert s.find("b") is None
+    assert s.find("b") is None, "User text must be escaped: no real <b> tag may appear in the page"
     assert app.extensions["feedback"] == [], "Invalid input must not be stored."
 
 
 def test_only_the_bad_field_has_an_error(client):
     s = soup(client.post("/feedback", data={"name": "Asha", "message": "too short"}))
-    assert [p.get_text() for p in s.select("p.error")] == ["Message must have at least 10 characters"]
+    assert [p.get_text() for p in s.select("p.error")] == ["Message must have at least 10 characters"], "The error must be shown in a p.error element with the exact message text"
     assert s.find("input", attrs={"name": "name"})["value"] == "Asha", "The valid field keeps its value."
 
 

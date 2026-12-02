@@ -30,12 +30,12 @@ def test_the_peak_uses_the_unrounded_average():
 def test_reads_per_write_scales_the_reads_only():
     low, high = estimate(864_000, 10, 1, 100, 1, 2), estimate(864_000, 10, 100, 100, 1, 2)
     assert low["avg_write_qps"] == high["avg_write_qps"] == 100.0, "864,000 users x 10 writes = exactly 100 writes per second."
-    assert low["storage_gb"] == high["storage_gb"]
+    assert low["storage_gb"] == high["storage_gb"], "Storage must not depend on the read rate: the two estimates should have the same storage_gb."
     assert (low["avg_read_qps"], high["avg_read_qps"]) == (100.0, 10_000.0), "Reads are writes x reads_per_write."
 
 
 def test_zero_users_is_zero_load():
-    assert estimate(0, 5, 5, 1_000, 3, 3) == {"avg_write_qps": 0.0, "peak_write_qps": 0.0, "avg_read_qps": 0.0, "peak_read_qps": 0.0, "storage_gb": 0.0}
+    assert estimate(0, 5, 5, 1_000, 3, 3) == {"avg_write_qps": 0.0, "peak_write_qps": 0.0, "avg_read_qps": 0.0, "peak_read_qps": 0.0, "storage_gb": 0.0}, "With zero users every rate and size must be 0.0: check for a division or a leftover constant."
 
 
 def test_peak_factor_of_one_is_allowed():
@@ -51,4 +51,4 @@ def test_bad_input(args):
 
 
 def test_the_result_has_exactly_the_documented_keys():
-    assert set(estimate(1, 1, 1, 1, 1, 1)) == {"avg_write_qps", "peak_write_qps", "avg_read_qps", "peak_read_qps", "storage_gb"}
+    assert set(estimate(1, 1, 1, 1, 1, 1)) == {"avg_write_qps", "peak_write_qps", "avg_read_qps", "peak_read_qps", "storage_gb"}, "estimate must return exactly the expected keys, no more and no fewer."

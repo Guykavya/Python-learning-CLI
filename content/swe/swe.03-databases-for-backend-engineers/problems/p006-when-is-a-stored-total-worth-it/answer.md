@@ -14,8 +14,10 @@
 5. **When not to store it.** When the sum is cheap (few lines per order, an index on `order_lines(order_id)`), when writes are frequent, or when correctness matters more than speed. First measure and add the index; denormalise only when the numbers say so.
 
 **Checklist: your answer should mention**
-- [ ] reads become cheaper, **writes cost more**
-- [ ] the data can now **disagree** with itself
+- [ ] ★ reads become cheaper, **writes cost more**
+- [ ] ★ the data can now **disagree** with itself
 - [ ] **one place** writes the total, and a **transaction** (or trigger)
 - [ ] a **reconciliation query** comparing stored and computed totals
 - [ ] when **not** to do it (measure first, an index may be enough)
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

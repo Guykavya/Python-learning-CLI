@@ -1,0 +1,12 @@
+t=   0 fail          state=closed failures=1
+t=   0 fail          state=closed failures=2
+t=   0 fail          state=open failures=3
+t=   0 ask: refused  state=open failures=3
+t=  31 wait 31 s     state=half-open failures=3
+t=  31 ask: allowed  state=half-open failures=3
+t=  31 fail          state=open failures=4
+t=  41 wait 10 s     state=open failures=4
+t=  41 ask: refused  state=open failures=4
+t=  66 wait 25 s     state=half-open failures=4
+t=  66 success       state=closed failures=0
+t=  66 ask: allowed  state=closed failures=0

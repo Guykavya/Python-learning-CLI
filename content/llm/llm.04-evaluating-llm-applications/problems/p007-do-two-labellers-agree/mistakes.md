@@ -1,0 +1,3 @@
+- Reporting raw agreement for a rare label.
+- Dividing by zero when both always use one label.
+- Counting only the labels of one list in the expected agreement.

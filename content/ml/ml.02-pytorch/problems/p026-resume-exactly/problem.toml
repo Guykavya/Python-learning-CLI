@@ -1,0 +1,6 @@
+id = "ml.02.p026"
+title = "Resume exactly"
+tier = "challenge"
+kind = "code"
+topics = ["checkpoint", "optimizer state", "scheduler state", "torch.Generator", "RNG state", "dropout", "reproducibility"]
+minutes = 45

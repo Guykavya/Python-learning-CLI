@@ -1,0 +1,3 @@
+- Checking the SRM on the raw rows: duplicates change the counts (do the de-duplication first).
+- "Correcting" for the SRM (re-weighting) instead of refusing: the cause is unknown, so the correction is a guess.
+- Reading the lift first and the SRM afterwards: a result you have seen is hard to un-see.

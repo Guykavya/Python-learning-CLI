@@ -1,0 +1,6 @@
+- **Removing the rows of layer 1 but not the columns of layer 2**: the matrices no longer fit, or (worse) the wrong inputs are used.
+- **Indexing the wrong axis**: `weight[:, idx]` takes columns (inputs), `weight[idx]` takes rows (outputs).
+- **Not sorting the indices**: the kept units would be reordered; the test expects the original order (the result is equivalent, but this is cleaner and testable).
+- **Forgetting the bias of the kept units**: the bias vector of layer 1 is indexed with `idx` too.
+- **Sharing tensors with the original** (`new[0].weight = l0.weight[idx]` as a view or the same Parameter): changing the new model would change the old.
+- **Ranking by the smallest norms**: the units you keep are the largest ones (`descending=True`).

@@ -34,12 +34,12 @@ def test_examples():
 def test_any_characters():
     got = z_search("a#a#a", "#a")
     assert got == [1, 3], f"'#' is an ordinary character here: expected [1, 3], got {got}."
-    assert match_lengths("##", "#") == [1, 1]
+    assert match_lengths("##", "#") == [1, 1], "A text or pattern made of '#' characters must be treated as ordinary characters: match_lengths('##', '#') must give [1, 1]."
 
 
 def test_edges():
-    assert match_lengths("xyz", "") == [0, 0, 0] and z_search("xy", "") == [0, 1, 2]
-    assert match_lengths("", "abc") == [] and z_search("", "a") == []
+    assert match_lengths("xyz", "") == [0, 0, 0] and z_search("xy", "") == [0, 1, 2], "An empty pattern matches at every position with length 0 and z_search must list every index."
+    assert match_lengths("", "abc") == [] and z_search("", "a") == [], "An empty text must give no match lengths and no matches."
     assert z_search("ab", "abc") == [] and match_lengths("ab", "abc") == [2, 0], (
         "A pattern longer than the text: no occurrence, but the lengths still count the partial match.")
 

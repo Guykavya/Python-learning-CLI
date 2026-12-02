@@ -1,0 +1,4 @@
+- Returning `str(exc)`: several lines, a link to the Pydantic docs and the input repeated: noise for the model.
+- Ignoring extra arguments: the model thinks `force=True` or `recursive=True` took effect.
+- Stopping at the first problem: the model fixes one, fails again on the next, and burns a step each time.
+- Raising instead of returning: the loop then needs to know about Pydantic exceptions.

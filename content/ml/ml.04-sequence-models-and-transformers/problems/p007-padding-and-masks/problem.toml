@@ -1,0 +1,6 @@
+id = "ml.04.p007"
+title = "Padding and masks"
+tier = "applied"
+kind = "code"
+topics = ["padding", "masks", "masked mean", "padding_idx", "variable-length sequences", "embeddings"]
+minutes = 25

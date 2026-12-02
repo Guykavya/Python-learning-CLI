@@ -1,0 +1,4 @@
+- Using `norm.ppf(1 - alpha)` (one-sided) for a two-sided test: the sample is about 20% too small.
+- Forgetting the factor 2 for means (it is already inside the bracket for proportions).
+- Returning the **total** sample instead of the sample per arm.
+- Rounding down: use the unrounded value here and round **up** when planning.

@@ -7,12 +7,12 @@
 **G: live notifications for an existing Django shop.** **Keep Django** and add the real-time part: Channels, or a small separate FastAPI service that pushes the notifications. Rewriting 30,000 lines of tested code for one feature costs far more than it gives, and the shop's admin, ORM and permissions keep working. Cost: two moving parts to run and secure, and the two must agree on data (same database, or calls over HTTP). Trigger: if the live part grows to be most of the product, or measurements show Django workers cannot hold the open connections, move more traffic to the async service.
 
 **Checklist: your answer should mention**
-- [ ] B: the user is a program; the work is mostly waiting, so async fits; validation and docs come built in
-- [ ] B: the cost (you build auth, admin and migrations; do not block the event loop)
-- [ ] D: people and staff are the users; the data model, permissions and the admin are central
-- [ ] D: templates, forms, CSRF and authentication come built in
-- [ ] D: the cost (heavier, conventions, async not the strength) and a trigger (a single-page front end makes it an API job)
-- [ ] G: do not rewrite working, tested code for one feature; add Channels or a small side service
-- [ ] G: the cost (two parts to run) and a trigger (the live part becomes most of the product)
-- [ ] every job has a choice, a cost **and** a trigger to revisit
-- [ ] no weak reasons ("it is faster" with no measurement, "everyone uses it", "it is newer")
+- [ ] B: FastAPI: the user is a program, the work is mostly waiting, so async fits; validation and docs built in
+- [ ] B: the cost (you build auth, admin and migrations; never block the event loop)
+- [ ] D: Django: people and staff are the users; data model, permissions, admin, forms, CSRF, auth built in
+- [ ] D: the cost (heavier, conventions, async not its strength) and a trigger (a single-page front end)
+- [ ] G: keep Django, do not rewrite tested code for one feature; add Channels or a small side service
+- [ ] ★ every job has a choice, a cost **and** a trigger to revisit
+- [ ] ★ reasons tied to the job; no weak ones ("it is faster" with no measurement, "everyone uses it")
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -1,0 +1,3 @@
+- Using `log(n / df)` instead of the chapter's formula.
+- Forgetting that document 0 drops out of the second ranking (score 0).
+- Writing `0.940` instead of `0.94` (Python prints the rounded float, not a fixed number of decimals).

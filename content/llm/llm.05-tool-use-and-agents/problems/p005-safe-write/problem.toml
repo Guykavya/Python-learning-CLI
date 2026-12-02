@@ -1,0 +1,6 @@
+id = "llm.05.p005"
+title = "Safe write"
+tier = "applied"
+kind = "code"
+topics = ["sandbox", "atomic write", "os.replace", "limits"]
+minutes = 35

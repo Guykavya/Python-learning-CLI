@@ -1,0 +1,4 @@
+- **Thinking `model.head.train()` sets `model.training` to `True`.** The call only walks down; the parent stays `False`.
+- **Thinking `no_grad` switches to eval mode.** It only stops graph recording; dropout in `head` is still active.
+- **Counting 6 or 7 modules.** `modules()` includes the model itself and both `Sequential` containers: 8 in total.
+- **Expecting `True` on the second equality line.** Only `body[2]` is in eval mode; `head[1]` drops values at random.

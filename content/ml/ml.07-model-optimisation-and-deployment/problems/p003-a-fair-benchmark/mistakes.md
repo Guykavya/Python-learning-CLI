@@ -1,0 +1,6 @@
+- **Timing the warm-up calls**: they are the slowest ones; they would inflate the mean and p95.
+- **Reading the clock during warm-up**: harmless in real use, but the test counts clock reads (two per timed call).
+- **Forgetting the conversion to milliseconds**: `perf_counter` returns seconds; multiply by 1,000.
+- **Taking percentiles of an unsorted list**: `times[n // 2]` is only the median after `times.sort()`.
+- **Timing the whole loop once and dividing by `repeat`**: that gives a mean only, and hides the tail (p95).
+- **Using the clock as a module-level name inside the function** instead of the `clock` parameter: the fake clock is then ignored.

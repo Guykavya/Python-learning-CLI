@@ -1,0 +1,3 @@
+- Saying pickle "cannot save custom classes": it can, if they are importable by name.
+- Fixing it by defining the class again in the API's `__main__`: it works until someone moves the code, and the two copies drift apart.
+- Forgetting the library versions.

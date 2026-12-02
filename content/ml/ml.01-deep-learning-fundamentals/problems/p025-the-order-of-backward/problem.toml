@@ -1,0 +1,6 @@
+id = "ml.01.p025"
+title = "The order of backward"
+tier = "applied"
+kind = "trace"
+topics = ["autograd", "topological order", "depth-first search", "chain rule", "trace"]
+minutes = 25

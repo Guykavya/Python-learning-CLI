@@ -1,0 +1,6 @@
+id = "ds.06.p049"
+title = "Single linkage chains"
+tier = "drill"
+kind = "explain"
+topics = ["hierarchical clustering", "single linkage", "average linkage", "explain"]
+minutes = 20

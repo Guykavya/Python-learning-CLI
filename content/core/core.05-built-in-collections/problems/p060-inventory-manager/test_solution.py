@@ -24,15 +24,15 @@ def test_example():
     assert run(cmds) == [
         "Stocked pen: 10", "Stocked ink: 4", "Stocked pad: 20", "Sold 3 pen for 15",
         "Not enough ink (have 4)", "Unknown item glue", "Stocked pen: 9", "ink 4", "pen 9",
-        "ink 4 x 30 = 120", "pad 20 x 5 = 100", "pen 9 x 6 = 54", "Total value: 274", "Revenue: 15"]
+        "ink 4 x 30 = 120", "pad 20 x 5 = 100", "pen 9 x 6 = 54", "Total value: 274", "Revenue: 15"], "Replay the commands in order. Check stock changes, sale revenue, and the formatted report against the example."
 
 
 def test_nothing():
-    assert run("end\n") == ["Revenue: 0"]
+    assert run("end\n") == ["Revenue: 0"], "With no commands, only 'Revenue: 0' is printed."
 
 
 def test_empty_report_and_low():
-    assert run("report\nlow 5\nend\n") == ["Total value: 0", "No low stock", "Revenue: 0"]
+    assert run("report\nlow 5\nend\n") == ["Total value: 0", "No low stock", "Revenue: 0"], "An empty store reports 'Total value: 0' and 'No low stock'. Check the empty cases before looping."
 
 
 def test_zero_quantity_items_stay():

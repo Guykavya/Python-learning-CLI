@@ -1,0 +1,6 @@
+id = "ds.06.p043"
+title = "Lloyd's k-means"
+tier = "drill"
+kind = "code"
+topics = ["k-means", "Lloyd's algorithm", "inertia", "exact match"]
+minutes = 30

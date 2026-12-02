@@ -4,41 +4,48 @@ Rules and format: see [dsa.07-problem-plan.md](dsa.07-problem-plan.md). Ids `dsa
 **Mix:** 8 drill, 12 applied, 8 deep, 2 challenge. Kinds: 24 code, 4 trace, 2 explain. **assessment:** explain = p008, trace = p012, fix = p018, build = p030.
 String search tests compare with `str.find` / `re` on random strings over a tiny alphabet (`"ab"`), which produces many partial matches. Performance tests use 10**5–10**6 characters and make quadratic code time out with the message "worst case: repeated pattern like aaaa...b".
 
-| # | Title | Tier | Kind | Idea / tests |
-|---|---|---|---|---|
-| 1 | Trie with dict nodes ✅ | drill | code | `insert/search/starts_with`; empty string; prefix is not a word |
-| 2 | Trie with array nodes ✅ | drill | code | 26-letter array; same tests as p1 |
-| 3 | Count words with a prefix ✅ | drill | code | counts stored in nodes |
-| 4 | Delete a word from a trie ✅ | applied | code | prunes empty branches; node count checked |
-| 5 | Autocomplete ✅ | applied | code | top 3 alphabetical; empty prefix |
-| 6 | Longest common prefix ✅ | drill | code | |
-| 7 | Replace words (root dictionary) ✅ | applied | code | shortest root |
-| 8 | Why a trie and not a set of prefixes? ✅ | drill | explain | memory/time argument; graded by terms |
-| 9 | Wildcard search `.` ✅ | applied | code | `add_word/search` with `.` |
-| 10 | Word Search II ✅ | challenge | code | trie guiding DFS; 12x12 board time limit |
-| 11 | Maximum XOR of two numbers ✅ | deep | code | binary trie; vs O(n²) |
-| 12 | Trace a trie insertion ✅ | drill | trace | `⚠ HAND-TRACE` nodes created and counts after inserting 4 words |
-| 13 | Prefix function by hand ✅ | drill | trace | `⚠ HAND-TRACE` pi array for `"abacabab"` |
-| 14 | Prefix function ✅ | applied | code | vs brute force |
-| 15 | KMP search ✅ | applied | code | all occurrences; overlapping; empty pattern rule |
-| 16 | Trace KMP failure links ✅ | applied | trace | `⚠ HAND-TRACE` each comparison step when searching `"aabaab"` in `"aaabaaab"` |
-| 17 | Smallest period of a string ✅ | applied | code | `n - pi[-1]` |
-| 18 | Fix the naive search ✅ | applied | code | `assessment = "fix"`; given a quadratic search that times out on `"aaaa…b"`, switch to KMP |
-| 19 | Repeated substring pattern ✅ | applied | code | |
-| 20 | Shortest palindrome (prefix function) ✅ | deep | code | |
-| 21 | Z-function ✅ | applied | code | vs brute force |
-| 22 | Pattern search with Z ✅ | deep | code | |
-| 23 | Count distinct substrings ✅ | deep | code | n ≤ 2,000; z or trie |
-| 24 | Rabin-Karp search ✅ | applied | code | double modulus; collision test with a crafted pair |
-| 25 | Longest repeated substring ✅ | deep | code | binary search + rolling hash; vs brute force |
-| 26 | Manacher's algorithm ✅ | challenge | code | vs expand-around-centre |
-| 27 | Longest palindromic substring in O(n) ✅ | deep | code | |
-| 28 | Which tool for which string problem? ✅ | drill | explain | classify 8 tasks; graded by the label dictionary |
-| 29 | Trace Manacher ✅ | deep | trace | `⚠ HAND-TRACE` centre, right edge and radius array for `"abaxaba"` |
-| 30 | Build a string toolkit ✅ | deep | code | `assessment = "build"`; `Trie`, `kmp_search`, `z_function` in one module with a shared test; each compared with the built-ins |
+| # | Title | Tier | Kind | Idea / tests | Quality: how to improve | Flexibility: how to improve |
+|---|---|---|---|---|---|---|
+| 1 | Trie with dict nodes ✅ | drill | code | `insert/search/starts_with`; empty string; prefix is not a word | Good coverage (random vs reference plus a subprocess time cap); the wall-clock cap is machine-dependent, so also assert an operation count or a clear n where O(n^2) cannot pass. | Dict nodes with an end flag or a count; optional: __contains__, len and iteration. |
+| 2 | Trie with array nodes ✅ | drill | code | 26-letter array; same tests as p1 | Good coverage (random vs reference plus a subprocess time cap); the wall-clock cap is machine-dependent, so also assert an operation count or a clear n where O(n^2) cannot pass. | 26-slot arrays or dict-backed with the same API; optional: arbitrary alphabet. |
+| 3 | Count words with a prefix ✅ | drill | code | counts stored in nodes | 1 of 14 asserts have no message (e.g. 'assert ct.count_prefix("x") == 1'); add text naming the likely mistake for each. | Counter at each node, or collect all words (slower); optional: count by suffix. |
+| 4 | Delete a word from a trie ✅ | applied | code | prunes empty branches; node count checked | 1 of 20 asserts have no message (e.g. 'assert t.delete("car") is True'); add text naming the likely mistake for each. | Recursive prune or iterative with a stack of nodes; optional: delete only if the word exists and return a flag (already tested). |
+| 5 | Autocomplete ✅ | applied | code | top 3 alphabetical; empty prefix | 3 of 14 asserts have no message (e.g. 'assert ac.suggest("mouse", k=1) == ["mouse"]'); add text naming the likely mistake for each. | DFS from the prefix node, sorted results, or stored top-k per node; optional: rank by frequency. |
+| 6 | Longest common prefix ✅ | drill | code | | 1 of 15 asserts have no message (e.g. 'assert longest_common_prefix(["abc", "abd", "ab"])'); add text naming the likely mistake for each. | Trie, vertical scan or min/max string compare; tests compare against commonprefix, so all pass. |
+| 7 | Replace words (root dictionary) ✅ | applied | code | shortest root | 2 of 10 asserts have no message (e.g. 'assert replace_words([], "nothing changes") == "no'); add text naming the likely mistake for each. | Trie walk or set of prefixes per word; optional: longest root instead of shortest. |
+| 8 | Why a trie and not a set of prefixes? ✅ | drill | explain | memory/time argument; graded by terms | answer.md gives marking points, but add two weak-answer examples (true but vague) so self-grading has a clear bar. | Free-text answer; accept a complexity table or an example; optional: ask for memory comparison. |
+| 9 | Wildcard search `.` ✅ | applied | code | `add_word/search` with `.` | 1 of 13 asserts have no message (e.g. 'assert wd.search("a") and wd.search(".") and wd.se'); add text naming the likely mistake for each. | Recursive DFS on dots or an iterative stack; optional: also support a star. |
+| 10 | Word Search II ✅ | challenge | code | trie guiding DFS; 12x12 board time limit | 1 of 11 asserts have no message (e.g. 'assert find_words([list("a")], ["a", "b"]) == ["a"'); add text naming the likely mistake for each. | Trie plus DFS on the board, or one search per word (slow); the big board forces the trie; optional: prune found words. |
+| 11 | Maximum XOR of two numbers ✅ | deep | code | binary trie; vs O(n²) | Good coverage (random vs reference plus a subprocess time cap); the wall-clock cap is machine-dependent, so also assert an operation count or a clear n where O(n^2) cannot pass. | Bitwise trie or prefix-set trick per bit; both pass; optional: pairs with limit. |
+| 12 | Trace a trie insertion ✅ | drill | trace | `⚠ HAND-TRACE` nodes created and counts after inserting 4 words | expected.txt matches a real run (checked); add a line-by-line mark scheme so a learner can see which printed line first went wrong. | Check by running; optional: a second word list to retrace. |
+| 13 | Prefix function by hand ✅ | drill | trace | `⚠ HAND-TRACE` pi array for `"abacabab"` | expected.txt matches a real run (checked); add a line-by-line mark scheme so a learner can see which printed line first went wrong. | Learner can trace by hand or by running with print; optional: a second input to retrace without the code, and an off-by-one variant of the program to spot. |
+| 14 | Prefix function ✅ | applied | code | vs brute force | Good coverage (random vs reference plus a subprocess time cap); the wall-clock cap is machine-dependent, so also assert an operation count or a clear n where O(n^2) cannot pass. | Standard loop; a Z-function based derivation also passes; optional: return borders list. |
+| 15 | KMP search ✅ | applied | code | all occurrences; overlapping; empty pattern rule | 2 of 12 asserts have no message (e.g. 'assert kmp_search("hello", "xyz") == [] and kmp_se'); add text naming the likely mistake for each. | KMP loop or Z-function on pattern + sep + text; the worst-case time test rejects naive search. |
+| 16 | Trace KMP failure links ✅ | applied | trace | `⚠ HAND-TRACE` each comparison step when searching `"aabaab"` in `"aaabaaab"` | expected.txt matches a real run (checked); add a line-by-line mark scheme so a learner can see which printed line first went wrong. | Check by running; optional: a second pattern with a long fallback chain. |
+| 17 | Smallest period of a string ✅ | applied | code | `n - pi[-1]` | 1 of 10 asserts have no message (e.g. 'assert smallest_period("aaaa") == 1 and smallest_p'); add text naming the likely mistake for each. | n - pi[-1] with a divisibility check, or try each divisor with s == s[:d] * (n // d); both pass. |
+| 18 | Fix the naive search ✅ | applied | code | `assessment = "fix"`; given a quadratic search that times out on `"aaaa…b"`, switch to KMP | 1 of 7 asserts have no message (e.g. 'assert find_all("abcabcabc", "cab") == [2, 5]'); add text naming the likely mistake for each. | Patch to KMP or use a rolling hash; optional: count comparisons as a measure. |
+| 19 | Repeated substring pattern ✅ | applied | code | | 4 of 10 asserts have no message (e.g. 'assert repeat_info("abcabcabc") == ("abc", 3)'); add text naming the likely mistake for each. | Doubling trick (s+s)[1:-1], prefix function or divisors; all valid. |
+| 20 | Shortest palindrome (prefix function) ✅ | deep | code | | 3 of 10 asserts have no message (e.g. 'assert shortest_palindrome("aacecaaa") == "aaaceca'); add text naming the likely mistake for each. | Prefix function on s + # + reverse(s), or hashing; optional: append at the end. |
+| 21 | Z-function ✅ | applied | code | vs brute force | 3 of 10 asserts have no message (e.g. 'assert z_function("aabxaab") == [7, 1, 0, 0, 3, 1,'); add text naming the likely mistake for each. | Standard loop; optional: compute it from the prefix function and compare. |
+| 22 | Pattern search with Z ✅ | deep | code | | 3 of 12 asserts have no message (e.g. 'assert match_lengths("##", "#") == [1, 1]'); add text naming the likely mistake for each. | Z on pattern + sep + text; KMP also passes the same tests. |
+| 23 | Count distinct substrings ✅ | deep | code | n ≤ 2,000; z or trie | 1 of 9 asserts have no message (e.g. 'assert count_distinct("") == 0 and count_distinct('); add text naming the likely mistake for each. | Incremental prefix-function counting, a set of slices (small n only), or suffix structures; n=2000 test fixes the choice. |
+| 24 | Rabin-Karp search ✅ | applied | code | double modulus; collision test with a crafted pair | 2 of 15 asserts have no message (e.g. 'assert rabin_karp("abababab", "abab") == [0, 2, 4]'); add text naming the likely mistake for each. | Any base and mod pass the random tests; the crafted collision requires verifying each hash hit. |
+| 25 | Longest repeated substring ✅ | deep | code | binary search + rolling hash; vs brute force | 1 of 9 asserts have no message (e.g. 'assert longest_repeat("") == "" and longest_repeat'); add text naming the likely mistake for each. | Binary search plus hashing, or suffix array; optional: allow overlapping occurrences or not (statement picks one). |
+| 26 | Manacher's algorithm ✅ | challenge | code | vs expand-around-centre | 5 of 12 asserts have no message (e.g. 'assert manacher("babad") == [0, 1, 0, 3, 0, 3, 0, '); add text naming the likely mistake for each. | Standard transformed-string version or the odd/even arrays version; optional: return centre radii. |
+| 27 | Longest palindromic substring in O(n) ✅ | deep | code | | 3 of 10 asserts have no message (e.g. 'assert longest_palindrome("cbbd") == "bb" and long'); add text naming the likely mistake for each. | Manacher, or expand-around-centre (O(n^2)); the long input pushes to Manacher. |
+| 28 | Which tool for which string problem? ✅ | drill | explain | classify 8 tasks; graded by the label dictionary | answer.md gives marking points, but add two weak-answer examples (true but vague) so self-grading has a clear bar. | Free-text decision table; accept any consistent reasoning; optional: add a worked example for each tool. |
+| 29 | Trace Manacher ✅ | deep | trace | `⚠ HAND-TRACE` centre, right edge and radius array for `"abaxaba"` | expected.txt matches a real run (checked); add a line-by-line mark scheme so a learner can see which printed line first went wrong. | Learner can trace by hand or by running with print; optional: a second input to retrace without the code, and an off-by-one variant of the program to spot. |
+| 30 | Build a string toolkit ✅ | deep | code | `assessment = "build"`; `Trie`, `kmp_search`, `z_function` in one module with a shared test; each compared with the built-ins | 6 of 22 asserts have no message (e.g. 'assert (t.search("car"), t.search("ca"), t.starts_'); add text naming the likely mistake for each. | Free design for internals; tests pin only the API across trie, KMP, Z and hashing, so each method may use a different technique. |
 
 ## Counts
 Written 2026-11-19 as the table says: 4 traces (p012, p013, p016, p029) and 2 explain (p008, p028). The older idea of extra trace/explain variants of p3, p4, p14, p21 and p24 was dropped. One assessment of each kind.
 
 ## Real-site problems (`external.toml`)
 LeetCode `implement-trie-prefix-tree`, `design-add-and-search-words-data-structure`, `replace-words`, `longest-common-prefix`, `word-search-ii`, `maximum-xor-of-two-numbers-in-an-array`, `implement-strstr`, `find-the-index-of-the-first-occurrence-in-a-string`, `repeated-substring-pattern`, `shortest-palindrome`, `longest-duplicate-substring`, `longest-palindromic-substring`, `palindromic-substrings`, `search-suggestions-system`, `map-sum-pairs`; CSES 1753 (String Matching), 1732 (Finding Borders), 1733 (Finding Periods), 1111 (Palindrome Queries or Longest Palindrome) to verify. Ids unverified.
+
+## Module summary
+- Most common defect: 20 of 30 problems have messageless asserts, mostly short edge checks joined with and (p030 has 6, p026 has 5, p019 has 4, p005, p022 and p024 have 3 or 2); fix p030, p026, p019, p005 and p022 first.
+- All four trace problems (p012, p013, p016, p029) match a real run; hints are 3-step ladders.
+- Explain p008 and p028 have answer.md marking points; add weak-answer examples.
+- Random-vs-slow tests plus a large-input subprocess time cap exist in nearly every code problem; add an operation counter to p018 so the naive search fails without relying on seconds.
+- Chained asserts such as a == x and b == y give no hint which half failed; split them while adding messages.

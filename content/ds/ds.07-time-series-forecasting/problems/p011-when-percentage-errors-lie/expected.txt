@@ -1,0 +1,5 @@
+A: MAE 0.500 MAPE 0.500 sMAPE 0.250
+B: MAE 30.000 MAPE 0.300 sMAPE 0.333
+best by MAE: A
+best by MAPE: B
+best by sMAPE: A

@@ -21,11 +21,11 @@ def run(stdin: str, timeout: float = 10) -> list[str]:
 
 def test_example():
     assert run("listen enlist google silent tinsel elgoog cat act listen\n") == [
-        "listen enlist silent tinsel", "google elgoog", "cat act"]
+        "listen enlist silent tinsel", "google elgoog", "cat act"], "Words with the same letters belong to one group: use sorted letters as the key. Check the group order and that duplicates are handled as the example shows."
 
 
 def test_empty():
-    assert run("\n") == ["No words."]
+    assert run("\n") == ["No words."], "An empty line has no words, so print only 'No words.'."
 
 
 def test_no_anagrams():

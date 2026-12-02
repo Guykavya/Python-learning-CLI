@@ -21,7 +21,7 @@ def old(text, pattern):
 
 
 def test_examples():
-    assert find_all("abcabcabc", "cab") == [2, 5]
+    assert find_all("abcabcabc", "cab") == [2, 5], "find_all must give every start index, including matches found after a partial match fails (use the saved failure position correctly)."
     assert find_all("aaaa", "aa") == [0, 1, 2], "Overlapping matches are included."
     assert find_all("ab", "abc") == [], "Pattern longer than the text: []."
 

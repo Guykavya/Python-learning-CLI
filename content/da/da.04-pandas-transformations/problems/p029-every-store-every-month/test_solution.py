@@ -38,7 +38,7 @@ def test_row_count_is_stores_times_months():
 def test_sorted_and_reindexed():
     out = result()
     assert out["store_id"].tolist() == ["S1"] * 3 + ["S2"] * 3 + ["S3"] * 3, "sorted by store_id, then month."
-    assert out["month"].tolist() == MONTHS * 3
+    assert out["month"].tolist() == MONTHS * 3, f"month must run in order inside each store, got {out['month'].tolist()!r}"
     assert out.index.tolist() == list(range(9)), "index 0..n-1."
 
 

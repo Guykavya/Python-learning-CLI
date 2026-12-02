@@ -1,0 +1,4 @@
+- `s.rolling(7).mean().shift(1)` is fine too, but `s.rolling(7).mean()` (no shift) includes today.
+- Fixing a column by filling it with 0 or deleting it: the truncation test passes, the holdout becomes worse than honest.
+- Standardising with `s.iloc[:800].mean()`: a fixed statistic from the training period is honest for the holdout, but then the truncation test fails for cuts before 800.
+- Replacing `shift(-1)` by `shift(0)`: still uses today.

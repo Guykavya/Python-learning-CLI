@@ -27,7 +27,7 @@ def test_example_decomposed():
 
 
 def test_identical():
-    assert run("hello\nhello\n") == ["Exact: True", "Ignoring case: True", "Normalised: True", "Lengths: 5 5"]
+    assert run("hello\nhello\n") == ["Exact: True", "Ignoring case: True", "Normalised: True", "Lengths: 5 5"], "Identical texts must be equal under every comparison: exact, ignoring case, normalised, and the lengths 5 and 5."
 
 
 def test_case_only():

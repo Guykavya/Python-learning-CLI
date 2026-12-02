@@ -101,7 +101,7 @@ def test_the_variable_is_reset_afterwards():
 
 def test_unhandled_error_gives_the_client_only_the_id(client, caplog):
     r = client.get("/boom", headers={"X-Request-ID": "trace-me-0002"})
-    assert r.status_code == 500
+    assert r.status_code == 500, "An unhandled error must still produce a 500 response (with the request id), not an exception in the client."
     assert r.json() == {"error": "internal error", "request_id": "trace-me-0002"}, f"Body must be exactly the error text and the id; got {r.text}"
     assert "simulated bug" not in r.text, "Internal details must not reach the client."
     assert r.headers["x-request-id"] == "trace-me-0002", "The error response carries the id header too."
@@ -137,4 +137,4 @@ def test_health_probes_are_not_logged(client, caplog):
 
 def test_non_http_scopes_pass_through(app):
     with TestClient(app) as c:                                  # entering the context runs the lifespan scope
-        assert c.get("/orders/1").status_code == 200
+        assert c.get("/orders/1").status_code == 200, "A normal GET /orders/1 must still succeed with 200 after the request-id middleware is added."

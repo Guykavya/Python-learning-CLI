@@ -17,7 +17,7 @@ def test_same_object():
     marks = [5]
     before = id(marks)
     append_total(marks)
-    assert id(marks) == before and marks == [5, 5]
+    assert id(marks) == before and marks == [5, 5], "The same list object must be changed: did you build a new list instead of using append?"
 
 
 def test_empty():

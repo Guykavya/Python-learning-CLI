@@ -15,8 +15,11 @@ results must be empty, or the rewrite is not equivalent. Where they differ, the 
 the *old* query is the one that was wrong.
 
 **Checklist: your answer should mention**
-- [ ] separate questions found (first purchase, channel, total, threshold) and a CTE for each
+- [ ] ★ separate questions found (first purchase, channel, total, threshold) and a CTE for each
 - [ ] names say the grain
+- [ ] the join repeats each buyer per order, so `count(*)` counts orders, not buyers
 - [ ] filter early / no `SELECT *` at the end / one step per CTE
 - [ ] look at each step's row count
-- [ ] compare old and new on a tiny table (and/or `EXCEPT`)
+- [ ] ★ compare old and new on a tiny table (and/or `EXCEPT` both ways)
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

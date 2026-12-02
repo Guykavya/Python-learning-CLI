@@ -1,0 +1,6 @@
+id = "ds.09.p013"
+title = "Heavy-tailed revenue"
+tier = "deep"
+kind = "code"
+topics = ["revenue per user", "winsorising", "heavy tails", "Welch test", "variance"]
+minutes = 40

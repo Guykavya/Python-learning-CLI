@@ -27,8 +27,8 @@ def test_example():
     assert q.front() == "Asha", "front() is the OLDEST item (the first one enqueued). Did you look at the back?"
     assert len(q) == 3, "len(q) must count the items; define __len__."
     assert q.dequeue() == "Asha", "dequeue() removes the oldest item first (FIFO). pop() would give the newest: use popleft()."
-    assert q.dequeue() == "Ben"
-    assert q.dequeue() == "Chitra"
+    assert q.dequeue() == "Ben", "dequeue must return the OLDEST item first (FIFO): did you take from the wrong end?"
+    assert q.dequeue() == "Chitra", "The second dequeue must return the next-oldest item: check that the first dequeue really removed its item."
     assert q.is_empty() is True, "After removing everything, is_empty() must be True."
 
 
@@ -55,7 +55,7 @@ def test_none_is_an_item():
     q = Queue()
     q.enqueue(None)
     assert q.is_empty() is False and len(q) == 1, "A queue holding None is not empty."
-    assert q.dequeue() is None
+    assert q.dequeue() is None, "dequeue on an empty queue must return None, not raise an error."
 
 
 def test_random_operations_against_a_model():

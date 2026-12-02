@@ -1,0 +1,6 @@
+id = "llm.02.p029"
+title = "A ledger of what each request cost"
+tier = "challenge"
+kind = "code"
+topics = ["cost accounting", "ledger", "retries", "repairs"]
+minutes = 45

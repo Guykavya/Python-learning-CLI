@@ -1,0 +1,4 @@
+- Fitting the calibrator on the rows the model was trained on (the error only drops a little).
+- Calibrating on the **test** rows: the final score is then no longer honest.
+- Forgetting `FrozenEstimator`: the calibrator refits the model on the calibration part alone.
+- Using `cv="prefit"` (removed in current scikit-learn).

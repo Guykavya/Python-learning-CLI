@@ -1,0 +1,6 @@
+id = "ml.02.p011"
+title = "Parameters and buffers"
+tier = "applied"
+kind = "code"
+topics = ["register_buffer", "state_dict", "parameters", "train mode", "eval mode", "running statistics"]
+minutes = 25

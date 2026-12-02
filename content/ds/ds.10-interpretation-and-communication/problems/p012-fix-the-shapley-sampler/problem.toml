@@ -1,0 +1,7 @@
+id = "ds.10.p012"
+title = "Fix the Shapley sampler"
+tier = "applied"
+kind = "code"
+topics = ["Shapley values", "sampling", "permutation sampling", "debugging"]
+minutes = 40
+assessment = "fix"

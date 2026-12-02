@@ -13,7 +13,7 @@ def run(stdin: str) -> list[str]:
     return [line.rstrip() for line in r.stdout.strip().splitlines()]
 
 def test_example():
-    assert run("1\n2\n2\n") == ["Total: 5.00", "Average: 1.67"]
+    assert run("1\n2\n2\n") == ["Total: 5.00", "Average: 1.67"], "Case run('1\\n2\\n2\\n'): Check the Total and Average lines: add the three numbers, divide by 3, and format both with 2 decimals."
 
 
 def test_precedence():

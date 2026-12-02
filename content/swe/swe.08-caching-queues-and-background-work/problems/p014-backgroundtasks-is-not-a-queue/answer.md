@@ -15,10 +15,12 @@
 **What to return.** For slow work: `202 Accepted` with `{"id": 812, "invoice_status_url": "/orders/812/invoice"}`, and the client polls the status (chapter 8.2). Here the order itself is created at once, so `201` with the id is fine, plus the status URL for the invoice.
 
 **Checklist: your answer should mention**
-- [ ] tasks live in the web process's memory and are lost on a restart, deploy or crash
+- [ ] ★ tasks live in the web process's memory and are lost on a restart, deploy or crash
 - [ ] no retries, no record of failures, no visibility
 - [ ] slow work in the web process competes with requests for CPU and memory
-- [ ] a durable queue stores jobs outside the process and adds retries, dead letters, separate scalable workers, monitoring
+- [ ] ★ a durable queue stores jobs outside the process and adds retries, dead letters, separate scalable workers, monitoring
 - [ ] the payload carries ids, not objects: current data, small size, no personal data in the broker
 - [ ] `BackgroundTasks` is fine for tiny, losable work
 - [ ] `202 Accepted` (or 201 for the order) plus a status URL that the client can poll
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

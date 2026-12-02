@@ -1,0 +1,6 @@
+- **`elif` instead of separate `if`s**: only the first failing rule is reported, and the author fixes problems one at a time.
+- **`lo >= min_gain`**: an interval `[0, 0]` (identical models) would pass. The rule is strictly greater.
+- **Using the mean gain** instead of the lower bound: a point estimate of +0.003 with an interval of `[-0.01, +0.016]` is not evidence.
+- **Measuring calibration of the champion** instead of the candidate.
+- **Calling `time.perf_counter()` yourself** in `gate`: the test's fake clock is never used and the reported latency is real time.
+- **Reasons without the measured number**: "latency too high" does not tell the reviewer how far from the limit the model is.

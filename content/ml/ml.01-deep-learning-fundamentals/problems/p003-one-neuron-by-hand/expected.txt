@@ -1,0 +1,5 @@
+row 0: z = -1.250, relu(z) = 0.000
+row 1: z = 0.750, relu(z) = 0.750
+row 2: z = 0.250, relu(z) = 0.250
+active on 2 of 3 rows
+mean output: 0.333

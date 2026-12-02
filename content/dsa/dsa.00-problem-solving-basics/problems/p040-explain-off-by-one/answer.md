@@ -58,4 +58,12 @@ A common "fix" is `count = 0` with `while n > 0`. It prints 0 for `n = 0`, so it
 exactly one time, and values sitting exactly on a comparison (like 9, 10 and 11 around `>= 10`). Always write down
 the expected answer **before** running the code, and trace one small case by hand.
 
-Key ideas to check: range(a, b) excludes b, fix range(a, b + 1); a == b gives 0; B starts count at 0 (every answer one short) AND uses > 10 (fails at 10, 100, 1000); both fixes are needed; fixed version gives 1 for n = 0; while n > 0 rewrite fails n = 0; test boundaries 0, 9, 10, 100 and a == b with expected answers written first.
+**Checklist: your answer should mention**
+- [ ] ★ A: `range(a, b)` stops before `b`; fix `range(a, b + 1)` (`a == b` gives 0)
+- [ ] ★ B has two bugs: `count` starts at 0 (one short) and `n > 10` (fails at 10, 100)
+- [ ] trace tables: A prints 10 for 1..5, B prints 2 for 472
+- [ ] both B fixes are needed; the fixed code gives 1 for `n = 0`
+- [ ] the `while n > 0` rewrite fails for `n = 0`
+- [ ] habit: test boundaries (`a == b`, 0, 9, 10, 100) and write expected answers first
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -1,0 +1,3 @@
+- Updating the level first and then using the **new** level in the seasonal update: the textbook uses the old one.
+- Letting `season0` be modified in place: a second call then starts from the wrong states.
+- Indexing the forecast with `(n + k) % m` where `k` starts at 1: off by one (steps start at `k = 1`, so use `n + k − 1`, or `n + k` with a 0-based `k`).

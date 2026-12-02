@@ -20,7 +20,7 @@ def test_dtype_and_index():
     numbers, bad = convert_numbers(s)
     assert str(numbers.dtype) == "float64", "numbers dtype is %s, expected float64." % numbers.dtype
     assert numbers.index.tolist() == [10, 20, 30], "keep the index of the input."
-    assert bad == ["x"]
+    assert bad == ["x"], f"the bad list must hold the text that could not be converted ('x'), got {bad!r}"
 
 
 def test_spaces_are_stripped_before_converting():
@@ -32,12 +32,12 @@ def test_spaces_are_stripped_before_converting():
 def test_empty_text_and_blank_are_not_reported():
     numbers, bad = convert_numbers(pd.Series(["", "   ", None, "4"]))
     assert bad == [], "empty, blank and missing values had no value to lose; got %s." % bad
-    assert numbers.isna().tolist() == [True, True, True, False]
+    assert numbers.isna().tolist() == [True, True, True, False], f"only the real number 4 should survive, got {numbers.isna().tolist()!r} for isna"
 
 
 def test_everything_ok_gives_empty_list():
     numbers, bad = convert_numbers(pd.Series(["1", "2.5", "-3", "1e3"]))
-    assert numbers.tolist() == [1.0, 2.5, -3.0, 1000.0] and bad == []
+    assert numbers.tolist() == [1.0, 2.5, -3.0, 1000.0] and bad == [], f"all valid text must convert (1, 2.5, -3, 1e3) and nothing is lost, got {numbers.tolist()!r} and bad={bad!r}"
 
 
 def test_input_not_changed():

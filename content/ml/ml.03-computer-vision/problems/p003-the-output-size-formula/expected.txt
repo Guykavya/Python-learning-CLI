@@ -1,0 +1,6 @@
+conv k3 p1 -> 28
+conv k3 s2 -> 13
+maxpool k2 s2 -> 6
+conv k3 p2 d2 -> 6
+conv k5 -> 2
+4 4

@@ -1,0 +1,3 @@
+- Equating "significant" with "ship".
+- Treating C as "no effect": its interval is wide and reaches +2.6.
+- Writing `significant: no` for B because the lift is below 1.0: significance is about 0, not about the threshold.

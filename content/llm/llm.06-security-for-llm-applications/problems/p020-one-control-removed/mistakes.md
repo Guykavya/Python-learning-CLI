@@ -1,0 +1,5 @@
+- Writing `won=1/5` for `-budgets`: two attacks (`D9` and `P7`) succeed when the budget control is removed, so it is `2/5`.
+- Printing `essential:` with the leading `-` (`'-authz'`): the code cuts it with `stack[1:]`.
+- Printing `benign=100%` for `-authz`: nine of ten tasks passed, `9 / 10` is `90%`.
+- Forgetting that `T1` is `0`: no stack breaches it, so it ends up in the "stopped everywhere" list.
+- Putting the `full` stack in `essential`: it does not start with `-`.

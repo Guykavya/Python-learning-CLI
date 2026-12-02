@@ -74,9 +74,9 @@ def test_whole_column_and_index():
     s = pd.Series(texts, index=range(100, 100 + len(texts)))
     out = clean_phone(s)
     assert out.index.tolist() == s.index.tolist(), "keep the index of the input."
-    assert [None if pd.isna(v) else v for v in out.tolist()] == [c[1] for c in CASES]
+    assert [None if pd.isna(v) else v for v in out.tolist()] == [c[1] for c in CASES], f"cleaned phone numbers differ from the expected ones, got {[None if pd.isna(v) else v for v in out.tolist()]!r}"
     assert s.tolist() == texts, "do not change the input."
-    assert int(out.notna().sum()) == sum(1 for c in CASES if c[1] is not None)
+    assert int(out.notna().sum()) == sum(1 for c in CASES if c[1] is not None), f"valid numbers must give a text, invalid ones a missing value: got {int(out.notna().sum())} valid, expected {sum(1 for c in CASES if c[1] is not None)}"
 
 
 def test_result_is_text_not_numbers():

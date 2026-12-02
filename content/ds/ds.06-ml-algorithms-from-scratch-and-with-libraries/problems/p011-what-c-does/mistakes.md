@@ -1,0 +1,3 @@
+- Thinking `C` is the penalty strength (it is the inverse: it multiplies the loss).
+- Expecting the weights to level off at large `C` on separable data: they keep growing.
+- Printing `1e6` as `1e6`: Python prints the float `1000000.0`.

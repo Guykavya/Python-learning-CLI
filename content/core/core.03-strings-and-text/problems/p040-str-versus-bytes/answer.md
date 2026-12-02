@@ -8,4 +8,12 @@
 
 **5. Mojibake.** If you decode with the wrong encoding and it happens not to fail, you get garbled text. Example: `"café".encode("utf-8").decode("latin-1")` gives `cafÃ©`, because the two UTF-8 bytes of `é` are read as two separate latin-1 characters. latin-1 accepts every byte, so this mistake never raises an error, which is why mojibake is so common. It can be reversed with `.encode("latin-1").decode("utf-8")` if nothing was lost.
 
-Key ideas to check: str is code points, bytes is 0 to 255; encode str to bytes, decode bytes to str; UTF-8 is variable length; read the codec, byte, position and reason in the error; decode with the real encoding; ignore and replace lose data; mojibake is wrong-encoding decoding without an error.
+**Checklist: your answer should mention**
+- [ ] ★ `str` is Unicode code points, `bytes` is 0-255; `encode` str->bytes, `decode` bytes->str
+- [ ] `len("café")` counts 4 code points; UTF-8 uses 2 bytes for `é`, so 5 bytes
+- [ ] Error: `0xe9` at position 3 is not followed by a valid UTF-8 continuation byte
+- [ ] ★ Fix: decode with the real encoding (`cp1252`/`latin-1`), ideally confirmed with the producer
+- [ ] `errors="ignore"` deletes data (`José` -> `Jos`), so it is not a fix
+- [ ] Mojibake: decoding with the wrong encoding without error, e.g. `cafÃ©`
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

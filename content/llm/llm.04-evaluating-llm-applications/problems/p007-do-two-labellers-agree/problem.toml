@@ -1,0 +1,6 @@
+id = "llm.04.p007"
+title = "Do two labellers agree?"
+tier = "drill"
+kind = "code"
+topics = ["labelling", "inter-rater agreement", "Cohen's kappa", "evaluation datasets"]
+minutes = 30

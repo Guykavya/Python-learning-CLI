@@ -1,0 +1,7 @@
+id = "ds.10.p020"
+title = "Explainable credit-risk report"
+tier = "challenge"
+kind = "code"
+topics = ["project", "Shapley values", "reason codes", "counterfactual", "fairness by group", "report"]
+minutes = 150
+assessment = "build"

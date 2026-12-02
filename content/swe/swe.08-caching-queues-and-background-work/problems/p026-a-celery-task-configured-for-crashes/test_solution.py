@@ -44,7 +44,7 @@ def test_task_options():
 
 
 def test_bound_task():
-    assert send_welcome_email.name.endswith("send_welcome_email")
+    assert send_welcome_email.name.endswith("send_welcome_email"), "The task name must end with the function name."
     import inspect
     params = list(inspect.signature(send_welcome_email.run).parameters)
     assert params == ["user_id", "to"], f"Declare the task with bind=True and the signature (self, user_id, to); run() shows {params}"

@@ -1,0 +1,7 @@
+id = "llm.05.p029"
+title = "Evaluate the agent on scenarios"
+tier = "challenge"
+kind = "code"
+topics = ["evaluation", "scenarios", "safety invariants", "test harness"]
+minutes = 60
+difficulty = 1600

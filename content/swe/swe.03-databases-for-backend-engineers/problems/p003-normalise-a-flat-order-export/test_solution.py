@@ -29,20 +29,20 @@ def rejoin(t):
 
 def test_table_sizes_and_columns():
     t = normalise(ROWS)
-    assert set(t) == {"customers", "products", "orders", "order_lines"}
+    assert set(t) == {"customers", "products", "orders", "order_lines"}, f"normalise must return exactly the four tables customers, products, orders and order_lines; got {sorted(t)}"
     assert (len(t["customers"]), len(t["products"]), len(t["orders"]), len(t["order_lines"])) == (2, 2, 3, 4), (
         "Each customer, product and order is stored ONCE; order_lines has one row per input row.")
-    assert set(t["customers"][0]) == {"id", "email", "name"}
-    assert set(t["products"][0]) == {"id", "sku", "name", "price_paise"}
-    assert set(t["orders"][0]) == {"id", "ref", "date", "customer_id"}
-    assert set(t["order_lines"][0]) == {"order_id", "product_id", "qty"}
+    assert set(t["customers"][0]) == {"id", "email", "name"}, f"customers rows need exactly id, email, name; got {sorted(t['customers'][0])}"
+    assert set(t["products"][0]) == {"id", "sku", "name", "price_paise"}, f"products rows need exactly id, sku, name, price_paise; got {sorted(t['products'][0])}"
+    assert set(t["orders"][0]) == {"id", "ref", "date", "customer_id"}, f"orders rows need exactly id, ref, date, customer_id; got {sorted(t['orders'][0])}"
+    assert set(t["order_lines"][0]) == {"order_id", "product_id", "qty"}, f"order_lines rows need exactly order_id, product_id, qty; got {sorted(t['order_lines'][0])}"
 
 
 def test_ids_are_first_seen_order():
     t = normalise(ROWS)
-    assert [(c["id"], c["email"]) for c in t["customers"]] == [(1, "asha@x.com"), (2, "ravi@x.com")]
-    assert [(p["id"], p["sku"]) for p in t["products"]] == [(1, "TEA"), (2, "COF")]
-    assert [(o["id"], o["ref"], o["customer_id"]) for o in t["orders"]] == [(1, "A-1", 1), (2, "A-2", 1), (3, "B-1", 2)]
+    assert [(c["id"], c["email"]) for c in t["customers"]] == [(1, "asha@x.com"), (2, "ravi@x.com")], "Customer ids start at 1 and follow first-seen order of the email."
+    assert [(p["id"], p["sku"]) for p in t["products"]] == [(1, "TEA"), (2, "COF")], "Product ids start at 1 and follow first-seen order of the sku."
+    assert [(o["id"], o["ref"], o["customer_id"]) for o in t["orders"]] == [(1, "A-1", 1), (2, "A-2", 1), (3, "B-1", 2)], "Order ids follow first-seen order of order_ref, and each order points to its customer_id."
 
 
 def test_joining_back_reproduces_every_row():
@@ -51,9 +51,9 @@ def test_joining_back_reproduces_every_row():
 
 def test_no_duplicates_in_any_table():
     t = normalise(ROWS * 3)
-    assert len(t["customers"]) == 2 and len(t["products"]) == 2 and len(t["orders"]) == 3
-    assert len(t["order_lines"]) == 12
+    assert len(t["customers"]) == 2 and len(t["products"]) == 2 and len(t["orders"]) == 3, "Repeating the same rows must not create duplicate customers, products or orders: look an entity up before adding it."
+    assert len(t["order_lines"]) == 12, "order_lines has one row per input row, so repeated input rows still give 12 lines."
 
 
 def test_empty_input():
-    assert normalise([]) == {"customers": [], "products": [], "orders": [], "order_lines": []}
+    assert normalise([]) == {"customers": [], "products": [], "orders": [], "order_lines": []}, "Empty input must give four empty lists, not an error or missing tables."

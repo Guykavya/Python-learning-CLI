@@ -1,0 +1,4 @@
+- Not counting the point itself towards `min_samples`.
+- Letting border points spread the cluster: two clusters touching through a border point get merged.
+- Using `< eps` instead of `<= eps`.
+- Starting clusters from border points.

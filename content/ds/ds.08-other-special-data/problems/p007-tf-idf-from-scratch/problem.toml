@@ -1,0 +1,6 @@
+id = "ds.08.p007"
+title = "TF-IDF from scratch"
+tier = "applied"
+kind = "code"
+topics = ["TF-IDF", "sparse matrices", "TfidfTransformer", "sublinear tf", "L2 norm"]
+minutes = 40

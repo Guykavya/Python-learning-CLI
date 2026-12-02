@@ -72,7 +72,7 @@ def test_bad_buckets(buckets):
 def test_summary_shows_why_the_mean_hides_the_tail():
     s = summary(SKEWED, 8.0)
     assert s["mean"] == pytest.approx(0.08), "mean = 8.0 seconds / 100 requests = 0.08."
-    assert (s["p50"], s["p95"], s["p99"]) == pytest.approx((0.03125, 0.25, 1.0))
+    assert (s["p50"], s["p95"], s["p99"]) == pytest.approx((0.03125, 0.25, 1.0)), "Percentiles must be interpolated from the cumulative bucket counts: check which bucket holds the target rank and how you interpolate inside it."
     assert s["p99"] > 10 * s["mean"], "The average (80 ms) looks healthy while one request in a hundred takes a second: the tail needs percentiles."
 
 

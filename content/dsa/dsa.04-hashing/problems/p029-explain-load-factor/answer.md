@@ -16,3 +16,13 @@ it to stop. Open addressing therefore resizes earlier (around 0.5 to 0.7), while
 **5. Deletion.** A chaining table just removes the key from its chain. In open addressing a key may sit in the middle of a probe
 run for other keys. If the slot became empty, a search for a later key in the run would stop at the hole and report "missing".
 So the slot is marked with a **tombstone** (searches continue through it, inserts may reuse it), or the later keys are shifted back.
+
+**Checklist: your answer should mention**
+- [ ] ★ average chain length is `alpha = n / m`; a lookup costs about `1 + alpha`
+- [ ] 10^6 keys in 16 buckets: chains of about 62500, as slow as a list
+- [ ] ★ doubling copies `1 + 2 + 4 + 8 = 15` for 16 inserts: under `2n`, amortised O(1)
+- [ ] growing by one bucket copies `n(n + 1)/2` keys: O(n^2)
+- [ ] open addressing clusters fast; at load factor 1 a missing-key search never stops
+- [ ] deleting in open addressing needs tombstones (or shifting), else searches stop early
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -1,0 +1,6 @@
+id = "ml.02.p007"
+title = "no_grad for a moving average"
+tier = "applied"
+kind = "code"
+topics = ["no_grad", "in-place", "parameters", "exponential moving average", "copy_"]
+minutes = 20

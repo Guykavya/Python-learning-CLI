@@ -1,0 +1,6 @@
+- **Writing `run.json` only after the `yield`** (not in `finally`): a failing run leaves no record, which is exactly when you need one.
+- **Swallowing the exception** (`except Exception: pass`): the caller thinks training worked. Re-raise with `raise`.
+- **`record["metrics"][key] = value`** with a NumPy scalar: it may not be JSON-serialisable. Use `float(value)`.
+- **Recording the full artifact path** instead of the file name: the record is then tied to one machine.
+- **A naive local time** (`datetime.now()`): two machines in different time zones cannot order their runs. Use UTC.
+- **Reusing a folder**: numbering from a counter kept in memory restarts at 1 in the next process. Count what is on disk.

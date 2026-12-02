@@ -1,0 +1,3 @@
+- `np.where(z >= 0, 1/(1+np.exp(-z)), ...)`: both branches are computed everywhere, so the overflow happens anyway.
+- `np.clip(z, -500, 500)` first: it works, but hides the reason and changes values beyond the clip.
+- Returning a Python list or changing the shape of a 2-D input.

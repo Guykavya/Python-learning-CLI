@@ -6,7 +6,7 @@ def test_call_all():
 
 
 def test_empty():
-    assert call_all([], 10) == []
+    assert call_all([], 10) == [], 'Case call_all([], 10): call_all must call every function with the same argument and collect the results in order.'
 
 
 def test_same_value_each_time():
@@ -24,5 +24,5 @@ def test_checks_holds_functions():
 
 
 def test_describe():
-    assert describe("abc") == [3, "ABC", False]
-    assert describe("2026") == [4, "2026", True]
+    assert describe("abc") == [3, "ABC", False], "Case describe('abc'): call_all must call every function with the same argument and collect the results in order."
+    assert describe("2026") == [4, "2026", True], "Case describe('2026'): call_all must call every function with the same argument and collect the results in order."

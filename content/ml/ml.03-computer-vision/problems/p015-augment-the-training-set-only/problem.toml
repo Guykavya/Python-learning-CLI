@@ -1,0 +1,7 @@
+id = "ml.03.p015"
+title = "Augment the training set only"
+tier = "applied"
+kind = "code"
+topics = ["data augmentation", "train vs validation", "model.eval", "no_grad", "Dataset", "reproducible evaluation", "fix"]
+minutes = 25
+assessment = "fix"

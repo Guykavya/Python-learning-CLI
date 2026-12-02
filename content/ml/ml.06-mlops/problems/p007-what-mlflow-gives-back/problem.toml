@@ -1,0 +1,6 @@
+id = "ml.06.p007"
+title = "What MLflow gives back"
+tier = "drill"
+kind = "trace"
+topics = ["MLflow", "params are strings", "latest metric", "metric history", "immutable params", "trace"]
+minutes = 20

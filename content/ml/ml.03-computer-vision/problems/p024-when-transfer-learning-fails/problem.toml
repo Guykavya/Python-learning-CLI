@@ -1,0 +1,6 @@
+id = "ml.03.p024"
+title = "When transfer learning fails"
+tier = "deep"
+kind = "explain"
+topics = ["transfer learning", "domain shift", "fine-tuning", "BatchNorm statistics", "normalisation", "small data", "explain"]
+minutes = 30

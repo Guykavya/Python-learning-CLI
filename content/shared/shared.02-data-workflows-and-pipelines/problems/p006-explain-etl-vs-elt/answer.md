@@ -39,3 +39,14 @@ Risk: a bug in the transform (a wrong date rule, a dropped city) goes straight t
 and cannot be fixed by re-running SQL on their side. Reduce it by validating the output before
 sending it (four columns, no `@` anywhere, no empty city, row count close to yesterday's) and
 quarantining rows that fail instead of sending them.
+
+**Checklist: your answer should mention**
+- [ ] ★ scenario 1 is ELT: the revenue rule keeps changing and history must be recalculated
+- [ ] the API keeps only 90 days, so the raw layer is the only copy of history
+- [ ] layers: raw (JSON as received), staging (typed columns), clean (e.g. daily revenue)
+- [ ] ELT risk: raw keeps emails; restrict access, pseudonymise or delete after a retention period
+- [ ] ★ scenario 2 is ETL: emails and amounts must never reach the courier
+- [ ] the courier cannot transform: filter, flatten, count and compute ship-by-date in our code
+- [ ] ETL risk: a bug goes straight out; validate the file and quarantine bad rows before sending
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -1,0 +1,6 @@
+StratifiedKFold
+KFold
+KFold
+KFold
+5 [1, 1, 1, 1, 1]
+StratifiedKFold 5

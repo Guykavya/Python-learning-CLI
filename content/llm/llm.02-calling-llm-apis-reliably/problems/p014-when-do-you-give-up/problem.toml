@@ -1,0 +1,6 @@
+id = "llm.02.p014"
+title = "When do you give up?"
+tier = "deep"
+kind = "explain"
+topics = ["retries", "deadlines", "fallbacks", "idempotency", "explain"]
+minutes = 35

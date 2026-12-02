@@ -1,0 +1,3 @@
+- Forgetting that a point counts itself.
+- Calling 0 or 3 noise: they are not dense themselves but they are within reach of a core point.
+- Expecting cluster numbers by size; they follow the index order of the first core point.

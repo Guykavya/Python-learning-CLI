@@ -58,4 +58,4 @@ def test_year_with_spaces():
 
 
 def test_unicode_name():
-    assert run("josé ÁLVAREZ\n2001\n")[1] == "Username: joséá01"
+    assert run("josé ÁLVAREZ\n2001\n")[1] == "Username: joséá01", "Accents must survive: lowercase the whole name with accents kept, then take the right letters and the last two digits of the year."

@@ -22,7 +22,7 @@ def test_small_recency_gets_the_best_score():
 
 def test_other_number_of_groups():
     sc = score_quantile(pd.Series(range(12)), n=3)
-    assert sc.tolist() == [1] * 4 + [2] * 4 + [3] * 4
+    assert sc.tolist() == [1] * 4 + [2] * 4 + [3] * 4, "With n=3 groups of 12 values, each score covers 4 values: scores must be 1, 2, 3 in blocks of four, lowest values first."
 
 
 @pytest.mark.parametrize("r,f,label", [(5, 5, "Champions"), (4, 4, "Champions"), (4, 3, "Loyal"), (3, 3, "Loyal"), (5, 1, "New / promising"),

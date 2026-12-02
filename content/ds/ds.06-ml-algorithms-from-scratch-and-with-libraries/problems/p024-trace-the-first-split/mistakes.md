@@ -1,0 +1,3 @@
+- Weighting by 1/2 for each child instead of by the child's share of the rows.
+- Reading the labels of feature 1 in row order instead of in the order of its values.
+- Printing `5.5` for the chosen threshold as `5.50`: an f-string prints the float as it is.

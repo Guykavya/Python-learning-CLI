@@ -1,0 +1,7 @@
+- Evicting the **oldest put** instead of the **least recently used**: a plain `dict` and `next(iter(d))` is FIFO. A popular answer would be thrown out while an unused one stays.
+- Forgetting `move_to_end` in `get`: reads then do not protect an entry from eviction.
+- Extending the TTL on every hit: a popular question would never expire, and a policy change could be hidden for ever.
+- Using `time.time()` or `time.monotonic()` inside the cache: tests could not move time, and a real sleep would make them slow and flaky.
+- Using `>=` instead of `>` for the expiry (the statement says valid **while age is at most** the TTL).
+- Dividing by zero in `hit_rate` before the first `get`.
+- Counting an expired entry as a hit, or not removing it from the cache.

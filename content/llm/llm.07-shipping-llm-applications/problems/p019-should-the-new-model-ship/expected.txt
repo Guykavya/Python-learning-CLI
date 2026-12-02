@@ -1,0 +1,6 @@
+cheaper   PASS     worse=0 better=0 p=1.000 cost -0.100 per 1k
+regressed BLOCKED  worse=8 better=1 p=0.039 cost -0.100 per 1k
+  FAIL: correctness got significantly worse (8 cases worse, 1 better, p = 0.039)
+cheapest  BLOCKED  worse=0 better=0 p=1.000 cost -0.200 per 1k
+  FAIL: citation rate fell from 1.00 to 0.71
+  FAIL: p95 latency rose from 0.80s to 1.10s

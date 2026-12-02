@@ -17,9 +17,11 @@
 - [ ] A second front end or a scheduled job can call the same functions without a terminal.
 
 **Checklist: your answer should mention**
-- [ ] tests of a fat command need a CLI runner and string matching; library tests compare values
+- [ ] ★ tests of a fat command need a CLI runner and string matching; library tests compare values
 - [ ] the dry run is only trustworthy when it prints the same plan the real run executes
-- [ ] with two front ends, logic in the CLI means two copies and fixes made twice
+- [ ] ★ with two front ends, logic in the CLI means two copies and fixes made twice
 - [ ] a scheduled job or suite calls functions, not command lines, and needs return values
 - [ ] the chapter's answer: `.JPG` bug in the library, `--preview` rename in the CLI only
 - [ ] at least four concrete review rules
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

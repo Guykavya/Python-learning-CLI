@@ -1,0 +1,6 @@
+- **Only checking "no worse"**: two identical rows would dominate each other and both vanish from the front.
+- **Comparing a row with itself** in `pareto_front`: nothing is strictly better than itself, but an equal copy can confuse an `==` based skip; use identity.
+- **Using `>` instead of `>=`** for "no worse": equal values are allowed (not worse), only one metric has to be strictly better.
+- **Applying the tolerance to size or latency**: the tolerance is for accuracy noise only.
+- **Raising an error when nothing fits** in `choose`: the caller needs `None` to say "relax a constraint".
+- **Choosing the highest accuracy** instead of the smallest file: `choose` minimises size among the rows that satisfy the constraints.

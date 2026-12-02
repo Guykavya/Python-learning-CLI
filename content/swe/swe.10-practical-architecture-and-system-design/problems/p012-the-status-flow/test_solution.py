@@ -20,14 +20,14 @@ def test_every_pair(current, action):
 
 def test_the_table_has_exactly_twelve_pairs():
     assert len(list(itertools.product(STATUSES, ACTIONS))) == 12, "3 statuses x 4 actions"
-    assert len(ALLOWED) == 4
+    assert len(ALLOWED) == 4, "ALLOWED must contain exactly 4 moves of the status flow."
 
 
 def test_a_full_round_trip():
     status = "todo"
     for action in ("start", "pause", "start", "finish", "reopen"):
         status = next_status(status, action)
-    assert status == "todo"
+    assert status == "todo", "A new task must start in the 'todo' status."
 
 
 @pytest.mark.parametrize("current, action", [("blocked", "start"), ("todo", "explode"), ("", ""), ("TODO", "start"), ("todo", "Start")])

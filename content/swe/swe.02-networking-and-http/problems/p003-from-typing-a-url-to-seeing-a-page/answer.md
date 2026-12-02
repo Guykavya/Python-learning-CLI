@@ -14,13 +14,12 @@
 **What an eavesdropper still sees with HTTPS:** the IP address of the server, the host name (in the DNS lookup, unless encrypted, and in the SNI of the TLS handshake), the size and timing of the traffic. The path, query string, headers, cookies and body are hidden.
 
 **Checklist: your answer should mention**
-- [ ] URL parts: scheme, host, port 443, path, query, **fragment**
-- [ ] **DNS** turns the name into an IP address
-- [ ] **TCP handshake** (SYN, SYN-ACK, ACK) gives a reliable stream
-- [ ] **TLS handshake** and **certificate check** (trusted, right name, valid dates)
-- [ ] the **HTTP request** (method, path, `Host` header) and **response** (status, headers, body)
-- [ ] **keep-alive** reuses the connection
-- [ ] the browser parses HTML and fetches more resources
-- [ ] the **fragment is never sent** to the server
+- [ ] ★ the steps in order with their layer: URL, DNS, TCP, TLS, HTTP request (`Host`) and response
+- [ ] URL parts: scheme, host, port 443, path, query; the **fragment is never sent** to the server
+- [ ] **DNS** turns the name into an IP; the **TCP handshake** (SYN, SYN-ACK, ACK) gives a reliable stream
+- [ ] the **TLS handshake** and **certificate check** (trusted CA, right name, valid dates)
+- [ ] **keep-alive** reuses the connection; the browser parses HTML and fetches more resources
 - [ ] at least **three different failures** at different layers
-- [ ] what stays visible: IP, host name (SNI), sizes and timing
+- [ ] ★ what stays visible with HTTPS: IP, host name (SNI), sizes and timing
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

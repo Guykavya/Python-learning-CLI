@@ -13,15 +13,15 @@ def slow(a):
 
 
 def test_examples():
-    assert count_inversions([40, 10, 30, 10, 20]) == 6
-    assert (count_inversions([1, 2, 3, 4]), count_inversions([4, 3, 2, 1])) == (0, 6)
-    assert count_inversions([]) == 0 and count_inversions([7]) == 0
+    assert count_inversions([40, 10, 30, 10, 20]) == 6, "The example [40, 10, 30, 10, 20] has 6 inversions: strictly greater pairs (i < j with a[i] > a[j]) only."
+    assert (count_inversions([1, 2, 3, 4]), count_inversions([4, 3, 2, 1])) == (0, 6), "A sorted list has 0 inversions and a reversed list of 4 has 6."
+    assert count_inversions([]) == 0 and count_inversions([7]) == 0, "Empty and single-element lists have 0 inversions."
 
 
 def test_equal_values_are_not_inversions():
     got = count_inversions([2, 2, 2])
     assert got == 0, f"Equal values are not inversions: expected 0, got {got}. Count earlier elements > x."
-    assert count_inversions([3, 1, 3, 1]) == 3
+    assert count_inversions([3, 1, 3, 1]) == 3, "Equal values are not inversions: [3, 1, 3, 1] has 3, so compare with strict >."
 
 
 def test_random_against_pairs():

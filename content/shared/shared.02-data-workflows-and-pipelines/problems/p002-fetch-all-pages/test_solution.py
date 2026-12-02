@@ -57,7 +57,7 @@ def test_returns_full_order_dicts():
 def test_last_page_full_is_not_followed_by_an_extra_request():
     client, seen = paged_server([[1, 2, 3], [4, 5, 6]])
     result = fetch_all_pages(client)
-    assert ids(result) == [1, 2, 3, 4, 5, 6]
+    assert ids(result) == [1, 2, 3, 4, 5, 6], "When the last page is full, the result must still contain all 6 items. Check you stop by next_page, not by guessing from a full page."
     assert len(seen) == 2, (
         f"{len(seen)} requests for 2 pages. The second page said next_page=None, so stop. "
         "Stopping on 'an empty page' or 'a short page' costs an extra request (or a 404)."
@@ -71,7 +71,7 @@ def test_short_page_in_the_middle_is_not_the_end():
         f"Got {ids(result)}. Page 2 had only 2 orders but next_page was 3. "
         "Never use 'len(data) < per_page' as the stopping rule; only next_page is None ends it."
     )
-    assert len(seen) == 4
+    assert len(seen) == 4, "A short page in the middle is not the end: keep going until the API says there is no next page. Check the number of requests made."
 
 
 def test_empty_page_in_the_middle_is_not_the_end():
@@ -89,13 +89,13 @@ def test_no_orders_at_all():
 
 def test_single_page():
     client, seen = paged_server([[42]])
-    assert ids(fetch_all_pages(client)) == [42]
-    assert len(seen) == 1
+    assert ids(fetch_all_pages(client)) == [42], "A single page must return its items. Check the first response with no next page ends the loop."
+    assert len(seen) == 1, "A single page needs exactly one request. Check you do not ask for a page that does not exist."
 
 
 def test_per_page_is_passed_through():
     client, seen = paged_server([[1, 2, 3, 4, 5], [6]])
-    assert ids(fetch_all_pages(client, per_page=5)) == [1, 2, 3, 4, 5, 6]
+    assert ids(fetch_all_pages(client, per_page=5)) == [1, 2, 3, 4, 5, 6], "The per_page value must be passed on to every request. Check the result still holds all items in order."
     assert all(p.get("per_page") == "5" for p in seen), (
         f"Params sent: {seen}. Use the per_page argument, not a hard-coded 3."
     )
@@ -120,7 +120,7 @@ def test_follows_next_page_value_not_page_plus_one():
     assert seen == ["1", "3", "7"], (
         f"Pages requested: {seen}. Ask for exactly the page that next_page names; do not compute page + 1."
     )
-    assert ids(result) == [1, 2, 3, 4, 5]
+    assert ids(result) == [1, 2, 3, 4, 5], "Follow the next_page value the API gives, not page + 1. Check you read it from each response."
 
 
 def test_server_error_on_page_two_raises():

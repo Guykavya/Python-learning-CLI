@@ -102,8 +102,8 @@ def test_default_get_reads_status_and_decodes_utf8(monkeypatch, no_network):
     assert default_get(URL) == (200, "caf\u00e9"), (
         "default_get returns (status, body decoded as UTF-8). "
         "Call urllib.request.urlopen (not 'from urllib.request import urlopen').")
-    assert seen["url"] == URL
-    assert no_network == []
+    assert seen["url"] == URL, f"urlopen was called with {seen.get('url')!r}: pass the url you were given."
+    assert no_network == [], "A faked urlopen must not open any real socket: do not create other network connections."
 
 
 def test_default_get_turns_http_errors_into_a_status(monkeypatch):

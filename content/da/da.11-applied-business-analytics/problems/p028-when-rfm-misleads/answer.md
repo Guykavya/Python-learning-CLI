@@ -11,7 +11,9 @@ Use **tenure**, usage (hours watched, logins), payment problems and plan type, a
 Treat the outlier on its own (an account manager, not a segment), **cap or log** the monetary value, and score the remaining customers by quantiles. Check with the future spend of each segment that the scores still predict.
 
 **Checklist: your answer should mention**
-- [ ] seasonality: recency is large for everyone after the peak; compare with the same season last year
-- [ ] subscription: frequency and recency are constant, so RFM tells nothing; use tenure, usage, cancellation risk
-- [ ] an outlier distorts the monetary quantiles; treat it separately or cap/log the values
+- [ ] ★ seasonality: recency is large for everyone after the peak; compare with the same season
+- [ ] ★ subscription: frequency and recency are constant; use tenure, usage, cancellation risk
+- [ ] ★ an outlier distorts the monetary quantiles; treat it separately or cap/log the values
 - [ ] test any segmentation on future behaviour
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -1,0 +1,4 @@
+- Listing the largest **absolute** contributions: a feature that lowers the risk is not a reason for the decline.
+- Filling `k` slots with zero or negative contributions.
+- Letting a forbidden feature in because it was the largest.
+- Sorting the caller's array in place.

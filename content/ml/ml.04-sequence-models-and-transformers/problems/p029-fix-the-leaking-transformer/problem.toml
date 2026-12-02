@@ -1,0 +1,7 @@
+id = "ml.04.p029"
+title = "Fix the leaking transformer"
+tier = "applied"
+kind = "code"
+topics = ["causal mask", "information leak", "debugging", "transformer", "testing", "fix"]
+minutes = 30
+assessment = "fix"

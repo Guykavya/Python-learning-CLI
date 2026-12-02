@@ -34,12 +34,12 @@ def test_ascii_same():
 
 def test_emoji_breaks():
     out = run("ok🙂\n")
-    assert out[0] == "Hex: 6f 6b f0 9f 99 82"
-    assert out[2] == "Text reversed: 🙂ko"
+    assert out[0] == "Hex: 6f 6b f0 9f 99 82", "The hex line shows all 6 UTF-8 bytes: the emoji alone takes 4."
+    assert out[2] == "Text reversed: 🙂ko", "Reversing the text reverses whole characters, so the emoji comes first."
     assert out[3].startswith("Bytes reversed: �") and out[3].endswith("ko"), (
         "Reversed emoji bytes are not valid UTF-8; they become replacement characters.")
-    assert out[4] == "Same: False"
+    assert out[4] == "Same: False", "Reversed bytes are not the same text as the original, so Same must be False."
 
 
 def test_empty():
-    assert run("\n") == ["Hex:", "Bytes: 0", "Text reversed:", "Bytes reversed:", "Same: True"]
+    assert run("\n") == ["Hex:", "Bytes: 0", "Text reversed:", "Bytes reversed:", "Same: True"], "Empty input prints empty lines, 0 bytes and Same: True."

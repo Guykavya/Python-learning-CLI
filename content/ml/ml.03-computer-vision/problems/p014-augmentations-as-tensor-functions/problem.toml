@@ -1,0 +1,6 @@
+id = "ml.03.p014"
+title = "Augmentations as tensor functions"
+tier = "drill"
+kind = "code"
+topics = ["data augmentation", "random shift", "horizontal flip", "noise", "cutout", "compose", "torch.Generator"]
+minutes = 35

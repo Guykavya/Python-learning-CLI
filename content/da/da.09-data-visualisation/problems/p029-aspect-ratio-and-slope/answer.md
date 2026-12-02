@@ -11,8 +11,10 @@ Do not squeeze a time series into a thin strip to look calm, or stretch it to lo
 When two charts will be compared, draw them with the **same shape and the same scale**, so that equal slopes mean equal changes.
 
 **Checklist: your answer should mention**
-- [ ] the slope is a drawing choice (the same data, the same limits)
+- [ ] ★ the slope is a drawing choice (the same data, the same limits)
 - [ ] the angle is what the eye reads as speed
-- [ ] banking to 45 degrees
+- [ ] ★ banking to 45 degrees
 - [ ] state the scale (labels and numbers)
 - [ ] compare panels on the same shape and the same scale
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

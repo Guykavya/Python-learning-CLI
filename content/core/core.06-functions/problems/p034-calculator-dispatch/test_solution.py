@@ -16,7 +16,7 @@ def called_names():
     (6, "+", 3, 9), (6, "-", 3, 3), (6, "*", 3, 18), (6, "/", 3, 2.0), (-2, "*", 4, -8), (1, "/", 4, 0.25),
 ])
 def test_calculate(a, op, b, expected):
-    assert calculate(a, op, b) == expected
+    assert calculate(a, op, b) == expected, f"calculate({a!r}, {op!r}, {b!r}) should give {expected!r}: check the {op!r} entry in OPERATIONS."
 
 
 def test_divide_by_zero():
@@ -30,7 +30,7 @@ def test_unknown_operator():
 def test_table_holds_functions():
     assert OPERATIONS == {"+": add, "-": subtract, "*": multiply, "/": divide}, (
         "OPERATIONS must map each symbol to the function object itself, e.g. '+': add (no parentheses).")
-    assert OPERATIONS["*"](4, 5) == 20
+    assert OPERATIONS["*"](4, 5) == 20, "OPERATIONS['*'] must be the multiply function: calling it with (4, 5) should give 20."
 
 
 def test_table_is_used():

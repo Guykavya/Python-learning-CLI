@@ -1,0 +1,5 @@
+- Writing straight into the target: a failure mid-way leaves half a file and the old text is gone.
+- Putting the temporary file in `/tmp` or another folder: a rename across file systems is not atomic (and can fail).
+- Catching the exception and returning quietly: the caller (and the model) must learn the write failed.
+- Creating missing parent folders silently with `mkdir(parents=True)`: here that is a separate, visible action.
+- Checking the size after writing.

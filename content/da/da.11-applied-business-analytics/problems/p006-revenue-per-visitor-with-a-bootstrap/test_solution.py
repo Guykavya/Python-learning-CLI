@@ -32,7 +32,7 @@ def test_close_to_the_normal_interval_on_zero_heavy_data():
     se = np.sqrt(a.var(ddof=1) / len(a) + b.var(ddof=1) / len(b))
     assert lo == pytest.approx(obs - 1.96 * se, abs=0.4 * se) and hi == pytest.approx(obs + 1.96 * se, abs=0.4 * se), (
         f"with 4,000 visitors per group the bootstrap interval is close to obs +/- 1.96 se ({obs - 1.96 * se:.2f} to {obs + 1.96 * se:.2f}), got {lo:.2f} to {hi:.2f}")
-    assert lo < hi
+    assert lo < hi, "The interval must have low below high: sort the percentiles of the bootstrap differences."
 
 
 def test_wider_with_less_data_and_plain_floats():

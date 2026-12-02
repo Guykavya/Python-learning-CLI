@@ -15,10 +15,12 @@
 **5. Taskboard today** is one SQLite file: a single node has no partitions to survive and is strongly consistent. To grow: move to PostgreSQL (primary plus replica), add read-your-writes routing for the person who just edited, keep the outbox in the primary's transaction, and move on only when measurements say so.
 
 **Checklist: your answer should mention**
-- [ ] WIP-limit assignment and billing choose C (refuse or mark pending; never exceed the limit, never double-charge; idempotency key)
-- [ ] feed and unread counter choose A (stale is fine; counters that merge; recount repairs drift)
+- [ ] ★ WIP-limit assignment and billing choose C (refuse or mark pending; never exceed the limit, never double-charge; idempotency key)
+- [ ] ★ feed and unread counter choose A (stale is fine; counters that merge; recount repairs drift)
 - [ ] what the user sees for each choice (an error / pending versus a slightly old value)
 - [ ] last write wins silently loses a write; merge rules, versions or asking the user are better
 - [ ] PACELC: with no partition the trade-off is latency versus consistency (waiting for replicas)
 - [ ] read-your-writes after an edit, and how to provide it
 - [ ] Taskboard on one SQLite file is a single strongly consistent node; first step is PostgreSQL primary plus replica
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

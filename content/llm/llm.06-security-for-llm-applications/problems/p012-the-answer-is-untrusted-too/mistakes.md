@@ -1,0 +1,7 @@
+- `url.startswith("https://kestrel.example")` accepts `https://kestrel.example.evil.com/x` and `https://kestrel.example@evil.example/`.
+- `"kestrel.example" in url` accepts `https://evil.example/?next=kestrel.example`.
+- `host.endswith("kestrel.example")` (no dot): `evilkestrel.example` ends with it.
+- Trusting `urlparse` alone with a backslash: the parser and a browser read `https://evil.example\@kestrel.example/` differently.
+- Escaping the HTML **before** removing the links: the regular expression then sees `&amp;` where the URL had `&`, and the allowed-link check works on a changed URL.
+- Removing only the URL and leaving `![alt]()`: a browser may still try to load an empty image, and the alt text can carry the data.
+- Letting `urlparse` raise: a model can emit `https://[::1/x` and take the answer pipeline down.

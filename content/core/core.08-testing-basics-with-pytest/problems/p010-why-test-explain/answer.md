@@ -20,3 +20,13 @@ instead of a user finding it, and it makes changing code less frightening.
 **4. What passing does not prove.** A passing suite only proves the code works for the cases the
 tests tried. Untested inputs may still be wrong, and a wrong test (a wrong expected value) can pass
 a wrong function. Tests reduce risk; they do not prove correctness.
+
+**Checklist: your answer should mention**
+- [ ] ★ A test calls code with an input and `assert`s the result equals the expected output
+- [ ] Two tries miss edge cases (discount 0 or 100, price 0, negative)
+- [ ] A REPL session is lost; a test file can be re-run any time by anyone
+- [ ] ★ Hand testing does not scale: old checks get skipped and regressions slip in
+- [ ] Cost: time to write and maintain tests, repaid when a regression is caught in seconds
+- [ ] Passing tests do not prove correctness: untested inputs or a wrong expected value
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

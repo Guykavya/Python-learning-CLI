@@ -20,8 +20,8 @@ def slow_longest(s):
 def test_examples():
     assert longest_palindrome("babad") == "bab", (
         "Expected 'bab': 'aba' is as long but starts later. Update the best only on a strictly larger length.")
-    assert longest_palindrome("cbbd") == "bb" and longest_palindrome("forgeeksskeegfor") == "geeksskeeg"
-    assert longest_palindrome("") == "" and longest_palindrome("abc") == "a"
+    assert longest_palindrome("cbbd") == "bb" and longest_palindrome("forgeeksskeegfor") == "geeksskeeg", "longest_palindrome must find the longest palindromic substring, for both odd and even lengths."
+    assert longest_palindrome("") == "" and longest_palindrome("abc") == "a", "Empty input gives '' and when nothing longer exists the first single letter is returned."
 
 
 def test_queries():
@@ -29,7 +29,7 @@ def test_queries():
     assert got == [True, True, False, True], (
         f"Expected [True, True, False, True], got {got}. The centre of s[l:r] is index l + r of the transformed "
         "string, and s[l:r] is a palindrome when p[l + r] >= r - l.")
-    assert palindrome_queries("abba", [(0, 4), (1, 3), (0, 2), (2, 3)]) == [True, True, False, True]
+    assert palindrome_queries("abba", [(0, 4), (1, 3), (0, 2), (2, 3)]) == [True, True, False, True], "palindrome_queries must treat the range as half-open (l, r) and check the substring as palindrome."
 
 
 def test_random_against_slow():

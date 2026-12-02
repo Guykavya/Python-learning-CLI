@@ -1,0 +1,7 @@
+id = "llm.07.p008"
+title = "What must never be cached?"
+tier = "deep"
+kind = "explain"
+topics = ["caching", "privacy", "degraded answers", "explain"]
+minutes = 25
+assessment = "explain"

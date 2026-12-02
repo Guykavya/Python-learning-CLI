@@ -1,0 +1,7 @@
+id = "llm.03.p013"
+title = "Trace fixed-size chunks with overlap"
+tier = "drill"
+kind = "trace"
+topics = ["chunking", "overlap", "trace"]
+minutes = 20
+assessment = "trace"

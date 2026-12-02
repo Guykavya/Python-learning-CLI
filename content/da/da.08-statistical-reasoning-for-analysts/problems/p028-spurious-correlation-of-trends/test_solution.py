@@ -5,7 +5,7 @@ from solution import diff_corr
 
 def test_hand_example():
     assert diff_corr([1, 3, 6, 10], [0, 1, 3, 6]) == pytest.approx(1.0), "Differences [2, 3, 4] and [1, 2, 3] are perfectly correlated."
-    assert diff_corr([1, 3, 6, 10], [0, -1, -3, -6]) == pytest.approx(-1.0)
+    assert diff_corr([1, 3, 6, 10], [0, -1, -3, -6]) == pytest.approx(-1.0), "Correlate the differences, not the levels: here the differences are exactly opposite, so -1.0."
 
 
 def test_straight_line_has_no_difference_spread():

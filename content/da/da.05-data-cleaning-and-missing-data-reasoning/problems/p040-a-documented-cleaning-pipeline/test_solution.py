@@ -40,7 +40,7 @@ def test_flag_and_value_agree(result):
     clean = result[0]
     assert set(clean["pm25_flag"]) <= {"ok", "code", "spike", "stuck", "missing"}, "unknown flag values: %s." % set(clean["pm25_flag"])
     assert (clean["pm25"].notna() == (clean["pm25_flag"] == "ok")).all(), "pm25 is present exactly when the flag is 'ok': a removed value keeps its reason."
-    assert clean["pm25"].dropna().between(0, 500).all()
+    assert clean["pm25"].dropna().between(0, 500).all(), f"pm25 values that stay must lie between 0 and 500, got min {clean['pm25'].min()!r} and max {clean['pm25'].max()!r}"
 
 
 def test_known_truth_no_wrong_value_survives(merged):
@@ -73,7 +73,7 @@ def test_codes_and_flag_counts(air, result):
     assert flags.get("code") == n_codes, "the -999 codes of the unique rows must all be flagged 'code': expected %d, got %s." % (n_codes, flags.get("code"))
     assert flags == clean["pm25_flag"].value_counts().to_dict(), "flags is the dict of final flag counts."
     assert all(type(v) is int for v in flags.values()), "plain int counts."
-    assert sum(flags.values()) == len(clean)
+    assert sum(flags.values()) == len(clean), f"the counts in flags must add up to the number of rows ({len(clean)}), got {sum(flags.values())}"
 
 
 def test_log_is_a_trail_you_can_follow(air, result):
@@ -85,7 +85,7 @@ def test_log_is_a_trail_you_can_follow(air, result):
     assert log[0]["rows_before"] == len(raw), "the first step starts from the raw table (%d rows)." % len(raw)
     for a, b in zip(log, log[1:]):
         assert b["rows_before"] == a["rows_after"], "each step starts where the previous one ended."
-    assert log[-1]["rows_after"] == len(clean)
+    assert log[-1]["rows_after"] == len(clean), f"the last step must end with the rows of the final table ({len(clean)}), got {log[-1]['rows_after']!r}"
     assert len(raw) - len(clean) == 40, "exactly the 40 repeated rows disappear."
     dup = [r for r in log if r["rows_after"] < r["rows_before"]]
     assert len(dup) == 1 and dup[0]["rows_before"] - dup[0]["rows_after"] == 40, "one step removes the 40 duplicates and says so."
@@ -99,7 +99,7 @@ def test_bad_rows_are_quarantined_not_crashing(air):
     bad_format[["station", "ts", "pm25", "humidity"]] = ["Riverside", "2025-04-20T05:00", 30.0, 50.0]
     clean, flags, log, report = clean_air(pd.concat([raw, bad_humidity, bad_format], ignore_index=True))
     assert len(clean) == 3240, "the two bad rows (humidity 150; a timestamp in a third format) must be quarantined, got %d rows." % len(clean)
-    assert clean["humidity"].max() <= 100
+    assert clean["humidity"].max() <= 100, f"humidity must be at most 100 in the cleaned table, got max {clean['humidity'].max()!r}: quarantine rows with humidity above 100"
     assert log[-1]["rows_before"] - log[-1]["rows_after"] == 2, "the validate step must show the 2 quarantined rows in its row counts."
 
 

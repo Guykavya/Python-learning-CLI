@@ -47,7 +47,7 @@ def test_one_server_gets_everything():
 
 
 def test_no_requests():
-    assert simulate("least_connections", [], 3) == {"requests": [0, 0, 0], "busy": [0, 0, 0], "max_wait": 0}
+    assert simulate("least_connections", [], 3) == {"requests": [0, 0, 0], "busy": [0, 0, 0], "max_wait": 0}, "With no requests every server must have 0 requests, 0 busy time and max_wait 0."
 
 
 @pytest.mark.parametrize("policy, servers", [("random", 2), ("round_robin", 0), ("least_connections", -1)])

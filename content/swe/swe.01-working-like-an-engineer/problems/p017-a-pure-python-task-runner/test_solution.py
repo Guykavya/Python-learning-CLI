@@ -21,14 +21,14 @@ def go(task, fail_at=None, code=1):
 
 
 def test_single_tasks_run_their_commands():
-    assert go("test") == (0, TEST)
-    assert go("types") == (0, TYPES)
+    assert go("test") == (0, TEST), "The 'test' task must run exactly the test command and return 0."
+    assert go("types") == (0, TYPES), "The 'types' task must run exactly the type-check command and return 0."
     assert go("lint") == (0, LINT), "lint runs 'ruff check .' and then 'ruff format --check .'."
 
 
 def test_check_runs_lint_types_test_in_that_order():
     code, calls = go("check")
-    assert code == 0
+    assert code == 0, "A successful run must return code 0."
     assert calls == LINT + TYPES + TEST, "check = lint (both commands), then types, then tests: cheap checks first."
 
 
@@ -44,13 +44,13 @@ def test_stops_at_the_first_failure_and_returns_its_code():
     assert code == 3, "Return the exit code of the failing command."
     assert calls == LINT, "Do not run types or tests after a failure."
     code, calls = go("check", fail_at=2, code=1)    # mypy fails
-    assert (code, calls) == (1, LINT + TYPES)
+    assert (code, calls) == (1, LINT + TYPES), "When a command fails, return its exit code and run no more commands after it."
     code, calls = go("lint", fail_at=0, code=5)
     assert (code, len(calls)) == (5, 1), "If 'ruff check' fails, 'ruff format --check' is not run."
 
 
 def test_failure_of_the_only_command():
-    assert go("test", fail_at=0, code=2) == (2, TEST)
+    assert go("test", fail_at=0, code=2) == (2, TEST), "The exit code of the failing command must be returned (2 here)."
 
 
 def test_unknown_or_missing_task_prints_usage_and_returns_2(capsys):
@@ -65,4 +65,4 @@ def test_unknown_or_missing_task_prints_usage_and_returns_2(capsys):
 
 def test_extra_arguments_are_a_usage_error(capsys):
     calls = []
-    assert main(["tasks.py", "test", "extra"], lambda c: calls.append(c) or 0) == 2 and calls == []
+    assert main(["tasks.py", "test", "extra"], lambda c: calls.append(c) or 0) == 2 and calls == [], "Extra arguments must give code 2 and run no command."

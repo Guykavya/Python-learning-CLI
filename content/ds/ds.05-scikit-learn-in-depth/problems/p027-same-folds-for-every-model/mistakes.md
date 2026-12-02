@@ -1,0 +1,3 @@
+- `cv=5` inside the function: every model gets its own, possibly different, folds.
+- Returning the scores with their negative sign.
+- Building the DataFrame from a list of lists: rows and columns end up swapped (one row per model).

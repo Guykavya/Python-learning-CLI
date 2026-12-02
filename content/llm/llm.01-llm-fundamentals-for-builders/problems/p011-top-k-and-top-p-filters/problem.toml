@@ -1,0 +1,6 @@
+id = "llm.01.p011"
+title = "Top-k and top-p filters"
+tier = "applied"
+kind = "code"
+topics = ["sampling", "top-k", "top-p", "nucleus sampling"]
+minutes = 40

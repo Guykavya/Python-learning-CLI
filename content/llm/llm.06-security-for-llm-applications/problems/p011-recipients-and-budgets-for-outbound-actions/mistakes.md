@@ -1,0 +1,6 @@
+- `to.endswith("kestrel.example")`: `ana@evil-kestrel.example` passes. `"kestrel.example" in to`: `ana@kestrel.example.evil.com` passes.
+- Comparing the whole domain with `==` only: real subdomains such as `shop.kestrel.example` are refused (the chapter's pattern is exact or `"." + d`).
+- Counting refused sends: an attacker (or a confused model) can use up the budget with bad addresses.
+- Checking the budget first: a message to a stranger then reports "limit reached", hiding the real problem.
+- Splitting with `to.split("@")[1]` on an address with two `@` signs: `a@kestrel.example@evil.example` has a different recipient than you think.
+- Sharing one counter between conversations, or keeping it on the model's side.

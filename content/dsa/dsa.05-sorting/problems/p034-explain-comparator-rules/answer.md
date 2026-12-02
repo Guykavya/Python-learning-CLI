@@ -7,3 +7,12 @@
 **4. Largest number.** The rule `a + b > b + a` is equivalent to comparing the numbers `0.aaaa...` (the decimal fraction obtained by repeating `a` forever) with `0.bbbb...`. Real numbers are ordered, so the rule is automatically transitive. Finding such an equivalent key is the easiest way to be sure.
 
 **5. Negation trick.** For numbers, `-x` reverses the order, so ascending sort of `-x` is descending sort of `x`. Strings cannot be negated. Alternatives: sort by the second key first and use `reverse=True` for one pass, using stability; or use `cmp_to_key`.
+
+**Checklist: your answer should mention**
+- [ ] ★ `key=` runs once per element; a comparator runs on every comparison (`n log n`)
+- [ ] ★ the three rules: opposite signs, transitivity, and equality is transitive too
+- [ ] rock-paper-scissors breaks transitivity; the sort finishes with an unreliable order
+- [ ] `a + b > b + a` matches comparing `0.aaa...` with `0.bbb...`, so it is transitive
+- [ ] `-x` reverses numbers, strings cannot be negated; use two stable sorts or `cmp_to_key`
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

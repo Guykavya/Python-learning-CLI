@@ -1,0 +1,6 @@
+id = "ds.07.p011"
+title = "When percentage errors lie"
+tier = "deep"
+kind = "trace"
+topics = ["MAPE", "sMAPE", "MAE", "small values", "trace"]
+minutes = 25

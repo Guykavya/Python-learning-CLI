@@ -1,0 +1,3 @@
+- "Peeking is forbidden": looking at the data is fine; deciding at a look is not.
+- Saying more data always cures it: extending a disappointing test "to get more data" without a plan is peeking with a second chance.
+- Quoting the day-9 p-value as if it were a fixed-horizon p-value.

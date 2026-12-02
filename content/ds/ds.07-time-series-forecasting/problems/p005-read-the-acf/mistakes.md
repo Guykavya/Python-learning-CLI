@@ -1,0 +1,3 @@
+- Reading `a[7]` as lag 7 (it is lag 8: the list starts at lag 1).
+- Applying the rules out of order: series B has a high lag 1 too, but the trend rule comes first.
+- Writing `-0.01` as `0.01`: the format keeps the sign.

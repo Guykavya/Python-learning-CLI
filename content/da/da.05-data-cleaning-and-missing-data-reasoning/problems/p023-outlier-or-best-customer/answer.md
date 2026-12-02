@@ -25,8 +25,10 @@ and rerun the analysis a different way. The effect of the decision (mean with an
 
 **Checklist: your answer should mention**
 - [ ] domain knowledge first (what is possible or normal in this world)
-- [ ] a rule only flags suspects; a human decides (error or real value)
+- [ ] ★ a rule only flags suspects; a human decides (error or real value)
 - [ ] flag, do not delete silently (keep a flag or reason column)
 - [ ] check the source (the invoice, the form, the sensor log, the data owner)
 - [ ] report the effect (statistic with and without the suspect, median vs mean)
-- [ ] the three cases are different: real but extreme, impossible, stuck run
+- [ ] ★ the three cases are different: real but extreme, impossible, stuck run
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -1,0 +1,6 @@
+id = "llm.03.p004"
+title = "Split into sentences"
+tier = "drill"
+kind = "code"
+topics = ["sentences", "regular expressions", "abbreviations", "text processing"]
+minutes = 25

@@ -1,0 +1,8 @@
+bits 8 scale 0.0200
+integers [-50, 15, 25, 127]
+back -1.0000 0.3000 0.5000 2.5400
+max error 0.0000
+bits 4 scale 0.3629
+integers [-3, 1, 1, 7]
+back -1.0886 0.3629 0.3629 2.5400
+max error 0.1371

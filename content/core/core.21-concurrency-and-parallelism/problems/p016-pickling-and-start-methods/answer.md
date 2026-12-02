@@ -44,3 +44,14 @@ if __name__ == "__main__":
     with Pool(4) as pool:
         print(pool.map(double, [1, 2, 3]))      # [2, 4, 6]
 ```
+
+**Checklist: your answer should mention**
+- [ ] ★ Pickle sends a function by module and qualified name; `<lambda>` cannot be looked up
+- [ ] Nested functions and local classes fail the same way; use a top-level `def`
+- [ ] Four things that must pickle: function, arguments, return values, exceptions (initargs, queue items)
+- [ ] ★ `spawn`/`forkserver` import the script in each child; the `__main__` guard stops endless pool creation
+- [ ] `spawn` default on Windows/macOS; `forkserver` default on Linux in 3.14; `fork` copies the parent
+- [ ] Danger of `fork`: locks held by other threads stay locked in the child
+- [ ] Processes cost memory, start-up time and pickling; fixed code with top-level `double` and guard
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

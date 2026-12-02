@@ -1,0 +1,6 @@
+id = "ml.02.p025"
+title = "Save the state, not the object"
+tier = "drill"
+kind = "code"
+topics = ["state_dict", "torch.save", "torch.load", "weights_only", "load_state_dict", "architecture mismatch"]
+minutes = 20

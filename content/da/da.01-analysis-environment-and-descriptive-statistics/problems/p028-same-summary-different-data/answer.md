@@ -16,8 +16,10 @@
 
 **Checklist: your answer should mention**
 - [ ] a concrete description of each of A, B, C, D (bell, bimodal, one outlier, right tail)
-- [ ] that mean and sd are two numbers and cannot capture shape
+- [ ] ★ mean and sd are two numbers and cannot capture shape
 - [ ] median, quartiles/five-number summary or skewness as separating numbers
 - [ ] bimodal data: the mean describes an empty middle, the median does too
-- [ ] plot first, then summarise
+- [ ] ★ plot first, then summarise
 - [ ] the mean of group means is not the overall mean unless the groups have equal sizes
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -1,0 +1,6 @@
+id = "llm.05.p017"
+title = "Undo beats a perfect approval"
+tier = "deep"
+kind = "explain"
+topics = ["approval", "approval fatigue", "soft delete", "reversibility", "explain"]
+minutes = 30

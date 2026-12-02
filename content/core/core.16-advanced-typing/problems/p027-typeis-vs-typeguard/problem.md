@@ -35,4 +35,5 @@ In `answer.md` (about 150 to 300 words), explain:
 4. Give one more situation where only `TypeGuard` is allowed. (Hint: think of a `list[object]`
    that you want to treat as `list[str]`.)
 
+This is a reading question: you do not need to run anything, so it works on any Python version.
 See the model answer shown when you check.

@@ -18,3 +18,13 @@ and nothing proportional to `n` is stored. (This requires `r < p`, so that `r!` 
 
 **6. When B fails.** When the modulus is not prime (inverses of numbers sharing a factor with the modulus do not exist), or when `n >= p` so that some `fact[i]` is 0 mod `p` and has no inverse.
 B needs a prime modulus bigger than every `n` used, so that `i!` is never a multiple of `p` and therefore always has an inverse (Fermat or extended Euclid).
+
+**Checklist: your answer should mention**
+- [ ] costs: A O(n^2) build and O(1) query; B O(N) build and O(1) query; C O(r) per query
+- [ ] ★ a choice with a reason for each case: 1 A, 2 B, 3 A, 4 C, 5 C done modulo p
+- [ ] case 2: Pascal needs 10^12 entries and C about 10^11 steps, so B
+- [ ] ★ B needs a prime modulus bigger than `n`; 10^9 is not prime, so no inverses
+- [ ] case 5: only `r!` is needed, O(r) work; nothing of size `n` can be tabulated
+- [ ] B fails for a non-prime modulus or when `n >= p` (`fact[i]` is 0 mod `p`)
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

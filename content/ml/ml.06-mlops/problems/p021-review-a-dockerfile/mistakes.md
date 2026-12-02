@@ -1,0 +1,7 @@
+- **Treating `COPY --chown=app:app requirements.txt .` as having sources `--chown=...`**: drop the flags before you look at the sources.
+- **Not joining continued lines**: `--no-cache-dir` sits on the second line of the `RUN`, so you report `pip-cache` for a clean file.
+- **Looking for any `USER` instead of the last one**: `USER root` at the top and `USER app` at the end is fine; the reverse is not.
+- **`":" in image`** as the tag test: `registry:5000/python` has a colon and no tag.
+- **Flagging `COPY . /srv` after the `pip install`**: that order is the good one; the rule is only about copying the project **before**.
+- **Flagging `COPY --from=build /root/.cache /cache`**: its source is a path in another stage, not in the build context.
+- **Returning duplicates or an unsorted list**: the result is the sorted list of distinct ids.

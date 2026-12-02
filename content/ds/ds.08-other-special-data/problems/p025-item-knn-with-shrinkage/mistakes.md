@@ -1,0 +1,4 @@
+- Computing the cosine from the raw ratings: generous users then create similarity between every pair of items.
+- Forgetting the shrinkage, or applying it before the diagonal is zeroed (harmless) but with `co` counted from the residual matrix (a residual of exactly 0 would count as "not rated").
+- Keeping the `k` largest signed values instead of the `k` largest `|S|`.
+- Recommending items the user has already rated.

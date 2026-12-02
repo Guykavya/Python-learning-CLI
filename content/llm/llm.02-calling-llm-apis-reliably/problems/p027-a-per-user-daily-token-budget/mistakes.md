@@ -1,0 +1,4 @@
+- Recording the estimate instead of the real usage.
+- Calling the model first and checking the budget afterwards.
+- Forgetting to record the tokens of a failed call.
+- One counter per user for all time instead of per day.

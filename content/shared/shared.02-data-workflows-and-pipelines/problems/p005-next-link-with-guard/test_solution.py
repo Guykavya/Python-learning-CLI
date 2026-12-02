@@ -74,7 +74,7 @@ def test_picks_next_among_several_rels():
         "The Link header also has rel=\"first\" and rel=\"prev\" entries. Use the one with "
         "rel=\"next\" (response.links.get('next')), not the first URL in the header."
     )
-    assert len(seen) == 4
+    assert len(seen) == 4, "Pick the link with rel=\"next\" among several rels (prev, last, ...). Check you do not follow the first link in the header."
 
 
 def test_relative_next_urls_work():
@@ -83,12 +83,12 @@ def test_relative_next_urls_work():
         "The next URL can be a path like /v2/orders?after=tok1. client.get(url) with the base_url "
         "client handles both forms; do not glue BASE in front yourself."
     )
-    assert seen[1] == f"{BASE}/v2/orders?after=tok1"
+    assert seen[1] == f"{BASE}/v2/orders?after=tok1", "A relative next URL must be joined with the base URL before the request. Check you build the full URL."
 
 
 def test_no_link_header_means_one_page():
     client, seen = linked_server([[7, 8, 9]], extra_rels=False)
-    assert ids(fetch_linked(client)) == [7, 8, 9]
+    assert ids(fetch_linked(client)) == [7, 8, 9], "With no Link header there is only one page: return its items after one request."
     assert len(seen) == 1, "An answer without any Link header is the last page: no more requests."
 
 
@@ -127,7 +127,7 @@ def test_too_many_pages_is_a_runtime_error():
     client, seen = endless_server()
     with pytest.raises(TooManyPagesError):
         fetch_linked(client, max_pages=2)
-    assert len(seen) == 2
+    assert len(seen) == 2, "Too many pages must raise a RuntimeError once max_pages is exceeded. Check you stop at the guard instead of looping forever."
 
 
 def test_exactly_max_pages_is_fine():
@@ -136,7 +136,7 @@ def test_exactly_max_pages_is_fine():
         "3 pages with max_pages=3 is allowed: the third page has no next link, so the data is complete. "
         "Raise only when page max_pages STILL has a next link."
     )
-    assert len(seen) == 3
+    assert len(seen) == 3, "Exactly max_pages pages is allowed. Check your guard is not off by one."
 
 
 def test_one_page_too_many_raises():
@@ -150,7 +150,7 @@ def test_max_pages_one():
     client, seen = linked_server([[1], [2]])
     with pytest.raises(TooManyPagesError):
         fetch_linked(client, max_pages=1)
-    assert len(seen) == 1
+    assert len(seen) == 1, "With max_pages=1 only one request may be made before the guard decision. Check the guard counts requests correctly."
 
 
 def test_http_error_on_a_later_page_raises():
@@ -168,4 +168,4 @@ def test_http_error_on_a_later_page_raises():
     client = httpx.Client(transport=httpx.MockTransport(handler), base_url=BASE)
     with pytest.raises(httpx.HTTPStatusError):
         fetch_linked(client)
-    assert len(calls) == 2
+    assert len(calls) == 2, "An HTTP error on a later page must raise, so the loop stops at the failing request. Check you call raise_for_status on every page."

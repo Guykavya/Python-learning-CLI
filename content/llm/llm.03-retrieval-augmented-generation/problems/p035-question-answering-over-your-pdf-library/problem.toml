@@ -1,0 +1,7 @@
+id = "llm.03.p035"
+title = "Question answering over your PDF library"
+tier = "challenge"
+kind = "code"
+topics = ["project", "RAG", "citations", "refusal", "prompt injection"]
+minutes = 120
+assessment = "build"

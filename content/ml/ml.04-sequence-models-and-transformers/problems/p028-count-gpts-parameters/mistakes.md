@@ -1,0 +1,5 @@
+- **Adding the head to the total**: 29,184 instead of 27,584. Tied weights are one tensor.
+- **A bias on the head**: it was built with `bias=False`.
+- **Counting `LayerNorm(C)` as `C`**: it has a scale *and* a shift.
+- **MLP as `2 · 4C²` only**: 8,192 instead of 8,352; the biases are `4C + C = 160`.
+- **Attention without the projection** (`3C² + 3C = 3168`): the output projection `proj` belongs to the attention module.

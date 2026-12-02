@@ -1,0 +1,3 @@
+- Averaging over the 3 coalition sizes instead of over the 6 orderings (or using unequal weights).
+- Taking `v(S)` of the wrong set: the contribution is `v(seen ∪ {player}) − v(seen)`.
+- Forgetting that `Fraction` prints `0` for zero and `15/8` (not `1.875`).

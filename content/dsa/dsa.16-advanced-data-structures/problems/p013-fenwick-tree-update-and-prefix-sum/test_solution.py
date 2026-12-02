@@ -16,7 +16,7 @@ def test_cells():
     assert fw.t[1:] == [5, 8, 8, 22, 2, 9, 4, 36], (
         f"Expected t[1:] = [5, 8, 8, 22, 2, 9, 4, 36], got {fw.t[1:]}. t[k] holds the lowbit(k) elements ending at "
         "1-indexed position k.")
-    assert (fw.prefix(8), fw.prefix(4), fw.prefix(0)) == (36, 22, 0)
+    assert (fw.prefix(8), fw.prefix(4), fw.prefix(0)) == (36, 22, 0), "Fenwick prefix sums are wrong: update must walk i += i & -i and prefix must walk i -= i & -i, with 1-based positions."
     fw.add(3, 94)
     assert fw.t[1:] == [5, 8, 8, 116, 2, 9, 4, 130], "add(3, 94) must touch only t[4] and t[8] (1-indexed 4 -> 8)."
     assert fw.prefix(5) == 118, "prefix(5) = 5 + 3 + 8 + 100 + 2 = 118."

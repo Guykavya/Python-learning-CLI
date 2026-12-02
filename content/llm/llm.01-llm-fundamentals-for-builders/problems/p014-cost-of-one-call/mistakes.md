@@ -1,0 +1,4 @@
+- Dividing by 1,000 (or not at all) instead of 1,000,000.
+- Billing the cached tokens twice: once at the full price (inside `in_tok`) and once at the cached price.
+- Using the cached rate when the price has none (`None`).
+- Treating output tokens as priced like input tokens.

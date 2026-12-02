@@ -12,9 +12,11 @@
 
 **Checklist: your answer should mention**
 - [ ] SIGTERM = graceful (finish in-flight requests, then exit); SIGINT = fast shutdown; SIGHUP = reload; SIGKILL = immediate
-- [ ] SIGKILL cannot be caught or ignored, so no cleanup is possible (also what an OOM kill is)
-- [ ] `docker stop` = SIGTERM, then SIGKILL after the grace period; `docker kill` = SIGKILL at once
+- [ ] ★ SIGKILL cannot be caught or ignored, so no cleanup is possible (also what an OOM kill is)
+- [ ] ★ `docker stop` = SIGTERM, then SIGKILL after the grace period; `docker kill` = SIGKILL at once
 - [ ] `timeout` (silent worker killed) versus `graceful_timeout` (time to finish on shutdown); the platform's grace period must be longer than `graceful_timeout`
 - [ ] raising `timeout` hides the slow request; move it to a queue and answer 202
 - [ ] shell-form CMD makes `sh` PID 1, which swallows SIGTERM; use the exec form
 - [ ] on SIGTERM: readiness red, finish in-flight work, exit
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

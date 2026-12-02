@@ -21,7 +21,7 @@ def test_reads_are_delegated():
     order = Order([10, 5])
     view = ReadOnlyProxy(order)
     assert view.items == [10, 5], "proxy.items must return target.items (use __getattr__ to forward)."
-    assert view.paid is False
+    assert view.paid is False, "view.paid must read the target's value (False): forward every attribute with __getattr__."
 
 
 def test_methods_work_and_run_on_the_target():
@@ -39,7 +39,7 @@ def test_live_view_not_a_copy():
     order.paid = True
     order.items.append(1)
     assert view.paid is True, "The proxy must read the target each time, not keep a snapshot from __init__."
-    assert view.total() == 16
+    assert view.total() == 16, "total() must reflect the items added to the target after the proxy was made: forward the method call to the live target."
 
 
 def test_writes_are_refused_and_target_unchanged():
@@ -129,4 +129,4 @@ def test_half_built_proxy_gives_attribute_error():
             "A proxy whose __init__ never ran must answer hasattr(...) with False, not RecursionError. "
             "Inside __getattr__, read your own attributes without going through __getattr__ again."
         )
-    assert result is False
+    assert result is False, "hasattr on an empty proxy must be False: raise AttributeError for a missing name."

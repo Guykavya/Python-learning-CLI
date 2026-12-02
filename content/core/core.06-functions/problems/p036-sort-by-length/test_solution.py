@@ -22,15 +22,15 @@ def test_ignore_case():
 
 
 def test_empty_and_one():
-    assert sort_by_length([]) == []
-    assert sort_by_length(["x"]) == ["x"]
+    assert sort_by_length([]) == [], 'Case sort_by_length([]): sort_by_length must sort by length, then alphabetically ignoring case (key returns a tuple), and return a new list.'
+    assert sort_by_length(["x"]) == ["x"], "Case sort_by_length(['x']): sort_by_length must sort by length, then alphabetically ignoring case (key returns a tuple), and return a new list."
 
 
 def test_input_unchanged():
     words = ["ccc", "a", "bb"]
     result = sort_by_length(words)
     assert words == ["ccc", "a", "bb"], "Use sorted(), which returns a new list; .sort() changes the caller's list."
-    assert result == ["a", "bb", "ccc"]
+    assert result == ["a", "bb", "ccc"], "The sorted result must be a new list in order a, bb, ccc."
 
 
 def test_uses_lambda():

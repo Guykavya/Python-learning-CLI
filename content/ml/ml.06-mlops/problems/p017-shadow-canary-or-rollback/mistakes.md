@@ -1,0 +1,6 @@
+- **Choosing canary for Case A**: a canary already affects customers; shadow comes first when nobody has seen the model run live.
+- **Choosing "wait for more data" for Case C**: a 60-fold error jump is a hard failure; roll back first, then investigate.
+- **Saying shadow can measure real outcomes**: shadow answers are never acted on, so no outcomes follow from them.
+- **"Random 5% of requests"** for the canary: the same customer would see both models.
+- **Rolling back on one noisy day-one metric** such as a canary AUC computed from a few hundred delayed labels.
+- **No plan for the old version**: a rollback needs the previous model folder or alias target to exist.

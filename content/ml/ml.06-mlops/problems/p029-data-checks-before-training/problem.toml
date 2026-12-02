@@ -1,0 +1,6 @@
+id = "ml.06.p029"
+title = "Data checks before training"
+tier = "applied"
+kind = "code"
+topics = ["CI for ML", "data validation", "schema", "null rate", "leakage", "duplicates"]
+minutes = 40

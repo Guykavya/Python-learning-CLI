@@ -1,0 +1,6 @@
+id = "ml.02.p015"
+title = "A Dataset with a transform"
+tier = "drill"
+kind = "code"
+topics = ["Dataset", "__len__", "__getitem__", "data augmentation", "torch.roll", "seeded randomness"]
+minutes = 20

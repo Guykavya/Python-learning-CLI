@@ -1,0 +1,6 @@
+id = "ml.07.p010"
+title = "Magnitude pruning"
+tier = "drill"
+kind = "code"
+topics = ["pruning", "magnitude pruning", "sparsity", "NumPy", "ties"]
+minutes = 25

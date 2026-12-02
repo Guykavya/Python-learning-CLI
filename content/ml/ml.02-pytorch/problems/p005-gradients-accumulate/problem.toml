@@ -1,0 +1,6 @@
+id = "ml.02.p005"
+title = "Gradients accumulate"
+tier = "drill"
+kind = "trace"
+topics = ["autograd", "backward", ".grad", "accumulation", "zero_grad", "trace"]
+minutes = 15

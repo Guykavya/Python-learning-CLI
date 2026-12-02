@@ -1,0 +1,4 @@
+- Comparing the two means and ignoring that the folds are shared.
+- Dividing by `n` instead of `n - 1` in the standard deviation.
+- Forgetting the `sqrt(n)` in the standard error.
+- Computing `b - a` (the sign of `t` flips).

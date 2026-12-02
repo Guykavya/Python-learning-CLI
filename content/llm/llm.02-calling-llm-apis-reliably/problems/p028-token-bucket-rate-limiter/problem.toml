@@ -1,0 +1,6 @@
+id = "llm.02.p028"
+title = "Token bucket rate limiter"
+tier = "applied"
+kind = "code"
+topics = ["rate limiting", "token bucket", "virtual clock", "429"]
+minutes = 35

@@ -26,7 +26,7 @@ def test_everything_sent(client):
     assert body.get("tokens") == ["t1", "t2"], (
         f"X-Token was sent twice; read it with list[str] | None and Header(). Got {body.get('tokens')!r}")
     assert body.get("session") == "s123", f"session comes from the cookie: Annotated[str | None, Cookie()]; got {body.get('session')!r}"
-    assert body.get("logged_in") is True
+    assert body.get("logged_in") is True, "logged_in must be True when a session cookie is present."
 
 
 def test_header_names_are_case_insensitive(client):

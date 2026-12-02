@@ -1,0 +1,3 @@
+- Thinking `failures` resets to 0 when the circuit opens or goes half-open.
+- Measuring the second cool-down from the first opening (t = 0).
+- Padding: the label column is 13 characters wide.

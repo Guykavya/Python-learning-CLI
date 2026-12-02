@@ -1,0 +1,6 @@
+id = "ml.05.p023"
+title = "Metrics from predictions"
+tier = "drill"
+kind = "code"
+topics = ["accuracy", "confusion matrix", "precision", "recall", "macro F1", "numpy"]
+minutes = 25

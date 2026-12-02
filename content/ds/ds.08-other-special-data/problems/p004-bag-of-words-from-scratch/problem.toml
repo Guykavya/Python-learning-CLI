@@ -1,0 +1,6 @@
+id = "ds.08.p004"
+title = "Bag of words from scratch"
+tier = "applied"
+kind = "code"
+topics = ["bag of words", "sparse matrix", "CountVectorizer", "vocabulary"]
+minutes = 35

@@ -56,7 +56,7 @@ def test_idle_boundary(store, clock):
 def test_get_slides_the_idle_timer(store, clock):
     sid = store.create("asha")
     clock.t = 1700
-    assert store.get(sid) == "asha"
+    assert store.get(sid) == "asha", "A new session id must return its user."
     clock.t = 3400                       # 1700 s since the last get, 3400 since create
     assert store.get(sid) == "asha", "A successful get() must restart the idle timer (store the time of the last use)."
 
@@ -82,7 +82,7 @@ def test_absolute_limit_beats_activity(store, clock):
 def test_expired_session_is_deleted(store, clock):
     sid = store.create("asha")
     clock.t = 5000
-    assert store.get(sid) is None
+    assert store.get(sid) is None, "An expired or deleted session must return None."
     clock.t = 5001
     assert store.get(sid) is None, "An expired session stays dead."
     assert sid not in repr(vars(store)), "Delete the row of an expired session when you find it."
@@ -92,9 +92,9 @@ def test_custom_limits(clock):
     s = SessionStore(clock, idle=10, absolute=25)
     sid = s.create("ravi")
     clock.t = 9
-    assert s.get(sid) == "ravi"
+    assert s.get(sid) == "ravi", "A session read within the idle limit must still return its user."
     clock.t = 18
-    assert s.get(sid) == "ravi"
+    assert s.get(sid) == "ravi", "Each read must renew the idle timer: 9 seconds after the last read the session must still be alive."
     clock.t = 25
     assert s.get(sid) is None, "absolute=25 must be respected."
 
@@ -131,7 +131,7 @@ def test_rotate_unknown_or_expired_returns_none(store, clock):
     old = store.create("asha")
     clock.t = 99999
     assert store.rotate(old) is None, "rotate() of an expired session returns None: you cannot refresh a dead session."
-    assert store.get(old) is None
+    assert store.get(old) is None, "An expired or rotated-away id must give None."
     assert "asha" not in repr(vars(store)), "No new session may be created from an expired one."
 
 
@@ -139,7 +139,7 @@ def test_rotate_does_not_extend_the_absolute_limit(store, clock):
     sid = store.create("asha")
     for t in range(1000, 20001, 1000):          # an active user: used every 1000 s
         clock.t = t
-        assert store.get(sid) == "asha"
+        assert store.get(sid) == "asha", "An active session must not expire from idleness: each get() must reset the idle timer."
     new = store.rotate(sid)
     assert new is not None, "A live session can be rotated."
     for t in range(21000, 28800, 1000):

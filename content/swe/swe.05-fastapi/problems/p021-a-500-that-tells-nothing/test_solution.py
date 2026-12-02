@@ -81,5 +81,5 @@ def test_validation_errors_are_untouched():
 
 def test_success_is_untouched():
     with make_client(["unused"]) as client:
-        assert client.get("/ratio?a=6&b=3").json() == {"ratio": 2.0}
-        assert client.get("/tasks/1").status_code == 200
+        assert client.get("/ratio?a=6&b=3").json() == {"ratio": 2.0}, "A successful request must not be touched by the 500 handler."
+        assert client.get("/tasks/1").status_code == 200, "An existing task must still answer 200."

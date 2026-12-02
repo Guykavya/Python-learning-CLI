@@ -47,7 +47,7 @@ def brute(a, b, m):
     (9, 6, 12, "2", "g = 3 divides 6: 3x = 2 (mod 4), x = 2"),
 ])
 def test_examples(a, b, m, want, why):
-    assert want == str(brute(a, b, m))
+    assert want == str(brute(a, b, m)), f"example {a}x = {b} (mod {m}): the reference answer {want} must equal the brute force; this case says: {why}"
     got = ask([(a, b, m)])
     assert got == [want], f"{a} x = {b} (mod {m}): expected {want}, got {got}."
 

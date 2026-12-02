@@ -1,0 +1,3 @@
+- Saying the pipeline has `transform` because its first step does.
+- Forgetting that `KMeans` has `predict`, `transform` and `fit_transform`.
+- Treating `hasattr` as "is fitted": nothing here is fitted, the flags describe the **methods**.

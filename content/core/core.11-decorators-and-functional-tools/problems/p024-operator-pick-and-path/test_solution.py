@@ -42,7 +42,7 @@ CONFIG = {"db": {"hosts": ["a.local", "b.local"], "port": 5432}, "debug": False}
 
 def test_get_path_found():
     assert get_path(CONFIG, "db", "hosts", 1) == "b.local", "Go into each level in turn: CONFIG['db']['hosts'][1]."
-    assert get_path(CONFIG, "db", "port") == 5432
+    assert get_path(CONFIG, "db", "port") == 5432, "Follow each key in turn: CONFIG['db']['port'] is 5432."
     assert get_path(CONFIG, "debug") is False, "A found value that is False is still found: do not treat falsy values as missing."
 
 

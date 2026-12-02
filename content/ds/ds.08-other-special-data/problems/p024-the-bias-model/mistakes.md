@@ -1,0 +1,4 @@
+- Updating users first, or both from the same old values: it converges to the same place but the tests compare iteration by iteration.
+- Dividing by the count without the penalty: a single rating decides the whole bias.
+- Fitting on all the ratings, test ratings included.
+- No clipping: predictions of 5.4 or 0.3.

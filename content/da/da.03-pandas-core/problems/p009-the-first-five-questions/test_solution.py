@@ -23,7 +23,7 @@ def test_example():
 def test_keys_and_counts():
     out = first_look(frame())
     assert set(out) == {"rows", "cols", "dtypes", "missing", "duplicate_rows"}, "the dict needs exactly the five keys, got %s." % sorted(out)
-    assert out["rows"] == 6 and out["cols"] == 4
+    assert out["rows"] == 6 and out["cols"] == 4, f"rows must be 6 and cols 4 (use df.shape), got rows={out['rows']!r} cols={out['cols']!r}"
 
 
 def test_dtypes_are_strings_for_every_column():
@@ -44,13 +44,13 @@ def test_duplicates_count_repeats_after_the_first():
     df = frame()
     out = first_look(df)
     assert out["duplicate_rows"] == 2, "rows 3 and 5 repeat earlier rows (3 and 0): expected 2, got %s. Missing values count as equal." % out["duplicate_rows"]
-    assert type(out["duplicate_rows"]) is int
+    assert type(out["duplicate_rows"]) is int, f"duplicate_rows must be a plain int (convert with int()), got {type(out['duplicate_rows']).__name__}"
 
 
 def test_no_missing_no_duplicates():
     df = pd.DataFrame({"x": [1, 2], "y": [3.0, 4.0]})
     out = first_look(df)
-    assert out["missing"] == {"x": 0, "y": 0} and out["duplicate_rows"] == 0
+    assert out["missing"] == {"x": 0, "y": 0} and out["duplicate_rows"] == 0, f"a clean table must report zero missing in every column and zero duplicates, got {out['missing']!r} and {out['duplicate_rows']!r}"
 
 
 def test_input_not_changed():

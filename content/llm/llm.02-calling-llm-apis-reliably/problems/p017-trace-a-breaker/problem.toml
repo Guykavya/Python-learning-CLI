@@ -1,0 +1,6 @@
+id = "llm.02.p017"
+title = "Trace a breaker"
+tier = "drill"
+kind = "trace"
+topics = ["circuit breaker", "state machine", "trace"]
+minutes = 25

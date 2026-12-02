@@ -1,0 +1,4 @@
+- "The model might make mistakes" without saying which line lets the mistake do damage.
+- Proposing a better prompt ("tell it not to delete") as the fix: a prompt is a request, not a rule (section 3.3).
+- Forgetting cost: an endless loop is not only a hang, every turn re-sends the whole transcript.
+- Treating a file's text as harmless because "the model wrote nothing bad": the danger is text the model *reads*.

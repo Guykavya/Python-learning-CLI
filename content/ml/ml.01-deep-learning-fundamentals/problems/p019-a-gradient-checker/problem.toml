@@ -1,0 +1,6 @@
+id = "ml.01.p019"
+title = "A gradient checker"
+tier = "drill"
+kind = "code"
+topics = ["gradient check", "finite differences", "relative error", "backpropagation"]
+minutes = 25

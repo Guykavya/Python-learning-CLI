@@ -1,0 +1,7 @@
+- Answering "pin the version" and stopping: the story says the version **is** pinned. Pinning is necessary, not sufficient.
+- Saying "alert on errors and latency": both are fine in the story, and one of them improved.
+- Treating the cheaper bill as good news: the saving is part of the symptom (a cheaper model behind the name).
+- Proposing to "ask the model whether it changed": a model does not know its own version reliably, and a fluent reply proves nothing.
+- Looking only at the global citation rate in a canary or a partial rollout: a small cohort barely moves the average (section 6.3). Compare cohorts by version.
+- Forgetting to record the model version with every request: without it, a per-version comparison is impossible after the fact.
+- Having a golden set that nobody runs: an unused test set is not a defence.

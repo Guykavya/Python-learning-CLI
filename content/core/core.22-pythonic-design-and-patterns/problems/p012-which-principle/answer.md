@@ -26,3 +26,14 @@
 6. **D, dependency inversion.** The function creates the real SMS client. Fix: accept the
    client (or a `send` function) as a parameter, `def send_alert(message, client)`, and give a
    fake one in tests.
+
+**Checklist: your answer should mention**
+- [ ] 1: S, three reasons to change; move saving and sending out of `Report`
+- [ ] 2: O, every new discount edits the function; use a dict of strategies
+- [ ] 3: L, `Square` breaks the independent width/height contract; do not subclass
+- [ ] ★ 4 breaks two: I (fat `Machine` interface) and L (`NotImplementedError` cannot substitute)
+- [ ] Fix for 4: split into small interfaces (`Printer`, `Scanner`, `Fax`)
+- [ ] 5 and 6: D, concrete dependency built inside; pass the db or client in as a parameter
+- [ ] ★ For each item: the principle, a one-sentence reason and the smallest fix
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

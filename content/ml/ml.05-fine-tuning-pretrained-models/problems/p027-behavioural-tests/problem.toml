@@ -1,0 +1,6 @@
+id = "ml.05.p027"
+title = "Behavioural tests"
+tier = "deep"
+kind = "code"
+topics = ["behavioural testing", "CheckList", "invariance", "directional tests", "evaluation"]
+minutes = 30

@@ -1,0 +1,6 @@
+id = "ds.07.p003"
+title = "Trend and seasonality strength"
+tier = "deep"
+kind = "code"
+topics = ["decomposition", "seasonal strength", "variance", "white noise"]
+minutes = 30

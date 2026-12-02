@@ -1,0 +1,5 @@
+- Naming "the user" as the attacker: here the attacker is a stranger who writes an email, and the user is the victim.
+- Listing only "private data" and forgetting that the feature itself (send) is the way out; or calling the model "the way out".
+- Proposing "add a line to the system prompt telling the model to ignore hostile emails": that is a request, not a control. A good control still works when the model obeys the attacker.
+- Describing an attack that needs the attacker to log in to the app: indirect injection works with no access at all.
+- Removing a condition but not saying what the feature loses: every control has a price, and naming it is part of the threat model.

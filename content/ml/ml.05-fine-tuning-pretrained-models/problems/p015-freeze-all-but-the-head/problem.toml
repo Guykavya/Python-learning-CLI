@@ -1,0 +1,6 @@
+id = "ml.05.p015"
+title = "Freeze all but the head"
+tier = "applied"
+kind = "code"
+topics = ["freezing", "requires_grad", "classification head", "optimiser", "trainable parameters"]
+minutes = 25

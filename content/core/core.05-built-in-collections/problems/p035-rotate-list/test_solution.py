@@ -20,11 +20,11 @@ def run(stdin: str, timeout: float = 10) -> list[str]:
 
 
 def test_example():
-    assert run("a b c d e\n2\n") == ["d e a b c"]
+    assert run("a b c d e\n2\n") == ["d e a b c"], "Rotating right by 2 moves the last two items to the front. Check with slicing: items[-k:] + items[:-k]."
 
 
 def test_zero():
-    assert run("a b c\n0\n") == ["a b c"]
+    assert run("a b c\n0\n") == ["a b c"], "Rotating by 0 leaves the list unchanged. Check items[-0:] does not give the whole list twice (-0 is 0)."
 
 
 def test_bigger_than_length():
@@ -40,4 +40,4 @@ def test_empty():
 
 
 def test_full_turn():
-    assert run("x y\n4\n") == ["x y"]
+    assert run("x y\n4\n") == ["x y"], "A full turn (k equal to a multiple of the length) gives the same list. Reduce k with k % len(items) first."

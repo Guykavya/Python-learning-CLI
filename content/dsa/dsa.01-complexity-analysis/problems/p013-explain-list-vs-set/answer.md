@@ -21,6 +21,11 @@ set is not worth it. A set cannot hold unhashable things like lists, keeps no or
 an error), and stores each value only once. Also, the O(1) is an average: a set's worst case is O(n) if many values
 have colliding hashes, which practically never happens with normal data.
 
-Key ideas to check: list `in` scans element by element, O(n), the table grows 10x with size; program is O(n * m),
-about 2 * 10^10; set hashes the value and jumps to one slot, O(1) average, flat table row; building the set is O(n);
-total O(n + m); lists keep order, duplicates and indexing; sets need hashable items.
+**Checklist: your answer should mention**
+- [ ] ★ list `in` scans element by element: O(n); the time grows 10x when the list does
+- [ ] with a list the program is O(n * m), about 2 * 10^10 comparisons
+- [ ] ★ a set hashes the value and jumps to one slot: O(1) on average (flat table row)
+- [ ] building the set costs O(n), so the program becomes O(n + m)
+- [ ] lists keep order, duplicates and indexing; sets need hashable items
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

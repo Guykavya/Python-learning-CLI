@@ -1,0 +1,7 @@
+id = "llm.02.p016"
+title = "Fix the fallback client"
+tier = "deep"
+kind = "code"
+topics = ["fallbacks", "circuit breaker", "error handling", "debugging"]
+minutes = 40
+assessment = "fix"

@@ -14,12 +14,11 @@ The quick one-off default (`''` typed at the prompt) puts the same fake value in
 **4. Team rules.** Migration files are part of the code: **commit** them, so every developer, the test server and production build the same tables from the same history. Once another database has applied a migration, never edit or delete it: their record of what ran would no longer match the file. Write a **new** migration that fixes the problem. If two branches both create `0004`, merge them (`makemigrations --merge`) and test on a fresh database. Run `migrate` as its own deployment step, and check CI with `makemigrations --check`.
 
 **Checklist: your answer should mention**
-- [ ] the new field is `NOT NULL` with no default, and the 1,000 existing rows need a value, so Django asks (one-off default, or quit and edit the model)
-- [ ] option: a real `default` in the model (for text: `blank=True, default=""`)
-- [ ] option: `null=True` (and `blank=True`), fill the values later
-- [ ] option: three steps: add as nullable, fill with a data migration, then make it required (safe on big tables)
-- [ ] a one-off default gives every old row the same fake value, which is wrong when each row needs its own
-- [ ] a data migration is needed when existing data must be computed or changed together with the schema (`RunPython`)
-- [ ] inside `RunPython`: use `apps.get_model(...)` (the historical model), never import the real model
-- [ ] give a reverse function (`RunPython.noop`) so the migration can be undone
-- [ ] migration files are committed with the code; never edit or delete a migration that others have applied, write a new one instead
+- [ ] `NOT NULL`, no default, and 1,000 existing rows need a value: Django asks (one-off default or quit)
+- [ ] ★ three safe ways: a real `default`; `null=True` and fill later; nullable → data migration → required
+- [ ] a one-off default gives every old row the same fake value: wrong when each row needs its own
+- [ ] a **data migration** (`RunPython`) when existing data must be computed or changed with the schema
+- [ ] in `RunPython`: `apps.get_model(...)` (the historical model) and a reverse function (`RunPython.noop`)
+- [ ] ★ migration files are committed; never edit one that others applied, write a new one instead
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

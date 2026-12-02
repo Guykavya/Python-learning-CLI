@@ -1,0 +1,4 @@
+- Adding an `assistant` line for each turn: this naive loop never appends the model's reply.
+- Printing `show` after turn 3: the final-answer branch prints one line and returns.
+- Taking three "words" from the list repr: it splits into only two pieces, with brackets and quotes kept.
+- Forgetting the last line: the returned string is printed by the outer `print`.

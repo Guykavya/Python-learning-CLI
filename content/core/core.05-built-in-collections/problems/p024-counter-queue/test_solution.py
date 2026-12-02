@@ -23,7 +23,7 @@ def test_example():
     cmds = "join asha\njoin ravi\njoin asha\nshow\nserve\nleave meena\njoin meena\nleave ravi\nshow\nserve\nserve\nend\n"
     assert run(cmds) == [
         "asha is already in the queue", "Queue: asha ravi", "Serving asha",
-        "meena is not in the queue", "Queue: meena", "Serving meena", "Nobody to serve"]
+        "meena is not in the queue", "Queue: meena", "Serving meena", "Nobody to serve"], "Replay the commands in order and compare each output with the example. A queue serves the earliest added item first: use pop(0) or deque, not pop()."
 
 
 def test_front_is_served_first():
@@ -32,7 +32,7 @@ def test_front_is_served_first():
 
 
 def test_empty_show():
-    assert run("show\nend\n") == ["Queue: (empty)"]
+    assert run("show\nend\n") == ["Queue: (empty)"], "Showing an empty queue must print 'Queue: (empty)'. Check the empty case before joining items."
 
 
 def test_leave_middle():

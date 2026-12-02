@@ -1,0 +1,6 @@
+id = "ds.05.p021"
+title = "Spot the contract violation"
+tier = "deep"
+kind = "trace"
+topics = ["custom estimator", "estimator contract", "init rules", "trace"]
+minutes = 30

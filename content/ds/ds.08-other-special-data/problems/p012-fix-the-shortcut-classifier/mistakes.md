@@ -1,0 +1,4 @@
+- Stripping the signature from the training texts only (outside the pipeline): at predict time the raw tickets still carry it.
+- Lower-casing after the preprocessor is replaced: a custom `preprocessor` replaces scikit-learn's own lower-casing, so you must do it.
+- A regular expression without `re.I`: `HANDLED BY` slips through.
+- Removing just `agent_asha` from a stop-word list: the model then finds the next shortcut (the other agents).

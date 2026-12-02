@@ -1,0 +1,6 @@
+id = "ds.08.p017"
+title = "Hashing trick"
+tier = "drill"
+kind = "trace"
+topics = ["hashing trick", "HashingVectorizer", "collisions", "feature hashing", "trace"]
+minutes = 15

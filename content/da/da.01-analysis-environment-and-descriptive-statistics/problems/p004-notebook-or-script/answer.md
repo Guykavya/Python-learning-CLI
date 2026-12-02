@@ -10,9 +10,11 @@
 A pattern runs through all six: explore in a notebook, then move what must be repeated, tested or shared into a module and import it. The *version control diff* of a `.py` file shows exactly which line changed; a notebook's JSON also contains outputs and counters, which is noise.
 
 **Checklist: your answer should mention**
-- [ ] a verdict and a reason for each of the six tasks
+- [ ] ★ a verdict and a reason for each of the six tasks
 - [ ] hidden state, and the habit of restarting and running top to bottom
-- [ ] that reusable or tested code lives in a module you import
-- [ ] that scheduled jobs are scripts
-- [ ] that notebooks make noisy version-control diffs
+- [ ] ★ reusable or tested code lives in a module you import
+- [ ] scheduled jobs are scripts
+- [ ] notebooks make noisy version-control diffs
 - [ ] "notebook first, then extract" as the usual workflow
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -1,0 +1,3 @@
+- Choosing the depth by training accuracy: always the deepest.
+- Picking the depth on the test set and then reporting the test accuracy of that depth (optimistic, ds.04).
+- Sorting the curve so that `None` moves somewhere unexpected; keep the given order.

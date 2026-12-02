@@ -1,0 +1,4 @@
+- **`~` on an integer array**: `~1 = -2`, not `False`; convert to `bool` first.
+- **Dividing by `b + c`** instead of `n`: that is the share of disagreements won, not the accuracy difference.
+- **Counting `a` or `d`**: they cancel in the difference.
+- **Returning NumPy integers**: the tests want plain `int`s.

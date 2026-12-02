@@ -1,0 +1,6 @@
+id = "ml.07.p019"
+title = "The Pareto front"
+tier = "drill"
+kind = "code"
+topics = ["Pareto front", "dominance", "trade-off", "constraints", "model selection"]
+minutes = 30

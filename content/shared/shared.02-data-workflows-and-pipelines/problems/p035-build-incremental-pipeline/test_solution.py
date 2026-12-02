@@ -171,7 +171,7 @@ def test_transform_normalises_and_converts():
     assert row["customer_key"] == key("kiran@example.com"), (
         "'  Kiran@Example.COM ' must be stripped and lower-cased before the HMAC, so it matches kiran@example.com."
     )
-    assert row["amount_cents"] == 120000 and row["item_qty"] == 3
+    assert row["amount_cents"] == 120000 and row["item_qty"] == 3, "The transform must convert money to integer cents and sum item quantities. Check the amount and item_qty values."
 
 
 @pytest.mark.parametrize("change, field", [
@@ -217,7 +217,7 @@ def test_checkpoint_helpers(tmp_path):
 
 
 def test_load_secret():
-    assert load_secret({"PAGEBOUND_PSEUDO_KEY": " abc-0123456789-xyz "}) == b"abc-0123456789-xyz"
+    assert load_secret({"PAGEBOUND_PSEUDO_KEY": " abc-0123456789-xyz "}) == b"abc-0123456789-xyz", "load_secret must strip spaces around the value and return it as bytes."
     with pytest.raises(RuntimeError) as info:
         load_secret({})
     assert "PAGEBOUND_PSEUDO_KEY" in str(info.value), "Name the missing variable in the error."
@@ -295,8 +295,8 @@ def test_parquet_schema_and_values(tmp_path):
     assert got_types == expected_types, f"Parquet schema is {got_types}."
     first = table.to_pylist()[0]
     assert first["amount"] == Decimal("19.99") and type(first["amount"]) is Decimal, "amount is a Decimal 19.99."
-    assert first["created_at"] == datetime(2024, 6, 1, 10, 0, tzinfo=timezone.utc)
-    assert first["customer_key"] == key("asha@example.com")
+    assert first["created_at"] == datetime(2024, 6, 1, 10, 0, tzinfo=timezone.utc), "created_at must be stored as a UTC datetime. Check the offset conversion."
+    assert first["customer_key"] == key("asha@example.com"), "customer_key must be the pseudonym of the email with your key. Check you hash the same email text."
 
 
 def test_no_emails_anywhere(tmp_path):
@@ -348,7 +348,7 @@ def test_second_run_with_new_and_updated_orders(tmp_path):
         "but created on 1 June), 112 (bad amount)."
     )
     rows = {r[0]: r for r in orders(out)}
-    assert sorted(rows) == [101, 102, 104, 105, 108, 109, 110, 111, 113]
+    assert sorted(rows) == [101, 102, 104, 105, 108, 109, 110, 111, 113], "The second run must keep old orders and add new or updated ones: compare the final id list."
     assert rows[102][3] == "shipped" and rows[102][7] == "2024-06-04T10:00:00Z", (
         "Order 102 has a newer updated_at, so its row must be updated."
     )
@@ -364,7 +364,7 @@ def test_second_run_with_new_and_updated_orders(tmp_path):
         f"Partitions {partitions(out)}. Rewrite every day touched by a loaded record from the full "
         "SQLite table: 2024-06-01 now also holds the late order 113 and the updated 102."
     )
-    assert quarantined(out) == EXPECTED_QUARANTINE_V1 + [("112", "amount")]
+    assert quarantined(out) == EXPECTED_QUARANTINE_V1 + [("112", "amount")], "The quarantine must keep the earlier entries and add the new bad record with its reason."
 
 
 def test_quarantine_is_idempotent(tmp_path):
@@ -373,7 +373,7 @@ def test_quarantine_is_idempotent(tmp_path):
     run(FakeAPI(records("orders_v2.json")), out, run_id="r2")
     api = FakeAPI(records("orders_v2.json"))
     summary = run(api, out, run_id="r3")
-    assert api.requests == [{"limit": "3", "updated_since": W2}]
+    assert api.requests == [{"limit": "3", "updated_since": W2}], "The second run must request with the stored watermark as updated_since and the limit. Check the request parameters."
     assert summary["quarantined"] == 1 and summary["unchanged"] == 1, (
         "Run 3 re-fetches 113 (unchanged) and the bad 112 again."
     )
@@ -396,18 +396,18 @@ def test_limit_parameter_is_used(tmp_path):
     out = tmp_path / "out"
     api = FakeAPI(records("orders_v1.json"))
     summary = run(api, out, limit=4)
-    assert [r.get("cursor") for r in api.requests] == [None, "c4", "c8"] and summary["pages"] == 3
-    assert orders(out) == EXPECTED_V1
+    assert [r.get("cursor") for r in api.requests] == [None, "c4", "c8"] and summary["pages"] == 3, "The limit parameter must be sent, and cursors must follow the API pages. Check the requests and the page count."
+    assert orders(out) == EXPECTED_V1, "Output orders must match the expected data after the paged run."
 
 
 def test_empty_api(tmp_path):
     out = tmp_path / "out"
     api = FakeAPI([])
     summary = run(api, out)
-    assert len(api.requests) == 1 and summary["pages"] == 1
+    assert len(api.requests) == 1 and summary["pages"] == 1, "An empty API answer needs exactly one request and one page."
     assert summary["watermark"] is None and watermark(out) is None, "No records: no watermark yet."
-    assert summary["partitions"] == [] and orders(out) == []
-    assert not (out / "checkpoint.json").exists()
+    assert summary["partitions"] == [] and orders(out) == [], "With no data there must be no partitions and no orders."
+    assert not (out / "checkpoint.json").exists(), "With no data the checkpoint file must not be created."
 
 
 # =============================================================== retries
@@ -419,7 +419,7 @@ def test_429_honours_retry_after(tmp_path):
     sleep = FakeSleep()
     run(api, out, sleep=sleep)
     assert sleep.delays == [2.0], f"Slept {sleep.delays}. On 429 with Retry-After: 2, wait 2 seconds."
-    assert len(api.requests) == 5 and orders(out) == EXPECTED_V1
+    assert len(api.requests) == 5 and orders(out) == EXPECTED_V1, "After a 429 the run must wait for Retry-After and retry, then finish with the right data. Check the request count."
 
 
 def test_5xx_exponential_backoff(tmp_path):
@@ -429,7 +429,7 @@ def test_5xx_exponential_backoff(tmp_path):
     sleep = FakeSleep()
     run(api, out, sleep=sleep, base_delay=0.5)
     assert sleep.delays == [0.5, 1.0], f"Slept {sleep.delays}; backoff is base_delay * 2**(attempt-1)."
-    assert len(api.requests) == 6 and orders(out) == EXPECTED_V1
+    assert len(api.requests) == 6 and orders(out) == EXPECTED_V1, "After 5xx errors the run must retry with backoff, then finish with the right data. Check the request count."
 
 
 def test_404_is_not_retried(tmp_path):
@@ -498,9 +498,9 @@ def test_crash_while_fetching_then_resume(tmp_path):
         f"Resume requests: {api2.requests}. Continue from the checkpoint's cursor (and its since), "
         "do not start again from page 1."
     )
-    assert summary["resumed"] is True and summary["inserted"] == 5 and summary["quarantined"] == 2
+    assert summary["resumed"] is True and summary["inserted"] == 5 and summary["quarantined"] == 2, "After a crash the next run must resume and report the counts: resumed, inserted and quarantined."
     assert snapshot(out) == snapshot(clean), "After resuming, the result must equal a run that never crashed."
-    assert not (out / "checkpoint.json").exists()
+    assert not (out / "checkpoint.json").exists(), "After a successful resume the checkpoint file must be removed."
 
 
 def test_crash_after_commit_before_checkpoint(tmp_path, monkeypatch):
@@ -570,8 +570,8 @@ def test_crash_during_export_then_resume(tmp_path, monkeypatch):
         f"The resume made {len(api.requests)} requests. All pages were already loaded; only the export "
         "and the watermark were missing."
     )
-    assert summary["pages"] == 0 and summary["partitions"] == ["2024-06-01", "2024-06-02", "2024-06-03"]
-    assert snapshot(out) == snapshot(clean)
+    assert summary["pages"] == 0 and summary["partitions"] == ["2024-06-01", "2024-06-02", "2024-06-03"], "After a crash during export the resume must fetch no new page and rebuild all partitions listed."
+    assert snapshot(out) == snapshot(clean), "After the resume the output must be identical to a clean run. Check every file."
 
 
 # =============================================================== logging

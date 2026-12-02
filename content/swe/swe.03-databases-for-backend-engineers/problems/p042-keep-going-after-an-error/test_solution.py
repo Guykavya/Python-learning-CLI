@@ -38,21 +38,21 @@ def emails(session):
 
 
 def test_all_new(session):
-    assert add_users(session, ["a@x.com", "b@x.com"]) == (2, [])
-    assert emails(session) == ["a@x.com", "b@x.com"]
+    assert add_users(session, ["a@x.com", "b@x.com"]) == (2, []), "Adding two new e-mails must return (2, []): two added, none skipped."
+    assert emails(session) == ["a@x.com", "b@x.com"], "Both new users must be stored."
 
 
 def test_duplicates_inside_the_list_are_skipped(session):
     assert add_users(session, ["a@x.com", "b@x.com", "a@x.com", "c@x.com", "b@x.com"]) == (3, ["a@x.com", "b@x.com"]), (
         "The second a@x.com and the second b@x.com are skipped, in order; the others are kept.")
-    assert emails(session) == ["a@x.com", "b@x.com", "c@x.com"]
+    assert emails(session) == ["a@x.com", "b@x.com", "c@x.com"], "Only the first of each duplicate e-mail is stored."
 
 
 def test_addresses_already_in_the_database_are_skipped(session):
     session.add(User(email="old@x.com"))
     session.commit()
-    assert add_users(session, ["new@x.com", "old@x.com", "new2@x.com"]) == (2, ["old@x.com"])
-    assert emails(session) == ["new2@x.com", "new@x.com", "old@x.com"]
+    assert add_users(session, ["new@x.com", "old@x.com", "new2@x.com"]) == (2, ["old@x.com"]), "The old@x.com address already exists: it must be skipped and reported, the others added."
+    assert emails(session) == ["new2@x.com", "new@x.com", "old@x.com"], "The existing user and the two new ones must be in the table."
 
 
 def test_the_session_is_usable_afterwards(session):
@@ -77,4 +77,4 @@ def test_committed(session, tmp_path):
 
 
 def test_empty_list(session):
-    assert add_users(session, []) == (0, [])
+    assert add_users(session, []) == (0, []), "An empty list must give (0, []) and no error."

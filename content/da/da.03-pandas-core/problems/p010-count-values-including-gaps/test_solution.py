@@ -12,7 +12,7 @@ def expected(values):
 
 
 def check(values):
-    s = pd.Series(values, dtype="str")
+    s = pd.Series(values, dtype=object)
     out = category_counts(s)
     labels, counts, shares = expected(values)
     assert out.columns.tolist() == ["label", "count", "share"], "columns must be label, count, share; got %s." % out.columns.tolist()
@@ -38,7 +38,7 @@ def test_missing_is_the_largest_group():
 def test_no_missing_values_no_missing_row():
     out = category_counts(pd.Series(["x", "y", "x"]))
     assert "(missing)" not in out["label"].tolist(), "no gaps in the data: do not invent a (missing) row."
-    assert out["count"].tolist() == [2, 1]
+    assert out["count"].tolist() == [2, 1], f"counts must follow the data (x twice, y once), got {out['count'].tolist()!r}"
 
 
 def test_all_missing():

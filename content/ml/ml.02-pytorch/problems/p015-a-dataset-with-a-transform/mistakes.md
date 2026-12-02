@@ -1,0 +1,5 @@
+- **A generator inside `__getitem__`** seeded with `seed`: every fetch then draws the same shift, so augmentation does nothing new.
+- **The global random state** (`np.random.randint`): results depend on whatever else used it, so the same seed does not repeat.
+- **Rolling on dims (0, 1).** Dimension 0 is the channel; rolling it does nothing for one channel and the height roll is lost.
+- **Passing NumPy integers to `torch.roll`** in older versions raised a type error; `int(dy)` is safe everywhere.
+- **Returning `(64,)` images.** A CNN needs `(1, 8, 8)` per item, `(N, 1, 8, 8)` per batch.

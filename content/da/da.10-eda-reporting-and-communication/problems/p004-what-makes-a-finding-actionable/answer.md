@@ -13,9 +13,11 @@ Finally, a **success measure** ("churn back to 4 to 5 percent within three month
 The single test: **if this finding were accepted, who would do what differently, by when, and how would we know it worked?** If you cannot answer, it is not yet actionable.
 
 **Checklist: your answer should mention**
-- [ ] the decision the finding is meant to change
+- [ ] ★ the decision the finding is meant to change
 - [ ] answer first, because readers stop early
 - [ ] who acts (owner) and by when (date)
 - [ ] how big: a range in business units, against the cost
 - [ ] how sure (confidence) and what could make it wrong (limitations)
-- [ ] a success measure / the "who would do what differently" test
+- [ ] ★ the test: who would do what differently, by when, and how we would know it worked
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -1,0 +1,3 @@
+- Fixing the symptom in `estimate` (for example dividing the monthly figure by 1,000) instead of the formula.
+- Fixing only one bug and trusting the number because it "looks plausible".
+- Subtracting the cached tokens from the output instead of the input.

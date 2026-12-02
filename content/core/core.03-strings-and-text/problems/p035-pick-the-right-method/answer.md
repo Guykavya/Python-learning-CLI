@@ -8,4 +8,12 @@
 
 5. **`typed.casefold() == stored.casefold()`.** `casefold` is designed for caseless comparison across languages. `lower()` leaves `ß` alone, so `Straße` and `STRASSE` would not match. For full safety I would also normalise both with `unicodedata.normalize("NFC", ...)` first.
 
-Key ideas to check: `in` for yes/no; `partition` cuts once and never fails; `index` fails loudly while `find`'s -1 is a valid index; `strip` family takes a set of characters; `casefold` for caseless comparison.
+**Checklist: your answer should mention**
+- [ ] `"ERROR" in line` for yes/no; `find` returns -1 and a `> 0` check misses position 0
+- [ ] `partition("=")` cuts once at the first `=`, unlike `split`, and never fails
+- [ ] `index` raises `ValueError` loudly; `find`'s -1 silently points at the last character
+- [ ] ★ `removesuffix(".csv")`; `rstrip(".csv")` strips a set of characters (`docs.csv` -> `do`)
+- [ ] `casefold()` for caseless comparison; `lower()` misses cases like `ß`
+- [ ] ★ For each task: the tool and why the obvious alternative goes wrong
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

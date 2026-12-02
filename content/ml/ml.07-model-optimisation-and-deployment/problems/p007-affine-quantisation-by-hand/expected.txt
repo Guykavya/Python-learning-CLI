@@ -1,0 +1,10 @@
+symmetric scale 0.023622
+symmetric integers [0, 25, 51, 127]
+symmetric back 0.0000 0.5906 1.2047 3.0000
+affine scale 0.011765 zero point 0
+affine integers [0, 51, 102, 255]
+affine back 0.0000 0.6000 1.2000 3.0000
+affine scale 0.011765 zero point 85
+affine integers [0, 85, 119, 255]
+affine back -1.0000 0.0000 0.4000 2.0000
+scale ratio 2.01

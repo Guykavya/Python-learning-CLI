@@ -41,8 +41,8 @@ def test_many_rows_numbering():
     marks = " ".join(["50"] * 10 + ["0"])
     out = run(f"{subs}\n{marks}\n")
     assert out[10] == "10  S10            50  PASS", "Row 10: the number still fits in 4 characters."
-    assert out[11] == "11  S11             0  FAIL"
-    assert out[-2:] == ["Passed 10 of 11", "Overall: FAIL"]
+    assert out[11] == "11  S11             0  FAIL", 'Case out[11]: Check the table row for this student: the number, name and mark columns have fixed widths, and PASS/FAIL follows the mark.'
+    assert out[-2:] == ["Passed 10 of 11", "Overall: FAIL"], 'Case out[-2:]: Check the table row for this student: the number, name and mark columns have fixed widths, and PASS/FAIL follows the mark.'
 
 
 def test_mismatch():

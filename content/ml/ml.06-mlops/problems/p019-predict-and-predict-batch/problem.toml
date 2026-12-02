@@ -1,0 +1,6 @@
+id = "ml.06.p019"
+title = "/predict and /predict/batch"
+tier = "applied"
+kind = "code"
+topics = ["FastAPI", "model serving", "TestClient", "batch prediction", "metadata"]
+minutes = 40

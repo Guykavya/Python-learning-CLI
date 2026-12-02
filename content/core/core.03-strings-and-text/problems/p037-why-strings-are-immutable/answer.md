@@ -19,4 +19,12 @@ The old `"asha"` object is untouched; the name `name` now labels the new `"Asha"
 
 **5. The CPython shortcut.** When `s += t` runs and nothing else refers to `s`, CPython may resize the string in place instead of copying, so a quick test can look fast. But one extra reference (another name, a list holding it) disables the trick, and other Pythons (PyPy, MicroPython) do not promise it. `join` is fast everywhere, so it is the correct habit.
 
-Key ideas to check: objects never change, names are rebound; methods return new strings; benefits (sharing, hashing, reuse); `+=` copies repeatedly (quadratic), `join` allocates once (linear); the CPython in-place optimisation is fragile.
+**Checklist: your answer should mention**
+- [ ] ★ A string object can never change; you build a new string and rebind the name
+- [ ] `name.upper()` returns a new string, so it must be stored (`name = name.upper()`)
+- [ ] Two benefits: safe sharing, stable hash for dict keys/sets, reuse (interning)
+- [ ] ★ Repeated `+=` copies the whole string so far each step (about n*n/2), quadratic work
+- [ ] `join` adds up lengths, allocates once and copies each piece once (linear)
+- [ ] CPython may resize in place when nothing else refers to `s`, but that trick is fragile
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

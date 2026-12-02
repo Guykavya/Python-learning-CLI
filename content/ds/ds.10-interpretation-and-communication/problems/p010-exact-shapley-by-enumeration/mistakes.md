@@ -1,0 +1,4 @@
+- Using weights `1/d` for every coalition: the weights depend on the coalition size.
+- Using one background row instead of averaging over all of them.
+- Setting the **absent** features to `x`'s values instead of the present ones (swapped roles).
+- Calling the model once per coalition and per row in Python loops: correct but slow; stack everything into one array.

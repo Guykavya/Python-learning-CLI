@@ -22,5 +22,12 @@ it as a dictionary key and to reuse objects internally.
 augmented assignment on immutables rebind. Methods like `append` change objects. If two names
 share a mutable object and you want independent data, make an explicit copy (core.05).
 
-Key ideas to check: in-place change vs new object; identity stays for mutation; immutable types listed;
-`+=` rebinds for immutables; aliasing; benefit of immutability.
+**Checklist: your answer should mention**
+- [ ] Mutable = changed in place, same identity; immutable = any change makes a new object
+- [ ] At least four immutable types (`int`, `float`, `bool`, `str`, `NoneType`, `tuple` ...)
+- [ ] ★ `n += 1` on an int builds a new object and rebinds `n`; `m` keeps the old `5`
+- [ ] ★ `append` changes the one shared list in place, so both names see it
+- [ ] Benefit: immutable objects can be shared safely and used as dict keys
+- [ ] Rule: ask "rebinding a name or changing an object?"; copy explicitly for independent data
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

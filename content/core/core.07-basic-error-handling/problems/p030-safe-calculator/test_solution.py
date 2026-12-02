@@ -50,16 +50,16 @@ def test_shape():
 
 
 def test_not_a_number():
-    assert calc("ten / 2") == "Error: 'ten' is not a number"
-    assert calc("10 / two") == "Error: 'two' is not a number"
+    assert calc("ten / 2") == "Error: 'ten' is not a number", "A left operand that is not a number must give the error naming it, in the exact format."
+    assert calc("10 / two") == "Error: 'two' is not a number", "A right operand that is not a number must give the error naming it, in the exact format."
     assert calc("x * y") == "Error: 'x' is not a number", "Report the FIRST bad number."
     assert calc("nan + 1") == "Error: 'nan' is not a number", "float('nan') works, but nan is not finite: reject it."
-    assert calc("1 * inf") == "Error: 'inf' is not a number"
+    assert calc("1 * inf") == "Error: 'inf' is not a number", "float('inf') works but is not a usable number: reject it with the same message."
 
 
 def test_unknown_operator():
-    assert calc("12 x 4") == "Error: unknown operator 'x'; use one of + - * / // % **"
-    assert calc("2 ^ 3") == "Error: unknown operator '^'; use one of + - * / // % **"
+    assert calc("12 x 4") == "Error: unknown operator 'x'; use one of + - * / // % **", "An unknown operator must give the message listing the allowed operators."
+    assert calc("2 ^ 3") == "Error: unknown operator '^'; use one of + - * / // % **", "The '^' sign is not an operator here: report it as unknown with the same message."
 
 
 def test_numbers_checked_before_operator():
@@ -75,7 +75,7 @@ def test_too_large():
     assert calc("10 ** 400") == "Error: the result is too large", "10.0 ** 400 raises OverflowError: catch it."
     assert calc("1e308 * 10") == "Error: the result is too large", (
         "1e308 * 10 raises nothing: the result is inf. Check math.isfinite(result) after computing.")
-    assert calc("-1e308 - 1e308") == "Error: the result is too large"
+    assert calc("-1e308 - 1e308") == "Error: the result is too large", "A result that overflows to infinity must give the 'too large' message."
 
 
 def test_complex_result():

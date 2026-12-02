@@ -1,0 +1,6 @@
+id = "ml.06.p010"
+title = "The dvc pointer file"
+tier = "drill"
+kind = "code"
+topics = ["DVC", "pointer file", "md5", "yaml", "data versioning"]
+minutes = 25

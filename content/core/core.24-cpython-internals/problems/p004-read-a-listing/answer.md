@@ -34,3 +34,13 @@ in every minor release (3.11 had none of these three instructions). A test that 
 `dis` listing as text will break on the next version and does not even exist on PyPy. Tools
 should look at stable facts instead: code object attributes like `co_varnames`, `co_names`,
 `co_argcount`, or the *behaviour* of the function.
+
+**Checklist: your answer should mention**
+- [ ] Columns: source line (only on a line's first instruction), opcode name, argument, decoded value
+- [ ] ★ Correct stack after each instruction: `[3, 4]`, `[12]`, `[]`, `[12]`, `[12, 1]`, `[13]`, return
+- [ ] Which instructions pop and which push
+- [ ] `result` lives in the frame's local slot 2, found by index
+- [ ] Superinstructions cut dispatch overhead; `LOAD_SMALL_INT` needs no constant lookup
+- [ ] ★ Bytecode is a CPython detail that changes per version; tools should check stable facts/behaviour
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

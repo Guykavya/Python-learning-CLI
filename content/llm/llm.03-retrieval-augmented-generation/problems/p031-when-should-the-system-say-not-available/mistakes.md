@@ -1,0 +1,3 @@
+- Recommending a threshold without saying which error it trades for which.
+- Treating refusals as pure failures (they are often the right answer).
+- Forgetting the unanswerable test set: without it the wrong-answer rate is invisible.

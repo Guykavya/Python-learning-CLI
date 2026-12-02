@@ -30,3 +30,14 @@ query for one month must open 720 files instead of 1. Partitions must be big eno
 skipping.
 Risk: copying a layout "because the big datasets do it". Choose the key from the queries and the
 size: partition only when a partition holds many megabytes and the queries filter on that key.
+
+**Checklist: your answer should mention**
+- [ ] ★ A: CSV, no partitioning: an Excel user without Python, and 2,000 rows is tiny
+- [ ] ★ B: Parquet by order date: reads 4 of 30 columns, "last 7 days" opens 7 folders
+- [ ] `customer_id` is wrong: queries do not filter on it, and it makes many tiny files
+- [ ] ★ C: no partitioning (or one file per year): about 365,000 rows is only a few MB
+- [ ] `date/hour` gives about 43,800 folders of about 8 rows: metadata outweighs the data
+- [ ] a risk per scenario: Excel guessing types, late updates (overwrite partitions), copied layouts
+- [ ] partition only when partitions are big and queries filter on the key
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

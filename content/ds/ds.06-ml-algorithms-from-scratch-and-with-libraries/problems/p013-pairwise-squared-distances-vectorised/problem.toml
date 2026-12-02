@@ -1,0 +1,6 @@
+id = "ds.06.p013"
+title = "Pairwise squared distances, vectorised"
+tier = "drill"
+kind = "code"
+topics = ["distances", "vectorisation", "broadcasting", "k-NN"]
+minutes = 20

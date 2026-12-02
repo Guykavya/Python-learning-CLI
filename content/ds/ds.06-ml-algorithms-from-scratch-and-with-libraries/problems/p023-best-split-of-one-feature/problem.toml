@@ -1,0 +1,6 @@
+id = "ds.06.p023"
+title = "Best split of one feature"
+tier = "applied"
+kind = "code"
+topics = ["decision trees", "split search", "cumulative sums", "Gini gain"]
+minutes = 35

@@ -1,0 +1,4 @@
+- `y_train[-m + k]` without `% m`: an index error (or the wrong value) once `h > m`.
+- Counting the season for the drift correction from 0 instead of 1: step 1 must already add `c`.
+- Using the last value of the series for the slope's start: the slope is `(last − first) / (n − 1)`.
+- `reshape(m, weeks)` instead of `reshape(weeks, m)`: it averages the wrong cells.

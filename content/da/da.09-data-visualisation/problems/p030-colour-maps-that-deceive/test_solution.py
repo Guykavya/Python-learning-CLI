@@ -41,7 +41,7 @@ def test_deceiving_maps(name):
 def test_pick_sequential():
     assert pick_sequential(["jet", "rainbow", "viridis", "Blues"]) == "viridis", "return the FIRST honest map of the list."
     assert pick_sequential(["jet", "hsv"]) is None, "when no map in the list is honest, return None."
-    assert pick_sequential([]) is None
+    assert pick_sequential([]) is None, "An empty list has no honest map: return None."
 
 
 def test_reversed_maps_are_also_monotone():

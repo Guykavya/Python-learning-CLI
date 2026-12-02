@@ -1,0 +1,6 @@
+id = "llm.02.p027"
+title = "A per-user daily token budget"
+tier = "challenge"
+kind = "code"
+topics = ["budgets", "cost control", "rate limiting", "accounting"]
+minutes = 45

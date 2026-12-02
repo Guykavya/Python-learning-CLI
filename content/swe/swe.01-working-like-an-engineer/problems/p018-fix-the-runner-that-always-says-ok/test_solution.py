@@ -48,7 +48,7 @@ def test_check_stops_before_the_tests_when_lint_fails():
 
 
 def test_success_returns_zero_and_unknown_task_returns_two(capsys):
-    assert go("test")[0] == 0
+    assert go("test")[0] == 0, "A passing 'test' task must return 0."
     code, calls = go("deploy")
     out = capsys.readouterr().out
-    assert code == 2 and calls == [] and out.splitlines()[0] == "usage: python tasks.py <task>"
+    assert code == 2 and calls == [] and out.splitlines()[0] == "usage: python tasks.py <task>", "An unknown or missing task must print the usage line, return 2 and run no command."

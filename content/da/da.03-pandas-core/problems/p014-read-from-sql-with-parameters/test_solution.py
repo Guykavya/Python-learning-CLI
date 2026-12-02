@@ -28,19 +28,19 @@ def con():
 def test_filter_by_date(con):
     out = orders_since(con, "2024-03-01")
     assert out["order_id"].tolist() == [2, 3, 4, 5, 6], "orders on or after 2024-03-01, sorted by date then id; got %s." % out["order_id"].tolist()
-    assert out.columns.tolist() == ["order_id", "customer", "order_date", "qty"]
-    assert out.index.tolist() == [0, 1, 2, 3, 4]
+    assert out.columns.tolist() == ["order_id", "customer", "order_date", "qty"], f"columns must be order_id, customer, order_date, qty in that order, got {out.columns.tolist()!r}"
+    assert out.index.tolist() == [0, 1, 2, 3, 4], f"the index must be 0..n-1 after the query, got {out.index.tolist()!r}"
 
 
 def test_dates_are_parsed(con):
     out = orders_since(con, "2024-03-01")
     assert pd.api.types.is_datetime64_any_dtype(out["order_date"]), "order_date dtype is %s: use parse_dates=['order_date']." % out["order_date"].dtype
-    assert out["order_date"].iloc[0] == pd.Timestamp("2024-03-01")
+    assert out["order_date"].iloc[0] == pd.Timestamp("2024-03-01"), f"the first order on or after 2024-03-01 must be on 2024-03-01, got {out['order_date'].iloc[0]!r}"
 
 
 def test_sorted_by_date_then_id(con):
     out = orders_since(con, "2024-01-01")
-    assert out["order_id"].tolist() == [1, 2, 3, 4, 5, 6]
+    assert out["order_id"].tolist() == [1, 2, 3, 4, 5, 6], f"with all orders the ids must come back sorted by date then id, got {out['order_id'].tolist()!r}"
     shuffled = sqlite3.connect(":memory:")
     shuffled.execute("CREATE TABLE orders(order_id INTEGER, customer TEXT, order_date TEXT, qty INTEGER)")
     shuffled.executemany("INSERT INTO orders VALUES (?, ?, ?, ?)", [ROWS[4], ROWS[2], ROWS[0], ROWS[1], ROWS[3]])
@@ -71,4 +71,4 @@ def test_since_is_a_parameter_too(con):
 
 def test_empty_result_keeps_columns(con):
     out = orders_since(con, "2030-01-01")
-    assert len(out) == 0 and out.columns.tolist() == ["order_id", "customer", "order_date", "qty"]
+    assert len(out) == 0 and out.columns.tolist() == ["order_id", "customer", "order_date", "qty"], f"a query with no matching rows must give 0 rows but keep the 4 columns, got {len(out)} rows and {out.columns.tolist()!r}"

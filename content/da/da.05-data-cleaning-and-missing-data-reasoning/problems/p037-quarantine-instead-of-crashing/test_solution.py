@@ -53,7 +53,7 @@ def test_nothing_fails():
 def test_everything_fails():
     d = pd.DataFrame({"id": [1, 1], "age": [99.0, 99.0], "city": ["X", "Y"]})
     valid, q = split_valid(d, SCHEMA)
-    assert len(valid) == 0 and q["reasons"].tolist() == ["age, city, id", "age, city, id"]
+    assert len(valid) == 0 and q["reasons"].tolist() == ["age, city, id", "age, city, id"], f"every row fails: valid must be empty and each reason must list age, city, id, got {len(valid)} valid rows and {q['reasons'].tolist()!r}"
 
 
 def test_a_missing_column_still_raises():

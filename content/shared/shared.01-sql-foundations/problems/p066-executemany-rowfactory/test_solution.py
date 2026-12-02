@@ -20,7 +20,7 @@ def count(c):
 
 def test_add_books_returns_count(con):
     assert add_books(con, [("A", "Tech", 10), ("B", "Tech", 20)]) == 2, "Return the number of rows inserted."
-    assert count(con) == 2
+    assert count(con) == 2, "add_books must have inserted exactly 2 rows"
     assert add_books(con, []) == 0, "An empty list inserts nothing and returns 0."
 
 
@@ -46,7 +46,7 @@ def test_books_as_dicts(con):
     got = books_as_dicts(con, "Tech")
     assert got == [{"title": "A", "price": 10.0}, {"title": "B", "price": 20.0}], "Return plain dicts with keys title and price, ordered by title."
     assert all(type(d) is dict for d in got), "Convert each sqlite3.Row with dict(row)."
-    assert books_as_dicts(con, "None here") == []
+    assert books_as_dicts(con, "None here") == [], "A category with no books must give an empty list"
 
 
 def test_row_factory_restored(con):

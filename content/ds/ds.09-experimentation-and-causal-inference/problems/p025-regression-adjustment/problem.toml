@@ -1,0 +1,6 @@
+id = "ds.09.p025"
+title = "Regression adjustment"
+tier = "applied"
+kind = "code"
+topics = ["causal inference", "confounding", "regression adjustment", "observational data", "OLS"]
+minutes = 35

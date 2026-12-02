@@ -1,0 +1,5 @@
+- **`cm[p, t]`**: the transpose; precision and recall swap.
+- **`precision = tp / (tp + fp)`** for a never-predicted class: `0/0 = nan` and a `RuntimeWarning`; the mean becomes `nan`.
+- **Averaging only over classes that appear in `y` or `pred`**: macro-F1 is over all `n_classes`.
+- **Weighting by class size**: that is "weighted F1", not macro.
+- **Returning a NumPy scalar**: fine for most uses, but the tests ask for a Python `float`.

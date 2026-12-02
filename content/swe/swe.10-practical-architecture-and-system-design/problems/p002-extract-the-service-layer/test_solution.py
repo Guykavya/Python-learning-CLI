@@ -16,7 +16,7 @@ def test_creates_an_unassigned_task(conn, mailer):
     result = create_task(conn, mailer, 1, "Write docs")
     assert result == {"id": 1, "title": "Write docs", "status": "todo", "assignee_id": None}, f"Return the task as a dict; got {result}"
     row = conn.execute("SELECT project_id, title, status, assignee_id FROM tasks WHERE id = 1").fetchone()
-    assert tuple(row) == (1, "Write docs", "todo", None)
+    assert tuple(row) == (1, "Write docs", "todo", None), "The inserted row should be (1, 'Write docs', 'todo', None): check the default status and that no assignee is stored."
     assert [r["action"] for r in conn.execute("SELECT action FROM audit")] == ["created"], "One audit line 'created'."
     assert mailer.sent == [], "No assignee: no e-mail."
 
@@ -90,15 +90,15 @@ def make(client, title="Write docs", assignee=None, project=1):
 def test_http_create(client, mailer):
     r = make(client, assignee=1)
     assert r.status_code == 201 and r.json() == {"id": 1, "title": "Write docs", "status": "todo", "assignee_id": 1}, r.text
-    assert mailer.sent == [("ana@example.com", "New task: Write docs")]
+    assert mailer.sent == [("ana@example.com", "New task: Write docs")], "Creating a task with an assignee must send exactly one 'New task: <title>' email to the assignee."
 
 
 def test_http_errors_are_translated_by_the_web_layer(client):
-    assert make(client, title="   ").status_code == 422
-    assert make(client, project=99).status_code == 404
-    assert make(client, assignee=3).status_code == 409
+    assert make(client, title="   ").status_code == 422, "A blank or whitespace-only title must be rejected with 422: did you forget to strip and validate the title?"
+    assert make(client, project=99).status_code == 404, "An unknown project id must give 404: did you check that the project exists?"
+    assert make(client, assignee=3).status_code == 409, "An unknown assignee id must give 409: did you check that the assignee exists?"
     for i in range(3):
-        assert make(client, title=f"t{i}", assignee=1).status_code == 201
+        assert make(client, title=f"t{i}", assignee=1).status_code == 201, "The first tasks for an assignee must be created (201): the limit should only block once they have too many open tasks."
     r = make(client, title="t3", assignee=1)
     assert r.status_code == 409 and "3 open tasks" in r.json()["detail"], r.text
 

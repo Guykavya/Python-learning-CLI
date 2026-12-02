@@ -1,0 +1,6 @@
+id = "llm.07.p010"
+title = "Metrics with labels, in text format"
+tier = "applied"
+kind = "code"
+topics = ["metrics", "prometheus text format", "labels"]
+minutes = 35

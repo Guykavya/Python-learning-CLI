@@ -8,11 +8,11 @@ def test_the_bug_report():
     m.push(5)
     m.push(3)
     m.push(3)
-    assert m.pop() == 3
+    assert m.pop() == 3, "pop() must return the top value (3) and still remove it from the stack."
     assert m.get_min() == 3, (
         "After push 5, 3, 3 and one pop, the stack is [5, 3]: the minimum is 3. The second 3 was never "
         "recorded in mins, so the pop removed the only copy. Record equal values too (<=).")
-    assert m.pop() == 3
+    assert m.pop() == 3, "The second pop() must also return 3: the duplicate 3 must remain on the stack."
     assert m.get_min() == 5, "After popping both 3s, the minimum is 5 again."
 
 
@@ -64,4 +64,4 @@ def test_design_kept():
     assert len(m.mins) <= 2, (
         f"After pushing 1, 2, ..., 1000, mins has {len(m.mins)} entries; it should hold only the minimum 1. "
         "Fix the comparison instead of pushing every value onto mins.")
-    assert m.get_min() == 1
+    assert m.get_min() == 1, "get_min() must still be correct after the earlier pops: is the min stack kept in step with the main stack?"

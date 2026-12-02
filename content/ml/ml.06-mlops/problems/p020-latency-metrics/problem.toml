@@ -1,0 +1,6 @@
+id = "ml.06.p020"
+title = "Latency metrics"
+tier = "applied"
+kind = "code"
+topics = ["monitoring", "latency", "percentiles", "histogram", "Prometheus text format", "FastAPI"]
+minutes = 35

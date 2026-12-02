@@ -1,0 +1,7 @@
+id = "ml.06.p022"
+title = "Fix: the serving features"
+tier = "applied"
+kind = "code"
+topics = ["training-serving skew", "parity test", "one code path", "debugging", "fix", "FastAPI"]
+minutes = 35
+assessment = "fix"

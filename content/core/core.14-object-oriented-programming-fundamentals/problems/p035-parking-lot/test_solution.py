@@ -117,19 +117,19 @@ def test_free_counts_spots():
 
 def test_full_walkthrough():
     lot = ParkingLot(small=2, large=1)
-    assert lot.park("ka01", "small") == "S1"
-    assert lot.park("KA02", "small") == "S2"
-    assert lot.park("ka03", "small") == "L1"
+    assert lot.park("ka01", "small") == "S1", "A small car goes to the first free small spot: S1."
+    assert lot.park("KA02", "small") == "S2", "The plate is cleaned (upper-cased), and the second small car gets S2."
+    assert lot.park("ka03", "small") == "L1", "Small spots are full, so a small car overflows to the first free large spot L1."
     with pytest.raises(LotFullError):
         lot.park("ka04", "large")
-    assert lot.leave("ka01") == "S1"
+    assert lot.leave("ka01") == "S1", "leave must return the spot the car was in, here S1."
     assert lot.free("small") == 1, "S1 is free again."
     assert lot.report() == ["S2 KA02", "L1 KA03"], "report lists taken spots only, small first, with clean plates."
     assert lot.park("ka04", "small") == "S1", "The free small spot S1 is used before anything else."
     with pytest.raises(LotFullError):
         lot.park("ka05", "small")
-    assert lot.leave("ka03") == "L1"
-    assert lot.park("ka06", "large") == "L1"
+    assert lot.leave("ka03") == "L1", "ka03 parked in L1, so leave must return L1."
+    assert lot.park("ka06", "large") == "L1", "After L1 is freed a large car must get L1."
     assert lot.report() == ["S1 KA04", "S2 KA02", "L1 KA06"], "Spot order, not parking order."
 
 

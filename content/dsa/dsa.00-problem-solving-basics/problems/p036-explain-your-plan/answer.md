@@ -50,4 +50,11 @@ enough. In O() terms the work is O(n * d), where d is the number of digits, abou
 A faster idea exists (the digit sum of `x + 1` is usually the digit sum of `x` plus 1), but it is not needed here,
 and the simple plan is easier to get right.
 
-Key ideas to check: input and output stated exactly; digit sums 7 AND 14 (and 21, 28...) count; answers 2 for n = 20 and 10 for n = 70; plan uses % 10 and // 10 on a copy; edge cases n = 1..6 give 0 and n = 7 gives 1; about 7 million steps, roughly a second, fast enough.
+**Checklist: your answer should mention**
+- [ ] input and output stated exactly: one integer `n` in, one count out
+- [ ] ★ digit sums 7 and 14 both count: `n = 20` gives 2, `n = 70` gives 10 (59 and 68)
+- [ ] ★ a plan a classmate can code: loop 1..n, digit sum with `% 10` and `// 10` on a copy
+- [ ] edge cases: `n = 1` to `6` give 0, `n = 7` gives 1
+- [ ] about 7 million inner steps for `n = 10^6`, roughly a second: fast enough
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

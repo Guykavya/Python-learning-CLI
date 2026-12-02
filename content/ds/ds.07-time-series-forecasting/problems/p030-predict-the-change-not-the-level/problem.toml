@@ -1,0 +1,6 @@
+id = "ds.07.p030"
+title = "Predict the change, not the level"
+tier = "challenge"
+kind = "code"
+topics = ["gradient boosting", "direct strategy", "relative target", "trend", "extrapolation"]
+minutes = 60

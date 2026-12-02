@@ -270,7 +270,7 @@ your average quality is at least 0.7, and you have passed its assessment problem
 ## Writing your own content
 
 Everything above runs on plain Python and SQLite. To add your own problems or modules,
-see `docs/guides/authoring.md`.
+see `docs/guides/authoring.md`. Want to contribute back? Read [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
 ## Licence
 

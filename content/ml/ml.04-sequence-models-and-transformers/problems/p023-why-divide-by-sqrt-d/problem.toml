@@ -1,0 +1,7 @@
+id = "ml.04.p023"
+title = "Why divide by \u221ad"
+tier = "deep"
+kind = "explain"
+topics = ["attention", "scaling", "variance", "softmax saturation", "vanishing gradients", "explain"]
+minutes = 30
+assessment = "explain"

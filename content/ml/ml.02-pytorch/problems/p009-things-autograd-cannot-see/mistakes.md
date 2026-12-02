@@ -1,0 +1,5 @@
+- Saying `.item()` "loses precision": the problem is not precision but that the result has no history.
+- Thinking NumPy "copies the gradient too": NumPy knows nothing about gradients.
+- Mixing up 3a and 3b: on a leaf the error comes at the in-place call; on a saved intermediate it comes at `backward()`.
+- Saying case 4 raises an error: it does not, which is exactly why it is dangerous.
+- Saying `detach` is always a bug: it is the right tool for logging, constant targets and EMA models.

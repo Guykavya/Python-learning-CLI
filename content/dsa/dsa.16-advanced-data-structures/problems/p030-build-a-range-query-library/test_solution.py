@@ -39,11 +39,11 @@ def addv(a, i, v):
 
 def test_examples():
     fw = FenwickTree([5, 3, 8, 6, 2, 7, 4, 1])
-    assert fw.range_sum(2, 7) == 27 and FenwickTree(4).prefix(4) == 0
+    assert fw.range_sum(2, 7) == 27 and FenwickTree(4).prefix(4) == 0, "The range-sum library's Fenwick tree is wrong: range_sum(2, 7) is the half-open sum, and an empty tree has prefix 0."
     st = SegmentTree(list("segment"), lambda x, y: x + y, "")
     st.update(0, "S")
-    assert st.query(0, 4) == "Segm"
-    assert SparseTable([5, 3, 8, 6, 2, 7, 4, 1], min).query(1, 7) == 2
+    assert st.query(0, 4) == "Segm", "The segment tree must work for strings: query(0, 4) is concatenation in left-to-right order."
+    assert SparseTable([5, 3, 8, 6, 2, 7, 4, 1], min).query(1, 7) == 2, "SparseTable with min must return the minimum of the half-open range."
 
 
 def test_fenwick_sum():

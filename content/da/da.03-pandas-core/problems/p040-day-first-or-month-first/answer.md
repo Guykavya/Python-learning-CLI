@@ -7,9 +7,11 @@
 3. **Make it visible and check it.** State the format: `pd.to_datetime(s, format="%d/%m/%Y")` (or `dayfirst=True`), never rely on the guess; write the assumption in a comment or docstring. Use `errors="coerce"` and **count the failures** (rows that were not missing before but are `NaT` now): impossible days like `31/02/2025` and the other order show up there. Finally check the range: all dates should fall inside the period the file covers.
 
 **Checklist: your answer should mention**
-- [ ] ambiguous: both readings are valid, so no error is raised
+- [ ] ★ ambiguous: both readings are valid, so no error is raised
 - [ ] mixed rows raise a `ValueError` (an impossible value such as day 13)
-- [ ] state the format (`format=` or `dayfirst`) instead of guessing
+- [ ] ★ state the format (`format=` or `dayfirst`) instead of guessing
 - [ ] look for values above 12 to find which part is the day
 - [ ] count failures with `errors="coerce"`
 - [ ] check the date range afterwards
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

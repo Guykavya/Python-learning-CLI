@@ -10,11 +10,11 @@ HERE = pathlib.Path(__file__).parent
 
 def test_example():
     lz = LazySum([5, 3, 8, 6, 2, 7, 4, 1])
-    assert (lz.query(0, 8), lz.query(2, 7)) == (36, 27)
+    assert (lz.query(0, 8), lz.query(2, 7)) == (36, 27), "Before any update the range sums must be the plain sums."
     lz.add(1, 6, 10)
-    assert (lz.query(0, 8), lz.query(2, 7), lz.query(0, 1), lz.query(5, 6)) == (86, 67, 5, 17)
+    assert (lz.query(0, 8), lz.query(2, 7), lz.query(0, 1), lz.query(5, 6)) == (86, 67, 5, 17), "After a range add, query must include the add times the overlapped length: check the pending value is pushed to the children."
     lz.add(0, 8, -1)
-    assert (lz.query(0, 8), lz.query(3, 4)) == (78, 15)
+    assert (lz.query(0, 8), lz.query(3, 4)) == (78, 15), "After a second range add the sums must still be right: push pending adds down before descending."
 
 
 def test_push_before_descending():
@@ -31,7 +31,7 @@ def test_predict_from_chapter():
     t.add(0, 4, 2)
     t.add(0, 2, 3)
     t.add(1, 3, 100)
-    assert [t.query(i, i + 1) for i in range(4)] == [6, 106, 103, 3] and t.query(0, 4) == 218
+    assert [t.query(i, i + 1) for i in range(4)] == [6, 106, 103, 3] and t.query(0, 4) == 218, "Single-cell queries after range adds are wrong: push down the lazy value on the way, and check the whole range sum too."
 
 
 def test_random_ops_against_list():

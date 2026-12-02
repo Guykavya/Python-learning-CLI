@@ -53,12 +53,12 @@ def test_ties_are_broken_by_name_and_n_limits(session):
 
 def test_customers_without_orders_are_not_listed(session):
     names = [r[0] for r in top_customers(session, 100)]
-    assert "Idle" not in names
+    assert "Idle" not in names, "Customers without orders must not appear: join the orders instead of using an outer join."
 
 
 def test_fewer_than_n_and_zero(session):
-    assert len(top_customers(session, 100)) == 5
-    assert top_customers(session, 0) == []
+    assert len(top_customers(session, 100)) == 5, "Five customers have orders, so asking for 100 must return exactly 5 rows."
+    assert top_customers(session, 0) == [], "n=0 must return an empty list."
 
 
 def test_two_customers_with_the_same_name_stay_separate(session):
@@ -71,4 +71,4 @@ def test_one_query_and_the_database_does_the_work(session):
     log = QueryLog(session.get_bind())
     top_customers(session, 3)
     assert log.count == 1, f"Use one SELECT with JOIN, GROUP BY, ORDER BY and LIMIT; {log.count} statements ran."
-    assert "GROUP BY" in log.statements[0].upper() and "LIMIT" in log.statements[0].upper()
+    assert "GROUP BY" in log.statements[0].upper() and "LIMIT" in log.statements[0].upper(), "The statement must group in the database (GROUP BY) and limit there (LIMIT), not in Python."

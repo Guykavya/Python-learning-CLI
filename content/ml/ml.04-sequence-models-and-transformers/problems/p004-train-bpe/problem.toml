@@ -1,0 +1,6 @@
+id = "ml.04.p004"
+title = "Train BPE"
+tier = "applied"
+kind = "code"
+topics = ["byte-pair encoding", "BPE", "train_bpe", "merge order", "subword tokenisation", "compression"]
+minutes = 40

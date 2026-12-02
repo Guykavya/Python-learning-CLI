@@ -1,0 +1,3 @@
+- Using plain distances instead of squared distances (works less well, and is not k-means++).
+- Taking the distance to the **last** chosen centre instead of the nearest one.
+- Choosing the farthest point deterministically: outliers become centres.

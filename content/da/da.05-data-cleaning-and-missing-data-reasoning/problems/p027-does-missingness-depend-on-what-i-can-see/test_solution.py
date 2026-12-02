@@ -21,7 +21,7 @@ def test_empty_group_gives_nan():
     df = pd.DataFrame({"income": [1.0, 2.0], "age": [30, 40]})
     out = missingness_gap(df, "income", "age")
     assert math.isnan(out["missing_mean"]) and math.isnan(out["gap"]), "nothing is missing: the missing group is empty, so its mean is NaN."
-    assert out["present_mean"] == pytest.approx(35.0)
+    assert out["present_mean"] == pytest.approx(35.0), f"the present group is everyone, so present_mean must be 35.0, got {out['present_mean']!r}"
 
 
 def test_input_not_changed():

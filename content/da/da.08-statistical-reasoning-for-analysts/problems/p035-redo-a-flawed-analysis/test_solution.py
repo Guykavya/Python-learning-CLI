@@ -29,7 +29,7 @@ def test_numbers_match_a_direct_fit(study_factory):
     assert set(r) == {"naive_diff", "adjusted_diff", "ci", "verdict", "report"}, "Keys: naive_diff, adjusted_diff, ci, verdict, report."
     assert r["adjusted_diff"] == pytest.approx(fit.params["app_i"]) and tuple(r["ci"]) == pytest.approx((lo, hi)), \
         "Adjusted effect and CI: OLS spend ~ app_i + engagement + age + C(city), cov_type='HC3'."
-    assert r["naive_diff"] == pytest.approx(d.loc[d.app_i == 1, "spend"].mean() - d.loc[d.app_i == 0, "spend"].mean())
+    assert r["naive_diff"] == pytest.approx(d.loc[d.app_i == 1, "spend"].mean() - d.loc[d.app_i == 0, "spend"].mean()), "naive_diff is the plain difference of mean spend between app users and non-users, before any adjustment."
 
 
 def test_adjusted_interval_catches_the_truth_naive_does_not(study_factory):

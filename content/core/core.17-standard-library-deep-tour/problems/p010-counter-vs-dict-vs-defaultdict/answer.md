@@ -30,3 +30,14 @@ callers ordinary dict behaviour; the cost is one O(n) copy.
 **Rule of thumb.** Counting → `Counter`. Grouping or accumulating into containers →
 `defaultdict`. Everything else, and anything you hand to other code → plain `dict`. When you only
 want to *look*, use `in` or `.get()` on any of them.
+
+**Checklist: your answer should mention**
+- [ ] ★ Reading `failed[user]` on a `defaultdict(int)` stores `user: 0`, so every user becomes a key
+- [ ] Two one-line fixes, e.g. `failed.get(user, 0) >= 3` or `failed = Counter()`
+- [ ] ★ Missing key: `dict` raises; `defaultdict` stores and returns 0; `Counter` returns 0, no store
+- [ ] a: `Counter` with `most_common(10)`
+- [ ] b: `defaultdict(list)`; c: plain `dict` so typos raise `KeyError`
+- [ ] d: `Counter` subtraction, empty result means the note can be built
+- [ ] Return `dict(result)` so callers' reads cannot silently add keys
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

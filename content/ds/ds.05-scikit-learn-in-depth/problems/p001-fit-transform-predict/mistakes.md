@@ -1,0 +1,3 @@
+- Calling `fit` again on the test rows before predicting (a refit on test data is leakage and a bug).
+- Creating a new `LinearRegression()` inside the function: the model you were given stays unfitted.
+- Returning `model.fit(...)` (the model) instead of the predictions.

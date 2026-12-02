@@ -1,0 +1,6 @@
+id = "ml.03.p017"
+title = "Mixup"
+tier = "applied"
+kind = "code"
+topics = ["mixup", "Beta distribution", "soft targets", "soft-label cross-entropy", "regularisation"]
+minutes = 30

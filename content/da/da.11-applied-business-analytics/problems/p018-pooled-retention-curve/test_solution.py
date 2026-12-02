@@ -26,4 +26,4 @@ def test_unreached_or_missing_k_is_nan():
 def test_series_indexed_by_ks_in_order():
     r = pooled_retention(ACTIVE, SIZES, [2, 0, 1])
     assert isinstance(r, pd.Series) and list(r.index) == [2, 0, 1], "a Series indexed by ks, in the order given."
-    assert r.dtype == float
+    assert r.dtype == float, "The retention series must hold floats: divide with / and do not round to int."

@@ -34,7 +34,7 @@ def test_cleaning_steps_give_the_expected_table():
     assert got["order_id"].tolist() == ["O1", "O2", "O5"], f"O3 (units 'n/a') and O4 (no price) are dropped; got {got['order_id'].tolist()}"
     assert got["region"].tolist() == ["North", "South", "East"], "trim, then proper: 'north ' -> 'North', 'South' stays."
     assert got["units"].tolist() == [3, 1200, 7] and got["unit_price"].tolist() == [10.5, 8.25, 12.0], "the thousands separator is removed before the type change."
-    assert got["order_date"].tolist() == [pd.Timestamp("2024-01-05"), pd.Timestamp("2024-01-06"), pd.Timestamp("2024-02-11")]
+    assert got["order_date"].tolist() == [pd.Timestamp("2024-01-05"), pd.Timestamp("2024-01-06"), pd.Timestamp("2024-02-11")], "The dates must be real Timestamps in the original order: convert the text dates after the cleaning steps."
     assert list(got.index) == [0, 1, 2], "reset the index."
 
 

@@ -1,0 +1,4 @@
+- Returning the last iterate instead of the average: the objective is a few percent above the optimum and changes with `iters`.
+- Penalising `b` (adding `b` to `g_b`).
+- Using `<=` 1 vs `<` 1 inconsistently is harmless; forgetting the `−` sign in front of `C` is not.
+- A constant step: the iterates never settle.

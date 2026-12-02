@@ -9,7 +9,7 @@ def test_matches_statsmodels(k, n):
 
 
 def test_level_90():
-    assert wilson(40, 100, 0.90) == pytest.approx(proportion_confint(40, 100, alpha=0.10, method="wilson"), abs=1e-9)
+    assert wilson(40, 100, 0.90) == pytest.approx(proportion_confint(40, 100, alpha=0.10, method="wilson"), abs=1e-9), "The Wilson interval at level 0.90 must use the z for 90%, not 1.96: check the level argument is used."
 
 
 def test_zero_successes_has_width():

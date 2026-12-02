@@ -1,0 +1,3 @@
+- Simulating independent trees and wondering why the variance falls to 0.
+- Using `rho` instead of `sqrt(rho)` as the weight of the shared part (the correlation would then be `rho² / (rho² + 1 − rho)`... not `rho`).
+- `ddof=1` is fine in spirit, but the test expects the plain population variance of the simulated averages.

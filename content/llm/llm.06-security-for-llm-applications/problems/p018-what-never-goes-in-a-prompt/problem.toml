@@ -1,0 +1,6 @@
+id = "llm.06.p018"
+title = "What never goes in a prompt"
+tier = "deep"
+kind = "explain"
+topics = ["secrets", "data minimisation", "privacy", "logs", "explain"]
+minutes = 30

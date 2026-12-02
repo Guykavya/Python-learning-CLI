@@ -1,0 +1,5 @@
+- **"The alert means the model is broken"**: row 2 fired and the AUC is unchanged. An alert is a risk signal.
+- **"No alert means the model is fine"**: row 3 shows the opposite. Silence of the input monitor says nothing about concept drift.
+- **"Retrain immediately"** as the first response: investigate for a data bug first; retraining on a broken feed bakes the bug in.
+- **Saying labels are available immediately**: for churn they arrive about a month later, so a live AUC lags.
+- **Treating the score PSI as proof of quality**: it shows behaviour change only; in row 3 it stayed at 0.004 while the AUC fell.

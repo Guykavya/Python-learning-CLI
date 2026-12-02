@@ -49,6 +49,13 @@ not "silences everything". A handler that catches bugs, exit requests and Ctrl+C
 impossible to debug and impossible to stop; catch specific exceptions in narrow `try` blocks and
 let bugs surface.
 
-Key ideas to check: NameError from the typo; sys.exit raises SystemExit; Ctrl+C raises
-KeyboardInterrupt; both are BaseException but not Exception; except Exception still hides
-NameError; catch only ValueError around the conversion; the message tells the user what to type.
+**Checklist: your answer should mention**
+- [ ] Choice 1: the typo `balanse` raises `NameError`, caught and blamed on the user
+- [ ] Choice 3: `sys.exit()` raises `SystemExit`, which the bare `except` catches
+- [ ] Ctrl+C raises `KeyboardInterrupt` inside the `try`, also caught
+- [ ] ★ `SystemExit`/`KeyboardInterrupt` derive from `BaseException`, not `Exception`
+- [ ] So `except Exception` fixes quit and Ctrl+C but still hides the `NameError`
+- [ ] ★ Rewrite: catch only `ValueError` around the deposit amount, fix the typo, helpful message
+- [ ] Lesson: handle expected failures only; silencing everything hides bugs
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

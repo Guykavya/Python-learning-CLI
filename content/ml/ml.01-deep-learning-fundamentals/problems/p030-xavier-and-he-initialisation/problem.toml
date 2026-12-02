@@ -1,0 +1,6 @@
+id = "ml.01.p030"
+title = "Xavier and He initialisation"
+tier = "drill"
+kind = "code"
+topics = ["initialisation", "Xavier", "He", "variance", "vanishing signal"]
+minutes = 20

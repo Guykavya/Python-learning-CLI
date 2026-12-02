@@ -62,4 +62,4 @@ def test_input_not_changed():
     before = df.copy()
     as_category(df, max_unique=50)
     pd.testing.assert_frame_equal(df, before, obj="the input frame")
-    assert kinds(df)["city"] != "category"
+    assert kinds(df)["city"] != "category", f"the input frame must keep its original dtypes, but city is now {kinds(df)['city']!r}: do not change the input in place"

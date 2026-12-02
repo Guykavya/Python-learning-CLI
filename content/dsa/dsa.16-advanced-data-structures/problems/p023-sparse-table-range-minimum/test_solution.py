@@ -12,13 +12,13 @@ def test_table_rows():
     sp = SparseMin([5, 3, 8, 6, 2, 7, 4, 1])
     assert sp.table == [[5, 3, 8, 6, 2, 7, 4, 1], [3, 3, 6, 2, 2, 4, 1], [3, 2, 2, 2, 1], [1]], (
         f"table[k][i] = min(a[i : i + 2**k]); got {sp.table}.")
-    assert (sp.query(1, 7), sp.query(0, 8), sp.query(4, 5), sp.query(2, 4)) == (2, 1, 2, 6)
+    assert (sp.query(1, 7), sp.query(0, 8), sp.query(4, 5), sp.query(2, 4)) == (2, 1, 2, 6), "Sparse table minimum is wrong: use two overlapping blocks of length 2^k, where k = floor(log2(length))."
 
 
 def test_not_power_of_two():
     sp = SparseMin([4, 9, 1, 7, 3])
     assert [len(row) for row in sp.table] == [5, 4, 2], "Rows of length n - 2**k + 1, while 2**k <= n."
-    assert [sp.query(0, 5), sp.query(3, 5), sp.query(0, 2), sp.query(1, 4)] == [1, 3, 4, 1]
+    assert [sp.query(0, 5), sp.query(3, 5), sp.query(0, 2), sp.query(1, 4)] == [1, 3, 4, 1], "These range minima are wrong: check the half-open range [l, r) and the block start r - 2^k."
 
 
 def test_every_range_against_min():

@@ -1,0 +1,4 @@
+- Forgetting the bias: row 2 then gives `z = 0.000` and ReLU `0.000`, and only 1 row is active.
+- Using `w = [-1, 0.5]` (reading the weights in the wrong order): every `z` changes.
+- Writing `-0.000` or `-1.250` for `relu(z)`: ReLU never returns a negative number, and `max(0, −1.25)` is `0.0`, printed `0.000`.
+- Averaging only the active rows (`0.500`): `a.mean()` divides by all 3 rows.

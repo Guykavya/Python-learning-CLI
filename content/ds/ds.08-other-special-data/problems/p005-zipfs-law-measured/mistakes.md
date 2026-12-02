@@ -1,0 +1,4 @@
+- Using the counts in the order they appear (not sorted): the "rank" means nothing.
+- Starting the rank at 0: `log(0)` is `-inf`.
+- Counting words per document instead of over the whole collection.
+- Fitting all of the long tail: the steps of 1, 2, 3 occurrences bend the line.

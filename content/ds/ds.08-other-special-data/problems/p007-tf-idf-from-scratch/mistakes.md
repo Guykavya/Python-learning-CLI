@@ -1,0 +1,4 @@
+- `np.log(X.data)` for sublinear without the `1 +`: a count of 1 would get weight 0 and vanish.
+- Applying sublinear scaling after the idf: the order matters for the result.
+- Dividing an empty row by its zero norm: `NaN`.
+- `X.toarray()` on a real corpus: the dense matrix does not fit in memory.

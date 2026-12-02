@@ -22,7 +22,7 @@ def run(stdin: str) -> list[str]:
 
 
 def test_example():
-    assert run("42\n") == ["000042", "......42", "42......|"]
+    assert run("42\n") == ["000042", "......42", "42......|"], "Check the three lines: zfill(6) for zeros, rjust(8, '.') for dots on the left, ljust(8, '.') plus '|' for dots on the right."
 
 
 def test_negative():

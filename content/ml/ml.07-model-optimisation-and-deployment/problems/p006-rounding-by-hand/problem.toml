@@ -1,0 +1,6 @@
+id = "ml.07.p006"
+title = "Rounding by hand"
+tier = "drill"
+kind = "trace"
+topics = ["quantisation", "scale", "rounding", "dequantisation", "error"]
+minutes = 20

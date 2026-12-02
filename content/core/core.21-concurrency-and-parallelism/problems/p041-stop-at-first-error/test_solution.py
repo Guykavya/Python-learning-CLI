@@ -70,7 +70,7 @@ def test_queued_functions_never_start_after_an_error():
     start = time.perf_counter()
     results, error = run_until_error(funcs, 2)
     elapsed = time.perf_counter() - start
-    assert error is boom
+    assert error is boom, f"Got error {error!r}: run_until_error must return the exact exception object that failed."
     assert len(rec.started) <= 5, (
         f"{len(rec.started)} of 23 functions started. After the first error, cancel the queued "
         "futures (future.cancel() or executor.shutdown(cancel_futures=True)) so they never run."

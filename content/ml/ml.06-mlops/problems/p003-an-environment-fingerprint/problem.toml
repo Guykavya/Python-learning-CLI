@@ -1,0 +1,6 @@
+id = "ml.06.p003"
+title = "An environment fingerprint"
+tier = "drill"
+kind = "code"
+topics = ["environment", "importlib.metadata", "library versions", "run record"]
+minutes = 15

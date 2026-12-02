@@ -1,0 +1,3 @@
+- Fixing one bug and keeping the "better" verdict because the number looks plausible.
+- Dropping the unmatched ids silently instead of reporting them.
+- Doubling a p-value that is already two-sided.

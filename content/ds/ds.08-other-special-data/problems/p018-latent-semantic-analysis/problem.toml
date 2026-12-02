@@ -1,0 +1,6 @@
+id = "ds.08.p018"
+title = "Latent semantic analysis"
+tier = "deep"
+kind = "code"
+topics = ["LSA", "TruncatedSVD", "cosine similarity", "co-occurrence", "dense embeddings"]
+minutes = 45

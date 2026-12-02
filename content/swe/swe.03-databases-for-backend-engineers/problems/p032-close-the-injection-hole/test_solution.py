@@ -18,8 +18,8 @@ def conn():
 
 
 def test_normal_lookup(conn):
-    assert find_user(conn, "Asha") == [(1, "Asha")]
-    assert find_user(conn, "Nobody") == []
+    assert find_user(conn, "Asha") == [(1, "Asha")], "A normal lookup must return the matching (id, name) tuple."
+    assert find_user(conn, "Nobody") == [], "An unknown name must return an empty list."
 
 
 def test_a_quote_in_the_name(conn):
@@ -29,7 +29,7 @@ def test_a_quote_in_the_name(conn):
 @pytest.mark.parametrize("attack", ["' OR 1=1 --", "x' OR '1'='1", "'; DROP TABLE users; --", "Asha' --"])
 def test_attacks_find_nothing(conn, attack):
     assert find_user(conn, attack) == [], f"{attack!r} must be looked up as a name, not run as SQL."
-    assert conn.execute(text("SELECT COUNT(*) FROM users")).scalar_one() == 3
+    assert conn.execute(text("SELECT COUNT(*) FROM users")).scalar_one() == 3, "The attack must not delete or change rows: all 3 users must still exist."
 
 
 def test_the_value_is_bound_not_pasted(conn):
@@ -42,4 +42,4 @@ def test_the_value_is_bound_not_pasted(conn):
 
 def test_returns_plain_tuples(conn):
     rows = find_user(conn, "Ravi")
-    assert isinstance(rows, list) and type(rows[0]) is tuple
+    assert isinstance(rows, list) and type(rows[0]) is tuple, "Return a list of plain tuples (e.g. [tuple(r) for r in result]), not Row objects."

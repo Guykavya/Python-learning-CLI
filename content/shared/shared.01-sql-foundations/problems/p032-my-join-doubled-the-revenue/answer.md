@@ -19,3 +19,13 @@ For customer 10, `SUM(o.total)` adds 50.0 (line 1) + 50.0 (line 3) + 40.0 (order
 **4. Counts.** `COUNT(*)` over the join is also wrong: it counts lines (3 for customer 10), not orders. `COUNT(DISTINCT o.order_id)` is safe because the repeats share the same id. `SUM(DISTINCT o.total)` is **not** safe: two different orders with the same total collapse into one.
 
 **Takeaway.** Before aggregating, ask: "what does one row of my FROM clause mean?" If a join makes it finer than the thing you are measuring, aggregate before joining or measure on the finer side.
+
+**Checklist: your answer should mention**
+- [ ] ★ the join repeats order 1 once per line: 50 + 50 + 40 = 140
+- [ ] ★ the grain changed from one row per order to one row per order line
+- [ ] check: compare `COUNT(*)` with `COUNT(DISTINCT o.order_id)` after the join
+- [ ] fix 1: no join, `SUM(total)` from `orders`, when only order data is needed
+- [ ] fix 2: `SUM(qty * unit_price)` on the lines, when line data is needed
+- [ ] `COUNT(*)` is wrong, `COUNT(DISTINCT o.order_id)` is safe; `SUM(DISTINCT total)` is not
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

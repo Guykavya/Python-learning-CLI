@@ -5,11 +5,11 @@ UK = [1, 2, 5, 10, 20, 50, 100, 200]
 
 
 def test_memo_not_shared_between_calls():
-    assert count_ways(10, [1, 2]) == 6
+    assert count_ways(10, [1, 2]) == 6, "count_ways(10, [1, 2]) should be 6: check the recursion on the first coin (use it or skip it)."
     assert count_ways(10, [5, 7]) == 1, (
         "A second call with different coins gave a wrong answer. Is the memo a default argument "
         "or a global, so it remembers answers from the previous call?")
-    assert count_ways(10, [1, 2]) == 6
+    assert count_ways(10, [1, 2]) == 6, "The same call repeated must give the same answer: the memo from the middle call must not leak into this call."
 
 
 @pytest.mark.parametrize("amount, coins, expected", [

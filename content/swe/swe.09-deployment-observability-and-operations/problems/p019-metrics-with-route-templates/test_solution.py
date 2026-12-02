@@ -85,7 +85,7 @@ def test_observe_counts_requests():
     m.observe("POST", "/orders", 201, 0.3)
     s = parse(m.render())
     assert sample(s, "http_requests_total", method="GET", route="/orders/{order_id}", status="404") == 2, "The counter is split by method, route and status."
-    assert sample(s, "http_requests_total", method="POST", route="/orders", status="201") == 1
+    assert sample(s, "http_requests_total", method="POST", route="/orders", status="201") == 1, "The requests counter must be labelled by method, route template and status, and count each request once."
 
 
 def test_histogram_buckets_are_cumulative():
@@ -103,8 +103,8 @@ def test_sum_and_count():
     m.observe("GET", "/x", 200, 0.25)
     m.observe("GET", "/x", 200, 0.5)
     s = parse(m.render())
-    assert sample(s, "http_request_duration_seconds_sum", method="GET", route="/x") == pytest.approx(0.75)
-    assert sample(s, "http_request_duration_seconds_count", method="GET", route="/x") == 2
+    assert sample(s, "http_request_duration_seconds_sum", method="GET", route="/x") == pytest.approx(0.75), "The duration sum must add the observed seconds for that method and route."
+    assert sample(s, "http_request_duration_seconds_count", method="GET", route="/x") == 2, "The duration count must equal the number of observations for that method and route."
     assert "http_request_duration_seconds_sum{method=\"GET\",route=\"/x\"} 0.750000\n" in m.render(), "_sum is written with 6 decimals."
 
 
@@ -113,7 +113,7 @@ def test_boundary_value_goes_into_its_own_bucket():
     m.observe("GET", "/x", 200, 0.1)
     s = parse(m.render())
     assert sample(s, "http_request_duration_seconds_bucket", method="GET", route="/x", le="0.1") == 1, "le means 'less than or equal': 0.1 is in the 0.1 bucket."
-    assert sample(s, "http_request_duration_seconds_bucket", method="GET", route="/x", le="0.05") == 0
+    assert sample(s, "http_request_duration_seconds_bucket", method="GET", route="/x", le="0.05") == 0, "A bucket counts only observations less than or equal to its le bound: a 0.5s request must not be in the 0.05 bucket."
 
 
 def test_text_layout():
@@ -138,7 +138,7 @@ def test_series_are_sorted():
 
 def test_in_flight_gauge():
     m = Metrics()
-    assert "http_requests_in_flight 0\n" in m.render()
+    assert "http_requests_in_flight 0\n" in m.render(), "The in-flight gauge must render as 0 when no request is running."
     m.in_flight = 3
     assert "http_requests_in_flight 3\n" in m.render(), "The gauge shows the current value of the attribute."
 
@@ -153,7 +153,7 @@ def test_route_templates_not_raw_paths(parts):
     assert "/orders/1" not in text and "/orders/2" not in text, \
         "Raw paths would create one time series per order id and finally exhaust the monitoring system (the cardinality trap)."
     s = parse(text)
-    assert sample(s, "http_requests_total", method="GET", route="/orders/{order_id}", status="404") == 3
+    assert sample(s, "http_requests_total", method="GET", route="/orders/{order_id}", status="404") == 3, "Unmatched paths must be labelled by their route template, not the raw URL, so labels do not explode."
 
 
 def test_unmatched_paths_share_one_label(parts):
@@ -175,4 +175,4 @@ def test_server_errors_are_counted(parts):
 def test_in_flight_is_back_to_zero_after_requests(parts):
     metrics, client = parts
     client.post("/orders")
-    assert metrics.in_flight == 0
+    assert metrics.in_flight == 0, "The in-flight gauge must go back to 0 after a request, even when the handler raised: use try/finally."

@@ -1,0 +1,6 @@
+id = "ds.06.p018"
+title = "Gaussian Naive Bayes"
+tier = "applied"
+kind = "code"
+topics = ["naive Bayes", "Gaussian", "var_smoothing", "log probabilities", "logsumexp"]
+minutes = 35

@@ -31,14 +31,14 @@ def failing_times(n, exc_type=ValueError, result="data"):
 
 def test_success_first_time():
     func, calls = failing_times(0)
-    assert retry(func) == "data"
+    assert retry(func) == "data", "When the first call works, return its result straight away."
     assert calls == [1], "Stop calling as soon as one call succeeds."
 
 
 def test_success_after_failures():
     func, calls = failing_times(2)
     assert retry(func) == "data", "Two ValueErrors then success: return the result of the third call."
-    assert calls == [1, 2, 3]
+    assert calls == [1, 2, 3], "Keep calling until one call succeeds: two failures then success means three calls in order."
 
 
 def test_all_attempts_fail_raises_last_error():
@@ -62,7 +62,7 @@ def test_custom_errors_tuple():
     func, calls = failing_times(1, exc_type=ValueError)
     expect_raise(ValueError, retry, func, 3, (ZeroDivisionError,),
                  why="With errors=(ZeroDivisionError,), a ValueError is NOT retried.")
-    assert calls == [1]
+    assert calls == [1], "An error type not listed in errors must not be retried: the function must be called only once."
 
 
 def test_attempts_validated():

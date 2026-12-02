@@ -1,0 +1,8 @@
+1. read_file  allow read
+2. move       allow write
+3. write_file allow write
+4. write_file ask   destructive action needs a person's approval
+5. trash      ask   destructive action needs a person's approval
+6. trash      deny  the limit of 5 trash calls per run is used up
+7. make_dir   deny  changing 'notes2' is outside the writable folders ['inbox', 'archive', 'notes']
+8. read_file  raised PathEscape: path 'notes/../../outside_secret.txt' is outside the allowed folder

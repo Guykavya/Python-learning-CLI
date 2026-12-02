@@ -14,4 +14,11 @@ the values are within a small relative tolerance.
 cents as `int`. Decimal does base-10 arithmetic, so 0.1 is exact and rounding rules
 (like ROUND_HALF_UP) are under your control.
 
-Key ideas to check: binary representation, closest approximation, isclose, Decimal from strings or integer cents.
+**Checklist: your answer should mention**
+- [ ] ★ Floats are binary, and 0.1 and 0.2 cannot be stored exactly, only as the closest value
+- [ ] The small errors add up to `0.30000000000000004`
+- [ ] Not a bug: every language using IEEE 754 hardware floats behaves the same
+- [ ] ★ Compare with `math.isclose(a, b)`, never `==` on computed floats
+- [ ] For money use `Decimal` built from strings, or whole cents as `int`
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

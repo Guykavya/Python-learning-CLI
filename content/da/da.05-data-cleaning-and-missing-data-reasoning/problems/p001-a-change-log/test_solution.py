@@ -35,7 +35,7 @@ def test_returns_after_so_steps_chain():
 def test_dropped_is_never_negative():
     log = []
     log_step(log, "merge adds rows", frame(3), frame(7))
-    assert log[0]["rows_before"] == 3 and log[0]["rows_after"] == 7
+    assert log[0]["rows_before"] == 3 and log[0]["rows_after"] == 7, f"a step that adds rows must record rows_before 3 and rows_after 7, got {log[0]['rows_before']!r} and {log[0]['rows_after']!r}"
     assert log[0]["dropped"] == 0, (
         "a step that ADDS rows dropped nothing: dropped must be 0, not %s. Use max(0, ...)." % log[0]["dropped"])
 
@@ -53,7 +53,7 @@ def test_several_steps_keep_their_order():
     df = log_step(log, "filter", df, df.iloc[:7], "age rule")
     df = log_step(log, "dedupe", df, df.iloc[:6])
     assert [e["step"] for e in log] == ["load", "filter", "dedupe"], "entries must stay in the order the steps ran."
-    assert [e["dropped"] for e in log] == [0, 3, 1]
+    assert [e["dropped"] for e in log] == [0, 3, 1], f"dropped per step must be 0, 3, 1 (rows_before minus rows_after), got {[e['dropped'] for e in log]!r}"
 
 
 def test_show_log_text_format():

@@ -21,7 +21,7 @@ def run(stdin: str, timeout: float = 10) -> list[str]:
 
 def test_example():
     cmds = "set 5 7 10\nset 5 900000000 -3\nset 2 7 4\nget 5 7\nget 1 1\nrow 5\ncol 7\nset 5 7 0\ncount\ncol 7\nend\n"
-    assert run(cmds) == ["10", "0", "7", "14", "2", "4"]
+    assert run(cmds) == ["10", "0", "7", "14", "2", "4"], "Replay the commands. Use a dict of only the filled cells; row, col and get queries must not need a huge grid. Compare each answer with the example."
 
 
 def test_overwrite_updates_sums():
@@ -34,7 +34,7 @@ def test_clear_missing_cell():
 
 
 def test_empty_queries():
-    assert run("row 999999999\ncol 0\nget 0 0\nend\n") == ["0", "0", "0"]
+    assert run("row 999999999\ncol 0\nget 0 0\nend\n") == ["0", "0", "0"], "Querying empty rows, columns or cells must print 0, even for huge indexes. Check you use .get() with a default and do not build the grid."
 
 
 def test_many_commands_fast():

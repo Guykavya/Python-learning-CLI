@@ -1,0 +1,4 @@
+- Calling the `3e-3` failure "divergence": nothing became `nan`; the model converged to a useless constant.
+- Saying the small rate "overfits": it under-fits.
+- Explaining the warm-up as "to go faster": it slows the start on purpose.
+- Forgetting that accuracy 0.5 is the **majority share** here; on 70/30 data a collapsed model scores 0.7.

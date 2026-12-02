@@ -1,0 +1,6 @@
+id = "ds.09.p018"
+title = "Peeking inflates false positives"
+tier = "applied"
+kind = "code"
+topics = ["peeking", "sequential testing", "false positives", "simulation", "vectorisation"]
+minutes = 35

@@ -85,8 +85,8 @@ def test_read_one_partition(tmp_path):
         "(104 is there because of its UTC date)."
     )
     assert got[0] == ROWS[0], f"Row 101 came back as {got[0]}; values must survive unchanged."
-    assert got[1]["city"] is None and got[2]["created_at"] == ROWS[3]["created_at"]
-    assert [r["id"] for r in read_partition(root, "2024-06-03")] == [105]
+    assert got[1]["city"] is None and got[2]["created_at"] == ROWS[3]["created_at"], "A missing city must stay None and the created_at must round-trip unchanged. Check you do not fill or convert values."
+    assert [r["id"] for r in read_partition(root, "2024-06-03")] == [105], "Reading a single partition must return only that day's rows. Check you read the right order_date folder."
 
 
 def test_rows_have_only_the_five_columns(tmp_path):

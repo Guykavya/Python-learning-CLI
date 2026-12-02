@@ -8,7 +8,7 @@ def test_acquire_and_release(r):
     assert r.get("lock:report") == "A", "The lock key is lock:<name> and holds the token."
     assert r.ttl("lock:report") == 10, "The lock must have an expiry (ttl=10 by default), or a crashed holder blocks everyone for ever."
     assert release(r, "report", "A") is True, "Releasing your own lock returns True."
-    assert r.get("lock:report") is None
+    assert r.get("lock:report") is None, "release() must delete the lock key."
 
 
 def test_second_acquire_fails(r):
@@ -17,7 +17,7 @@ def test_second_acquire_fails(r):
 
 
 def test_the_chapter_story(r, clock):
-    assert acquire(r, "report", "A")
+    assert acquire(r, "report", "A"), "acquire() must return a truthy value when the lock is free."
     clock.advance(15)
     assert acquire(r, "report", "B"), "A's lock expired after 10 s, so B can take it."
     assert release(r, "report", "A") is False, "A's release must fail: the lock now holds B's token."

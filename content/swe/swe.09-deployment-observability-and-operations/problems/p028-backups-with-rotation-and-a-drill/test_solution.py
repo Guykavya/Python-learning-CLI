@@ -36,7 +36,7 @@ def test_name_checksum_and_content(tmp_path):
 def test_a_backup_dir_is_created(tmp_path):
     db = make_db(tmp_path / "a.db")
     backup(db, tmp_path / "deep" / "er" / "backups", now=lambda: T0)
-    assert (tmp_path / "deep" / "er" / "backups").is_dir()
+    assert (tmp_path / "deep" / "er" / "backups").is_dir(), "The backup folder must be created with all missing parents (mkdir parents=True)."
 
 
 def test_the_source_is_not_modified(tmp_path):
@@ -78,7 +78,7 @@ def test_other_databases_are_not_touched(tmp_path):
         backup(a, tmp_path / "b", keep=1, now=lambda day=day: T0 + day * 86400)
     audit = sorted(p.name for p in (tmp_path / "b").glob("audit-*.db"))
     assert len(audit) == 3, "Rotation of 'pagebound' backups must not delete the backups of 'audit' (match the stem + '-')."
-    assert len(list((tmp_path / "b").glob("pagebound-*.db"))) == 1
+    assert len(list((tmp_path / "b").glob("pagebound-*.db"))) == 1, "Rotation must delete old backups and keep only the newest 'keep' files."
 
 
 def test_keep_must_be_positive(tmp_path):
@@ -99,7 +99,7 @@ def test_a_missing_source_fails_cleanly(tmp_path):
     with pytest.raises(RuntimeError, match="backup FAILED"):
         backup(tmp_path / "nothing.db", tmp_path / "b", now=lambda: T0)
     assert not (tmp_path / "nothing.db").exists(), "Opening the source read-only must not create an empty database."
-    assert list((tmp_path / "b").iterdir()) == []
+    assert list((tmp_path / "b").iterdir()) == [], "Backing up a database that does not exist must not leave any file in the backup folder."
 
 
 def test_drill_on_a_good_backup(tmp_path):
@@ -107,12 +107,12 @@ def test_drill_on_a_good_backup(tmp_path):
     steps, count = drill(path, min_orders=20)
     assert steps == [("checksum matches", True), ("integrity check ok", True), ("table 'orders' exists", True), ("at least 20 order(s) present", True)], \
         f"Four steps, with exactly these names and in this order; got {steps}"
-    assert count == 20
+    assert count == 20, "The restore drill must count the rows that were really in the backup."
 
 
 def test_drill_default_min_orders(tmp_path):
     path, _ = backup(make_db(tmp_path / "p.db", orders=1), tmp_path / "b", now=lambda: T0)
-    assert drill(path)[0][3] == ("at least 1 order(s) present", True)
+    assert drill(path)[0][3] == ("at least 1 order(s) present", True), "The drill must report 'at least 1 order(s) present' as a passing step when orders exist."
 
 
 def test_drill_catches_too_few_orders(tmp_path):
@@ -137,7 +137,7 @@ def test_drill_on_a_file_that_is_not_a_database(tmp_path):
     steps, count = drill(junk)
     assert steps == [("checksum matches", True), ("integrity check ok", False), ("table 'orders' exists", False), ("at least 1 order(s) present", False)], \
         f"The checksum is right but nothing can be restored; got {steps}"
-    assert count == 0
+    assert count == 0, "An empty orders table must give a count of 0, not a crash."
 
 
 def test_drill_without_a_checksum_file(tmp_path):
@@ -150,10 +150,10 @@ def test_drill_without_a_checksum_file(tmp_path):
 def test_drill_without_an_orders_table(tmp_path):
     path, _ = backup(make_db(tmp_path / "p.db", table="customers"), tmp_path / "b", now=lambda: T0)
     steps, count = drill(path)
-    assert steps[1:] == [("integrity check ok", True), ("table 'orders' exists", False), ("at least 1 order(s) present", False)] and count == 0
+    assert steps[1:] == [("integrity check ok", True), ("table 'orders' exists", False), ("at least 1 order(s) present", False)] and count == 0, "A backup without the orders table must fail the table step and the later steps, but the integrity step still passes."
 
 
 def test_drill_of_a_missing_file(tmp_path):
     with pytest.raises(FileNotFoundError):
         drill(tmp_path / "nothing.db")
-    assert not (tmp_path / "nothing.db").exists()
+    assert not (tmp_path / "nothing.db").exists(), "drill() must not create a database file that does not exist: open it read-only or check first."

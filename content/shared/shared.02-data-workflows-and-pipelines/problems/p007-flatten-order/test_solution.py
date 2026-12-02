@@ -46,7 +46,7 @@ def test_amount_is_decimal_not_float():
 
 def test_offset_is_converted_to_utc():
     row = flatten_order(make(created_at="2024-06-01T15:30:00+05:30"))
-    assert row["created_at"] == datetime(2024, 6, 1, 10, 0, tzinfo=UTC)
+    assert row["created_at"] == datetime(2024, 6, 1, 10, 0, tzinfo=UTC), "Convert the +offset timestamp to UTC: 10:00 in UTC for this input. Check you parse the offset and use astimezone(UTC), not just drop it."
     assert row["created_at"].utcoffset() == timedelta(0), (
         f"created_at has offset {row['created_at'].utcoffset()}. Convert with .astimezone(timezone.utc) "
         "so every row in the table uses the same zone."
@@ -59,7 +59,7 @@ def test_negative_offset_crosses_midnight():
     assert row["updated_at"] == datetime(2024, 6, 2, 1, 0, tzinfo=UTC), (
         f"Got {row['updated_at']}. 21:00 at -04:00 is 01:00 UTC on the NEXT day."
     )
-    assert row["updated_at"].tzinfo is not None
+    assert row["updated_at"].tzinfo is not None, "updated_at must be a timezone-aware datetime. Check you do not strip tzinfo when converting."
 
 
 def test_naive_timestamp_raises_value_error_naming_the_field():
@@ -117,8 +117,8 @@ def test_different_order():
              "amount": "1250.50", "currency": "usd", "created_at": "2023-12-31T23:59:59+00:00",
              "updated_at": "2024-01-01T05:29:59+05:30", "items": [{"sku": "Z", "qty": 10}]}
     row = flatten_order(order)
-    assert row["id"] == 7 and row["city"] == "Kochi" and row["amount"] == Decimal("1250.50")
+    assert row["id"] == 7 and row["city"] == "Kochi" and row["amount"] == Decimal("1250.50"), "Read fields by key name, not by position: id, city and amount (as Decimal) must be right even when the keys come in another order."
     assert row["created_at"] == row["updated_at"] == datetime(2023, 12, 31, 23, 59, 59, tzinfo=UTC), (
         "Both timestamps are the same moment (05:29:59 at +05:30 is 23:59:59 UTC the day before)."
     )
-    assert (row["item_count"], row["total_qty"]) == (1, 10)
+    assert (row["item_count"], row["total_qty"]) == (1, 10), "item_count is the number of items and total_qty the sum of quantities. Check you compute them from the items list."

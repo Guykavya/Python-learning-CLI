@@ -1,0 +1,6 @@
+id = "ml.04.p033"
+title = "Does it copy its training text?"
+tier = "deep"
+kind = "code"
+topics = ["memorisation", "verbatim match", "evaluation", "generated text", "substring search", "brute force"]
+minutes = 30

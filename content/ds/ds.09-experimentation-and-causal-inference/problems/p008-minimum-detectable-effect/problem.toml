@@ -1,0 +1,6 @@
+id = "ds.09.p008"
+title = "Minimum detectable effect"
+tier = "applied"
+kind = "code"
+topics = ["MDE", "sample size", "inverting a formula", "bisection"]
+minutes = 30

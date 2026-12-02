@@ -1,0 +1,6 @@
+- **Logging all values without `step`**: MLflow stores them at step 0 and the order of the history is lost.
+- **Assuming `metrics.auc` is the maximum**: it is the latest value. The `peak` run in the test shows the difference.
+- **`rs[0]` without checking the metric exists**: when no run logged it, you return a run that has no value at all.
+- **Forgetting `set_tracking_uri` in `best_run`**: the search runs against the default store and finds nothing (or the wrong runs).
+- **Logging to `./mlruns`**: MLflow 3 refuses the plain file store unless you set `MLFLOW_ALLOW_FILE_STORE`. Use `sqlite:///...`.
+- **`output_format="pandas"` and then `.iloc[0]["run_id"]`** works, but an empty experiment raises `IndexError` unless you check first.

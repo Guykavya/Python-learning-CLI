@@ -1,0 +1,5 @@
+- **Fixing the loss instead of the model** (for example shifting the targets by two): the leak stays, and the causality test fails.
+- **`torch.triu(..., diagonal=1)`**: that is the *forbidden* pattern; using it as `allowed` still lets every query see the future.
+- **`torch.tril(..., diagonal=-1)`**: forbids the diagonal; position 0 has no key and its row becomes `nan`.
+- **Masking after the softmax**: the rows no longer sum to 1.
+- **Changing sizes or initialisation**: the initial-loss test and the measured behaviour depend on them; only the mask is wrong.

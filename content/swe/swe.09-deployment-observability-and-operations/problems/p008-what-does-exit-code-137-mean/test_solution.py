@@ -31,7 +31,7 @@ def test_other_signals(code, n, name):
 
 def test_unknown_signal():
     assert explain_exit(150) == "150: killed by signal 22 (unknown name)", "128 + 22: signal 22 is not in SIGNALS."
-    assert explain_exit(192) == "192: killed by signal 64 (unknown name)"
+    assert explain_exit(192) == "192: killed by signal 64 (unknown name)", "Exit codes above 128 mean 'killed by signal code-128'; for an unknown signal number use '(unknown name)'."
 
 
 @pytest.mark.parametrize("code", [3, 4, 100, 125, 128, 193, 255])

@@ -13,9 +13,11 @@
 **(f)** A failure logged at `INFO`. Alerts and dashboards filter by level; an operation that failed belongs at `WARNING` (handled, expected: a card decline is the customer's problem) or `ERROR` (our failure). Also the reason belongs in a field. Instead: `log.warning("payment declined", extra={"fields": {"order_id": order.id, "reason": "card_declined"}})`.
 
 **Checklist: your answer should mention**
-- [ ] (a) a password and an e-mail in a log: secrets and personal data never go into logs; `print` has no level or request id
+- [ ] ★ (a) a password and an e-mail in a log: secrets and personal data never go into logs; `print` has no level or request id
 - [ ] (b) whole request bodies: sensitive, large, expensive; log method, path, status, duration, size
-- [ ] (c) facts formatted into the message with an f-string: use a constant `msg` and extra fields; also personal data
+- [ ] ★ (c) facts formatted into the message with an f-string: use a constant `msg` and extra fields; also personal data
 - [ ] (d) a traceback split over several records: use `log.exception` once, one `exception` field
 - [ ] (e) `print` instead of a logger: no level, no timestamp, no request id, not JSON
 - [ ] (f) a failure logged at INFO: levels have meaning; use WARNING or ERROR, and put the reason in a field
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

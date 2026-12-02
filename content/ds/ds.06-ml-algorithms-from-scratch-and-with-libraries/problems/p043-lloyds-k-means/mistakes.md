@@ -1,0 +1,3 @@
+- Updating the centres one at a time while reassigning (that is a different algorithm, MacQueen's).
+- Stopping when the **labels** stop changing but forgetting to recompute the centres for the final labels (here both stop together).
+- Modifying `init_centres` in place: the caller's array changes.

@@ -1,0 +1,7 @@
+id = "llm.01.p006"
+title = "Why can't the model count the r's?"
+tier = "drill"
+kind = "explain"
+topics = ["tokens", "tokenization", "limits of models", "tools", "explain"]
+minutes = 25
+assessment = "explain"

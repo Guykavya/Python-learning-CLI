@@ -1,0 +1,6 @@
+id = "ds.06.p008"
+title = "A stable sigmoid"
+tier = "drill"
+kind = "code"
+topics = ["sigmoid", "overflow", "numerical stability", "logistic regression"]
+minutes = 20

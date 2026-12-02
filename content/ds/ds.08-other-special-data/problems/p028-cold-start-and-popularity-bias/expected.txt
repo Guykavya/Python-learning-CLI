@@ -1,0 +1,4 @@
+exposure counts: [4, 3, 3, 1, 1, 0, 0, 0]
+coverage: 0.625
+gini of exposure: 0.542
+share of slots on the 2 most shown items: 0.583

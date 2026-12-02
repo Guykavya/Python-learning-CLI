@@ -34,7 +34,7 @@ def test_endpoint_is_still_async():
 def test_result_is_unchanged():
     with TestClient(app) as client:
         assert client.get("/report/4").json() == {"n": 4, "total": 6}, "make_report(4) gives total 0+1+2+3 = 6."
-        assert client.get("/report/0").json() == {"n": 0, "total": 0}
+        assert client.get("/report/0").json() == {"n": 0, "total": 0}, "make_report(0) gives total 0."
 
 
 def test_make_report_runs_in_a_worker_thread(monkeypatch):

@@ -1,0 +1,7 @@
+id = "ds.05.p036"
+title = "Fix the broken calibration"
+tier = "applied"
+kind = "code"
+topics = ["CalibratedClassifierCV", "FrozenEstimator", "calibration", "ECE", "fix"]
+minutes = 40
+assessment = "fix"

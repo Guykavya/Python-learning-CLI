@@ -1,0 +1,4 @@
+- Forgetting `return self` in `fit`: `fit_transform` and pipelines then break.
+- Skipping `validate_data`: a list, a DataFrame and a NaN are then handled differently, and `n_features_in_` is missing.
+- Computing `np.quantile` in `__init__`, or storing `self.low_ = None` in `__init__` (the contract checks forbid any extra attribute).
+- Using `lower`/`upper` as percentages (1, 99) instead of fractions (0.01, 0.99).

@@ -1,0 +1,6 @@
+- Letting the model check ownership ("is this order yours?") before calling the tool: the check belongs inside the tool, where no model output can influence it.
+- Returning "that order belongs to another customer": it confirms the order exists. Use the same message as for a missing order.
+- Returning the whole record and letting the assistant "decide what to show": the model can leak anything it receives.
+- Matching ids with `startswith` or after `strip()`/`lower()`: `O-100` would open `O-1001`.
+- Calling `orders.get([...])` with an unhashable id: it raises `TypeError`. Check the type first.
+- Comparing the owner with `in` (a substring test on strings): `"C1" in "C10"` is true.

@@ -21,6 +21,8 @@ Raw counts of active users mislead because cohorts differ in size (100, 120, 90,
 **Checklist: your answer should mention**
 - [ ] cohort = signup month (row)
 - [ ] month number since signup, not calendar month (column)
-- [ ] immature cells: empty because not yet observed, not zero
+- [ ] ★ immature cells: empty because not yet observed, not zero
 - [ ] pooled curve weights by cohort size and uses only existing cells
-- [ ] do not compare raw counts; compare percentages in the same column
+- [ ] ★ compare percentages within the same column, never raw counts
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

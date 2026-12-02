@@ -25,5 +25,12 @@ so since Python 3.8 the compiler emits a `SyntaxWarning`.
 identity, for example checking whether two names refer to the same mutable object
 (`a is b` before modifying a shared list), and in type checks like `type(x) is int`.
 
-Key ideas to check: identity vs equality; small-int cache -5..256; implementation detail;
-context-dependent results; SyntaxWarning for literals; use `is` for None and identity only.
+**Checklist: your answer should mention**
+- [ ] ★ `==` compares values; `is` compares identity (same object, same `id`)
+- [ ] CPython caches ints -5 to 256, so every `256` is one shared object; `257` is not cached
+- [ ] ★ The cache is an implementation detail that other Pythons or versions need not keep
+- [ ] Results depend on context (constants merged in a script, `int("257")` makes new objects)
+- [ ] `SyntaxWarning` because `is` with a literal is almost always a bug where `==` was meant
+- [ ] Use `is` for singletons like `None`, and only when identity really matters
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

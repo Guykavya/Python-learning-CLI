@@ -14,9 +14,9 @@ def test_example():
     for r in range(3):
         for c in range(4):
             f.add(r, c, grid[r][c])
-    assert (f.rect(0, 0, 3, 4), f.rect(1, 1, 3, 3), f.rect(0, 0, 1, 4), f.rect(2, 2, 2, 4)) == (78, 34, 10, 0)
+    assert (f.rect(0, 0, 3, 4), f.rect(1, 1, 3, 3), f.rect(0, 0, 1, 4), f.rect(2, 2, 2, 4)) == (78, 34, 10, 0), "rect(r1, c1, r2, c2) is half-open (rows r1..r2-1, columns c1..c2-1): use prefix(r2, c2) - prefix(r1, c2) - prefix(r2, c1) + prefix(r1, c1)."
     f.add(1, 2, 100)
-    assert (f.rect(1, 1, 3, 3), f.rect(1, 2, 2, 3)) == (134, 107)
+    assert (f.rect(1, 1, 3, 3), f.rect(1, 2, 2, 3)) == (134, 107), "After more updates the rectangle sums must change: check add updates both dimensions (i += i & -i for rows and columns)."
 
 
 def test_non_square():

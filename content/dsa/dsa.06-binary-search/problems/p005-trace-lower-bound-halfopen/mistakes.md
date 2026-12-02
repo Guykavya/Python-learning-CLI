@@ -1,3 +1,5 @@
-- Rounding `mid` the wrong way: `(lo + hi) // 2` rounds down, so with two candidates `mid` is `lo`.
-- Moving `lo` to `mid` instead of `mid + 1` (or `hi` to `mid - 1` instead of `mid`), which belongs to a different template.
-- Stopping the trace one step early or late: write the loop condition next to every line.
+- Stopping at the first `a[mid] == x`: this search keeps going to the left, because equal values set `hi = mid`.
+- Using `hi = mid - 1` when `a[mid] >= x`: it could skip the very index that is the answer.
+- Starting with `hi = 7` instead of `8`: the answer for a target bigger than everything would be unreachable.
+- Missing the two spaces before `lo` and `answer`, or the plain `x =` line without indent.
+- Printing `a[mid]` after the update instead of before it: the line shows the values used for the decision.

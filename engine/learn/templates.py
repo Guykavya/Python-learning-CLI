@@ -44,3 +44,21 @@ def problem_files(pid: str, title: str, tier: str, kind: str) -> dict[str, str]:
     else:
         files["answer.md"] = "TODO: the model answer the learner compares against.\n"
     return files
+
+
+def unfilled_files(pid: str, title: str, tier: str, kind: str, topics: list[str], read) -> list[str]:
+    """Names of files that still hold the `learn new` template text (so `learn validate` can refuse them).
+
+    `read(name)` returns the file's text, or "" when it is missing. Only whole-file equality with the
+    template is flagged (plus the placeholder topic), so a real problem is never reported by accident.
+    """
+    found = []
+    for name, template in problem_files(pid, title, tier, kind).items():
+        if name == "problem.toml":
+            continue
+        text = read(name)
+        if text and text.strip().replace("\r\n", "\n") == template.strip():
+            found.append(name)
+    if "TODO" in topics:
+        found.append("problem.toml (topics still TODO)")
+    return found

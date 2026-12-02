@@ -1,0 +1,4 @@
+- A constant penalty `lam` instead of `lam · n_a`: the vectors of users with few ratings are over- or under-shrunk, and the tests (which compute the scaled version) disagree.
+- Using the **updated** `P` for the user step: the order is users first (with the old `Q`), then items.
+- Solving an empty system for a user without ratings: a singular or meaningless solve.
+- Forgetting to count the penalty terms of the objective.

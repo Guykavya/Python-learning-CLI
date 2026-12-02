@@ -1,0 +1,5 @@
+- **Replacing instead of adding.** Then line 2 would repeat `[3.0, 0.5]` and line 3 would be `[2.0, -4.0]`.
+- **Using `w * x` for the third gradient.** The third loss is `(w ** 2).sum()`, whose gradient is `2w`, not `x`.
+- **Printing `[0.0, 0.0]` after `w.grad = None`.** `None` is not a tensor of zeros; `print(None)` prints `None`.
+- **Forgetting the factor 2** in the last loss: the gradient of `2 * f` is `2 * f'`.
+- **Expecting `x.grad` to be filled.** Only tensors with `requires_grad=True` get gradients.

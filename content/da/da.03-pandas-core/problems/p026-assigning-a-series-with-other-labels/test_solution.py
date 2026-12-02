@@ -17,7 +17,7 @@ def plain(df, targets):
 
 
 def same(got, want):
-    assert len(got) == len(want)
+    assert len(got) == len(want), f"got {len(got)} targets for {len(want)} rows: the new column needs one value per row, aligned by customer_id, in the original row order"
     for g, w in zip(got, want):
         if w is None:
             assert pd.isna(g), "a customer without a target must give a missing value, got %r." % (g,)
@@ -29,7 +29,7 @@ def test_example():
     df = pd.DataFrame({"customer_id": [2, 0, 7, 2]})
     out, n = attach_targets(df, pd.Series([50, 80], index=[2, 0]))
     same(out["target"].tolist(), [50, 80, None, 50])
-    assert n == 1
+    assert n == 1, f"customer 7 is not in targets, so n_missing must be 1, got {n!r}"
 
 
 def test_lookup_by_customer_not_by_row_number():
@@ -54,7 +54,7 @@ def test_a_target_that_is_itself_missing_is_not_counted_as_absent_customer():
     targets = pd.Series([None, 5.0], index=[1, 2])
     out, n = attach_targets(df, targets)
     assert n == 0, "customer 1 IS in targets (its value is just missing): n_missing counts customers that are absent."
-    assert pd.isna(out["target"].iloc[0]) and out["target"].iloc[1] == 5.0
+    assert pd.isna(out["target"].iloc[0]) and out["target"].iloc[1] == 5.0, f"a present customer with a missing value: the NaN stays and n_missing is 0, got {out['target'].iloc[1]!r} for customer 2"
 
 
 def test_inputs_not_changed_and_other_columns_kept():
@@ -63,8 +63,8 @@ def test_inputs_not_changed_and_other_columns_kept():
     out, _ = attach_targets(df, targets)
     pd.testing.assert_frame_equal(df, df0, obj="the input frame")
     pd.testing.assert_series_equal(targets, t0, obj="the targets Series")
-    assert out.columns.tolist() == ["customer_id", "amount", "target"]
-    assert out["amount"].tolist() == [10, 20, 30, 40, 50, 60]
+    assert out.columns.tolist() == ["customer_id", "amount", "target"], f"the new frame must have columns customer_id, amount, target, got {out.columns.tolist()!r}"
+    assert out["amount"].tolist() == [10, 20, 30, 40, 50, 60], f"amount must be unchanged, got {out['amount'].tolist()!r}"
 
 
 def test_works_with_a_shuffled_row_index():

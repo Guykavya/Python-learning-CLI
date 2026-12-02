@@ -66,16 +66,16 @@ def test_empty_input():
 
 
 def test_no_final_newline():
-    assert run("5 5") == ["10", "total: 10"]
+    assert run("5 5") == ["10", "total: 10"], "A single line with two numbers must print their sum then 'total: ...': read until end of input."
 
 
 def test_windows_line_endings_and_tabs():
     assert run("1 2\r\n3\r\n") == ["3", "3", "total: 6"], "Use line.split() (no argument): it also removes \\r."
-    assert run("4\t5\n") == ["9", "total: 9"]
+    assert run("4\t5\n") == ["9", "total: 9"], "Tabs separate numbers too: use split() without arguments rather than split(' ')."
 
 
 def test_whitespace_only_line_and_negatives():
-    assert run("   \n-3 1\n") == ["0", "-2", "total: -2"]
+    assert run("   \n-3 1\n") == ["0", "-2", "total: -2"], "Blank (whitespace-only) lines must print 0 for that line, and the total counts all lines."
 
 
 def test_many_lines():
@@ -88,4 +88,4 @@ def test_many_lines():
         lines.append(" ".join(map(str, nums)))
         sums.append(sum(nums))
     want = [str(s) for s in sums] + [f"total: {sum(sums)}"]
-    assert run("\n".join(lines) + "\n", timeout=10) == want
+    assert run("\n".join(lines) + "\n", timeout=10) == want, "The 100000-line input must give the right output within 10 seconds: read all input at once with sys.stdin."

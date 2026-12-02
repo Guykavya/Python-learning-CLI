@@ -1,0 +1,6 @@
+id = "ml.01.p038"
+title = "Hidden units that are copies"
+tier = "applied"
+kind = "code"
+topics = ["initialisation", "symmetry", "hidden units", "debugging"]
+minutes = 25

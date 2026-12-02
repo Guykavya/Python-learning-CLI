@@ -9,8 +9,8 @@ from solution import Plain, Slotted, compare_memory, instance_size
 
 def test_classes_store_attributes():
     p, s = Plain(1, 2, 3), Slotted(4, 5, 6)
-    assert (p.x, p.y, p.z) == (1, 2, 3)
-    assert (s.x, s.y, s.z) == (4, 5, 6)
+    assert (p.x, p.y, p.z) == (1, 2, 3), "The normal class must still store x, y and z."
+    assert (s.x, s.y, s.z) == (4, 5, 6), "The slotted class must still store x, y and z: list all three names in __slots__."
 
 
 def test_slotted_has_no_dict():

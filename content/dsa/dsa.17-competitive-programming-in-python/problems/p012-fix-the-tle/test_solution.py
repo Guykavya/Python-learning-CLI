@@ -75,7 +75,7 @@ def to_text(ops):
 
 
 def test_example():
-    assert run("6\npush 5\npush 7\npop\nsize\npop\npop\n") == ["5", "1", "7", "empty"]
+    assert run("6\npush 5\npush 7\npop\nsize\npop\npop\n") == ["5", "1", "7", "empty"], "The stack operations are wrong: pop prints the top or 'empty'; size prints the current size; use a list, not an O(n) removal from the front."
 
 
 def test_correct_on_random_small_input():

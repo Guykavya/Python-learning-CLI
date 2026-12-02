@@ -1,0 +1,6 @@
+id = "ds.09.p007"
+title = "Verify power by simulation"
+tier = "applied"
+kind = "code"
+topics = ["power", "simulation", "vectorisation", "type I error"]
+minutes = 35

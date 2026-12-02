@@ -15,12 +15,12 @@
 **7. Why not three colours?** With two colours, the colour of one vertex forces the colour of every vertex in its piece, so a single BFS either succeeds or finds a contradiction: there is nothing to try. With three colours, a neighbour of a red vertex may be blue **or** green; those choices branch, and a bad early choice may only show up much later. No trick like the BFS layers removes the branching: deciding whether three colours suffice is NP-complete, and no algorithm is known that does it in polynomial time for every graph. Two colours are special because "different from my neighbour" leaves exactly one option.
 
 **Checklist: your answer should mention**
-- [ ] colours alternate around a cycle, so an odd cycle cannot be two-coloured and an even one can
+- [ ] colours alternate around a cycle: an odd cycle cannot be two-coloured, an even one can
 - [ ] an edge joins BFS layers that differ by at most one (`k - 1`, `k`, `k + 1`)
-- [ ] colouring by layer parity makes every edge between neighbouring layers fine
-- [ ] only an edge **inside one layer** can break the colouring
-- [ ] such an edge closes a cycle of length `2(k - j) + 1` through the meeting point of the two tree paths: odd
-- [ ] therefore "bipartite" is the same as "no odd cycle", and the BFS check is never wrong in either direction
-- [ ] each connected piece is checked separately
-- [ ] trees and grids are bipartite, an odd cycle is not
-- [ ] with two colours every choice is forced; with three it branches (three-colouring is NP-complete)
+- [ ] ★ parity colouring suits edges between layers; only an edge **inside a layer** can break it
+- [ ] ★ such an edge closes a cycle of `2(k - j) + 1` edges through the meeting point: odd
+- [ ] so "bipartite" = "no odd cycle"; the BFS check is never wrong (each piece checked alone)
+- [ ] trees, grids and a 100-cycle are bipartite; a 101-cycle is not
+- [ ] two colours force every choice; three colours branch (three-colouring is NP-complete)
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

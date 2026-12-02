@@ -1,0 +1,6 @@
+id = "ml.04.p019"
+title = "Clipping stops an explosion"
+tier = "challenge"
+kind = "code"
+topics = ["exploding gradients", "gradient clipping", "clip_grad_norm_", "ReLU RNN", "spectral radius", "training loop"]
+minutes = 35

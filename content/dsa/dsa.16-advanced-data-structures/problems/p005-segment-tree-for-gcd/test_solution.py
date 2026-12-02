@@ -14,7 +14,7 @@ def test_example():
     assert (gt.query(0, 3), gt.query(2, 5), gt.query(3, 4), gt.query(5, 5)) == (6, 2, 8, 0), (
         "gcd(12, 18, 30) = 6, gcd(30, 8, 20) = 2, a single element is itself, the empty range is 0.")
     gt.update(3, 6)
-    assert gt.query(0, 4) == 6
+    assert gt.query(0, 4) == 6, "GCD query of the range is wrong: the neutral element for gcd is 0, and each node is gcd of its two children."
 
 
 def test_identity_and_zeros():

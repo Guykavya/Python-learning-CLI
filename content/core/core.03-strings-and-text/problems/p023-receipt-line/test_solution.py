@@ -48,4 +48,4 @@ def test_unicode_name():
 
 
 def test_zero_quantity():
-    assert run("Pen\n0\n9.99\n") == ["Pen               0     9.99       0.00"]
+    assert run("Pen\n0\n9.99\n") == ["Pen               0     9.99       0.00"], "A zero quantity must still print in the same columns: name, quantity, price and a total of 0.00."

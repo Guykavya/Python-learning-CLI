@@ -1,0 +1,4 @@
+theta 2.13
+adjusted values: [15.64, 18.39, 14.13, 16.87, 14.61, 17.36]
+adjusted means: control 14.80, treatment 17.54
+effect: raw 7.00, CUPED 2.74

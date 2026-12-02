@@ -1,0 +1,6 @@
+- **Running the other checks when a column is missing**: `KeyError` instead of a clear schema message.
+- **`nulls >= max_null`**: a null rate of exactly the limit is allowed; the rule is "above".
+- **`.sum()` of duplicates giving a NumPy integer**: `f"{...}"` prints it fine, but `int(...)` keeps the message clean on every version.
+- **Checking only the minimum for ranges**: the maximum can be wrong too (a spend of 10 million).
+- **`corr` without `abs`**: a column that is perfectly **anti**-correlated with the target leaks just as much.
+- **Raising an exception instead of returning the list**: the caller wants all problems at once, not the first one.

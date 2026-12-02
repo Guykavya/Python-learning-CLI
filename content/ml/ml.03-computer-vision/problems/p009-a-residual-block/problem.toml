@@ -1,0 +1,6 @@
+id = "ml.03.p009"
+title = "A residual block"
+tier = "applied"
+kind = "code"
+topics = ["ResBlock", "skip connection", "1x1 projection", "stride", "BatchNorm2d", "identity"]
+minutes = 30

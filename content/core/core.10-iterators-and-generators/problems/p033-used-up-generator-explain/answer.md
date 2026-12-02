@@ -19,3 +19,13 @@ looks like a real result. It can go into a report or an average and nobody notic
 want to sort it, or the data is small. Use a **generator** when you read the data once, when it is
 very large or endless, when you may stop early (like `islice` or `any`), or in a pipeline where each
 stage hands one item to the next.
+
+**Checklist: your answer should mention**
+- [ ] ★ `big` is a generator; the first `sum` consumed it until `StopIteration`, so it cannot restart
+- [ ] Second `sum` adds nothing and returns `0`; `max` of nothing raises `ValueError`
+- [ ] ★ The quiet `0` is worse: it looks like a real result and spreads unnoticed
+- [ ] Fix 1: keep a list when the data is small and needed several times
+- [ ] Fix 2: make a fresh generator each time (a function) for huge or streamed data
+- [ ] Rule: list for many passes, `len`, indexing; generator for one pass, huge data, early stop
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

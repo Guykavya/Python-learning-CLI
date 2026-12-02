@@ -60,5 +60,13 @@ depend on what variables happen to exist elsewhere in the program, and adding an
 variable could silently change a `case`. One fixed rule, "bare names capture, dotted names
 compare", avoids that.
 
-Key ideas to check: capture pattern matches anything and binds; the exact SyntaxError text;
-silent rebinding in the last case; the dot rule; several fixes; the design reason.
+**Checklist: your answer should mention**
+- [ ] ★ A bare name in a `case` is a capture pattern: matches anything and binds the subject
+- [ ] First version fails with `SyntaxError: name capture 'YES' makes remaining patterns unreachable`
+- [ ] "Fixed" version: `case YES` matches every answer, so it always prints `Saving`
+- [ ] The capture silently rebinds `YES` (after `n`, `YES` holds `"n"`)
+- [ ] ★ Rule: dotted names (`Answers.YES`) compare by value; bare names capture; `_` binds nothing
+- [ ] At least three fixes: literals, dotted constants, guards, or plain `if`/`elif`
+- [ ] Design reason: a pattern's meaning must not depend on which variables exist elsewhere
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

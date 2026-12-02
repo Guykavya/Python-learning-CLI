@@ -13,10 +13,12 @@
 **Calling blocking code from `async def`.** Push the blocking call to a thread and await it: `r = await run_in_threadpool(requests.get, url, timeout=5)` (from `fastapi.concurrency`) or `r = await asyncio.to_thread(requests.get, url, timeout=5)`. The loop stays free while the thread waits (section 10.3). Better still, replace `requests` with `httpx.AsyncClient`.
 
 **Checklist: your answer should mention**
-- [ ] `async def` runs on the **event loop**; `def` runs in a **worker thread** from the **thread pool**
+- [ ] ★ `async def` runs on the **event loop**; `def` runs in a **worker thread** from the **thread pool**
 - [ ] 1: nothing slow, so either works (async avoids the thread hand-off); heavy CPU work would be a problem in both
-- [ ] 2: `requests` is **blocking**, so `def`; in `async def` it freezes every other request
+- [ ] ★ 2: `requests` is **blocking**, so `def`; in `async def` it freezes every other request
 - [ ] 3: the slow part is **awaited**, so `async def` (and `await` only works there)
 - [ ] 4: a sync SQLAlchemy session blocks, so `def` (or switch to `AsyncSession` and await)
 - [ ] 5: file reading blocks, so `def`
 - [ ] the fix for blocking code inside `async def`: `run_in_threadpool` or `asyncio.to_thread`
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -1,0 +1,9 @@
+- Using the dict of labels directly as the key: `{"a": 1, "b": 2}` and `{"b": 2, "a": 1}` become two series, and a dict is not hashable anyway. Sort the items.
+- Making the histogram buckets non-cumulative (counting only the values between two bounds): Prometheus expects "at most", so the counts only grow.
+- Putting `le` first in the braces instead of last.
+- Writing `le="1"` instead of `le="1.0"`, or `Inf` instead of `+Inf`.
+- Escaping the quote before the backslash: the second step then doubles the backslash that the first step added.
+- Printing `211.0` for a counter that counted tokens: whole numbers are written without a decimal point.
+- Forgetting `_sum` and `_count`: without them a scraper cannot compute an average or a rate.
+- Forgetting the final newline, or returning `"\n"` for an empty registry.
+- Using a user id, an email or a question as a label value: besides leaking personal data (llm.06), every new value creates a new series.

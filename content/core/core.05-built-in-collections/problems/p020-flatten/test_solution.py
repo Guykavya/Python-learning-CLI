@@ -20,11 +20,11 @@ def run(stdin: str, timeout: float = 10) -> list[str]:
 
 
 def test_example():
-    assert run("3\n1 2\n3 4 5\n\n") == ["1 2 3 4 5", "Total: 15", "Longest row: 1"]
+    assert run("3\n1 2\n3 4 5\n\n") == ["1 2 3 4 5", "Total: 15", "Longest row: 1"], "Flatten all rows into one list, then print the total and the length of the longest row. Check how you read the blank line in the input."
 
 
 def test_zero_rows():
-    assert run("0\n") == ["(empty)", "Total: 0", "Longest row: none"]
+    assert run("0\n") == ["(empty)", "Total: 0", "Longest row: none"], "With zero rows print '(empty)', total 0 and 'Longest row: none'. Check the special case before using max()."
 
 
 def test_all_rows_empty():

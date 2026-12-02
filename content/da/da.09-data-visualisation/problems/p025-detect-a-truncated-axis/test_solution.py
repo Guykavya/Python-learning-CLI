@@ -45,7 +45,7 @@ def test_horizontal_bars():
     ax.set_xlim(40, 65)
     assert is_truncated(ax) is True, "horizontal bars: look at the left end of the x axis."
     ax.set_xlim(0, 65)
-    assert is_truncated(ax) is False
+    assert is_truncated(ax) is False, "With the axis starting at 0 the bars are not truncated: is_truncated must be False."
 
 
 def test_line_chart_is_not_truncated():

@@ -42,7 +42,7 @@ def check_copy(start, label):
         assert id(x) not in old_ids, (
             f"{label}: the copy contains an OLD node (val {x.val}). Every reachable node needs a brand new Node, "
             "and every neighbour list must point to new nodes, not to the original ones.")
-        assert x.neighbors is not None
+        assert x.neighbors is not None, "Every neighbors list of the copy must be a real list, not None: give each new node its own list."
     assert len(new_nodes) == len(old_nodes), (
         f"{label}: the original has {len(old_nodes)} reachable nodes, the copy has {len(new_nodes)}. "
         "One copy per node: look a node up in a dictionary keyed by the node object (not by its value).")

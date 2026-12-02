@@ -1,0 +1,6 @@
+id = "llm.04.p015"
+title = "Parse the judge's verdict"
+tier = "drill"
+kind = "code"
+topics = ["LLM as judge", "parsing", "validation", "robustness"]
+minutes = 30

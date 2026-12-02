@@ -1,0 +1,6 @@
+id = "ml.04.p011"
+title = "Bigram loss by hand"
+tier = "drill"
+kind = "trace"
+topics = ["bigram", "cross-entropy", "add-k smoothing", "perplexity", "held-out loss", "trace"]
+minutes = 20

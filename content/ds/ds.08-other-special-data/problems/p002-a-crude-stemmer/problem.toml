@@ -1,0 +1,6 @@
+id = "ds.08.p002"
+title = "A crude stemmer"
+tier = "drill"
+kind = "trace"
+topics = ["stemming", "suffix stripping", "text preprocessing", "trace"]
+minutes = 15

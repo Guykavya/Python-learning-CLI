@@ -25,7 +25,12 @@ Big-O** (or for small inputs) should you choose by constant factors, and then by
 `input()` calls; build output with one `"\n".join(...)` and a single `print`; avoid repeated attribute lookups or
 work inside the loop that could be done once before it.
 
-Key ideas to check: interpreter overhead per pass versus C built-ins explains the 10x; log n is small (about 20), and
-Timsort is fast C, so n log n is close to n in practice; for tiny n constants dominate; choose by Big-O first,
-constants only among equal Big-O or tiny n; 10^8 steps in 6.5 s versus a sort in 0.35 s; use built-ins, fast input,
-one join for output.
+**Checklist: your answer should mention**
+- [ ] ★ the 10x comes from interpreter overhead per pass; `sum` loops in C
+- [ ] `log2(10^6)` is only about 20 and Timsort is fast C, so `n log n` stays close to `n`
+- [ ] for tiny `n` (5 items) constants and overheads decide, not Big-O
+- [ ] ★ rule: choose by Big-O first; constants only among equal Big-O or tiny `n`
+- [ ] 10^8 nested-loop steps take 6.5 s, a sort 0.35 s: no constant saves a worse Big-O
+- [ ] speed-ups: built-ins, read all input at once, one `join` for output
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

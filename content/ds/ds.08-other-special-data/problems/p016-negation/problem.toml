@@ -1,0 +1,6 @@
+id = "ds.08.p016"
+title = "Negation"
+tier = "challenge"
+kind = "code"
+topics = ["negation", "text features", "bag of words", "preprocessing", "error analysis"]
+minutes = 50

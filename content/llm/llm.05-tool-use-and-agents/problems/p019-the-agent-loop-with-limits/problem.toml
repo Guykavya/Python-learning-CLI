@@ -1,0 +1,7 @@
+id = "llm.05.p019"
+title = "The agent loop with limits"
+tier = "challenge"
+kind = "code"
+topics = ["agent loop", "stopping conditions", "budgets", "approval", "tool calling"]
+minutes = 90
+difficulty = 1700

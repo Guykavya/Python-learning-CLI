@@ -1,0 +1,6 @@
+- Comparing with zero instead of the baseline: a team with one known issue can never turn the gate on.
+- Counting only attacks that are in the report: deleting an attack from the suite then passes the gate.
+- Treating a utility **improvement** as a failure (`abs(...)`): only a drop counts.
+- `>=` instead of `>` for the tolerance, or no float allowance: `1.0 - 0.95` is `0.050000000000000044`, which is "more than 0.05" without the `+ 1e-9`.
+- Reasons in dictionary order: a different order each run makes CI logs hard to compare. Sort.
+- Failing on a new attack that is stopped: new attacks should be welcome, or nobody will add any.

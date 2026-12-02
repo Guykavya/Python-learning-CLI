@@ -1,0 +1,6 @@
+id = "ds.10.p006"
+title = "Partial dependence and ICE"
+tier = "applied"
+kind = "code"
+topics = ["partial dependence", "ICE", "effect plots", "model inspection"]
+minutes = 35

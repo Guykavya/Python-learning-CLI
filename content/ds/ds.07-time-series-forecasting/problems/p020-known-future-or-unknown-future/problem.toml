@@ -1,0 +1,6 @@
+id = "ds.07.p020"
+title = "Known-future or unknown-future?"
+tier = "drill"
+kind = "trace"
+topics = ["covariates", "leakage", "known in advance", "forecast horizon", "trace"]
+minutes = 25

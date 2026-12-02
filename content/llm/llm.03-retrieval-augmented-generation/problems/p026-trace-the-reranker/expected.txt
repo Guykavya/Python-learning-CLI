@@ -1,0 +1,6 @@
+query terms: ['long', 'refund', 'take']
+c1: coverage 0.67 bigrams 0.50 title 0.33 numbers 0.00 -> 1.10
+c2: coverage 0.00 bigrams 0.00 title 0.00 numbers 0.00 -> 0.00
+c3: coverage 0.67 bigrams 0.00 title 0.00 numbers 0.00 -> 0.67
+c4: coverage 1.00 bigrams 1.00 title 0.33 numbers 0.00 -> 1.73
+order: ['c4', 'c1', 'c3', 'c2']

@@ -1,0 +1,5 @@
+- **Resampling A and B independently**: the pairing is lost and the interval becomes much wider (as wide as two separate intervals).
+- **Resampling the bootstrap differences of a 0/1 array per model** and subtracting means: same mistake in another form.
+- **`np.percentile(diffs, [0.025, 0.975])`**: percentiles are in 0-100, not 0-1.
+- **`only_A` as "A right"**: it is "A right **and** B wrong".
+- **A new generator per bootstrap sample**: slow, and not reproducible unless each is seeded.

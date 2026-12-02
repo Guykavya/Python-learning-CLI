@@ -17,17 +17,17 @@ def slow(s):
 
 
 def test_examples():
-    assert repeat_info("abcabcabc") == ("abc", 3)
+    assert repeat_info("abcabcabc") == ("abc", 3), "repeat_info('abcabcabc') must give the shortest repeating unit and how many times it repeats."
     assert repeat_info("aaaa") == ("a", 4), "The SHORTEST block: 'a' four times, not 'aa' twice."
-    assert repeat_info("z") == ("z", 1) and repeat_info("aa") == ("a", 2)
+    assert repeat_info("z") == ("z", 1) and repeat_info("aa") == ("a", 2), "A single character repeats once, and 'aa' is 'a' twice."
 
 
 def test_period_must_divide():
     got = repeat_info("abcab")
     assert got == ("abcab", 1), (
         f"abcab has the smallest period 3, but 3 does not divide 5: expected ('abcab', 1), got {got}.")
-    assert repeat_info("abaaba") == ("aba", 2)
-    assert repeat_info("abaab") == ("abaab", 1)
+    assert repeat_info("abaaba") == ("aba", 2), "'abaaba' repeats 'aba' twice: check that the period must divide the length."
+    assert repeat_info("abaab") == ("abaab", 1), "'abaab' has a border but its period does not divide the length, so it does not repeat: unit is the whole string, count 1."
 
 
 def test_random_against_divisors():

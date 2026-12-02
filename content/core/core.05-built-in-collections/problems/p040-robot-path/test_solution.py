@@ -20,7 +20,7 @@ def run(stdin: str, timeout: float = 10) -> list[str]:
 
 
 def test_example():
-    assert run("URDLUU\n") == ["Visited: 5", "Revisits: 2", "Final: (0, 2)"]
+    assert run("URDLUU\n") == ["Visited: 5", "Revisits: 2", "Final: (0, 2)"], "Each move changes x or y by 1. Count distinct visited points (including the start), revisits, and the final position, as in the example."
 
 
 def test_empty():
@@ -29,11 +29,11 @@ def test_empty():
 
 
 def test_back_and_forth():
-    assert run("RLRL\n") == ["Visited: 2", "Revisits: 3", "Final: (0, 0)"]
+    assert run("RLRL\n") == ["Visited: 2", "Revisits: 3", "Final: (0, 0)"], "Moving back and forth visits only 2 points; every other step is a revisit. Check the start counts as visited."
 
 
 def test_straight_line():
-    assert run("DDD\n") == ["Visited: 4", "Revisits: 0", "Final: (0, -3)"]
+    assert run("DDD\n") == ["Visited: 4", "Revisits: 0", "Final: (0, -3)"], "A straight line of 3 steps visits 4 points (start included) with no revisits. Check the y direction of 'D'."
 
 
 def test_large_is_fast():

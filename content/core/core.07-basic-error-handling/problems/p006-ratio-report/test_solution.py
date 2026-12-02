@@ -24,7 +24,7 @@ def expect_raise(exc_type, func, *args, match=None, why=""):
 
 def test_results():
     assert ratio("7", "2") == "3.50", "Format with two decimals: f'{value:.2f}'."
-    assert ratio("1", "3") == "0.33"
+    assert ratio("1", "3") == "0.33", "Format the result with two decimals: 1/3 must show as 0.33."
     assert ratio("-9", " 4.5 ") == "-2.00", "float() accepts signs and surrounding spaces."
 
 
@@ -37,8 +37,8 @@ def test_not_numbers():
 
 def test_zero_divisor():
     assert ratio("4", "0") == ZERO, "Dividing by zero raises ZeroDivisionError: return the zero message."
-    assert ratio("4", "0.0") == ZERO
-    assert ratio("0", "0") == ZERO
+    assert ratio("4", "0.0") == ZERO, "Dividing by 0.0 also raises ZeroDivisionError: return the zero message."
+    assert ratio("0", "0") == ZERO, "0 divided by 0 is still a ZeroDivisionError: return the zero message."
 
 
 def test_type_error_propagates():

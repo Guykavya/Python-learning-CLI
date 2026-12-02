@@ -1,0 +1,6 @@
+id = "ds.10.p011"
+title = "The linear closed form"
+tier = "drill"
+kind = "code"
+topics = ["Shapley values", "linear models", "closed form", "log-odds"]
+minutes = 20

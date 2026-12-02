@@ -16,7 +16,7 @@ def new(**kw):
 def test_add_assigns_an_id_and_get_returns_equal_data(repo):
     t = repo.add(new(title="hello"))
     assert t.id is not None, "add must set the id on the object"
-    assert repo.get(t.id) == t
+    assert repo.get(t.id) == t, "get() must return a task equal to the one that was added: the fake must keep the contract of the real repository."
 
 
 def test_ids_increase(repo):
@@ -46,7 +46,7 @@ def test_save_persists_changes(repo):
     t.status, t.completed_at, t.assignee_id = "done", "2026-02-02T00:00:00", 2
     repo.save(t)
     got = repo.get(t.id)
-    assert (got.status, got.completed_at, got.assignee_id) == ("done", "2026-02-02T00:00:00", 2)
+    assert (got.status, got.completed_at, got.assignee_id) == ("done", "2026-02-02T00:00:00", 2), "After update, get() must show the new status, completed_at and assignee in the fake too."
 
 
 def test_save_stores_a_copy(repo):
@@ -62,8 +62,8 @@ def test_list_is_ordered_and_filtered(repo):
     b = repo.add(new(title="b"))
     repo.add(new(title="elsewhere", project_id=2))
     assert [t.id for t in repo.list_for_project(1)] == [a.id, b.id], "ordered by id, only that project"
-    assert [t.id for t in repo.list_for_project(1, "doing")] == [a.id]
-    assert repo.list_for_project(1, "done") == []
+    assert [t.id for t in repo.list_for_project(1, "doing")] == [a.id], "list_for_project with a status must return only the tasks with that status."
+    assert repo.list_for_project(1, "done") == [], "list_for_project must return an empty list when no task has that status."
 
 
 def test_list_returns_copies(repo):
@@ -79,7 +79,7 @@ def test_open_count_ignores_done_and_other_people(repo):
     repo.add(new(assignee_id=2))
     repo.add(new(assignee_id=None))
     assert repo.open_count_for(1) == 2, "only non-done tasks of that user"
-    assert repo.open_count_for(3) == 0
+    assert repo.open_count_for(3) == 0, "open_count_for must be 0 for an assignee with no open tasks."
 
 
 def test_a_service_rule_runs_on_the_fake_without_a_database():

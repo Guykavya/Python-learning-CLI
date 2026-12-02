@@ -1,0 +1,4 @@
+- Fitting one outcome model on all units with the treatment as a column: the two-model version lets the confounders act differently in the two arms.
+- Forgetting the clipping: a propensity near 0 or 1 makes the correction term explode.
+- Mixing up the sign of the control correction: it is `− (1 − T)(Y − mu0)/(1 − e)`.
+- Using the same list for both models in the tests that are meant to misspecify one.

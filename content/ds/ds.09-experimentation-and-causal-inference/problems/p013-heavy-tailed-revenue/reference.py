@@ -1,0 +1,22 @@
+import math
+
+import numpy as np
+from scipy import stats
+
+def welch(y_c, y_t, alpha=0.05):
+    y_c, y_t = np.asarray(y_c, dtype=float), np.asarray(y_t, dtype=float)
+    n_c, n_t = len(y_c), len(y_t)
+    v_c, v_t = y_c.var(ddof=1) / n_c, y_t.var(ddof=1) / n_t
+    diff = float(y_t.mean() - y_c.mean())
+    se = math.sqrt(v_c + v_t)
+    df = (v_c + v_t) ** 2 / (v_c ** 2 / (n_c - 1) + v_t ** 2 / (n_t - 1))
+    half = stats.t.ppf(1 - alpha / 2, df) * se
+    return {"diff": diff, "se": se, "t": diff / se, "df": float(df), "p_value": float(2 * stats.t.sf(abs(diff / se), df)), "ci_low": diff - half, "ci_high": diff + half}
+
+
+def winsorised_welch(y_c, y_t, q=0.995, alpha=0.05):
+    y_c, y_t = np.asarray(y_c, dtype=float), np.asarray(y_t, dtype=float)
+    cap = float(np.quantile(np.r_[y_c, y_t], q))
+    out = welch(np.minimum(y_c, cap), np.minimum(y_t, cap), alpha)
+    out["cap"] = cap
+    return out

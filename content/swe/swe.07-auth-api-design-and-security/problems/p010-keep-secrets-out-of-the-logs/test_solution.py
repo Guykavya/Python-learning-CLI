@@ -47,7 +47,7 @@ def test_value_stops_at_separator(log, caplog):
     log.info("GET /search?q=books&token=abc123&page=2")
     assert logged(caplog) == "GET /search?q=books&token=[REDACTED]&page=2", "The value ends at '&', space, comma or ';'."
     log.info("a=1;password=x;b=2, token=y, c=3")
-    assert caplog.records[1].getMessage() == "a=1;password=[REDACTED];b=2, token=[REDACTED], c=3"
+    assert caplog.records[1].getMessage() == "a=1;password=[REDACTED];b=2, token=[REDACTED], c=3", "Every secret key=value pair must be redacted and the other text kept as it was."
 
 
 def test_authorization_bearer_takes_two_words(log, caplog):

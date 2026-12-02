@@ -1,0 +1,3 @@
+- Using sets: repeated words stop mattering.
+- Dividing by zero when an answer is empty.
+- Treating F1 as a correctness score.

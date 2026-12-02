@@ -1,0 +1,6 @@
+id = "llm.03.p029"
+title = "Validate an answer's citations"
+tier = "applied"
+kind = "code"
+topics = ["grounding", "citations", "validation", "hallucination"]
+minutes = 40

@@ -44,7 +44,7 @@ def app():
 
 def test_same_answer_as_before(app):
     r = app.test_client().get("/")
-    assert r.status_code == 200
+    assert r.status_code == 200, f"The home page must return 200; got {r.status_code}"
     assert r.get_json() == expected(30), "The JSON must be unchanged: newest first, author name, number of comments (0 when there are none)."
 
 
@@ -52,7 +52,7 @@ def test_at_most_three_queries(app):
     with app.app_context():
         log = QueryLog(db.engine)
     r = app.test_client().get("/")
-    assert r.get_json() == expected(30)
+    assert r.get_json() == expected(30), "The JSON must have the right data for all 30 posts, built with few queries (no N+1)"
     assert len(log.statements) <= 3, f"The page must run at most 3 statements for 30 posts (it ran {log.report()}). Load authors and comment counts together with the posts."
 
 
@@ -77,4 +77,4 @@ def test_posts_without_comments_are_listed(app):
 
 def test_empty_blog():
     app = create_app({"TESTING": True})
-    assert app.test_client().get("/").get_json() == []
+    assert app.test_client().get("/").get_json() == [], "With no posts the home page must return an empty list"

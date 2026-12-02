@@ -1,0 +1,6 @@
+id = "ml.02.p014"
+title = "Forward hooks"
+tier = "applied"
+kind = "code"
+topics = ["register_forward_hook", "named_modules", "hook handles", "activation statistics", "try/finally"]
+minutes = 25

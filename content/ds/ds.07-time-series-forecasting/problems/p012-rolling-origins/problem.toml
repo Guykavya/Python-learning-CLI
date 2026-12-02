@@ -1,0 +1,6 @@
+id = "ds.07.p012"
+title = "Rolling origins"
+tier = "drill"
+kind = "code"
+topics = ["backtest", "rolling origin", "time series cross-validation"]
+minutes = 20

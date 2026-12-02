@@ -1,0 +1,4 @@
+- Calling it on `pipe[-1]` with processed columns: the question was about raw columns.
+- Using the training rows (an over-fitted model looks sure about everything).
+- Sorting ascending.
+- Not fixing `random_state`: two runs give different numbers.

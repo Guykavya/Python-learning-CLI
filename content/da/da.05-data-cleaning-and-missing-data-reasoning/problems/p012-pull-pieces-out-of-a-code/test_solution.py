@@ -21,14 +21,14 @@ def test_columns_and_dtypes():
 
 def test_good_codes():
     out = split_product_code(pd.Series(["EL-2024-0042", "HM-2023-0007", "FD-2025-1234", "ZZ-1999-0000"]))
-    assert out["category"].tolist() == ["EL", "HM", "FD", "ZZ"]
+    assert out["category"].tolist() == ["EL", "HM", "FD", "ZZ"], f"category must be the first two letters, got {out['category'].tolist()!r}"
     assert ints(out["year"]) == [2024, 2023, 2025, 1999], "got years %s" % ints(out["year"])
     assert ints(out["number"]) == [42, 7, 1234, 0], "0042 must become the integer 42. Got %s." % ints(out["number"])
 
 
 def test_spaces_around_are_stripped():
     out = split_product_code(pd.Series(["  EL-2024-0042", "HM-2023-0007  "]))
-    assert out["category"].tolist() == ["EL", "HM"] and ints(out["year"]) == [2024, 2023]
+    assert out["category"].tolist() == ["EL", "HM"] and ints(out["year"]) == [2024, 2023], f"after stripping spaces, category must be ['EL', 'HM'] and year [2024, 2023], got {out['category'].tolist()!r} and {ints(out['year'])!r}"
 
 
 def test_non_matching_rows_are_fully_missing():
@@ -54,9 +54,9 @@ def test_index_kept_and_input_unchanged():
     s = pd.Series(["EL-2024-0042", "nope"], index=[3, 9])
     out = split_product_code(s)
     assert out.index.tolist() == [3, 9], "keep the index of the input."
-    assert s.tolist() == ["EL-2024-0042", "nope"]
+    assert s.tolist() == ["EL-2024-0042", "nope"], f"the input Series must not be changed, got {s.tolist()!r}"
 
 
 def test_counting_bad_codes_works_on_the_result():
     s = pd.Series(["EL-2024-0042", "bad", "HM-2023-0007", None])
-    assert int(split_product_code(s).isna().any(axis=1).sum()) == 2
+    assert int(split_product_code(s).isna().any(axis=1).sum()) == 2, f"two of the four codes ('bad' and the missing one) must give a row with missing pieces, got {int(split_product_code(s).isna().any(axis=1).sum())}"

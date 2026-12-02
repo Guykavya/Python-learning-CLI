@@ -29,7 +29,12 @@ versions, often with a `SyntaxError` or `AttributeError`. Old code usually keeps
 working because Python avoids breaking changes within major version 3 (with
 deprecations given years of warning).
 
-Key ideas to check: language vs implementation; CPython/PyPy; compile to
-bytecode then the evaluation loop executes it; syntax errors at compile time vs
-NameError at run time; `.pyc` is a cache, delete-safe, not committed;
-major.minor.micro and forward/backward compatibility.
+**Checklist: your answer should mention**
+- [ ] Language = the rules; CPython = one C program implementing them; PyPy (JIT) as another
+- [ ] ★ CPython compiles source to bytecode, then the evaluation loop executes it
+- [ ] ★ Missing bracket is a compile-time `SyntaxError` so nothing runs; `pirnt` is a run-time `NameError`
+- [ ] `__pycache__/*.pyc` caches compiled bytecode: safe to delete, not committed to Git
+- [ ] `3.14.4` = major.minor.micro
+- [ ] New features fail on older versions; old code usually still works within Python 3
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

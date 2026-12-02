@@ -1,0 +1,3 @@
+- Vectorising before the search: the vocabulary has seen the validation folds of every candidate.
+- Step names that do not match the grid keys: `ValueError: Invalid parameter`.
+- Returning `gs.best_estimator_`: the contract asks for the whole search object (its scores are part of the report).

@@ -1,0 +1,3 @@
+- Computing the variance with `NaN`s still in the arrays: the result is `nan`.
+- Using the seasonal component alone as the denominator: `1 - Var(R)/Var(C)` can be negative and is not the definition.
+- Decomposing a multiplicative series without taking logs: the strength is then understated.

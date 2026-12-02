@@ -1,0 +1,22 @@
+horizon 7:
+  promo calendar: use
+  public holiday flag: use
+  planned price: use
+  temperature forecast: not available that far ahead
+  actual temperature: never
+  competitor price today: never
+  sales lag 1: too new
+  sales lag 7: use
+  sales lag 14: use
+  usable: 5 of 9
+horizon 2:
+  promo calendar: use
+  public holiday flag: use
+  planned price: use
+  temperature forecast: use the forecast
+  actual temperature: never
+  competitor price today: never
+  sales lag 1: too new
+  sales lag 7: use
+  sales lag 14: use
+  usable: 6 of 9

@@ -13,7 +13,7 @@ def test_proportion_hand_values():
 
 
 def test_integers_and_monotonic():
-    assert isinstance(n_for_margin(5, 1), int) and isinstance(n_for_proportion(0.1), int)
+    assert isinstance(n_for_margin(5, 1), int) and isinstance(n_for_proportion(0.1), int), "Round the sample size up and return a Python int from both functions."
     assert n_for_margin(5, 0.5) > n_for_margin(5, 1), "A smaller margin needs more data."
     assert 3.8 < n_for_margin(5, 0.5) / n_for_margin(5, 1) < 4.2, "Half the margin needs about four times the data."
 

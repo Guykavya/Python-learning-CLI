@@ -1,0 +1,4 @@
+- `sqrt(R (1 - R) / total views)`: treats every impression as an independent coin flip.
+- Dropping the covariance term: users with many views also have many clicks.
+- Forgetting to divide by `mean(V)`: the numerator is the variance of a *difference of sums*, not of the ratio.
+- Bootstrapping impressions instead of users.

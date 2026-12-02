@@ -1,0 +1,6 @@
+id = "llm.04.p013"
+title = "Support score"
+tier = "applied"
+kind = "code"
+topics = ["faithfulness", "groundedness", "answer metrics", "invented numbers"]
+minutes = 40

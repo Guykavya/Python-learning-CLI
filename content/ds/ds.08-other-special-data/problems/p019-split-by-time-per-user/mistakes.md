@@ -1,0 +1,4 @@
+- Splitting by one global date: users who joined late then have nothing in train.
+- Not breaking `ts` ties: the split changes with the order of the input rows.
+- Putting a user with `k` ratings fully in test: there is nothing left to learn their taste from.
+- Returning frames with the old index: later `loc` lookups silently point at the wrong rows.

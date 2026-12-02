@@ -26,7 +26,7 @@ def test_punctuation_stripped():
 def test_lone_punctuation_is_not_a_word():
     r = word_stats("wait ! ... ok")
     assert r["words"] == 2, "Pieces that are empty after stripping, like '!' and '...', are not words."
-    assert r["average"] == 3.0
+    assert r["average"] == 3.0, "The average word length must be computed only over the real words (pieces left after stripping punctuation)."
 
 
 def test_tie_first_longest():
@@ -36,7 +36,7 @@ def test_tie_first_longest():
 def test_empty():
     empty = {"words": 0, "unique": 0, "longest": "", "average": 0.0}
     assert word_stats("") == empty, "No words: return the zero stats, do not divide by zero."
-    assert word_stats("  !!  ?? ") == empty
+    assert word_stats("  !!  ?? ") == empty, "A text with only punctuation has no words and must give the same zero stats as the empty text."
 
 
 def test_apostrophe_inside_kept():

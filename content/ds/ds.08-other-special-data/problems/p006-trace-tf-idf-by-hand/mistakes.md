@@ -1,0 +1,3 @@
+- Using `ln(N / df)` without the smoothing: `idf(blue)` becomes 0 and the whole answer changes.
+- Not normalising the row: `[1.0, 0.0, 2.575]` instead of `[0.362, 0.0, 0.932]`.
+- Putting the columns in document order instead of alphabetical order.

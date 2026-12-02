@@ -52,7 +52,7 @@ def test_put_with_the_current_etag_works_and_returns_a_new_etag(client):
 def test_stale_etag_is_412_and_changes_nothing(client):
     alice = client.get("/notes/1").headers["etag"]
     bob = client.get("/notes/1").headers["etag"]                 # both read version 1
-    assert put(client, 1, "alice", alice).status_code == 200
+    assert put(client, 1, "alice", alice).status_code == 200, "The first update with the right ETag must succeed with 200."
     r = put(client, 1, "bob", bob)
     assert r.status_code == 412, f"Bob's ETag is stale (the note changed): expected 412, got {r.status_code}"
     assert client.get("/notes/1").json()["note"] == "alice", "A refused PUT must not overwrite alice's text (lost update!)"
@@ -62,17 +62,17 @@ def test_reload_and_retry_works(client):
     alice = client.get("/notes/1").headers["etag"]
     bob = alice
     put(client, 1, "alice", alice)
-    assert put(client, 1, "bob", bob).status_code == 412
+    assert put(client, 1, "bob", bob).status_code == 412, "An update with a stale ETag must be refused with 412."
     fresh = client.get("/notes/1").headers["etag"]
     assert put(client, 1, "alice + bob", fresh).status_code == 200, "After reloading, bob's PUT with the fresh ETag must pass"
-    assert client.get("/notes/1").json()["note"] == "alice + bob"
+    assert client.get("/notes/1").json()["note"] == "alice + bob", "The stale update must not overwrite: the note must keep the first update."
 
 
 def test_every_update_makes_every_older_etag_useless(client):
     seen = [client.get("/notes/1").headers["etag"]]
     for i in range(3):
         r = put(client, 1, f"edit {i}", seen[-1])
-        assert r.status_code == 200
+        assert r.status_code == 200, "Each edit made with the ETag from the previous response must succeed: the response must carry the new ETag."
         seen.append(r.headers["etag"])
     assert len(set(seen)) == 4, f"Each version needs its own ETag; got {seen}"
     for old in seen[:-1]:
@@ -81,7 +81,7 @@ def test_every_update_makes_every_older_etag_useless(client):
 
 def test_used_etag_cannot_be_used_twice(client):
     tag = client.get("/notes/1").headers["etag"]
-    assert put(client, 1, "first", tag).status_code == 200
+    assert put(client, 1, "first", tag).status_code == 200, "The first update with the current ETag must succeed with 200."
     assert put(client, 1, "second", tag).status_code == 412, "The same If-Match twice: the second PUT is a lost update, 412"
 
 
@@ -94,9 +94,9 @@ def test_garbage_if_match_is_412_not_500(client, junk):
 def test_notes_are_independent(client):
     t1 = client.get("/notes/1").headers["etag"]
     t2 = client.get("/notes/2").headers["etag"]
-    assert put(client, 1, "one changed", t1).status_code == 200
+    assert put(client, 1, "one changed", t1).status_code == 200, "Updating one note must work with its own ETag."
     assert put(client, 2, "two changed", t2).status_code == 200, "Changing note 1 must not invalidate the ETag of note 2"
-    assert client.get("/notes/2").json()["note"] == "two changed"
+    assert client.get("/notes/2").json()["note"] == "two changed", "Updating one note must not change another note."
 
 
 def test_body_must_have_a_text_note(client):

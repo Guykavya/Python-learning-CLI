@@ -1,0 +1,6 @@
+id = "ml.04.p013"
+title = "An RNN cell by hand"
+tier = "applied"
+kind = "code"
+topics = ["RNN", "recurrence", "hidden state", "nn.RNN", "weight sharing", "batch_first"]
+minutes = 25

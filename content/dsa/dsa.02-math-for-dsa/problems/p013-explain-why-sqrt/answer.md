@@ -21,3 +21,13 @@ prime. Same for 25 and 49.
 **6. Sieve.** When we reach prime `p`, a multiple `k * p` with `k < p` has the factor `k`, which has a prime factor
 smaller than `p`, so that multiple was already crossed off earlier. The first multiple not yet crossed is
 `p * p`. Starting there saves repeated work.
+
+**Checklist: your answer should mention**
+- [ ] ★ a composite `n = a * b` with `a <= b` has `a * a <= n` (else `a * b > n`)
+- [ ] ★ so if no `i` with `i * i <= n` divides `n`, then `n` is prime
+- [ ] 91 stops at `i = 7` and never needs 13; 97 tries 2 to 9, then `10 * 10 > 97`
+- [ ] `n = 10^12`: about 10^6 steps instead of 10^12, O(sqrt n)
+- [ ] `<=` is needed for squares of primes: with `<`, 9 is called prime
+- [ ] the sieve starts at `p * p`: smaller multiples have a smaller factor, already crossed
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -25,7 +25,7 @@ def test_example():
 
 
 def test_empty():
-    assert run("\n") == []
+    assert run("\n") == [], "An empty line has no words, so nothing is printed at all. Check you do not print empty bucket lines."
 
 
 def test_lengths_sorted_not_first_seen():

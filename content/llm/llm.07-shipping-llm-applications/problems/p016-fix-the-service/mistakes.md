@@ -1,0 +1,7 @@
+- Fixing bug 2 by skipping the cache **lookup** while the breaker is open: the poisoned entry would still be written. The problem is the write.
+- Fixing bug 2 by clearing the whole cache when the provider recovers: it works once, hides the design error, and throws away every healthy entry.
+- Fixing bug 3 by cutting the text (`str(exc)[:20]`) or by removing only the status code from it: any part of the provider's message is still the provider's message.
+- Forgetting the request id in the **body** because the header is already there: the user copies the text of the page, not the headers.
+- Returning `200` with an error body: monitoring and callers read the status code.
+- Fixing bug 1 by clearing the cache whenever the model changes: it needs an operator action and would also drop the entries of the model you just rolled back to.
+- Rewriting `cache_key` into something new: the three other parts of the key (scope, prompt version, index version) were already right and the last test checks that they still are.

@@ -1,0 +1,8 @@
+after day 1: level 10.000
+after day 2: level 11.000
+after day 3: level 9.500
+after day 4: level 11.750
+after day 5: level 11.375
+forecast for every future day: 11.375
+average age of the data used: 2.0 days
+weights of today, 1 day ago, 2 days ago: [0.5, 0.25, 0.125]

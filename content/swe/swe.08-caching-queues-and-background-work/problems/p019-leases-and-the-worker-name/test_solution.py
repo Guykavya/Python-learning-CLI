@@ -23,10 +23,10 @@ def test_crash_and_lease(connect, add_jobs):
     taken = reserve(b, "worker-B", now=30, lease=30)
     assert taken is not None and taken["id"] == mine["id"], \
         "When lease_until <= now the job is ready again (its worker probably crashed)."
-    assert taken["attempts"] == 2 and taken["worker"] == "worker-B"
+    assert taken["attempts"] == 2 and taken["worker"] == "worker-B", "A reclaimed job must have attempts 2 and the new worker name."
     assert complete(a, mine["id"], "worker-A", now=31) is False, \
         "A's late complete must be refused: check `worker = ?` AND `state = 'running'` and return rowcount == 1."
-    assert complete(b, taken["id"], "worker-B", now=32) is True
+    assert complete(b, taken["id"], "worker-B", now=32) is True, "The new worker must be able to complete the job."
     assert complete(b, taken["id"], "worker-B", now=33) is False, "A job that is already done cannot be completed again."
 
 
@@ -58,7 +58,7 @@ def test_order_by_run_at_then_id(connect, db_path):
         raw.execute("INSERT INTO jobs (kind, run_at) VALUES ('future', 100)")
     db = connect()
     assert reserve(db, "w", now=10)["kind"] == "early", "The job with the smallest run_at goes first."
-    assert reserve(db, "w", now=10)["kind"] == "late"
+    assert reserve(db, "w", now=10)["kind"] == "late", "After the earliest job, the next ready job by run_at must be returned."
     assert reserve(db, "w", now=10) is None, "A job whose run_at is in the future is not ready."
 
 

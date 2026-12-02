@@ -1,0 +1,6 @@
+id = "ml.04.p014"
+title = "The shapes of nn.RNN and nn.LSTM"
+tier = "drill"
+kind = "trace"
+topics = ["nn.RNN", "nn.LSTM", "shapes", "bidirectional", "num_layers", "batch_first", "trace"]
+minutes = 20

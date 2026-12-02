@@ -1,0 +1,6 @@
+id = "ml.05.p018"
+title = "Add LoRA to BERT"
+tier = "deep"
+kind = "code"
+topics = ["LoRA", "module replacement", "named_modules", "setattr", "freezing", "BERT"]
+minutes = 40

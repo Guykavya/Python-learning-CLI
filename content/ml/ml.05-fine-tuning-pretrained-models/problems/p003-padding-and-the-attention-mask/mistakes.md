@@ -1,0 +1,5 @@
+- **Forgetting `[CLS]` and `[SEP]`**: every row is two tokens shorter.
+- **"The" as unknown**: the tokeniser lower-cases first, so "The" is "the" (id 5).
+- **Dropping the unknown word "that"** instead of writing `[UNK]` = 1: the row would be 7 long.
+- **Truncating to 5 words** instead of 5 tokens: `max_length` counts the special tokens.
+- **Not padding the short row after truncation**: `padding=True` still pads to the longest (5) row.

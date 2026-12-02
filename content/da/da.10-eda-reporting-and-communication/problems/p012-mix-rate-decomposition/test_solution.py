@@ -34,7 +34,7 @@ def test_pure_rate_change_has_no_mix_effect():
     o = world({"new": 300, "old": 700}, {"new": 30, "old": 21}, {"new": 300, "old": 700}, {"new": 60, "old": 35})
     mix, rate, total = mix_rate_decomposition(o, "tenure", B, A)
     assert abs(mix) < 1e-9, f"the shares did not change: mix effect must be 0, got {mix}"
-    assert rate == pytest.approx(total)
+    assert rate == pytest.approx(total), "Only the rates changed, so the whole change must be the rate effect: rate must equal the total."
 
 
 @pytest.mark.parametrize("seed", [0, 1, 2])

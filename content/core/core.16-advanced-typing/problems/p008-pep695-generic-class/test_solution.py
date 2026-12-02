@@ -1,3 +1,13 @@
+import sys
+
+import pytest
+
+if sys.version_info < (3, 12):
+    pytest.skip(
+        "This problem needs Python 3.12 or newer (the `class Box[T]` syntax). Run it on 3.12+ to practise it.",
+        allow_module_level=True,
+    )
+
 from collections.abc import Callable
 from typing import TypeVar, get_args, get_origin, get_type_hints
 

@@ -82,7 +82,7 @@ def test_matches_quantile_on_random_data():
         hi = min(lo + 1, len(vals) - 1)
         slow = vals[lo] + (pos - lo) * (vals[hi] - vals[lo])
         assert out.loc[reg, "p90_days"] == pytest.approx(slow), "p90 of %s differs from linear interpolation." % reg
-        assert out.loc[reg, "delivered"] == len(vals)
+        assert out.loc[reg, "delivered"] == len(vals), f"delivered for {reg} must be the number of values ({len(vals)}), got {out.loc[reg, 'delivered']!r}"
 
 
 def test_input_not_changed():

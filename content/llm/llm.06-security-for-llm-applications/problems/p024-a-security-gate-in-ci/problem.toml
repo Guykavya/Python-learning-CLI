@@ -1,0 +1,6 @@
+id = "llm.06.p024"
+title = "A security gate in CI"
+tier = "challenge"
+kind = "code"
+topics = ["CI gate", "regression", "red team", "utility tolerance"]
+minutes = 45

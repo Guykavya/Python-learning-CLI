@@ -1,0 +1,5 @@
+- **No `zero_grad`.** Gradients accumulate across batches: each step uses the sum of all previous gradients (bug 1 of section 10).
+- **Mean of batch means.** With a small last batch it overweights those few examples (0.7300 instead of 0.7133 in the example).
+- **`total_loss += loss`** without `.item()`: every batch's graph stays alive in memory (bug 10), and the result is a tensor.
+- **Only `no_grad` for evaluation**, no `model.eval()`: dropout stays on and the evaluation is noisy and pessimistic.
+- **Only `model.eval()`**, no `no_grad`: correct numbers, but a graph is recorded for nothing.

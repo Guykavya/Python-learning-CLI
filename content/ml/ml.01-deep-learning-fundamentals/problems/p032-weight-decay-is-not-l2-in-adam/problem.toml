@@ -1,0 +1,6 @@
+id = "ml.01.p032"
+title = "Weight decay is not L2 in Adam"
+tier = "deep"
+kind = "code"
+topics = ["Adam", "AdamW", "weight decay", "L2 regularisation", "optimisers"]
+minutes = 35

@@ -1,0 +1,7 @@
+id = "ds.10.p016"
+title = "Explain one decision to a borrower"
+tier = "deep"
+kind = "explain"
+topics = ["reason codes", "counterfactual", "communication", "adverse action", "explain"]
+minutes = 40
+assessment = "explain"

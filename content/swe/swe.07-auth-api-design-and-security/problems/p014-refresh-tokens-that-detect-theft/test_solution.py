@@ -38,7 +38,7 @@ def test_the_new_token_works_again_and_chains(store):
     t = store.issue("asha")
     for _ in range(5):
         user, t = store.rotate(t)
-        assert user == "asha"
+        assert user == "asha", "A valid refresh token must return its user."
 
 
 def test_unknown_token_is_invalid(store):

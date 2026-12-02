@@ -27,7 +27,7 @@ def test_example():
 
 
 def test_listen_silent():
-    assert run("Listen\nSilent\n")[2] == "Anagrams: True"
+    assert run("Listen\nSilent\n")[2] == "Anagrams: True", "Ignoring case, 'Listen' and 'Silent' use the same letters: compare the sorted letters."
 
 
 def test_counts_matter():
@@ -41,7 +41,7 @@ def test_key_is_a_string():
 
 
 def test_empty_lines():
-    assert run("\n\n") == ["Key 1:", "Key 2:", "Anagrams: True"]
+    assert run("\n\n") == ["Key 1:", "Key 2:", "Anagrams: True"], "Two empty lines have equal empty keys, so they are anagrams."
 
 
 def test_accents():

@@ -1,0 +1,6 @@
+id = "llm.04.p023"
+title = "A regression gate"
+tier = "challenge"
+kind = "code"
+topics = ["regression testing", "CI gates", "quality metrics", "trade-offs"]
+minutes = 55

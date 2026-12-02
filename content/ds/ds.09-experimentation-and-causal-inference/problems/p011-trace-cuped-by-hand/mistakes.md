@@ -1,0 +1,3 @@
+- Computing `θ` with `ddof=0` for one of the two terms: the covariance and the variance must use the same divisor (here the cancelling factors `n − 1`).
+- Centring with the mean of the control arm instead of the overall mean of `x`.
+- Rounding `θ` to 2.13 before computing the adjusted values: use the full value.

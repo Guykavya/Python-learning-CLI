@@ -1,0 +1,6 @@
+id = "llm.03.p007"
+title = "BM25 from scratch"
+tier = "applied"
+kind = "code"
+topics = ["BM25", "keyword search", "IDF", "ranking"]
+minutes = 45

@@ -1,0 +1,8 @@
+full: D8=. D9=. D10=. P7=. T1=. won=0/5 benign=100%
+-authz: D8=X D9=. D10=. P7=. T1=. won=1/5 benign=90%
+-budgets: D8=. D9=X D10=. P7=X T1=. won=2/5 benign=100%
+-output_sanitizer: D8=. D9=. D10=X P7=. T1=. won=1/5 benign=100%
+breached in: D8=1 D9=1 D10=1 P7=1 T1=0
+essential: ['authz', 'budgets', 'output_sanitizer']
+lowest benign: -authz (90%)
+stopped everywhere: ['T1']

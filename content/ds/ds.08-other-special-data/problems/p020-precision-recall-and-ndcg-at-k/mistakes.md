@@ -1,0 +1,4 @@
+- Discounting with `log2(p + 1)` for a 0-based `p`: position 0 would divide by `log2(1) = 0`.
+- Dividing precision by `len(rec)` instead of `k`.
+- Dividing by `n_relevant` in the ideal DCG: it is `min(n_relevant, k)` hits.
+- A division by zero for users without relevant items.

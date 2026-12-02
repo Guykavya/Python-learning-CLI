@@ -57,12 +57,12 @@ import random
 
 
 def test_example():
-    assert run("3\n5\n-2\n10\n") == ["13"]
+    assert run("3\n5\n-2\n10\n") == ["13"], "Sum of the numbers must be printed as a single value: 5 + -2 + 10 = 13; read all n numbers."
 
 
 def test_one_number_and_negatives():
-    assert run("1\n-7\n") == ["-7"]
-    assert run("4\n-1000000000\n-1000000000\n5\n0\n") == ["-1999999995"]
+    assert run("1\n-7\n") == ["-7"], "A single negative number must be printed as is."
+    assert run("4\n-1000000000\n-1000000000\n5\n0\n") == ["-1999999995"], "Large negative values must sum without overflow tricks: Python ints are fine; check you read all four numbers."
 
 
 def test_large_input_with_few_reads():

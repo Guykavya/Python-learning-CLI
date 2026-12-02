@@ -1,0 +1,4 @@
+- `return {"content": str(exc)}` for every exception: OS errors contain absolute paths, database errors contain queries, HTTP errors contain URLs with keys.
+- `traceback.format_exc()` in the result: helpful for you, noise and a leak for the model.
+- A bare `except:` or `except BaseException:`: Ctrl+C no longer stops the agent.
+- Raising on bad arguments: the loop crashes instead of letting the model fix its call.

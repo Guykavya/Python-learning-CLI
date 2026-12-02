@@ -57,7 +57,7 @@ import random
 
 
 def test_example():
-    assert run("4\n3 -2 0 10\n") == ["9", "4", "0", "100"]
+    assert run("4\n3 -2 0 10\n") == ["9", "4", "0", "100"], "Print the square of each input number, in order, one per line (here 9, 4, 0, 100)."
 
 
 def test_numbers_on_many_lines():

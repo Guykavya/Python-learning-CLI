@@ -1,0 +1,3 @@
+- Sorting the values and the names separately: the names no longer match the numbers.
+- `sort_values()` on the signed values: the most negative coefficients end up last instead of first.
+- Using `abs()` on the result and losing the sign.

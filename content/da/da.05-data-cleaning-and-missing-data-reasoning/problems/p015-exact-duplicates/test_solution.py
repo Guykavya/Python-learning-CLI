@@ -50,8 +50,8 @@ def test_all_rows_equal():
 
 def test_values_of_surviving_rows_are_unchanged():
     clean, _ = drop_exact_duplicates(sample())
-    assert clean["id"].tolist() == [1, 2, 3, 3, 4]
-    assert clean["age"].dropna().tolist() == [25.0, 30.0, 41.0, 41.0]
+    assert clean["id"].tolist() == [1, 2, 3, 3, 4], f"id values of the survivors must be [1, 2, 3, 3, 4]: only exact copies of a whole row go, got {clean['id'].tolist()!r}"
+    assert clean["age"].dropna().tolist() == [25.0, 30.0, 41.0, 41.0], f"age values of the survivors must be unchanged, got {clean['age'].dropna().tolist()!r}"
 
 
 def test_input_is_not_changed():

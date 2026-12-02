@@ -1,3 +1,5 @@
-- Rounding `mid` the wrong way: `(lo + hi) // 2` rounds down, so with two candidates `mid` is `lo`.
-- Moving `lo` to `mid` instead of `mid + 1` (or `hi` to `mid - 1` instead of `mid`), which belongs to a different template.
-- Stopping the trace one step early or late: write the loop condition next to every line.
+- Computing `mid` with `/` or rounding up: the first `mid` must be an integer, rounded down.
+- Updating with `lo = mid` or `hi = mid` instead of `mid + 1` / `mid - 1`: every probe would repeat an index you already tested.
+- Stopping when `lo == hi`: the loop condition is `lo <= hi`, so a probe still happens with `lo == hi`.
+- Forgetting the `not found` line: the `else` of a `while` runs when the loop ends without `break`. Here no `break` happens.
+- Printing the `probes` count wrongly: count each printed probe line, not the number of updates plus one.

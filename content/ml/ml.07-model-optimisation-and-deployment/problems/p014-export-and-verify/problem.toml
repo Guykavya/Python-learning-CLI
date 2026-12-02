@@ -1,0 +1,6 @@
+id = "ml.07.p014"
+title = "Export and verify"
+tier = "applied"
+kind = "code"
+topics = ["ONNX", "torch.onnx.export", "dynamic_axes", "ONNX Runtime", "parity check"]
+minutes = 35

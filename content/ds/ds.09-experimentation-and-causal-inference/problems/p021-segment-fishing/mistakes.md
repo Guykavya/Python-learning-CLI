@@ -1,0 +1,3 @@
+- Applying `0.05/10` to every segment (Bonferroni): Holm is less strict after the first.
+- Stopping BH at the first failure: it takes the largest rank that passes.
+- Writing `0.4` for the last line: `round(0.4013, 3)` is `0.401`.

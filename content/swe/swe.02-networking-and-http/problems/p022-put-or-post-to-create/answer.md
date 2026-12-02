@@ -8,8 +8,10 @@
 
 **Checklist: your answer should mention**
 - [ ] **client-chosen id** for PUT, **server-chosen id** for POST
-- [ ] a retry of POST can create a **duplicate**
+- [ ] ★ a retry of POST can create a **duplicate**
 - [ ] a retry of PUT leaves the **same state**
 - [ ] the definition of idempotent: same effect once or many times
-- [ ] an **idempotency key**: generated once, sent on every retry, server returns the saved result
+- [ ] ★ an **idempotency key**: generated once, sent on every retry, server returns the saved result
 - [ ] a reason to use POST anyway (server-chosen ids, actions)
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

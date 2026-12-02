@@ -1,0 +1,6 @@
+id = "ml.05.p011"
+title = "A fine-tuning loop"
+tier = "applied"
+kind = "code"
+topics = ["fine-tuning", "AdamW", "warm-up", "linear decay", "gradient clipping", "training loop"]
+minutes = 40

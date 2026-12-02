@@ -21,8 +21,8 @@ def test_prints_when_no_log(capsys):
     def total(xs):
         return sum(xs)
 
-    assert total([1, 2]) == 3
-    assert total([5]) == 5
+    assert total([1, 2]) == 3, "The decorated function must still return its normal result: pass the arguments through and return the value."
+    assert total([5]) == 5, "A second call must also return its normal result, with no second warning."
     out = capsys.readouterr().out
     assert out == "total is deprecated: call new_total\n", "With log=None, print the warning once (and only once)."
 
@@ -59,7 +59,7 @@ def test_warns_even_if_first_call_raises():
     with pytest.raises(ZeroDivisionError):
         divide(1, 0)
     assert log == ["divide is deprecated: gone soon"], "Record the warning BEFORE calling the function."
-    assert divide(6, 3) == 2
+    assert divide(6, 3) == 2, "After a call that raised, the function must work normally and return its result."
     assert len(log) == 1, "The first call happened (even though it raised), so do not warn again."
 
 

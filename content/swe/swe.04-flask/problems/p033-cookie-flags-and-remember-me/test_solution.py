@@ -73,9 +73,9 @@ def test_logout_deletes_the_cookie(app):
     client = app.test_client()
     login(client, remember=True)
     r = client.post("/logout")
-    assert r.get_data(as_text=True) == "bye"
+    assert r.get_data(as_text=True) == "bye", "The logout view must answer 'bye'"
     cookie = session_cookie(r)
     attrs = attributes(cookie)
     gone = cookie.startswith("session=;") or attrs.get("max-age") == "0"
     assert gone, f"Logout must make the browser delete the cookie (an empty value and a past Expires), got: {cookie}"
-    assert client.get_cookie("session") is None
+    assert client.get_cookie("session") is None, "After logout the test client must not hold a session cookie any more"

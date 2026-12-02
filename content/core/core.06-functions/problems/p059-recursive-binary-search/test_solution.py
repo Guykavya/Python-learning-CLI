@@ -37,26 +37,26 @@ def test_finds_every_item(i):
 
 @pytest.mark.parametrize("target", [1, 7, 13, 60, 100])
 def test_absent(target):
-    assert binary_search(DATA, target) == -1
+    assert binary_search(DATA, target) == -1, f"{target} is not in DATA, so the answer must be -1."
 
 
 def test_small_lists():
     assert binary_search([], 1) == -1, "Empty list: lo >= hi at once, return -1."
-    assert binary_search([4], 4) == 0
-    assert binary_search([4], 5) == -1
-    assert binary_search([1, 3], 3) == 1
+    assert binary_search([4], 4) == 0, 'Case binary_search([4], 4): The recursive search must narrow the range correctly and return the index in the ORIGINAL list, or -1 when absent.'
+    assert binary_search([4], 5) == -1, 'Case binary_search([4], 5): The recursive search must narrow the range correctly and return the index in the ORIGINAL list, or -1 when absent.'
+    assert binary_search([1, 3], 3) == 1, 'Case binary_search([1, 3], 3): The recursive search must narrow the range correctly and return the index in the ORIGINAL list, or -1 when absent.'
 
 
 def test_duplicates():
     items = [1, 2, 2, 2, 3]
     i = binary_search(items, 2)
-    assert items[i] == 2
+    assert items[i] == 2, "With duplicates any index of the value 2 is fine, but the index returned must point at a 2."
 
 
 def test_large():
     items = list(range(0, 2_000_000, 2))
-    assert binary_search(items, 1_999_998) == 999_999
-    assert binary_search(items, 7) == -1
+    assert binary_search(items, 1_999_998) == 999_999, 'Case binary_search(items, 1999998): The recursive search must narrow the range correctly and return the index in the ORIGINAL list, or -1 when absent.'
+    assert binary_search(items, 7) == -1, 'Case binary_search(items, 7): The recursive search must narrow the range correctly and return the index in the ORIGINAL list, or -1 when absent.'
 
 
 def test_rules():

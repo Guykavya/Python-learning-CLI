@@ -16,3 +16,13 @@ for reading (line endings are kept as they are) and for writing; `newline="\n"` 
 
 **4. Rules.** Always write `encoding="utf-8"` (or `utf-8-sig` for Excel files). Always pass `newline=""` when using
 `csv`, and say `newline="\n"` if exact bytes matter. Decide what to do with bad bytes: strict stops, `errors="replace"` goes on.
+
+**Checklist: your answer should mention**
+- [ ] ★ Without `encoding=`, `open()` uses the OS preferred encoding (UTF-8 vs cp1252)
+- [ ] UTF-8 `ë` read as cp1252 shows `ZoÃ«`, or invalid bytes raise `UnicodeDecodeError`
+- [ ] A BOM (`EF BB BF`) from Excel is read as `\ufeff`; `utf-8-sig` removes it
+- [ ] Text mode turns `\r\n` into `\n` on read and `\n` into the system ending on write
+- [ ] `newline=""` turns translation off (needed by `csv`); `newline="\n"` writes `\n` always
+- [ ] ★ Rule: always pass `encoding="utf-8"` (or `utf-8-sig`), set `newline`, decide on bad bytes
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

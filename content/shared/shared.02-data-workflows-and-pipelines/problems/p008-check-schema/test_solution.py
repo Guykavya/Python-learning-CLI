@@ -69,8 +69,8 @@ def test_float_field_accepts_int_but_not_bool():
     assert check_schema(dict(GOOD, discount=5), ORDER_SCHEMA) == [], (
         "A float field accepts an int: JSON often writes 5.0 as 5."
     )
-    assert check_schema(dict(GOOD, discount=True), ORDER_SCHEMA) == ["discount: expected float, got bool"]
-    assert check_schema(dict(GOOD, discount="0.5"), ORDER_SCHEMA) == ["discount: expected float, got str"]
+    assert check_schema(dict(GOOD, discount=True), ORDER_SCHEMA) == ["discount: expected float, got bool"], "A bool is not a valid float, even though bool is a subclass of int. Check bool first, and report 'expected float, got bool'."
+    assert check_schema(dict(GOOD, discount="0.5"), ORDER_SCHEMA) == ["discount: expected float, got str"], "A str is not a float. Report 'expected float, got str' with the type name."
 
 
 def test_zero_and_empty_string_are_not_null():
@@ -96,7 +96,7 @@ def test_many_errors_in_schema_order():
 
 
 def test_empty_record():
-    assert check_schema({}, ORDER_SCHEMA) == ["id: missing", "status: missing", "amount: missing"]
+    assert check_schema({}, ORDER_SCHEMA) == ["id: missing", "status: missing", "amount: missing"], "An empty record misses every required field, listed in schema order as 'name: missing'."
 
 
 def test_another_schema():
@@ -105,7 +105,7 @@ def test_another_schema():
     assert check_schema({"sku": "B1", "qty": 2.0}, schema) == ["qty: expected int, got float"], (
         "An int field does not accept a float (2.0 may really be 2.5 elsewhere)."
     )
-    assert check_schema({"qty": None, "note": 3}, schema) == ["sku: missing", "qty: null", "note: expected str, got int"]
+    assert check_schema({"qty": None, "note": 3}, schema) == ["sku: missing", "qty: null", "note: expected str, got int"], "Check missing, null and wrong-type errors per field in schema order, with the exact message format from problem.md."
 
 
 def test_record_not_changed():

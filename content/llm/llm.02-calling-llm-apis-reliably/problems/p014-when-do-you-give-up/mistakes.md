@@ -1,0 +1,4 @@
+- The same policy for all three ("4 attempts, 30 s").
+- Retrying the refund like a model call.
+- A chat deadline of 30 s or more.
+- No fallback at all: the user sees a stack trace or an endless spinner.

@@ -32,7 +32,7 @@ def build():
 
 
 def test_exactly_two_create_index_statements():
-    assert len(INDEXES) == 2 and all(s.strip().upper().startswith("CREATE INDEX") for s in INDEXES)
+    assert len(INDEXES) == 2 and all(s.strip().upper().startswith("CREATE INDEX") for s in INDEXES), f"Give exactly two CREATE INDEX statements (one expression index, one partial index); got {len(INDEXES)}."
 
 
 def test_login_query_uses_the_expression_index():
@@ -40,7 +40,7 @@ def test_login_query_uses_the_expression_index():
     lines = plan(db, "SELECT id FROM users WHERE lower(email) = ?", ("user42@example.com",))
     assert any("SEARCH" in l and "USING" in l for l in lines), (
         f"Q1 still scans: {lines}. Index the EXPRESSION lower(email); a plain index on email cannot be used.")
-    assert db.execute("SELECT name FROM users WHERE lower(email) = ?", ("user42@example.com",)).fetchall() == [("u42",)]
+    assert db.execute("SELECT name FROM users WHERE lower(email) = ?", ("user42@example.com",)).fetchall() == [("u42",)], "The indexed query must still find the user: user42@example.com is u42."
     lines = plan(db, "SELECT id FROM users WHERE LOWER(email) = ?", ("x",))
     assert any("SEARCH" in l for l in lines), "LOWER(email) is the same expression as lower(email)."
 
@@ -68,4 +68,4 @@ def test_closed_tickets_do_not_use_the_partial_index():
 def test_results_are_correct():
     db = build()
     got = db.execute("SELECT id FROM tickets WHERE status = 'open' ORDER BY created").fetchall()
-    assert len(got) == 100
+    assert len(got) == 100, "There are 100 open tickets: the query must return all of them."

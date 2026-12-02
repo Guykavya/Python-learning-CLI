@@ -77,12 +77,12 @@ def test_retry_after_is_rounded_up_and_at_least_1(env):
 def test_keys_are_counted_separately(env):
     for t in (0, 1, 2):
         call(env, t, key="k1")
-    assert call(env, 3, key="k1").status_code == 429
+    assert call(env, 3, key="k1").status_code == 429, "The fourth request of key k1 in the window must be refused with 429."
     assert call(env, 3, key="k2").status_code == 200, "Key k2 has made no requests yet: allowed. Keep one list per key."
 
 
 def test_each_endpoint_has_its_own_limiter(env):
-    assert call(env, 0, "/export").status_code == 200
+    assert call(env, 0, "/export").status_code == 200, "The first request to /export must be allowed."
     r = call(env, 5, "/export")
     assert r.status_code == 429, f"/export allows 1 request per 10 s; the second at t=5 is 429, got {r.status_code}"
     assert r.headers.get("retry-after") == "5", f"0 + 10 - 5 = 5; got {r.headers.get('retry-after')!r}"

@@ -1,0 +1,6 @@
+id = "ds.07.p007"
+title = "The six baselines"
+tier = "drill"
+kind = "code"
+topics = ["baselines", "naive", "seasonal naive", "drift", "seasonal average"]
+minutes = 35

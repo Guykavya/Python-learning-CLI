@@ -1,0 +1,3 @@
+- Keeping the last run instead of the best one.
+- Creating a new `default_rng(seed)` inside each restart: every restart then draws the same centres.
+- Storing labels from one run and centres from another (keep the whole tuple of the best run).

@@ -43,27 +43,27 @@ def test_values_are_stripped():
 
 
 def test_username_rules():
-    assert errors_for("username", "a" * 16) == "use 3 to 15 letters, digits or _"
-    assert errors_for("username", "asha k") == "use 3 to 15 letters, digits or _"
-    assert errors_for("username", "abc") is None
+    assert errors_for("username", "a" * 16) == "use 3 to 15 letters, digits or _", "A username longer than 15 characters is invalid: return the username message."
+    assert errors_for("username", "asha k") == "use 3 to 15 letters, digits or _", "A space is not allowed in a username: return the username message."
+    assert errors_for("username", "abc") is None, "A valid username must give None, not a message."
 
 
 def test_age_rules():
-    assert errors_for("age", "21.5") == "age must be a whole number, like 21"
-    assert errors_for("age", "12") == "age must be from 13 to 120"
-    assert errors_for("age", "121") == "age must be from 13 to 120"
+    assert errors_for("age", "21.5") == "age must be a whole number, like 21", "A decimal age is not a whole number: return the 'whole number' message."
+    assert errors_for("age", "12") == "age must be from 13 to 120", "An age below 13 must give the range message."
+    assert errors_for("age", "121") == "age must be from 13 to 120", "An age above 120 must give the range message."
     assert errors_for("age", "13") is None and errors_for("age", "120") is None, "13 and 120 are allowed."
 
 
 def test_email_rules():
     for bad in ["asha.mail.in", "@mail.in", "asha@", "a@b@c.in", "asha@mailin", "asha@.in", "asha@mail."]:
         assert errors_for("email", bad) == "email must look like name@example.com", f"{bad!r} is not a valid email."
-    assert errors_for("email", "a@b.co") is None
+    assert errors_for("email", "a@b.co") is None, "A simple valid email must give None."
 
 
 def test_password_rules_in_order():
-    assert errors_for("password", "short1") == "password must be at least 8 characters"
-    assert errors_for("password", "longenough") == "password must contain a digit"
+    assert errors_for("password", "short1") == "password must be at least 8 characters", "A password shorter than 8 characters must give the length message first."
+    assert errors_for("password", "longenough") == "password must contain a digit", "A long enough password with no digit must give the digit message."
     got = errors_for("password", "xASHA_99x1")
     assert got == "password must not contain your username", (
         f"Got {got!r}. The username 'asha_99' appears in the password, ignoring case.")
@@ -71,7 +71,7 @@ def test_password_rules_in_order():
 
 def test_username_rule_skipped_when_username_invalid():
     got = validate_signup(with_(username="as", password="has2as"))
-    assert got.get("password") == "password must be at least 8 characters"
+    assert got.get("password") == "password must be at least 8 characters", "A too-short password must still be reported even when the username is invalid."
     got = validate_signup(with_(username="as", password="xxasxx12"))
     assert "password" not in got, (
         "The 'contains your username' rule applies only when the username itself is valid.")

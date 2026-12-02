@@ -11,7 +11,7 @@ def test_repeated_reads_hit_the_cache(db, r):
     catalog = Catalog(db, r)
     for _ in range(5):
         product = catalog.get_product(1)
-    assert product == {"id": 1, "name": "Keyboard", "price_cents": 4990}
+    assert product == {"id": 1, "name": "Keyboard", "price_cents": 4990}, "get_product must return the product row as a dict."
     assert db.reads == 1, f"5 reads of one product must reach the database once, got {db.reads}. Do you store the result after a miss?"
 
 
@@ -60,7 +60,7 @@ def test_update_invalidates(db, r):
     assert db.rows[1]["price_cents"] == 3990, "update_price must change the database."
     assert r.get("product:v1:1") is None, "After a write the cached key must be deleted."
     assert catalog.get_product(1)["price_cents"] == 3990, "The next read must see the new price."
-    assert db.reads == 2
+    assert db.reads == 2, "The database must be read twice: the second read comes after invalidation."
 
 
 def test_update_order_database_first(db, r):
@@ -83,7 +83,7 @@ def test_update_order_database_first(db, r):
 
 def test_create_clears_cached_not_found(db, r):
     catalog = Catalog(db, r)
-    assert catalog.get_product(3) is None
+    assert catalog.get_product(3) is None, "A product that does not exist must give None."
     catalog.create_product(3, "Mouse", 1500)
     assert catalog.get_product(3) == {"id": 3, "name": "Mouse", "price_cents": 1500}, \
         "A new product must be visible at once: create_product must delete the cached 'not found'."

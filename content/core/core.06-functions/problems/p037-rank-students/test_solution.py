@@ -16,13 +16,13 @@ def test_ties_not_reversed():
 
 
 def test_top():
-    assert rank_students(RECORDS, top=2) == ["meena", "Asha"]
-    assert rank_students(RECORDS, top=10) == ["meena", "Asha", "Kiran", "ravi"]
+    assert rank_students(RECORDS, top=2) == ["meena", "Asha"], 'Case rank_students(RECORDS, top=2): rank_students must sort with a key (highest marks first, ties alphabetical ignoring case), cut with top, and not change the input.'
+    assert rank_students(RECORDS, top=10) == ["meena", "Asha", "Kiran", "ravi"], 'Case rank_students(RECORDS, top=10): rank_students must sort with a key (highest marks first, ties alphabetical ignoring case), cut with top, and not change the input.'
     assert rank_students(RECORDS, top=0) == [], "top=0 means no names. Test `top is None`, not `if top`."
 
 
 def test_empty():
-    assert rank_students([]) == []
+    assert rank_students([]) == [], 'Case rank_students([]): rank_students must sort with a key (highest marks first, ties alphabetical ignoring case), cut with top, and not change the input.'
 
 
 def test_top_keyword_only():
@@ -33,4 +33,4 @@ def test_top_keyword_only():
 def test_input_unchanged():
     recs = list(RECORDS)
     rank_students(recs)
-    assert recs == RECORDS
+    assert recs == RECORDS, "rank_students must not sort or change the list of records passed in: use sorted()."

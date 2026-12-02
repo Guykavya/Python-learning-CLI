@@ -101,5 +101,5 @@ def test_uses_constant_time_comparison(monkeypatch):
 
     monkeypatch.setattr(hmac, "compare_digest", spy)
     stored = hash_password("pw", **SMALL)
-    assert verify_password("pw", stored) is True
+    assert verify_password("pw", stored) is True, "verify_password must return True for the right password against the stored hash."
     assert calls, "verify_password must compare the digests with hmac.compare_digest (call it as hmac.compare_digest), not with ==."

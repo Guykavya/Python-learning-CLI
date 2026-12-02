@@ -1,0 +1,3 @@
+- Using the document length itself instead of length / average.
+- Forgetting that `norm` multiplies `k1` in the denominator, not the whole score.
+- Printing `b=0` (it prints `0.0`).

@@ -1,0 +1,7 @@
+id = "ml.01.p022"
+title = "Why backpropagation and not numerical gradients"
+tier = "deep"
+kind = "explain"
+topics = ["backpropagation", "numerical gradient", "cost", "chain rule", "gradient check", "explain"]
+minutes = 25
+assessment = "explain"

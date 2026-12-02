@@ -1,0 +1,5 @@
+- Using `log10` instead of the natural log: `ln 10` is `2.303`, `log10 10` is `1`.
+- Forgetting to subtract `logits[y]`: the confident-and-right case then prints `5.059` too.
+- Putting `e^5` in the sum instead of `e^(5 − 5) = 1`: the code subtracts the max inside the exponent.
+- Rounding `ln 2 = 0.6931` to `0.694`: at 3 decimals it is `0.693`.
+- Taking the confident-and-wrong loss as exactly `5.000`: the nine other classes still add `ln(1.0606) ≈ 0.059`.

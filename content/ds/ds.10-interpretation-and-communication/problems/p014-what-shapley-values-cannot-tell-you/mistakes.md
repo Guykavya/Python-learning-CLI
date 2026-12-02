@@ -1,0 +1,3 @@
+- Saying the values are "unreliable": they are exact for the question asked; the question is what gets misread.
+- Treating the sum of the twin features as unimportant because the split is unstable.
+- Forgetting to name the background in the rewritten sentence.

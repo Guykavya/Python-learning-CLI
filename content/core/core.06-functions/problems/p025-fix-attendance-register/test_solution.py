@@ -20,9 +20,9 @@ def test_mark_present_fills_callers_register():
 
 
 def test_absent_result():
-    assert absent_students(["Asha", "Ravi", "Meena"], ["Ravi"]) == ["Asha", "Meena"]
-    assert absent_students(["Asha"], []) == ["Asha"]
-    assert absent_students([], ["Asha"]) == []
+    assert absent_students(["Asha", "Ravi", "Meena"], ["Ravi"]) == ["Asha", "Meena"], "Case absent_students(['Asha', 'Ravi', 'Meena'], ['Ravi']): absent_students must return the students not in the present list and must not change the register passed in."
+    assert absent_students(["Asha"], []) == ["Asha"], "Case absent_students(['Asha'], []): absent_students must return the students not in the present list and must not change the register passed in."
+    assert absent_students([], ["Asha"]) == [], "Case absent_students([], ['Asha']): absent_students must return the students not in the present list and must not change the register passed in."
 
 
 def test_absent_changes_nothing():
@@ -31,7 +31,7 @@ def test_absent_changes_nothing():
     result = absent_students(everyone, reg)
     assert everyone == ["Asha", "Ravi", "Meena"], (
         "absent_students removed names from the caller's class list. Build a new list instead.")
-    assert reg == ["Ravi", "Zoya"]
+    assert reg == ["Ravi", "Zoya"], "absent_students must not remove names from the register that was passed in."
     assert result is not everyone, "Return a NEW list, not the caller's list."
 
 

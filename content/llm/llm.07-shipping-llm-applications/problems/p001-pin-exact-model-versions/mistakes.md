@@ -1,0 +1,6 @@
+- Checking only for the word `latest`. `stable`, `default`, `LATEST`, a missing `@` and an empty version are all "not pinned".
+- Forgetting `.lower()`: `kestrel-chat@Latest` slips through.
+- Trusting `json.load` for duplicates: it keeps the last entry silently, so a pasted-twice model with a wrong price becomes the live price.
+- Letting a missing field raise `KeyError`: the caller (and the log) would see `KeyError: 'price_out_per_m'` with no idea which model it belongs to. Check the fields yourself and put the id in the message.
+- Using `model_id.split("@")` and unpacking two values: `"kestrel-chat"` has no `@` and raises a confusing `ValueError: not enough values to unpack`.
+- Accepting a `tokens_per_s` of 0: nothing breaks at load time, and then every latency estimate divides by zero in production.

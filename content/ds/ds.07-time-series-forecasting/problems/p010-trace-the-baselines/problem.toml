@@ -1,0 +1,7 @@
+id = "ds.07.p010"
+title = "Trace the baselines"
+tier = "drill"
+kind = "trace"
+topics = ["baselines", "naive", "seasonal naive", "drift", "trace"]
+minutes = 25
+assessment = "trace"

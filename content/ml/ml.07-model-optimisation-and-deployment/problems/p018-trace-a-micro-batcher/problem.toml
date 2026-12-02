@@ -1,0 +1,6 @@
+id = "ml.07.p018"
+title = "Trace a micro-batcher"
+tier = "deep"
+kind = "trace"
+topics = ["batching", "micro-batching", "max_wait", "latency", "hand trace"]
+minutes = 30

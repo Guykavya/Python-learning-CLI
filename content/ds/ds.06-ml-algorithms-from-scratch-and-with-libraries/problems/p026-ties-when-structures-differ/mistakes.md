@@ -1,0 +1,3 @@
+- Expecting different features to need different gains: what matters is the label order each feature induces.
+- Picking the later cut at 4.5 for feature 0 (the code keeps the first best).
+- Calling a tree that differs from scikit-learn's "wrong" without comparing the gains at the first differing node.

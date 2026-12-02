@@ -1,0 +1,6 @@
+id = "ml.06.p012"
+title = "Stage planning"
+tier = "challenge"
+kind = "code"
+topics = ["DVC", "pipelines", "topological order", "cycle detection", "dvc.lock", "staleness"]
+minutes = 50

@@ -1,0 +1,3 @@
+- Ignoring unexpected fields: `documnet=` would silently render without the document.
+- Hashing the template instead of the rendered text.
+- A `KeyError` that does not say which versions exist.

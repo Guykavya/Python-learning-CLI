@@ -1,0 +1,5 @@
+- **Treating the dict order as the run order**: `evaluate` is written first but runs last when `raw.csv` changed.
+- **Running upstream stages too** for `holdout.csv`: `prepare`, `features` and `train` do not depend on it.
+- **Forgetting that a stage that runs makes its outputs "changed"**: that is why `train.py` also reruns `evaluate`.
+- **Counting the last empty pass wrong**: the loop ends after a pass without progress, so that pass counts (`5`, `3`, `2`, `1`).
+- **Printing `passes` as a word or with a different spacing**: copy the format of the `print` call exactly.

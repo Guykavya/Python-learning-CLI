@@ -1,0 +1,7 @@
+id = "ml.06.p027"
+title = "Drift is not damage"
+tier = "deep"
+kind = "explain"
+topics = ["covariate drift", "concept drift", "delayed labels", "outcome monitoring", "alerts"]
+minutes = 30
+assessment = "explain"

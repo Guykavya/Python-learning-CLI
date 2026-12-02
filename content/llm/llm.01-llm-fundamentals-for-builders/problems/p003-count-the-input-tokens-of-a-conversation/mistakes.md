@@ -1,0 +1,4 @@
+- Forgetting the framing for an empty message.
+- Counting a system prompt of `""` as 4 tokens.
+- Calling `len(text)` instead of the injected counter.
+- Rounding down instead of up.

@@ -81,7 +81,7 @@ def test_first_run_loads_everything_without_updated_since():
         "updated_since=None or an empty string)."
     )
     assert all(p.get("per_page") == "3" for p in api.requests), "Send per_page on every request."
-    assert [row[0] for row in orders_table(conn)] == [101, 102, 103, 104, 105]
+    assert [row[0] for row in orders_table(conn)] == [101, 102, 103, 104, 105], "The first run has no watermark, so it must load every order. Check you send no updated_since and load all pages."
 
 
 def test_watermark_is_the_largest_updated_at_not_the_last_record():
@@ -151,7 +151,7 @@ def test_watermark_survives_a_new_connection(tmp_path):
         "After reconnecting, the run loaded data again. The watermark must be COMMITTED to the "
         "pipeline_state table, not kept in a variable."
     )
-    assert api.requests[-1].get("updated_since") == "2024-06-03T09:00:00Z"
+    assert api.requests[-1].get("updated_since") == "2024-06-03T09:00:00Z", "The watermark must be stored in the database, so a new connection sends the same updated_since. Check you save and read it."
 
 
 def test_empty_source_first_run():
@@ -200,7 +200,7 @@ def test_failure_in_an_incremental_run_keeps_the_old_watermark():
     assert len(orders_table(conn)) == 5, "No order from the failed run may be stored."
     api.fail_on.clear()
     assert run_incremental(api.client(), conn) == 4, "The rerun must load the 4 new orders."
-    assert watermark(conn) == "2024-06-05T03:00:00Z"
+    assert watermark(conn) == "2024-06-05T03:00:00Z", "A failed run must keep the old watermark. Only save the new watermark after all pages are loaded."
 
 
 def test_http_errors_are_raised():
@@ -214,8 +214,8 @@ def test_http_errors_are_raised():
 def test_per_page_is_used():
     api = FakeAPI(initial_orders())
     conn = sqlite3.connect(":memory:")
-    assert run_incremental(api.client(), conn, per_page=2) == 5
+    assert run_incremental(api.client(), conn, per_page=2) == 5, "run_incremental must return the number of orders loaded, using the per_page you pass."
     assert [p["page"] for p in api.requests] == ["1", "2", "3"], (
         "per_page=2 with 5 orders needs pages 1, 2, 3. Pass per_page to the API."
     )
-    assert all(p["per_page"] == "2" for p in api.requests)
+    assert all(p["per_page"] == "2" for p in api.requests), "per_page must be sent as a request parameter on every request. Check params contain per_page."

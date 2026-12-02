@@ -1,0 +1,3 @@
+- Using the unsorted counts in the Gini formula: it needs them sorted ascending.
+- Counting the items with exposure 0 as covered.
+- Dividing the Gini sum by `n` only: it is `n · sum(x)`.

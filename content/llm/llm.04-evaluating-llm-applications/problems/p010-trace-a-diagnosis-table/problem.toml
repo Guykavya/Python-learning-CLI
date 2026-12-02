@@ -1,0 +1,6 @@
+id = "llm.04.p010"
+title = "Trace a diagnosis table"
+tier = "applied"
+kind = "trace"
+topics = ["diagnosis", "slicing", "counting", "trace"]
+minutes = 25

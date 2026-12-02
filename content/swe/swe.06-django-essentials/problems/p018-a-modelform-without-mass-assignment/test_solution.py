@@ -27,7 +27,7 @@ def test_a_valid_form_creates_an_item_with_default_quantity(cat):
     form = ItemForm(data(cat, quantity=999))
     assert form.is_valid(), f"A valid POST must pass, errors: {form.errors.as_json()}"
     item = form.save()
-    assert (item.name, item.sku, item.price, item.category_id) == ("Pen", "AB-123", Decimal("1.50"), cat.pk)
+    assert (item.name, item.sku, item.price, item.category_id) == ("Pen", "AB-123", Decimal("1.50"), cat.pk), "The saved item must have the posted name, sku, price and the chosen category"
     assert item.quantity == 0, "A posted quantity must be ignored: quantity is not in the allow-list, so the default 0 stays."
 
 

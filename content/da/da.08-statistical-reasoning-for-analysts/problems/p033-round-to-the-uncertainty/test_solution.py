@@ -19,8 +19,8 @@ def test_no_usable_uncertainty(ref):
 
 
 def test_negative_ref_and_negative_value():
-    assert sig_round(-2577.6, -63) == "-2,578"
+    assert sig_round(-2577.6, -63) == "-2,578", "Negative values and a negative uncertainty must work: use the absolute value of ref and keep the sign of the value."
 
 
 def test_returns_string():
-    assert isinstance(sig_round(1.0, 0.1), str)
+    assert isinstance(sig_round(1.0, 0.1), str), "sig_round must return a string, not a number."

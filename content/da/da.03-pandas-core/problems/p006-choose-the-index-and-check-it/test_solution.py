@@ -14,7 +14,7 @@ def test_unique_key_becomes_index():
     assert out.index.tolist() == ["A1", "B2", "C3", "D4"], "the index must hold the sku values."
     assert out.index.name == "sku", "keep the index name: set_index('sku') names it."
     assert "sku" not in out.columns, "the key column moves into the index; it must leave the columns."
-    assert out.loc["C3", "qty"] == 3
+    assert out.loc["C3", "qty"] == 3, f"loc['C3', 'qty'] must be 3 after set_index, got {out.loc['C3', 'qty']!r}"
 
 
 def test_duplicates_raise_and_name_every_duplicated_key():
@@ -32,7 +32,7 @@ def test_works_with_integer_keys():
     with pytest.raises(ValueError, match="10"):
         index_by(df, "id")
     ok = index_by(df.iloc[:2], "id")
-    assert ok.loc[20, "v"] == 2
+    assert ok.loc[20, "v"] == 2, f"a unique key must work and be looked up by label: got {ok.loc[20, 'v']!r} for id 20"
 
 
 def test_missing_values_in_key_count_once_as_unique():

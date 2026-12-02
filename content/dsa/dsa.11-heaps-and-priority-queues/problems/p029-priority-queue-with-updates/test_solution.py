@@ -77,7 +77,7 @@ def test_contains_and_len_follow_the_live_tasks():
     pq.add("a", 1)
     pq.add("b", 2)
     assert "a" in pq and "b" in pq and "c" not in pq, "`in` asks about live tasks."
-    assert pq.pop() == "a"
+    assert pq.pop() == "a", "pop must return the live task with the smallest priority: a (priority 1)."
     assert "a" not in pq, "a popped task is no longer in the queue (delete it from your dictionary in pop)."
     pq.add("b", 0)
     assert len(pq) == 1, "changing the priority of b does not make a second b: len is 1."
@@ -103,7 +103,7 @@ def test_pop_skips_stale_entries_at_the_top():
     pq.add("b", 2)
     pq.add("a", 10)                      # the entry with priority 1 is now stale and sits at the top of the heap
     assert pq.pop() == "b", "the stale entry of a (priority 1) must be skipped: b is the best live task."
-    assert pq.pop() == "a"
+    assert pq.pop() == "a", "After a is re-added with priority 10 and b is popped, a must still be returned once: the live entry must survive."
 
 
 def test_stored_counts_the_heap_list():

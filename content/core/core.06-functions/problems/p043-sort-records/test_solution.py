@@ -20,7 +20,7 @@ def test_descending_missing_still_last():
 
 
 def test_by_name():
-    assert names(sort_records(PEOPLE, "name")) == ["Asha", "Kiran", "Meena", "Ravi"]
+    assert names(sort_records(PEOPLE, "name")) == ["Asha", "Kiran", "Meena", "Ravi"], "Case names(sort_records(PEOPLE, 'name')): sort_records must sort by the given field with a key function, put records missing the field last, and not change the input."
 
 
 def test_nobody_has_field():
@@ -29,13 +29,13 @@ def test_nobody_has_field():
 
 
 def test_empty():
-    assert sort_records([], "age") == []
+    assert sort_records([], "age") == [], "Case sort_records([], 'age'): sort_records must sort by the given field with a key function, put records missing the field last, and not change the input."
 
 
 def test_input_unchanged():
     people = [dict(p) for p in PEOPLE]
     sort_records(people, "age", descending=True)
-    assert people == PEOPLE
+    assert people == PEOPLE, "sort_records must not reorder or change the list passed in: use sorted()."
 
 
 def test_descending_keyword_only():

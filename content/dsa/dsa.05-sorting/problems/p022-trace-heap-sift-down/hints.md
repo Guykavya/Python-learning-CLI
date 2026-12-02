@@ -1,11 +1,11 @@
 ## Hint 1
 
-Start at index 2 (value 2): its only child is index 5 (value 5). 5 > 2 so swap: `[3, 9, 5, 1, 4, 2]`. Index 5 has no children, the loop ends.
+Start at the last index that has a child. Write its index, its value, and the index and value of its child. Is the child bigger than the parent? If you swap, does the swapped item have children of its own?
 
 ## Hint 2
 
-Start at index 1 (value 9): children 1 and 4 (indices 3 and 4) are both smaller. No swap at all, only the `start 1` line.
+For the next start index, compare the parent with **both** children. Is any child bigger than the parent? If not, the loop stops at once: which lines does the trace print in that case?
 
 ## Hint 3
 
-Start at index 0 (value 3): children 9 and 5, the larger is 9 (index 1): swap, then at index 1 children 1 and 4: 4 is larger than 3, swap again.
+For the root, which child is the larger one? After the swap, the moved value sits one level lower: compare it with its two children again. How long does it keep sinking, and where does it stop?

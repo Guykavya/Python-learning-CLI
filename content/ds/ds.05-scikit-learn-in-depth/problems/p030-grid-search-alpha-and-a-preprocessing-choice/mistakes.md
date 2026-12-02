@@ -1,0 +1,4 @@
+- Putting the string `"scale"` in the grid as a *parameter* (`scale__with_mean`) when you want to swap the step.
+- Forgetting `scoring=`: the default for a regressor is R2, so the search optimises something else.
+- Leaving out `.fit(X, y)`: the object is returned unfitted.
+- Using the best parameters afterwards on the test set without the refit (use `search.predict`).

@@ -1,0 +1,4 @@
+- Passing a 1-D list: the encoder needs `reshape(-1, 1)`.
+- Fitting on train and test together, so the unseen city becomes a column and the error never shows.
+- Leaving the default `handle_unknown="error"`.
+- Using the removed argument `sparse=`: it is `sparse_output=`.

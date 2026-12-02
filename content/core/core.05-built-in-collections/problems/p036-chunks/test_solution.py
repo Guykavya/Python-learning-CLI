@@ -25,16 +25,16 @@ def test_example():
 
 
 def test_exact_fit():
-    assert run("1 2 3 4\n2\n") == ["1: 1 2", "2: 3 4"]
+    assert run("1 2 3 4\n2\n") == ["1: 1 2", "2: 3 4"], "When the list divides exactly, every chunk has k items and there is no leftover chunk."
 
 
 def test_k_bigger_than_list():
-    assert run("x y\n5\n") == ["1: x y"]
+    assert run("x y\n5\n") == ["1: x y"], "If k is bigger than the list, you get one chunk with all items. Slicing past the end is safe, so avoid special code that loses items."
 
 
 def test_k_one():
-    assert run("p q\n1\n") == ["1: p", "2: q"]
+    assert run("p q\n1\n") == ["1: p", "2: q"], "With k = 1 each item is a chunk of its own, numbered from 1."
 
 
 def test_empty():
-    assert run("\n3\n") == ["No chunks"]
+    assert run("\n3\n") == ["No chunks"], "An empty list has no chunks: print 'No chunks'. Check the empty case so you do not print an empty chunk line."

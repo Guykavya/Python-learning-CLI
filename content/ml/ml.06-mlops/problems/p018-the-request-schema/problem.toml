@@ -1,0 +1,6 @@
+id = "ml.06.p018"
+title = "The request schema"
+tier = "drill"
+kind = "code"
+topics = ["FastAPI", "pydantic", "input contract", "validation", "422"]
+minutes = 25

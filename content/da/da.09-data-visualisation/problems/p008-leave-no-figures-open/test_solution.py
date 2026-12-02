@@ -33,7 +33,7 @@ def test_no_figure_stays_open(tmp_path):
 
 def test_empty_input(tmp_path):
     assert render_all({}, tmp_path) == [], "no frames: no files and an empty list."
-    assert plt.get_fignums() == []
+    assert plt.get_fignums() == [], "No figure may stay open, even for empty input: close every figure you create."
 
 
 def test_error_reaches_the_caller_but_figures_are_closed(tmp_path):

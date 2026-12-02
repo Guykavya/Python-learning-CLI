@@ -25,5 +25,12 @@ such as a queue of customers or the moves of a game. Also for very small collect
 quick scan costs less than hashing. If you need both order and fast membership, keep both: a
 list for order and a set for "seen" (or a dict, which keeps insertion order).
 
-Key ideas to check: list `in` is a linear scan, O(n); a loop of them is O(n²) with an estimate;
-set uses hashing, O(1) average; trade-offs in order, duplicates, hashability and memory.
+**Checklist: your answer should mention**
+- [ ] List `in` compares item by item (linear scan): O(n)
+- [ ] ★ A loop of n checks costs about n²/2 comparisons: O(n²), about 2×10^10 for 200,000
+- [ ] ★ Set `in` hashes the name and jumps to one slot: O(1) average, so the loop is O(n)
+- [ ] Set gives up order and indexing, and keeps no duplicates
+- [ ] Set items must be hashable, and the table uses more memory
+- [ ] List is better when order, positions or duplicates matter, or for tiny collections
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

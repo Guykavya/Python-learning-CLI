@@ -1,0 +1,3 @@
+- Assuming the two classes solve the same problem because both are "linear SVMs".
+- Thinking the larger `intercept_scaling` makes the intercept larger: it makes its **penalty** smaller.
+- Printing `1.0` for the intercept scaling: the default in scikit-learn 1.9 is the integer `1`.

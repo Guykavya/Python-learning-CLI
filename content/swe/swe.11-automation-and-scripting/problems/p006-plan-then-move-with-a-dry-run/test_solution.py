@@ -52,7 +52,7 @@ def test_dry_run_changes_nothing(messy):
 
 def test_real_run_moves_and_keeps_contents(messy):
     apply_moves(plan_moves(messy), messy)
-    assert (messy / "documents" / "a.pdf").read_bytes() == b"pdf"
+    assert (messy / "documents" / "a.pdf").read_bytes() == b"pdf", "a.pdf must be moved into documents/ with its content unchanged."
     assert (messy / "images" / "b.PNG").read_bytes() == b"png", "b.PNG goes into the EXISTING images folder."
     assert (messy / "images" / "old.png").read_bytes() == b"old", "The file already in images/ must stay."
     assert (messy / "other" / "c").read_bytes() == b"none", "Create the category folder when it is missing."
@@ -71,7 +71,7 @@ def test_journal_lists_the_moves(messy):
 
 def test_no_journal_when_nothing_moved(tmp_path):
     (tmp_path / ".only-hidden").write_bytes(b"x")
-    assert apply_moves(plan_moves(tmp_path), tmp_path) == []
+    assert apply_moves(plan_moves(tmp_path), tmp_path) == [], "Applying an empty plan (everything already sorted) must return no moves."
     assert not (tmp_path / JOURNAL).exists(), "Nothing moved: do not write a journal (it would replace the last real one)."
 
 

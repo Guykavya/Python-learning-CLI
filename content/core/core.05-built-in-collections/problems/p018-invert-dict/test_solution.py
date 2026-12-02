@@ -33,7 +33,7 @@ def test_repeated_key():
 
 
 def test_all_unique():
-    assert run("2\nx 1\ny 2\n") == ["1 -> x", "2 -> y"]
+    assert run("2\nx 1\ny 2\n") == ["1 -> x", "2 -> y"], "When every value is unique, each value maps to its one key. Check you flip key and value, and print 'value -> key' in the expected order."
 
 
 def test_empty():

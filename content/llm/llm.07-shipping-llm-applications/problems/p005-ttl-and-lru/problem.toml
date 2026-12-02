@@ -1,0 +1,6 @@
+id = "llm.07.p005"
+title = "TTL and LRU"
+tier = "applied"
+kind = "code"
+topics = ["TTL", "LRU", "hit rate"]
+minutes = 30

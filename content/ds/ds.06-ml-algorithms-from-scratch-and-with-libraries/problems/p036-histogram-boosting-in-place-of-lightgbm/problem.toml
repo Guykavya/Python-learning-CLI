@@ -1,0 +1,6 @@
+id = "ds.06.p036"
+title = "Histogram boosting in place of LightGBM"
+tier = "applied"
+kind = "explain"
+topics = ["histogram boosting", "LightGBM", "XGBoost", "HistGradientBoosting", "explain"]
+minutes = 25

@@ -28,3 +28,13 @@ that shared state: the application's own "random" choices suddenly repeat on eve
 test that depends on call order can break when an unrelated import changes. A private
 `rng = random.Random(seed)` gives the library reproducibility without touching anyone else's
 generator, and the caller can pass a seed in when it wants repeatable results.
+
+**Checklist: your answer should mention**
+- [ ] ★ A verdict and a reason for each of the five jobs
+- [ ] Jobs 1 and 3: `random.Random(seed)`; jobs 2 and 4: `secrets`; job 5: plain `random`
+- [ ] ★ Mersenne Twister is deterministic: 624 outputs reveal the state and all future outputs
+- [ ] Seeding with the time is guessable, so an attacker can try each seed
+- [ ] `secrets` cannot be seeded, so it cannot repeat a quiz or a graph
+- [ ] A library should use its own `random.Random(seed)`; `random.seed` resets everyone's shared generator
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

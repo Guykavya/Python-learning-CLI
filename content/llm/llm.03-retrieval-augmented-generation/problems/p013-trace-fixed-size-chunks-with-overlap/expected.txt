@@ -1,0 +1,4 @@
+4 chunks: ['abcdefghij', 'hijklmnopq', 'opqrstuvwx', 'vwxyz']
+2 chunks: ['abcdefghij', 'klmnopqrst']
+1 chunks: ['abc']
+error: overlap must be smaller than size

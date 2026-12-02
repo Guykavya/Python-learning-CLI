@@ -41,8 +41,8 @@ def test_example():
 
 
 def test_empty_shapes():
-    assert flatten([]) == []
-    assert flatten([[[]]]) == []
+    assert flatten([]) == [], 'Case flatten([]): flatten must collect every non-list item in order, going into nested lists recursively, without changing the input.'
+    assert flatten([[[]]]) == [], 'Case flatten([[[]]]): flatten must collect every non-list item in order, going into nested lists recursively, without changing the input.'
 
 
 def test_strings_and_tuples_are_items():
@@ -53,14 +53,14 @@ def test_deep():
     data = 1
     for _ in range(50):
         data = [data]
-    assert flatten(data) == [1]
+    assert flatten(data) == [1], 'Case flatten(data): flatten must collect every non-list item in order, going into nested lists recursively, without changing the input.'
 
 
 def test_input_unchanged():
     data = [1, [2, [3]], [4]]
     before = copy.deepcopy(data)
     flatten(data)
-    assert data == before
+    assert data == before, "flatten must not change the nested list passed in."
 
 
 def test_is_recursive():

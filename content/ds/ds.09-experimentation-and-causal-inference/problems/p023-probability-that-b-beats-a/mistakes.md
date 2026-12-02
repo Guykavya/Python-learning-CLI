@@ -1,0 +1,4 @@
+- Drawing the control posterior from the treatment counts (or the reverse): the sign of every result flips.
+- Using `np.random.beta`: results then depend on global state.
+- Reporting `1 − p_better` as "the p-value".
+- Calling a 92% probability "significant": it is a statement of belief, not a test.

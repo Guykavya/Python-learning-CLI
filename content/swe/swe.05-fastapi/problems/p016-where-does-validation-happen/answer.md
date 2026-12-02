@@ -11,8 +11,10 @@
 **Checklist: your answer should mention**
 - [ ] Python ignores hints, but FastAPI reads the signature and Pydantic enforces it at runtime
 - [ ] the lifecycle order: routing, reading/parsing, validation, endpoint, response filter
-- [ ] validation happens before the endpoint runs, so the function receives clean, typed values
+- [ ] ★ validation happens before the endpoint runs, so the function receives clean, typed values
 - [ ] a 422 is a client error: well-formed request, data breaks the declared rules; all errors in one response
 - [ ] clients use `type` and `loc`, not `msg`
-- [ ] business rules that need the database (username taken) are checked in the endpoint and answered with 409 (or 403 / another 4xx), not 422
+- [ ] ★ business rules that need the database (username taken) are checked in the endpoint and answered with 409 (or 403 / another 4xx), not 422
 - [ ] a 422 is not a server bug: count it, do not alert like a 500
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -79,7 +79,7 @@ def test_200_and_the_body():
 def test_404_and_a_custom_header():
     with serve(H) as (host, port):
         status, headers, body = http_get(host, port, "/missing")
-    assert status == 404 and body == b"not found"
+    assert status == 404 and body == b"not found", "A missing page must give status 404 and the body b'not found': check how you read the status line and the body."
     assert headers["x-test"] == "spaced", "Strip the spaces around header values."
 
 

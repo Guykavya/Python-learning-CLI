@@ -37,7 +37,7 @@ def test_numbers_dates_booleans_and_none_are_unchanged():
     values = [-5, 3.5, True, datetime(2024, 3, 15), None, 0]
     back = roundtrip(values)
     assert back["A1"].value == -5 and back["A1"].data_type == "n", "a negative NUMBER stays a number."
-    assert back["A2"].value == 3.5 and back["A3"].value is True and back["A4"].value == datetime(2024, 3, 15) and back["A5"].value is None
+    assert back["A2"].value == 3.5 and back["A3"].value is True and back["A4"].value == datetime(2024, 3, 15) and back["A5"].value is None, "Numbers, booleans, dates and None must be written unchanged: only text that starts like a formula needs protecting."
 
 
 def test_returns_the_cell():

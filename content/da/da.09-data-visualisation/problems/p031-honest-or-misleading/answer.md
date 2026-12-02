@@ -12,9 +12,11 @@
    unprecedented. Fix: draw all 24 months, start at 0, and state the change in numbers ("Revenue grew 11% from 2023 to 2024").
 
 **Checklist: your answer should mention**
+- [ ] ★ for each chart, what the reader is led to believe and a concrete fix
 - [ ] the truncated axis / lie factor for chart 1
 - [ ] two arbitrary scales (a false crossing) for chart 2
 - [ ] too many similar slices and an unordered colour map for chart 3
 - [ ] 3D distorts and hides data (chart 4)
 - [ ] the window and the claim in the title (chart 5)
-- [ ] a concrete fix for every chart
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

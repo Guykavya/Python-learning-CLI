@@ -1,0 +1,6 @@
+id = "ds.09.p014"
+title = "Sample ratio mismatch"
+tier = "drill"
+kind = "code"
+topics = ["SRM", "chi-square test", "trust checks", "assignment bugs"]
+minutes = 25

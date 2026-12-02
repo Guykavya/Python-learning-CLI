@@ -1,0 +1,6 @@
+id = "ml.01.p026"
+title = "unbroadcast"
+tier = "deep"
+kind = "code"
+topics = ["broadcasting", "autograd", "Tensor", "gradient shapes", "finite differences"]
+minutes = 30

@@ -1,0 +1,6 @@
+id = "llm.01.p017"
+title = "Ask the small model first"
+tier = "challenge"
+kind = "code"
+topics = ["model routing", "cascade", "escalation", "cost", "validation"]
+minutes = 50

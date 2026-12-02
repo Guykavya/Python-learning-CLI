@@ -1,0 +1,4 @@
+- `actual − forecast` for the bias: the chapter reports the sign as `forecast − actual`, so "too high" is positive.
+- RMSE as the square root of the mean **absolute** error.
+- Dividing by the forecast in MAPE (it is the actual).
+- A zero actual: NumPy returns `inf` with a warning; the function must raise.

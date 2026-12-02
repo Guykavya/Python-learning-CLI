@@ -31,7 +31,7 @@ def test_result_is_a_list_of_floats():
 def test_missing_value_stays_missing():
     out = to_kg([None, float("nan"), 2], ["kg", "g", "kg"])
     assert math.isnan(out[0]) and math.isnan(out[1]), "a missing value stays nan (never 0). Got %s." % out
-    assert out[2] == 2.0
+    assert out[2] == 2.0, f"the third value (2 kg) must stay 2.0, got {out[2]!r}"
 
 
 def test_unknown_unit_raises_value_error_naming_it():

@@ -9,11 +9,12 @@
 **Six questions per endpoint.** (1) Who is calling? (authentication) (2) May they do this to this object? (authorisation, including ownership) (3) Is every input checked? (4) What can this cost? (rate and size limits) (5) What if it is called twice? (idempotency) (6) What do we log and what do we leak?
 
 **Checklist: your answer should mention**
-- [ ] identification is a claim without proof (a username)
-- [ ] authentication is proving the claim (password, token, key)
-- [ ] authorisation is deciding what the proven identity may do, including ownership of the object
+- [ ] identification is a claim without proof (a username); authentication proves it (password, token, key)
+- [ ] ★ authorisation is deciding what the proven identity may do, including ownership of the object
 - [ ] one example endpoint for each word
 - [ ] accountability needs an audit log (who, what, which object, when) that depends on trustworthy authentication
-- [ ] the bug: a valid login lets a user read or change another user's object because only authentication was done
+- [ ] ★ the bug: a valid login lets a user read or change another user's object because only authentication was done
 - [ ] deny by default, and check ownership in the query
 - [ ] the six questions, with question 1 = authentication and question 2 = authorisation
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

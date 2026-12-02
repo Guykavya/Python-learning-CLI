@@ -55,7 +55,7 @@ def test_server_timing_header(client):
 
 def test_unknown_paths_get_the_headers_too(client):
     r = client.get("/nowhere", headers={"X-Request-ID": "lost-1"})
-    assert r.status_code == 404
+    assert r.status_code == 404, f"An unknown path must still answer 404, got {r.status_code}"
     assert r.headers.get("x-request-id") == "lost-1", (
         "A 404 must carry the request id too: middleware wraps the router, so add the headers to whatever call_next returns.")
     assert TIMING.fullmatch(r.headers.get("server-timing", "")), "A 404 must carry Server-Timing too."

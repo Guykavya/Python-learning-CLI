@@ -212,3 +212,74 @@ def test_home_animates_and_can_be_switched_off(home):
             await pilot.press("q")
 
     asyncio.run(drive())
+
+
+def test_home_lists_reviews_and_flashcards(home):
+    from learn.home import actions
+
+    cli.main(["init"])
+    keys = {k: w for k, _, w in actions(cli._home_data())}
+    assert keys["v"] == ["review"] and keys["f"] == ["cards"], "reviews and flashcards must be one key away"
+
+
+def test_review_screen_starts_the_chosen_due_review(home):
+    from learn.panels import ReviewApp
+
+    due = [{"id": PID, "title": "Rectangle", "due": "2026-01-01"}]
+    soon = [{"id": "core.02.p002", "title": "Later one", "due": "2099-01-01"}]
+
+    async def drive() -> None:
+        app = ReviewApp(due, soon)
+        async with app.run_test(size=(120, 30)) as pilot:
+            await pilot.pause()
+            await pilot.press("enter")
+            await pilot.pause()
+        assert app.return_value == PID, "Enter on a due review must return its id"
+
+        app = ReviewApp(due, soon)
+        async with app.run_test(size=(120, 30)) as pilot:
+            await pilot.pause()
+            await pilot.press("down", "enter")
+            await pilot.pause()
+            assert app.return_value is None, "a review that is not due yet must not start"
+            await pilot.press("q")
+        assert app.return_value is None
+
+    asyncio.run(drive())
+
+
+def test_cards_screen_reveals_steps_filters_and_exports(home):
+    from learn.panels import CardsApp
+
+    deck = [{"front": f"Q{i}", "back": f"A{i}", "module": "core.01" if i < 2 else "core.02", "section": "1. S"} for i in range(4)]
+    exported = []
+
+    async def drive() -> None:
+        app = CardsApp(deck, lambda anki: exported.append(anki) or "saved", seed=1)
+        async with app.run_test(size=(120, 30)) as pilot:
+            await pilot.pause()
+            assert not app.shown
+            await pilot.press("space")
+            assert app.shown, "space must show the answer"
+            await pilot.press("n")
+            assert not app.shown and app.index == 1, "next hides the answer again"
+            first = app.current()["module"]
+            await pilot.press("m")
+            assert {c["module"] for c in app.deck} == {first}, "m limits the deck to this card's module"
+            await pilot.press("m")
+            assert len(app.deck) == 4, "m again brings back every module"
+            await pilot.press("e", "k")
+            assert exported == [False, True], "e exports CSV, k exports Anki"
+            await pilot.press("q")
+
+    asyncio.run(drive())
+
+
+def test_review_and_cards_commands_stay_plain_without_tui(home, capsys):
+    cli.main(["init"])
+    capsys.readouterr()
+    assert cli.main(["review"]) == 0
+    assert "Reviews due now: 0" in capsys.readouterr().out
+    assert cli.main(["cards", "core.01"]) == 0
+    assert "cards from 1 chapter(s) written to" in capsys.readouterr().out, "plain cards must still export a CSV"
+    assert (home / "library" / "cards" / "core-01.csv").exists(), "the CSV goes to library/cards"

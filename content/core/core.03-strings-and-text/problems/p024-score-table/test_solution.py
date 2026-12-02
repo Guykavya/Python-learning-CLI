@@ -51,4 +51,4 @@ def test_names_with_spaces_and_accents():
     out = run("  Zoë Saldana ,100\nJosé,0\nLi, 50\n")
     assert out[2:5] == ["Zoë Saldana    100", "José             0", "Li              50"], (
         "Names can contain spaces and accents. Strip only the ends.")
-    assert out[6] == "Average       50.0"
+    assert out[6] == "Average       50.0", "The Average line must show the mean of 100, 0 and 50 with 1 decimal in the same column layout."

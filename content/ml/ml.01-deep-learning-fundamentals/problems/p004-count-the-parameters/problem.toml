@@ -1,0 +1,6 @@
+id = "ml.01.p004"
+title = "Count the parameters"
+tier = "drill"
+kind = "code"
+topics = ["parameters", "layer sizes", "weights and biases"]
+minutes = 10

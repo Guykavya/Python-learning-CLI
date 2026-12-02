@@ -1,0 +1,6 @@
+id = "ml.02.p016"
+title = "Reproducible shuffling"
+tier = "applied"
+kind = "code"
+topics = ["DataLoader", "shuffle", "torch.Generator", "drop_last", "reproducibility"]
+minutes = 20

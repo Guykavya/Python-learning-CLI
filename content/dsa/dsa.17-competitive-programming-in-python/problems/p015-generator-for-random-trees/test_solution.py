@@ -36,7 +36,7 @@ def test_valid_trees(shape):
 
 
 def test_default_shape_is_random():
-    assert random_tree(30, random.Random(3)) == random_tree(30, random.Random(3), "random")
+    assert random_tree(30, random.Random(3)) == random_tree(30, random.Random(3), "random"), "random_tree must be reproducible: the same seeded Random and the same default kind must give the same tree."
 
 
 def test_same_seed_same_tree():

@@ -22,7 +22,7 @@ def run(stdin: str, timeout: float = 10) -> list[str]:
 def test_example():
     assert run("a b c d e f g\n") == [
         "Even positions: a c e g", "Odd positions: b d f", "Reversed: g f e d c b a",
-        "Last three: e f g", "Without ends: b c d e f"]
+        "Last three: e f g", "Without ends: b c d e f"], "Check each slice against the example: even positions use [::2], odd positions use [1::2], and the reversed list uses [::-1]."
 
 
 def test_one_word():

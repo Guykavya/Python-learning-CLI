@@ -17,78 +17,85 @@ Function style (`main(argv)` returning an exit code for CLI problems). Ids `swe.
 
 ## A. What is worth automating, and script anatomy (Ch. 1–2)
 
-| # | Title | Tier | Kind | Idea / what the tests check |
-|---|---|---|---|---|
-| 1 | Is it worth it? ✅ | drill | code | `worth_it(minutes_per_run, runs_per_year, minutes_to_build, minutes_to_maintain_per_year, years=3)` (Ch. 1.1) → `(worth, minutes_saved)`; break-even case; zero runs |
-| 2 | What is wrong with this script? ✅ | drill | explain | the chapter's first script (Ch. 2.1): hard-coded path, no dry run, `print` for errors, exit 0 on failure, works only from one folder; say what goes wrong for each and the fix (Ch. "Try it: what is wrong?") |
-| 3 | Exit codes and the two streams ✅ | drill | code | `main(argv)`: data to stdout, messages to stderr, 0 success, 1 runtime failure (missing folder), 2 usage error; `python tool.py ... | wc -l` must count only data lines (test checks `capsys` out/err separately) (Ch. 2.3–2.4) |
+| # | Title | Tier | Kind | Idea / what the tests check | Quality: how to improve | Flexibility: how to improve |
+|---|---|---|---|---|---|---|
+| 1 | Is it worth it? ✅ | drill | code | `worth_it(minutes_per_run, runs_per_year, minutes_to_build, minutes_to_maintain_per_year, years=3)` (Ch. 1.1) → `(worth, minutes_saved)`; break-even case; zero runs | Eight tests on the payoff formula, no bare asserts; the factor of 2 maintenance cost is given, so a boundary case (break-even) is covered. | Any equivalent formula passes; optional: parameterise the maintenance factor. |
+| 2 | What is wrong with this script? ✅ | drill | explain | the chapter's first script (Ch. 2.1): hard-coded path, no dry run, `print` for errors, exit 0 on failure, works only from one folder; say what goes wrong for each and the fix (Ch. "Try it: what is wrong?") | Model answer about 625 words; no rubric for the issues to find (exit codes, streams, hard-coded paths). | List or rewrite both fine; optional: submit the corrected script too. |
+| 3 | Exit codes and the two streams ✅ | drill | code | `main(argv)`: data to stdout, messages to stderr, 0 success, 1 runtime failure (missing folder), 2 usage error; `python tool.py ... | wc -l` must count only data lines (test checks `capsys` out/err separately) (Ch. 2.3–2.4) | Exit codes and two streams tested via main and as a real program; 4 bare asserts on list results. | Any argparse or manual parsing passes; stretch: add --count or JSON output. |
 
 ## B. A real tool with argparse: `tidy` (Ch. 3–4)
 
-| # | Title | Tier | Kind | Idea / what the tests check |
-|---|---|---|---|---|
-| 4 | The `tidy` parser ✅ | drill | code | `build_parser()` with subcommands `organize FOLDER [--dry-run]`, `undo FOLDER`, `dupes FOLDER [--min-size N]`, a global `-v` count; `--help` exits 0; a missing subcommand exits 2 |
-| 5 | Where does each file go? ✅ | drill | code | `category_for(path)` (case-insensitive extension map, default `other`) and `unique_destination(dst)` → `a (1).txt`, `a (2).txt`; never returns an existing path |
-| 6 | Plan, then move, with a dry run ✅ | applied | code | `plan_moves(root)` skips hidden files and the category folders; `apply_moves(moves, root, dry_run)` writes a JSON undo log; dry run changes nothing on disk (the test snapshots the tree) |
-| 7 | Twice is harmless, undo is exact ✅ | applied | code | running `organize` twice moves nothing the second time; `undo(root)` restores every file to its original path and removes the log; the chapter's tests of Ch. 4 adapted (Ch. "Try it: the test that proves it") |
-| 8 | Find duplicates by content ✅ | deep | code | `find_duplicates(root, min_size)`: group by size first, then SHA-256 in chunks; names do not matter; empty files ignored by default; results sorted for a stable answer |
-| 9 | What does argparse make of it? ✅ | drill | trace | `assessment = "trace"`. `⚠ HAND-TRACE` 6 command lines against the `tidy` parser (`-vv organize x`, `organize --dry-run`, `dupes x --min-size abc`, …); write the resulting `Namespace` fields or `exit 2`; confirm by running when writing |
+| # | Title | Tier | Kind | Idea / what the tests check | Quality: how to improve | Flexibility: how to improve |
+|---|---|---|---|---|---|---|
+| 4 | The `tidy` parser ✅ | drill | code | `build_parser()` with subcommands `organize FOLDER [--dry-run]`, `undo FOLDER`, `dupes FOLDER [--min-size N]`, a global `-v` count; `--help` exits 0; a missing subcommand exits 2 | Parser tests cover subcommands, -n/--dry-run, counted verbose and exit codes; 4 bare asserts on Namespace fields. | Any argparse layout passes; optional: add a mutually exclusive group. |
+| 5 | Where does each file go? ✅ | drill | code | `category_for(path)` (case-insensitive extension map, default `other`) and `unique_destination(dst)` → `a (1).txt`, `a (2).txt`; never returns an existing path | Name collision counters and double suffix covered; no bare asserts. | Counter format pinned (name-1.ext?) so state it clearly; optional: other suffix styles. |
+| 6 | Plan, then move, with a dry run ✅ | applied | code | `plan_moves(root)` skips hidden files and the category folders; `apply_moves(moves, root, dry_run)` writes a JSON undo log; dry run changes nothing on disk (the test snapshots the tree) | Plan-then-apply with dry run and journal tested; 2 bare asserts on bytes and results. | Plan as list of tuples or dataclass passes; stretch: add progress callbacks. |
+| 7 | Twice is harmless, undo is exact ✅ | applied | code | running `organize` twice moves nothing the second time; `undo(root)` restores every file to its original path and removes the log; the chapter's tests of Ch. 4 adapted (Ch. "Try it: the test that proves it") | End to end idempotence and exact undo tested; 13 of 30 asserts bare on return codes and text. | Journal format free; stretch: partial undo. |
+| 8 | Find duplicates by content ✅ | deep | code | `find_duplicates(root, min_size)`: group by size first, then SHA-256 in chunks; names do not matter; empty files ignored by default; results sorted for a stable answer | Hash-by-size-first approach tested incl. symlinks and empty files; one bare assert. | Any grouping strategy passes; optional: partial hashing. |
+| 9 | What does argparse make of it? ✅ | drill | trace | `assessment = "trace"`. `⚠ HAND-TRACE` 6 command lines against the `tidy` parser (`-vv organize x`, `organize --dry-run`, `dupes x --min-size abc`, …); write the resulting `Namespace` fields or `exit 2`; confirm by running when writing | The parser block is not a program, so I checked expected lines by reasoning only; the sample answer line starts at 0 while questions start at 1. | Exact line match, all-or-nothing; allow Namespace repr variants. |
 
 ## C. Click (Ch. 5)
 
-| # | Title | Tier | Kind | Idea / what the tests check |
-|---|---|---|---|---|
-| 10 | The same tool in Click ✅ | applied | code | `cli` group with `organize` and `undo` commands, `click.Path(exists=True, file_okay=False)`, `--dry-run` flag; calls the **same** functions as the argparse version; tested with `CliRunner` (exit codes, output) |
-| 11 | Keep the command line thin ✅ | applied | explain | `assessment = "explain"`. Why the logic lives in plain functions and the CLI layer only parses and prints: testing without a terminal, two front ends (argparse and Click) for one core, reuse in a scheduled job (Ch. 5.4, "Try it: spot the thin layer"); checklist |
+| # | Title | Tier | Kind | Idea / what the tests check | Quality: how to improve | Flexibility: how to improve |
+|---|---|---|---|---|---|---|
+| 10 | The same tool in Click ✅ | applied | code | `cli` group with `organize` and `undo` commands, `click.Path(exists=True, file_okay=False)`, `--dry-run` flag; calls the **same** functions as the argparse version; tested with `CliRunner` (exit codes, output) | Click CliRunner tests cover help, version, confirm and library calls; 4 bare asserts on output lines. | Click or Typer both fine if tests only use CliRunner; optional: compare against argparse. |
+| 11 | Keep the command line thin ✅ | applied | explain | `assessment = "explain"`. Why the logic lives in plain functions and the CLI layer only parses and prints: testing without a terminal, two front ends (argparse and Click) for one core, reuse in a scheduled job (Ch. 5.4, "Try it: spot the thin layer"); checklist | Model answer about 530 words; no rubric on thin CLI versus library. | Bullets or code sketch fine; optional: refactor their own script. |
 
 ## D. Files and folders (Ch. 6)
 
-| # | Title | Tier | Kind | Idea / what the tests check |
-|---|---|---|---|---|
-| 12 | Write a file so a crash cannot break it ✅ | drill | code | `atomic_write_text(path, text)` via a temp file in the same folder, `flush` + `os.fsync`, `os.replace`; a simulated crash before replace leaves the old content (Ch. 6.3) |
-| 13 | Delete old files, safely ✅ | deep | code | `delete_older_than(root, days, now, dry_run=True)`: only regular files inside `root` (`is_inside`, Ch. 6.4), never follows symlinks out of the folder, dry run by default, returns what it would delete; a `root` of `/` or the home folder is refused |
-| 14 | What changed since last time? ✅ | applied | code | `snapshot(root)` → `{relpath: (size, mtime_ns)}`; `changes(old, new)` → added, removed, modified, sorted (Ch. 6.5) |
-| 15 | Path traps ✅ | drill | trace | `⚠ HAND-TRACE` 6 `pathlib` expressions (`Path("data") / "/etc"`, `.suffix` of `"a.tar.gz"`, `.stem`, `glob("*")` with a hidden file, `with_suffix("")`, `resolve()` of `..`); write each result (Ch. 6.2) |
+| # | Title | Tier | Kind | Idea / what the tests check | Quality: how to improve | Flexibility: how to improve |
+|---|---|---|---|---|---|---|
+| 12 | Write a file so a crash cannot break it ✅ | drill | code | `atomic_write_text(path, text)` via a temp file in the same folder, `flush` + `os.fsync`, `os.replace`; a simulated crash before replace leaves the old content (Ch. 6.3) | Atomic write with crash points and fsync tested; 2 bare asserts on text and path. | Temp file plus os.replace is the intended path; tests inject crash points. |
+| 13 | Delete old files, safely ✅ | deep | code | `delete_older_than(root, days, now, dry_run=True)`: only regular files inside `root` (`is_inside`, Ch. 6.4), never follows symlinks out of the folder, dry run by default, returns what it would delete; a `root` of `/` or the home folder is refused | Safe deletion with dry run default, root and home refusals, and symlinks; 2 bare asserts on lists. | Any traversal passes; stretch: size caps or trash instead of delete. |
+| 14 | What changed since last time? ✅ | applied | code | `snapshot(root)` → `{relpath: (size, mtime_ns)}`; `changes(old, new)` → added, removed, modified, sorted (Ch. 6.5) | Snapshot compare with mtime and size tested; 2 bare asserts, plus the same-size-new-mtime case. | dict snapshot is pinned; optional: hash-based changes. |
+| 15 | Path traps ✅ | drill | trace | `⚠ HAND-TRACE` 6 `pathlib` expressions (`Path("data") / "/etc"`, `.suffix` of `"a.tar.gz"`, `.stem`, `glob("*")` with a hidden file, `with_suffix("")`, `resolve()` of `..`); write each result (Ch. 6.2) | Output matches running the program (machine-checked, 6 lines). | Exact line match; add a Windows-path variant. |
 
 ## E. Running other programs (Ch. 7)
 
-| # | Title | Tier | Kind | Idea / what the tests check |
-|---|---|---|---|---|
-| 16 | Fix the injection ✅ | applied | code | `assessment = "fix"`. `count_lines(filename)` builds `subprocess.run(f"... {filename}", shell=True)`; a file named `x; echo HACKED` runs a second command. Fix with a list of arguments (child is `sys.executable -c ...`), no shell; tests with spaces, quotes and `;` in names (Ch. 7.1, "Try it: fix the injection") |
-| 17 | Run with a timeout and a useful error ✅ | deep | code | `run_tool(args, timeout)`: `capture_output`, `text=True`, `check=True`; a timeout or a non-zero exit becomes `ToolFailed` with the command, the code and the **last 5 lines** of stderr; the child is a small Python script that sleeps or fails |
+| # | Title | Tier | Kind | Idea / what the tests check | Quality: how to improve | Flexibility: how to improve |
+|---|---|---|---|---|---|---|
+| 16 | Fix the injection ✅ | applied | code | `assessment = "fix"`. `count_lines(filename)` builds `subprocess.run(f"... {filename}", shell=True)`; a file named `x; echo HACKED` runs a second command. Fix with a list of arguments (child is `sys.executable -c ...`), no shell; tests with spaces, quotes and `;` in names (Ch. 7.1, "Try it: fix the injection") | Fix-style injection with six payloads; no bare asserts; tests also check no shell and timeout. | Any list-argument fix passes; hint ladder should mention subprocess list form. |
+| 17 | Run with a timeout and a useful error ✅ | deep | code | `run_tool(args, timeout)`: `capture_output`, `text=True`, `check=True`; a timeout or a non-zero exit becomes `ToolFailed` with the command, the code and the **last 5 lines** of stderr; the child is a small Python script that sleeps or fails | Timeout test spawns a real 30 s sleeping child process and relies on kill; slow if the timeout is wrong; 1 bare assert. | Any message wording containing command, code and stderr tail passes; stretch: retries. |
 
 ## F. Configuration and logging (Ch. 8)
 
-| # | Title | Tier | Kind | Idea / what the tests check |
-|---|---|---|---|---|
-| 18 | Defaults, file, environment, flags ✅ | applied | code | the chapter's `load(path=None, env=None)` (Ch. 8.1) extended with CLI overrides: defaults < TOML file (`tomllib`) < environment `TIDY_*` < flags; types converted; unknown keys in the file reported |
-| 19 | Where does this value go? ✅ | drill | trace | `⚠ HAND-TRACE` 5 settings given in different places; write the final value of each and its source (Ch. "Try it: where does this value go?") |
-| 20 | Logging that helps at 3 a.m. ✅ | drill | code | `setup_logging(verbose, logfile, stream)` (Ch. 8.2): console WARNING/INFO/DEBUG by `-v` count, the log file always DEBUG with timestamps, no duplicate handlers when called twice |
+| # | Title | Tier | Kind | Idea / what the tests check | Quality: how to improve | Flexibility: how to improve |
+|---|---|---|---|---|---|---|
+| 18 | Defaults, file, environment, flags ✅ | applied | code | the chapter's `load(path=None, env=None)` (Ch. 8.1) extended with CLI overrides: defaults < TOML file (`tomllib`) < environment `TIDY_*` < flags; types converted; unknown keys in the file reported | Four-layer precedence with sources tested; 6 bare asserts on sources dict; unknown keys reported. | Any structure passes; optional: type conversion registry. |
+| 19 | Where does this value go? ✅ | drill | trace | `⚠ HAND-TRACE` 5 settings given in different places; write the final value of each and its source (Ch. "Try it: where does this value go?") | The snippet uses load from p018, so I could not run it standalone; expected values unverified by me. | Exact line match; ask the learner to change one input and predict again. |
+| 20 | Logging that helps at 3 a.m. ✅ | drill | code | `setup_logging(verbose, logfile, stream)` (Ch. 8.2): console WARNING/INFO/DEBUG by `-v` count, the log file always DEBUG with timestamps, no duplicate handlers when called twice | Logging setup tested for levels, handlers and no duplicates; no bare asserts. | Any handlers pass; stretch: rotating file handler. |
 
 ## G. Data and web automation (Ch. 9–11)
 
-| # | Title | Tier | Kind | Idea / what the tests check |
-|---|---|---|---|---|
-| 21 | From a CSV to a weekly e-mail ✅ | applied | code | `summarize(csv_text)` → totals per category and **bad rows reported, not hidden** (line numbers); `build_email(totals, bad_lines, sender, to)` with `email.message.EmailMessage`; `send(msg, transport)` with the fake (Ch. 9, "Try it: test the bad-row rule") |
-| 22 | Web automation without a browser ✅ | applied | code | against the test's local server: `fetch_books(base_url)` with a timeout, follows the "next page" links, parses titles and prices with `html.parser` (the chapter's `BookParser` style); a 500 page raises with the URL |
-| 23 | Wait for the right thing ✅ | deep | explain | browser automation (Playwright, read-only here): why `sleep(3)` is flaky, what to wait for instead (an element state, a network response), why text locators beat CSS paths (Ch. 11.4–11.5, "Try it: wait for the right thing") |
+| # | Title | Tier | Kind | Idea / what the tests check | Quality: how to improve | Flexibility: how to improve |
+|---|---|---|---|---|---|---|
+| 21 | From a CSV to a weekly e-mail ✅ | applied | code | `summarize(csv_text)` → totals per category and **bad rows reported, not hidden** (line numbers); `build_email(totals, bad_lines, sender, to)` with `email.message.EmailMessage`; `send(msg, transport)` with the fake (Ch. 9, "Try it: test the bad-row rule") | CSV to e-mail with bad row rule tested; 5 bare asserts on lists and headers. | EmailMessage and fake transport are pinned; optional: HTML part. |
+| 22 | Web automation without a browser ✅ | applied | code | against the test's local server: `fetch_books(base_url)` with a timeout, follows the "next page" links, parses titles and prices with `html.parser` (the chapter's `BookParser` style); a 500 page raises with the URL | HTML parsing with a fake fetch and a 2 s sleep in the fake for the timeout case; no bare asserts. | html.parser pinned by the chapter; optional: use regex or another parser. |
+| 23 | Wait for the right thing ✅ | deep | explain | browser automation (Playwright, read-only here): why `sleep(3)` is flaky, what to wait for instead (an element state, a network response), why text locators beat CSS paths (Ch. 11.4–11.5, "Try it: wait for the right thing") | Model answer about 480 words; Playwright is not installed, so the rubric is conceptual only. | Prose or code sketch fine; optional: rewrite a brittle script. |
 
 ## H. Scheduling and reliable jobs (Ch. 12–13)
 
-| # | Title | Tier | Kind | Idea / what the tests check |
-|---|---|---|---|---|
-| 24 | Read a crontab line ✅ | drill | trace | `⚠ HAND-TRACE` 5 crontab lines (`*/15 * * * *`, `0 9 * * 1-5`, `30 2 1 * *`, `@reboot`, a line with `%`); write in words when each runs and one problem with the last (Ch. "Try it: read a crontab line") |
-| 25 | A crontab line that works under cron ✅ | drill | code | `cron_line(schedule, python, script, log)`: absolute interpreter and script paths, `cd` to the project, both streams appended to the log (`>> log 2>&1`), `%` escaped; relative paths raise `ValueError` (Ch. 12.2) |
-| 26 | Never run two at once ✅ | deep | code | `single_instance(lock_path)` context manager (Ch. 12.4): creates the lock with `O_CREAT | O_EXCL`, writes the pid, raises `AlreadyRunning`; a stale lock whose pid is not alive is taken over; the lock is removed on exit even after an exception |
-| 27 | Record every run, and notice silence ✅ | deep | code | `run_job(name, fn, status_dir, now)` writes `{name}.json` atomically with start, end, ok, error (Ch. 13.1); `problem_with(status_file, max_age_hours, now)` → `None`, `"failed"`, `"stale"` (dead-man's switch, Ch. 13.2) |
-| 28 | Catch up after downtime ✅ | challenge | code | `missed_days(last_success, now)` and `run_daily(job, state_path, now)`: runs each missed day once, in order, idempotently (a day already done is skipped), stops at the first failure and resumes from it next time (Ch. 13.3–13.4) |
+| # | Title | Tier | Kind | Idea / what the tests check | Quality: how to improve | Flexibility: how to improve |
+|---|---|---|---|---|---|---|
+| 24 | Read a crontab line ✅ | drill | trace | `⚠ HAND-TRACE` 5 crontab lines (`*/15 * * * *`, `0 9 * * 1-5`, `30 2 1 * *`, `@reboot`, a line with `%`); write in words when each runs and one problem with the last (Ch. "Try it: read a crontab line") | Five crontab lines, no program, so no machine check; the percent escape row is the trap. | Exact line match; add a PATH question. |
+| 25 | A crontab line that works under cron ✅ | drill | code | `cron_line(schedule, python, script, log)`: absolute interpreter and script paths, `cd` to the project, both streams appended to the log (`>> log 2>&1`), `%` escaped; relative paths raise `ValueError` (Ch. 12.2) | Cron line builder tested for escaping and relative paths; 1 bare assert on @reboot. | Any quoting passes; stretch: add MAILTO. |
+| 26 | Never run two at once ✅ | deep | code | `single_instance(lock_path)` context manager (Ch. 12.4): creates the lock with `O_CREAT | O_EXCL`, writes the pid, raises `AlreadyRunning`; a stale lock whose pid is not alive is taken over; the lock is removed on exit even after an exception | Lock file with stale takeover tested, plus a real second process with sleep 60; 3 bare asserts on lock existence. | O_EXCL or flock both fine if pid logic is kept; optional: fcntl variant. |
+| 27 | Record every run, and notice silence ✅ | deep | code | `run_job(name, fn, status_dir, now)` writes `{name}.json` atomically with start, end, ok, error (Ch. 13.1); `problem_with(status_file, max_age_hours, now)` → `None`, `"failed"`, `"stale"` (dead-man's switch, Ch. 13.2) | Run recording and dead-man switch tested; 4 bare asserts on JSON fields. | Any file layout passes; stretch: send an alert through a notifier. |
+| 28 | Catch up after downtime ✅ | challenge | code | `missed_days(last_success, now)` and `run_daily(job, state_path, now)`: runs each missed day once, in order, idempotently (a day already done is skipped), stops at the first failure and resumes from it next time (Ch. 13.3–13.4) | Catch-up logic across month boundaries tested; 6 bare asserts on date lists. | Any state file passes; stretch: backfill limits. |
 
 ## I. The suite (Ch. 14–16)
 
-| # | Title | Tier | Kind | Idea / what the tests check |
-|---|---|---|---|---|
-| 29 | A task registry ✅ | applied | code | `@task("name")` decorator filling a registry; `main(argv)` with `list`, `run NAME [args]`; unknown task → exit 2 with the list; each task wrapped by p027's `run_job` (Ch. 15, the chapter's `task(name)`/`check_disk`/`hello`) |
-| 30 | Your personal automation suite ✅ | challenge | code | `assessment = "build"`. `auto` with three tasks: `tidy` (organize with dry run and undo), `report` (CSV → e-mail through a transport), `cleanup` (old files, dry run by default); shared settings (file + env + flags), logging, single instance, status files. Tests: each task end to end in `tmp_path`, dry runs change nothing, a second instance exits with code 3, a failing task leaves a `failed` status and exit 1, `--help` lists the tasks |
+| # | Title | Tier | Kind | Idea / what the tests check | Quality: how to improve | Flexibility: how to improve |
+|---|---|---|---|---|---|---|
+| 29 | A task registry ✅ | applied | code | `@task("name")` decorator filling a registry; `main(argv)` with `list`, `run NAME [args]`; unknown task → exit 2 with the list; each task wrapped by p027's `run_job` (Ch. 15, the chapter's `task(name)`/`check_disk`/`hello`) | Registry with decorator, list and run tested; 9 of 24 asserts bare on return codes. | Decorator or class registry passes; optional: plugin discovery. |
+| 30 | Your personal automation suite ✅ | challenge | code | `assessment = "build"`. `auto` with three tasks: `tidy` (organize with dry run and undo), `report` (CSV → e-mail through a transport), `cleanup` (old files, dry run by default); shared settings (file + env + flags), logging, single instance, status files. Tests: each task end to end in `tmp_path`, dry runs change nothing, a second instance exits with code 3, a failing task leaves a `failed` status and exit 1, `--help` lists the tasks | Project with 54 asserts, 24 bare on exit codes and output; add messages naming the failing command. | Behavioural tests allow any layout; second level: add a new task of their own. |
+
+## Module summary
+
+- Bare asserts in 18 of 30 problems; worst: p030 (24 of 54), p007 (13 of 30), p029 (9), p018, p028 (6), p021.
+- p017 and p026 spawn real child processes with 30 s and 60 s sleeps; check they are always killed and cannot hang CI.
+- Trace rows p009 (parser block, not a program), p015 verified; p019 needs p018; p024 has no program.
+- p009 answer example starts at 0 while questions start at 1; fix before use.
 
 ## Counts check
 

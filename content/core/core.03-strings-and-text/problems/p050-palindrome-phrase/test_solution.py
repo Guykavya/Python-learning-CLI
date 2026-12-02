@@ -27,11 +27,11 @@ def test_example():
 
 
 def test_not_palindrome():
-    assert run("Hello, world\n") == ["Cleaned: helloworld", "Palindrome: False"]
+    assert run("Hello, world\n") == ["Cleaned: helloworld", "Palindrome: False"], "Keep only letters and digits in lowercase, then compare with the reverse: this one is not a palindrome."
 
 
 def test_punctuation_everywhere():
-    assert run("A man, a plan, a canal: Panama!\n") == ["Cleaned: amanaplanacanalpanama", "Palindrome: True"]
+    assert run("A man, a plan, a canal: Panama!\n") == ["Cleaned: amanaplanacanalpanama", "Palindrome: True"], "Remove spaces and punctuation before comparing: the cleaned text must be 'amanaplanacanalpanama'."
 
 
 def test_tabs_removed():
@@ -40,7 +40,7 @@ def test_tabs_removed():
 
 
 def test_empty_and_only_punctuation():
-    assert run("\n") == ["Cleaned:", "Palindrome: True"]
+    assert run("\n") == ["Cleaned:", "Palindrome: True"], "An empty text cleans to an empty string, which reads the same both ways, so Palindrome is True."
     assert run("?!. ,\n") == ["Cleaned:", "Palindrome: True"], "Only punctuation cleans to an empty string, a palindrome."
 
 
@@ -49,4 +49,4 @@ def test_accents():
 
 
 def test_digits_count():
-    assert run("12-21\n") == ["Cleaned: 1221", "Palindrome: True"]
+    assert run("12-21\n") == ["Cleaned: 1221", "Palindrome: True"], "Digits count as characters to keep: '12-21' cleans to '1221'."

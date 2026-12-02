@@ -1,0 +1,6 @@
+id = "ds.08.p003"
+title = "Word and character n-grams"
+tier = "drill"
+kind = "trace"
+topics = ["n-grams", "CountVectorizer", "character n-grams", "vocabulary", "trace"]
+minutes = 15

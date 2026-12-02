@@ -37,3 +37,13 @@ def moving_average(values, window):
 ```
 
 Then add tests for `k = 1`, `k = len`, `k = 0` and the example, so it stays fixed.
+
+**Checklist: your answer should mention**
+- [ ] ★ It computes a moving (rolling) average over windows of `k` values
+- [ ] Better names, e.g. `moving_average(values, window)`, `averages`, `window_sum`
+- [ ] `w` is the sum of the window before `i`; sliding by add-one/subtract-one is O(1) vs O(k)
+- [ ] ★ Off-by-one: should be `[3.0, 5.0, 7.0, 9.0]`; the last window's average is never appended
+- [ ] `k = 0` raises `ZeroDivisionError` (should be `ValueError`); `k > len(xs)` returns `[]`
+- [ ] Fixed version with docstring, `window <= 0` check and the first average appended before the loop
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

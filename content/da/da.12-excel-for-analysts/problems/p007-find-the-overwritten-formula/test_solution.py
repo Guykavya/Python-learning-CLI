@@ -38,6 +38,6 @@ def test_first_row_parameter_and_errors():
     ws = make()
     assert column_consistency(ws, "C", first_row=4) == [], "with first_row = 4 the pattern is row 4 and only the rows below are compared."
     ws["C5"] = 1
-    assert column_consistency(ws, "C", first_row=4) == [(5, 1)]
+    assert column_consistency(ws, "C", first_row=4) == [(5, 1)], "The typed value in C5 breaks the pattern: report it as (5, 1), the row and the number of faults."
     with pytest.raises(ValueError, match="the first row is not a formula"):
         column_consistency(ws, "A")

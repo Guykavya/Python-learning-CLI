@@ -1,0 +1,4 @@
+- `np.exp(Z)` without subtracting the row maximum: overflow to `inf`, then `inf / inf = nan`.
+- Subtracting the **overall** maximum instead of each row's: a row of very negative scores underflows to all zeros, `0/0`.
+- Penalising the intercept row `W[0]`.
+- Assuming the labels are 0..K−1: string labels or labels like `[3, 7, 9]` break `np.eye(K)[y]`.

@@ -46,7 +46,7 @@ def test_low_bound_none():
     df = pd.DataFrame({"x": [1.0, 5.0, 11.0]})
     flags, counts = flag_impossible(df, {"x": (None, 10)})
     assert flags["x"].tolist() == [False, False, True], "(None, 10) only forbids values above 10."
-    assert counts == {"x": 1}
+    assert counts == {"x": 1}, f"counts must be {{'x': 1}} (one value above 10), got {counts!r}"
 
 
 def test_nullable_integer_column():
@@ -54,7 +54,7 @@ def test_nullable_integer_column():
     flags, counts = flag_impossible(df, {"age": (0, 120)})
     assert flags["age"].tolist() == [False, False, True], (
         "a missing Int64 value compares as <NA>; turn it into False (fillna(False)). Got %s." % flags["age"].tolist())
-    assert counts == {"age": 1}
+    assert counts == {"age": 1}, f"only the value 200 breaks the rule, so counts must be {{'age': 1}}, got {counts!r}"
 
 
 def test_input_not_changed():

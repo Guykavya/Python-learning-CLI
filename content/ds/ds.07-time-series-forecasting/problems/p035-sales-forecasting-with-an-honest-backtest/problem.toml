@@ -1,0 +1,7 @@
+id = "ds.07.p035"
+title = "Sales forecasting with an honest backtest"
+tier = "challenge"
+kind = "code"
+topics = ["project", "backtest", "baselines", "skill score", "verdict", "forecast_lab"]
+minutes = 150
+assessment = "build"

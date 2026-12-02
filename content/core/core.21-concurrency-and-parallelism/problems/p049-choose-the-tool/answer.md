@@ -68,3 +68,14 @@ with its input file and retried later. **Shutdown:** cancel the queued jobs
 partial uploads; uploaded files are recorded so the run resumes. **Why not one tool:** threads
 alone would crunch on one core; processes alone would waste a process per upload; asyncio alone
 would freeze its loop during the number crunching.
+
+**Checklist: your answer should mention**
+- [ ] ★ For each system, a tool matched to I/O-bound vs CPU-bound work, with the reason
+- [ ] A asyncio, B processes, C asyncio, D asyncio or threads, E processes + async uploads
+- [ ] ★ Bounding per system with a named object and number (Semaphore, pool size, bounded Queue)
+- [ ] Back-pressure from bounded queues when input outruns processing (D, E)
+- [ ] Per-unit timeouts, retries and failure records so one bad unit does not stop the rest
+- [ ] Shutdown: cancel queued/in-flight work, flush or clean partial output, allow resume
+- [ ] One sentence per rejected tool (e.g. processes cost memory, threads hit the GIL)
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

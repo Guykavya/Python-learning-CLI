@@ -32,6 +32,12 @@ The examples in a statement are small and often friendly, so a fast result on th
 case. The exceptions are hashing (we use the average, because the worst case is practically impossible by accident)
 and amortised costs like `append`, which are guaranteed over any sequence.
 
-Key ideas to check: A best O(1), worst O(n), average ~n/2 = O(n) with an assumption; B best O(1), worst O(n) when sorted;
-C best O(n) sorted, worst O(n^2) reversed, average O(n^2); D average O(1), worst O(n) with collisions; analyse the worst
-case at the largest n; examples are not evidence.
+**Checklist: your answer should mention**
+- [ ] ★ best and worst input with Big-O for A to D (e.g. C: sorted O(n), reversed O(n^2))
+- [ ] B's worst case is a sorted list; D's O(n) worst case needs many hash collisions
+- [ ] "average" assumes a probability of inputs (A about `n/2`, C about `n^2/4` swaps)
+- [ ] ★ analyse the worst case at the largest allowed `n`: a judge will send it
+- [ ] the examples are small and friendly, so being fast on them is not evidence
+- [ ] exceptions: hashing (average case) and amortised costs like `append`
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

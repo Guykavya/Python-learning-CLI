@@ -27,7 +27,7 @@ def test_example():
 
 
 def test_two_words():
-    assert run("alan turing\n") == ["Turing, Alan", "Initials: A.T."]
+    assert run("alan turing\n") == ["Turing, Alan", "Initials: A.T."], "Print 'Surname, Given' with each part capitalised, then the initials joined by dots, ending with a dot."
 
 
 def test_middle_names_ignored():
@@ -44,4 +44,4 @@ def test_accented_initial():
 
 
 def test_tabs_and_spaces():
-    assert run("\tgrace \t hopper  \n") == ["Hopper, Grace", "Initials: G.H."]
+    assert run("\tgrace \t hopper  \n") == ["Hopper, Grace", "Initials: G.H."], "Extra spaces and tabs between and around the names must be ignored: split() with no argument handles all whitespace."

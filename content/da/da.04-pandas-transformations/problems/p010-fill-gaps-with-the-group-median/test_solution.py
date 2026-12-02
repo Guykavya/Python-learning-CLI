@@ -53,7 +53,7 @@ def test_skewed_category_uses_median_not_mean():
     filled, unfilled = fill_price_by_category(df)
     assert filled["list_price"].tolist()[3] == pytest.approx(12.0), (
         "the median of 10, 12, 1000 is 12; the mean (340.7) is pulled up by the outlier. Use 'median'.")
-    assert unfilled == []
+    assert unfilled == [], f"a product that has a price must not be reported as unfilled, got {unfilled!r}"
 
 
 def test_input_not_changed():

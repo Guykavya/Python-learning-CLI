@@ -1,0 +1,6 @@
+id = "ml.01.p016"
+title = "Learning-rate schedules"
+tier = "drill"
+kind = "code"
+topics = ["learning rate", "schedule", "step decay", "cosine decay", "warm-up"]
+minutes = 20

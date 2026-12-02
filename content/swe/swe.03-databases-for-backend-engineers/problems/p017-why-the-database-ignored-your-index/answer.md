@@ -7,8 +7,10 @@
 5. **A better index.** Index what the page really needs. For "the 50 newest active users": a composite or partial index such as `CREATE INDEX idx_active_created ON users(created DESC) WHERE is_active = 1`, with `ORDER BY created DESC LIMIT 50`: the database reads 50 index entries. Or avoid the filter column and rely on the ordering index plus `LIMIT`. A boolean column alone is almost never worth an index.
 
 **Checklist: your answer should mention**
-- [ ] **selectivity**: 90% is not selective
-- [ ] an index lookup per row (random access) can cost more than a **sequential scan**
+- [ ] ★ **selectivity**: 90% is not selective
+- [ ] ★ an index lookup per row (random access) can cost more than a **sequential scan**
 - [ ] the planner uses **statistics** and estimated row counts; `ANALYZE` refreshes them
 - [ ] the index is useful for the **rare** value (`is_active = 0`)
 - [ ] a better index: **composite/partial** matching the real query (ordering and `LIMIT`)
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

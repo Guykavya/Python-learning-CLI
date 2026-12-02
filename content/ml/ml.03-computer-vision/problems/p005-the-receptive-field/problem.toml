@@ -1,0 +1,6 @@
+id = "ml.03.p005"
+title = "The receptive field"
+tier = "deep"
+kind = "code"
+topics = ["receptive field", "stride", "pooling", "dilation", "jump", "autograd measurement"]
+minutes = 30

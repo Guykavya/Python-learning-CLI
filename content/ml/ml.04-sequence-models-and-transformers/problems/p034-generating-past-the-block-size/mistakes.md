@@ -1,0 +1,5 @@
+- **Feeding the whole history** (`torch.tensor([ids])`): works until the 9th token, then `ValueError: ... exceeds block_size 8`.
+- **Cropping from the front** (`ids[:block_size]`): the model never sees the new tokens and repeats the same prediction.
+- **Using `model(context)[:, 0]`**: the first position predicts the second token, not the next one.
+- **Forgetting `model.eval()`** or `no_grad()`: dropout (if present) changes the output, and graphs pile up in memory.
+- **Returning only the new tokens**: the test expects the prompt included.

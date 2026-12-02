@@ -47,3 +47,14 @@ have won instead.
 **Summary:** methods are not special syntax. A function in a class is a non-data descriptor
 whose `__get__` returns a bound method, and the bound method inserts the instance as the first
 argument when called.
+
+**Checklist: your answer should mention**
+- [ ] `g.greet("Ann")` is two steps: lookup `g.greet`, then a call
+- [ ] Lookup searches the class MRO, then `g.__dict__`; a function has only `__get__`: a non-data descriptor
+- [ ] ★ `function.__get__(g, Greeter)` returns a bound method with `__func__` = greet, `__self__` = g
+- [ ] ★ Calling it puts `__self__` in front: `greet(g, "Ann")`; that is where `self` comes from
+- [ ] By hand: `Greeter.__dict__["greet"].__get__(g, Greeter)("Ann")`
+- [ ] `g.greet is g.greet` is `False` (new bound method each time); `Greeter.greet` is the plain function
+- [ ] An instance attribute beats a non-data descriptor, so the lambda wins and is not bound
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

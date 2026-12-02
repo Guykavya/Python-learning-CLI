@@ -42,15 +42,15 @@ def n_orders(db):
 
 
 def test_success_returns_the_order_id_and_updates_stock(db):
-    assert place_order(db, "TEA", 3) == 1
-    assert place_order(db, "TEA", 2) == 2
-    assert stock(db) == 5 and n_orders(db) == 2
+    assert place_order(db, "TEA", 3) == 1, "The first order must get id 1: return the id of the inserted order (cursor.lastrowid)."
+    assert place_order(db, "TEA", 2) == 2, "The second order must get id 2."
+    assert stock(db) == 5 and n_orders(db) == 2, "Two orders of 3 and 2 from stock 10 must leave stock 5 and exactly 2 order rows."
     assert not db.in_transaction, "Commit before returning."
 
 
 def test_selling_exactly_the_stock(db):
     place_order(db, "TEA", 10)
-    assert stock(db) == 0
+    assert stock(db) == 0, "Selling exactly the whole stock is allowed and must leave stock 0."
 
 
 def test_insufficient_stock_leaves_no_trace(db):
@@ -68,14 +68,14 @@ def test_unknown_product_and_bad_quantity(db):
         place_order(db, "TEA", 0)
     with pytest.raises(ValueError):
         place_order(db, "TEA", -2)
-    assert n_orders(db) == 0 and not db.in_transaction
+    assert n_orders(db) == 0 and not db.in_transaction, "Unknown product or bad quantity must create no order and leave no transaction open."
 
 
 def test_a_failure_after_the_insert_undoes_the_insert(db):
     with pytest.raises(sqlite3.DatabaseError):
         place_order(db, "BAD", 1)            # the trigger aborts the stock UPDATE
     assert n_orders(db) == 0, "The order row was inserted before the failing UPDATE: it must be rolled back."
-    assert stock(db, "BAD") == 10 and not db.in_transaction
+    assert stock(db, "BAD") == 10 and not db.in_transaction, "After the failure the BAD product stock must still be 10 and the transaction closed."
 
 
 def test_the_write_lock_is_taken_first(db, tmp_path):

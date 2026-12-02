@@ -18,3 +18,12 @@ True case (a non-empty str is a str), and says nothing about False.
 `def all_str(x: list[object]) -> TypeIs[list[str]]` is rejected and you must write `TypeGuard`.
 The same goes for any check that narrows to a type that is not a subtype, or that is a
 "validated" check rather than a pure type test.
+
+**Checklist: your answer should mention**
+- [ ] Revealed types: A `str`, B `int | str`, C `str`, D `int`
+- [ ] ★ `TypeGuard` only narrows the True branch; `TypeIs` means True exactly when it is a `str`
+- [ ] So in the `else`, `TypeIs` removes `str` (leaving `int`) while `TypeGuard` learns nothing
+- [ ] ★ `is_non_empty` with `TypeIs` lies: `""` is a str but returns False; use `TypeGuard`
+- [ ] `TypeIs` needs a subtype of the input; `list[str]` from `list[object]` needs `TypeGuard`
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

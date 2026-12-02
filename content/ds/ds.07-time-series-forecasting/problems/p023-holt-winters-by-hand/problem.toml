@@ -1,0 +1,6 @@
+id = "ds.07.p023"
+title = "Holt-Winters by hand"
+tier = "deep"
+kind = "code"
+topics = ["Holt-Winters", "exponential smoothing", "trend", "seasonality", "recursion"]
+minutes = 55

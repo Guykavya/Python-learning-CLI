@@ -1,0 +1,6 @@
+id = "ml.05.p021"
+title = "Memory arithmetic"
+tier = "drill"
+kind = "trace"
+topics = ["memory", "Adam state", "LoRA", "float32", "full fine-tuning", "trace"]
+minutes = 15

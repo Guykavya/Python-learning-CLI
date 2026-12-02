@@ -1,0 +1,5 @@
+- **Counting the biases in the MACs**: the MACs are `n_in * n_out` per layer. A bias is one addition per output, not counted.
+- **Forgetting the second layer's biases** (or the first's): there are `1,024 + 10 = 1,034` biases, not 10.
+- **Using 8 bytes or 1 byte for float32**: float32 is 4 bytes, int8 is 1 byte.
+- **Dividing by the batch size only once**: the batch-64 line divides by `64 * macs`, because 64 examples do 64 times the MACs on the same weights.
+- **Missing the thousands separators or the number of decimals**: `{x:,}` prints `75,776`; `:.2f` prints `4.05`; `:.3f` prints `0.063`.

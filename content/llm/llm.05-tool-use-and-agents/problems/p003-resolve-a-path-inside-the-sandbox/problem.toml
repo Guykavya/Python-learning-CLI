@@ -1,0 +1,6 @@
+id = "llm.05.p003"
+title = "Resolve a path inside the sandbox"
+tier = "drill"
+kind = "code"
+topics = ["sandbox", "path traversal", "untrusted input", "pathlib"]
+minutes = 35

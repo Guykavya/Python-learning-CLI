@@ -40,7 +40,7 @@ def test_message_says_what_how_and_why():
 def test_short_stderr_is_kept_whole():
     with pytest.raises(ToolFailed) as info:
         run_tool(py("import sys; print('fatal: no remote', file=sys.stderr); sys.exit(128)"), timeout=10)
-    assert info.value.stderr_tail == ["fatal: no remote"] and info.value.code == 128
+    assert info.value.stderr_tail == ["fatal: no remote"] and info.value.code == 128, "The error must carry the last stderr lines (stderr_tail) and the process exit code."
 
 
 def test_timeout_becomes_tool_failed():

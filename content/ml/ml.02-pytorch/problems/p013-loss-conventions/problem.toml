@@ -1,0 +1,6 @@
+id = "ml.02.p013"
+title = "Loss conventions"
+tier = "applied"
+kind = "code"
+topics = ["CrossEntropyLoss", "BCEWithLogitsLoss", "MSELoss", "target dtype", "shape checks", "broadcasting bug"]
+minutes = 25

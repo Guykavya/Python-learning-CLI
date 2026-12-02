@@ -1,0 +1,6 @@
+- Keeping the key "because the tool needs it": the **tool** needs it, in the server's environment, not the model.
+- Answering "add a stronger warning": the warning is more text in the same channel.
+- Treating the customer's own address as always fine: it is private data the task may not need; minimise it too.
+- Forgetting the logs: the prompt and every answer end up in them.
+- Saying "encrypt the prompt": the model has to read it, so whatever the model reads, an attacker can ask for.
+- Believing a secret in the prompt is safe because "only our model sees it": the provider, the traces, the logs and every user who can steer the model see it too.

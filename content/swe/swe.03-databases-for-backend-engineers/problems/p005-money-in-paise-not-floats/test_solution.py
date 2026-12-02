@@ -28,7 +28,7 @@ def test_bad_text(text):
 
 
 def test_order_total():
-    assert order_total([(2, 25000), (1, 30000)]) == 80000
-    assert order_total([]) == 0
-    assert order_total([(3, 333)]) == 999
-    assert isinstance(order_total([(1, 1)]), int)
+    assert order_total([(2, 25000), (1, 30000)]) == 80000, "order_total sums qty * price_paise over the lines: (2, 25000) + (1, 30000) = 80000."
+    assert order_total([]) == 0, "An empty list of lines totals 0."
+    assert order_total([(3, 333)]) == 999, "One line (3, 333) is 3 * 333: multiply quantity by price."
+    assert isinstance(order_total([(1, 1)]), int), "order_total must return an int (paise), not a float or Decimal."

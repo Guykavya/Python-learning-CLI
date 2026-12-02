@@ -1,0 +1,4 @@
+- Reporting the confusion matrix without reading a single mistake.
+- Claiming the typos hypothesis is confirmed because 0.100 is the biggest number: it rests on 10 rows.
+- Proposing "use a bigger model" instead of a fix that follows from the diagnosis.
+- Not re-measuring after the fix.

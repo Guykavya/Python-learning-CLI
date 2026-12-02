@@ -16,7 +16,7 @@ def test_stack_with_source_and_text_values(tmp_path):
     assert got["order_id"].tolist() == ["O1", "O2", "O3"], "files are read in sorted name order."
     assert got["source"].tolist() == ["orders_01.csv", "orders_01.csv", "orders_02.csv"] and list(got.columns)[-1] == "source", "source column last, with the file name."
     assert got["code"].tolist() == ["001", "002", "007"], "values stay text: '007' must not become 7."
-    assert list(got.index) == [0, 1, 2]
+    assert list(got.index) == [0, 1, 2], "The result index must restart at 0, 1, 2: ignore the index of each file when combining."
 
 
 def test_empty_file_and_repeated_header_are_skipped(tmp_path):
@@ -25,7 +25,7 @@ def test_empty_file_and_repeated_header_are_skipped(tmp_path):
     write(tmp_path, "c.csv", "order_id,units\norder_id,units\nO2,4\n")
     got = combine_folder(tmp_path)
     assert got["order_id"].tolist() == ["O1", "O2"], f"the empty file and the repeated header row must disappear; got {got['order_id'].tolist()}"
-    assert set(got["source"]) == {"a.csv", "c.csv"}
+    assert set(got["source"]) == {"a.csv", "c.csv"}, "Only the files that gave rows may appear in source: a.csv and c.csv."
 
 
 def test_column_order_may_differ_but_names_may_not(tmp_path):
@@ -41,4 +41,4 @@ def test_column_order_may_differ_but_names_may_not(tmp_path):
 def test_empty_folder(tmp_path):
     assert len(combine_folder(tmp_path)) == 0, "no usable file: an empty DataFrame."
     write(tmp_path, "only_empty.csv", "")
-    assert len(combine_folder(tmp_path)) == 0
+    assert len(combine_folder(tmp_path)) == 0, "A folder with no usable file must give an empty table, not an error."

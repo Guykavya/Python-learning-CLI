@@ -1,0 +1,4 @@
+- "Ask for everything" presented as the safe choice: it trains people to stop reading.
+- Treating the approval as the end of responsibility: the system's job is to make a wrong yes cheap.
+- Giving `empty_trash` to the model with a normal approval: it removes the net that makes every other mistake recoverable.
+- Letting the model's own summary be the email preview: the person must see the real recipient and text.

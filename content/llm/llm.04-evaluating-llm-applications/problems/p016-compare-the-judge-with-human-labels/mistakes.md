@@ -1,0 +1,3 @@
+- Counting abstentions as failures (or passes) inside the agreement.
+- Reporting raw agreement for a rare class.
+- Mixing up the two errors: a false pass is a wrong answer that the judge accepted.

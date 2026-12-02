@@ -40,7 +40,7 @@ def test_example():
         "dune: 1 copies available", "emma: 2 copies available", "asha borrowed dune",
         "dune is not available", "asha already has dune", "asha borrowed emma", "asha has: dune, emma",
         "ravi does not have dune", "asha returned dune", "ravi borrowed dune", "No such book zen",
-        "kiran has nothing", "dune: 0/1", "emma: 1/2"]
+        "kiran has nothing", "dune: 0/1", "emma: 1/2"], "Replay the commands and compare every line with the example: borrow, return, availability and error messages."
 
 
 def test_limit_of_three():
@@ -58,8 +58,8 @@ def test_rule_order():
 
 def test_addbook_twice():
     out = run("addbook x 1\naddbook x 2\nclose\n")
-    assert out == ["x: 1 copies available", "x: 3 copies available", "x: 3/3"]
+    assert out == ["x: 1 copies available", "x: 3 copies available", "x: 3/3"], "Adding a book that exists adds copies to its total and available count; it must not reset the loans. Check the printed counts."
 
 
 def test_nothing():
-    assert run("close\n") == []
+    assert run("close\n") == [], "With no commands before 'close' nothing is printed."

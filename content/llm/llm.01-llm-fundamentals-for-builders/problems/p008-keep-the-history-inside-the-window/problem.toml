@@ -1,0 +1,6 @@
+id = "llm.01.p008"
+title = "Keep the history inside the window"
+tier = "applied"
+kind = "code"
+topics = ["context window", "conversation history", "sliding window", "ContextTooLong"]
+minutes = 40

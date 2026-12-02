@@ -12,20 +12,20 @@ def called_names():
 
 
 def test_squares():
-    assert squares_of_evens([1, 2, 3, 4, 5, 6]) == [4, 16, 36]
+    assert squares_of_evens([1, 2, 3, 4, 5, 6]) == [4, 16, 36], 'Case squares_of_evens([1, 2, 3, 4, 5, 6]): Check the filter and the map: keep only the right items first, then convert, and return a real list.'
     assert squares_of_evens([-2, 7]) == [4], "-2 is even, and its square is 4."
-    assert squares_of_evens([]) == []
+    assert squares_of_evens([]) == [], 'Case squares_of_evens([]): Check the filter and the map: keep only the right items first, then convert, and return a real list.'
 
 
 def test_returns_list():
     assert isinstance(squares_of_evens([2]), list), "Wrap the result in list(...); map returns a lazy iterator."
-    assert isinstance(parse_positive("1"), list)
+    assert isinstance(parse_positive("1"), list), "The function must return a real list, not a map or filter object: wrap it in list(...)."
 
 
 def test_parse():
     assert parse_positive("4 -2 0 7") == [4, 7], "Convert with int first, then keep n > 0 (0 is not positive)."
-    assert parse_positive("  10\t-1  3 ") == [10, 3]
-    assert parse_positive("") == []
+    assert parse_positive("  10\t-1  3 ") == [10, 3], "Case parse_positive('  10\\t-1  3 '): Check the filter and the map: keep only the right items first, then convert, and return a real list."
+    assert parse_positive("") == [], "Case parse_positive(''): Check the filter and the map: keep only the right items first, then convert, and return a real list."
 
 
 def test_uses_map_and_filter():

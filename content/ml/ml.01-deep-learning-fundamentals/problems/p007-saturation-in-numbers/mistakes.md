@@ -1,0 +1,5 @@
+- Writing the derivative as `sigmoid(z)` itself, or as `1 − sigmoid(z)`: it is the product `s·(1 − s)`.
+- Printing `0.9999` for `sigmoid(10)`: `0.9999546` rounds **up** to `1.0000` at 4 decimals.
+- Writing `0.0001` or `4.54e-05` for the derivative at 10: the format is `:.4f`, so it prints `0.0000`.
+- Adding the factors instead of multiplying them: the chain rule multiplies local derivatives.
+- Writing `1.27e-05` for the last product: `1.2759…e-05` rounds to `1.28e-05`.

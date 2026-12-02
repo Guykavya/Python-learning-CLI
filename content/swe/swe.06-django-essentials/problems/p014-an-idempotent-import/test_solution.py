@@ -45,7 +45,7 @@ def test_mixed_new_and_existing():
     Item.objects.create(sku="A1", name="Old", price="9.99", quantity=3)
     result = import_items(ROWS + [{"sku": "C3", "name": "Cap", "price": "0.50"}])
     assert tuple(result) == (2, 1), f"Expected 2 created (B2, C3) and 1 updated (A1), got {result!r}."
-    assert Item.objects.count() == 3
+    assert Item.objects.count() == 3, "Running the import must create exactly 3 items (one per distinct sku)"
 
 
 def test_empty_import():
@@ -65,7 +65,7 @@ def test_a_big_new_batch_is_not_one_query_per_row():
     with CaptureQueriesContext(connection) as ctx:
         result = import_items(rows)
     assert tuple(result) == (300, 0), f"300 new rows must give (300, 0), got {result!r}."
-    assert Item.objects.count() == 300
+    assert Item.objects.count() == 300, f"300 new rows must give 300 items in the database, got {Item.objects.count()}"
     assert len(ctx) <= 12, (
         f"300 new rows used {len(ctx)} queries (limit 12). Do not call update_or_create in a loop for new rows: "
         "find the existing skus with ONE query and use bulk_create for the rest.")

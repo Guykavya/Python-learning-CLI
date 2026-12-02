@@ -1,0 +1,3 @@
+- Expecting the prose reply to fail: the lenient parser is lenient on purpose.
+- Putting "negative quantity" under rule: it is a field constraint.
+- Parsing the cut-off reply first: the stop reason decides before parsing.

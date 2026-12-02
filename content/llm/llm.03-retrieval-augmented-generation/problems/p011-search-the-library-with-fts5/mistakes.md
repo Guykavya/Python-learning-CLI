@@ -1,0 +1,3 @@
+- Building the SQL with an f-string that contains the question.
+- Passing the raw question to `MATCH` (an unbalanced quote raises `fts5: syntax error`).
+- Joining with spaces (FTS5's implicit AND): a question with one word that is not in the library then finds nothing.

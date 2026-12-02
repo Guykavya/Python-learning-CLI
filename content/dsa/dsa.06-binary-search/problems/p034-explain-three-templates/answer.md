@@ -11,3 +11,13 @@ Invariant: all elements before `lo` are `< x`, all elements from `hi` on are `>=
 **5. Round-up mid.** When the update is `lo = mid` (to keep a True), `mid` must lean right: with `lo = 3, hi = 4`, `(3 + 4) // 2 = 3`, so `lo = 3` again and the loop never ends. `(3 + 4 + 1) // 2 = 4` makes progress.
 
 **6. Recommendation.** I would keep the half-open template: it handles found, not found, first and last occurrence, and insertion point with one picture. Mixing templates is where off-by-one bugs come from, because each template has its own initial value, condition and updates that only work together.
+
+**Checklist: your answer should mention**
+- [ ] closed: `lo = 0, hi = n - 1`, `mid ± 1`; invariant `[lo, hi]`; ends at `lo = hi + 1`
+- [ ] ★ half-open: `hi = n`, `hi = mid`; final `lo` is the first index with `a[i] >= x`
+- [ ] the shrink template fits when an answer is guaranteed to exist
+- [ ] mixing `hi = n - 1` with the half-open loop loses the answer `n` (`[1, 2, 3]`, 9)
+- [ ] ★ `lo = mid` needs `mid = (lo + hi + 1) // 2`; with `lo = 3, hi = 4` it loops forever
+- [ ] keep one template: each has its own start, condition and updates
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

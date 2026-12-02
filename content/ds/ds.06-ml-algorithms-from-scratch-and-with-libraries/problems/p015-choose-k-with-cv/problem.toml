@@ -1,0 +1,6 @@
+id = "ds.06.p015"
+title = "Choose k with CV"
+tier = "applied"
+kind = "code"
+topics = ["k-NN", "cross-validation", "bias-variance", "pipeline"]
+minutes = 25

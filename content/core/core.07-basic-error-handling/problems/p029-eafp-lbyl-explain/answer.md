@@ -44,6 +44,12 @@ cannot cover every failure: a file that exists may still be unreadable, which ra
   anything, so a failure leaves no half-finished state (for example checking every transfer before
   moving any money).
 
-Key ideas to check: correct names and mapping; isdigit misses signs, spaces and underscores;
-`"²"` passes isdigit and crashes int; the time gap between check and use; EAFP detects the failure
-at the moment of use; LBYL wins for simple exact checks, common failures, or all-or-nothing work.
+**Checklist: your answer should mention**
+- [ ] Version A is LBYL (Look Before You Leap), version B is EAFP (Easier to Ask Forgiveness...)
+- [ ] ★ Three differing inputs with results, e.g. `"-5"`, `" 7"`, `"+3"` (A gives `None`, B converts)
+- [ ] `"²"`: `isdigit()` is `True` but `int` raises, so A crashes
+- [ ] ★ Race condition (time of check to time of use): the file can vanish between `exists` and `open`
+- [ ] EAFP `try: open(...) except FileNotFoundError` detects the failure at the moment of use
+- [ ] Two LBYL cases with reasons: simple exact checks, common failures, all-or-nothing work
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

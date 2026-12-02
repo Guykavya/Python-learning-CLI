@@ -179,3 +179,17 @@ def test_every_syllabus_module_finds_its_chapter_folder():
     """A folder renamed by hand ('files-and-io') or cut short must still be found by its id."""
     missing = [m.id for m in load().modules() if not m.chapter_path.exists()]
     assert missing == [], f"modules whose chapter.md cannot be found from the syllabus: {missing}"
+
+
+def test_unfilled_template_files_are_found(tmp_path):
+    from learn import templates
+
+    files = templates.problem_files("x.01.p001", "T", "drill", "code")
+    for name, text in files.items():
+        (tmp_path / name).write_text(text, encoding="utf-8")
+    read = lambda n: (tmp_path / n).read_text(encoding="utf-8") if (tmp_path / n).exists() else ""
+    left = templates.unfilled_files("x.01.p001", "T", "drill", "code", ["TODO"], read)
+    assert {"problem.md", "hints.md", "solution.md", "mistakes.md", "starter.py", "reference.py", "test_solution.py"} <= set(left)
+    assert any(x.startswith("problem.toml") for x in left)
+    (tmp_path / "problem.md").write_text("# T\n\nReal text.\n", encoding="utf-8")
+    assert "problem.md" not in templates.unfilled_files("x.01.p001", "T", "drill", "code", ["lists"], read)

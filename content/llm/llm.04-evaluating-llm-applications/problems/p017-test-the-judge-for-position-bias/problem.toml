@@ -1,0 +1,6 @@
+id = "llm.04.p017"
+title = "Test the judge for position bias"
+tier = "challenge"
+kind = "code"
+topics = ["LLM as judge", "position bias", "pairwise comparison", "simulation"]
+minutes = 50

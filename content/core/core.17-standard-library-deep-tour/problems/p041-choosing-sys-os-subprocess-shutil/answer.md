@@ -35,3 +35,14 @@ of printing it; `check=True` raises `CalledProcessError` if git fails, so the er
 **Rule of thumb.** Do it in Python (`os`, `shutil`, `pathlib`) when Python can; use `subprocess`
 only to run a real external program, always with an argument list; use `sys` for the interpreter's own
 facts (`argv`, `executable`, `stdin/stdout/stderr`, `exit`, `platform`).
+
+**Checklist: your answer should mention**
+- [ ] 1: `subprocess.run([sys.executable, ...])` so the same venv Python runs
+- [ ] 2: `os.environ.get("BACKUP_DIR", "backups")`; 3: `shutil.copytree`; 4: `shutil.rmtree`
+- [ ] 5: `shutil.which("git")`, returns a path or `None`
+- [ ] 6: `subprocess.run([...], capture_output=True, text=True, check=True).stdout`
+- [ ] 7: print to `sys.stderr`, then `sys.exit(2)`
+- [ ] ★ Each task names module and function plus why the obvious alternative is worse
+- [ ] ★ `os.system("cp -r ...")`: not portable, breaks on spaces and allows shell injection, poor errors
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

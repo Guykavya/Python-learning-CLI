@@ -1,0 +1,6 @@
+id = "llm.03.p025"
+title = "Metadata filters that do not hide the answer"
+tier = "applied"
+kind = "code"
+topics = ["metadata filters", "retrieval", "pre-filtering", "explainability"]
+minutes = 35

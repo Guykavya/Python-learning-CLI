@@ -1,0 +1,6 @@
+id = "ml.06.p006"
+title = "MLflow: log and search"
+tier = "applied"
+kind = "code"
+topics = ["MLflow", "tracking", "metric history", "log_dict", "search_runs"]
+minutes = 30

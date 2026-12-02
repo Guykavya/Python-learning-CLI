@@ -25,3 +25,13 @@ fail with `AttributeError: 'Counter' object has no attribute 'count'`, because `
 **5. The name.** `self` is only a strong convention. Any name works, `def tick(this):`, but every
 Python programmer and tool expects `self`, so always use it. (Class methods use `cls` by the same
 convention.)
+
+**Checklist: your answer should mention**
+- [ ] `self` is an ordinary first parameter holding the object the method was called on (`c`)
+- [ ] ★ `c.tick()` becomes `Counter.tick(c)`, so one argument was passed: hence "1 was given"
+- [ ] ★ `count = 0` makes a local in `__init__`; it should be `self.count = 0`
+- [ ] After fixing `tick`, `self.count += 1` raises `AttributeError` because it reads `count` first
+- [ ] Two reasons for explicit `self`: attributes vs locals clear, assignment rule, methods are plain functions
+- [ ] The name `self` is only a convention, not required
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

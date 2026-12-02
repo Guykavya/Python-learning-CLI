@@ -1,0 +1,6 @@
+id = "ds.08.p015"
+title = "Explain one prediction exactly"
+tier = "deep"
+kind = "code"
+topics = ["interpretability", "linear model", "TF-IDF", "contributions", "decision function"]
+minutes = 45

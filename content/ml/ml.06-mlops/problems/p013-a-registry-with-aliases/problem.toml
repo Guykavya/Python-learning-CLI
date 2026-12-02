@@ -1,0 +1,6 @@
+id = "ml.06.p013"
+title = "A registry with aliases"
+tier = "drill"
+kind = "trace"
+topics = ["model registry", "aliases", "promotion", "rollback", "versions", "trace"]
+minutes = 25

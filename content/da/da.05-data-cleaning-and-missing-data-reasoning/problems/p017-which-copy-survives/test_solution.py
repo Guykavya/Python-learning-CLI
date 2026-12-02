@@ -53,7 +53,7 @@ def test_original_order_labels_and_columns_are_kept():
 
 def test_one_row_per_key():
     out = best_copy(sample(), "id")
-    assert out["id"].is_unique and sorted(out["id"].tolist()) == [1, 2, 3]
+    assert out["id"].is_unique and sorted(out["id"].tolist()) == [1, 2, 3], f"exactly one row per id must survive, got ids {sorted(out['id'].tolist())!r}"
 
 
 def test_timestamps_and_numbers_as_updated_at():

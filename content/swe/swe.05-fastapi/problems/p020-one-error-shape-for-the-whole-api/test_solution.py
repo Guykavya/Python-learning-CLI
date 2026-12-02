@@ -45,7 +45,7 @@ def test_http_exception_is_enveloped(client):
 
 def test_unknown_route_is_enveloped(client):
     r = client.get("/nowhere")
-    assert r.status_code == 404
+    assert r.status_code == 404, f"An unknown route must answer 404, got {r.status_code}"
     assert error_of(r) == {"code": "http_error", "message": "Not Found", "details": []}, (
         f"Got {r.json()}. The automatic 404 is raised as Starlette's HTTPException: register the handler for "
         "starlette.exceptions.HTTPException, not fastapi.HTTPException.")
@@ -59,8 +59,8 @@ def test_wrong_method_is_enveloped(client):
 
 def test_http_exception_headers_are_kept(client):
     r = client.get("/secret")
-    assert r.status_code == 401
-    assert error_of(r)["message"] == "Login required"
+    assert r.status_code == 401, f"The /secret route must keep its 401 status, got {r.status_code}"
+    assert error_of(r)["message"] == "Login required", "The message must be the HTTPException detail: Login required."
     assert r.headers.get("www-authenticate") == "Bearer", (
         "The HTTPException carried headers={'WWW-Authenticate': 'Bearer'}; pass headers=getattr(exc, 'headers', None) "
         f"to the JSONResponse. Got headers {dict(r.headers)}")
@@ -83,10 +83,10 @@ def test_validation_error_keeps_loc_and_type(client):
 def test_validation_error_in_the_path(client):
     r = client.get("/tasks/abc")
     err = error_of(r)
-    assert r.status_code == 422
+    assert r.status_code == 422, f"A bad path parameter must answer 422, got {r.status_code}"
     assert [(d["loc"], d["type"]) for d in err["details"]] == [(["path", "task_id"], "int_parsing")], f"Got {err['details']}"
 
 
 def test_valid_body_still_works(client):
     r = client.post("/tasks", json={"title": "x", "priority": 2})
-    assert r.status_code == 201 and r.json()["title"] == "x"
+    assert r.status_code == 201 and r.json()["title"] == "x", f"A valid body must still create the task with 201 and its title; got {r.status_code} {r.text}"

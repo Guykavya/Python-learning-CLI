@@ -1,0 +1,6 @@
+id = "llm.03.p021"
+title = "LSA embedder: fit on the library"
+tier = "deep"
+kind = "code"
+topics = ["embeddings", "LSA", "TF-IDF", "SVD", "NumPy"]
+minutes = 50

@@ -1,0 +1,6 @@
+id = "ml.05.p017"
+title = "LoRALinear from scratch"
+tier = "applied"
+kind = "code"
+topics = ["LoRA", "low-rank update", "nn.Module", "initialisation", "merging", "parameter-efficient fine-tuning"]
+minutes = 35

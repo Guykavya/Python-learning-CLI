@@ -13,7 +13,7 @@ def test_chapter_update():
     st.update(3, 100)
     assert st.t[1:16] == [130, 116, 14, 8, 108, 9, 5, 5, 3, 8, 100, 2, 7, 4, 1], (
         f"After update(3, 100) only the path 11 -> 5 -> 2 -> 1 changes, got {st.t[1:16]}.")
-    assert (st.query(2, 7), st.query(0, 4)) == (121, 116)
+    assert (st.query(2, 7), st.query(0, 4)) == (121, 116), "After a point update the parent sums must be recomputed up to the root: check the new value replaced the old one (not added to it)."
 
 
 def test_set_not_add():

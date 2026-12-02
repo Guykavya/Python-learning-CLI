@@ -1,0 +1,5 @@
+- Blaming the architecture first. Section 10.4 puts "change the architecture" last; most failures are in the loop, the loss or the data.
+- Story 2: "the learning rate is too low" alone. A tiny rate makes the loss fall slowly, not stay at exactly ln 10 for every epoch.
+- Story 3: calling overfitting a bug in the code. It is a property of the model and data; the fix is regularisation and early stopping.
+- Story 5: saying the early layers have "zero" gradients. They have **no** gradient (`None`); zero would mean the graph reaches them.
+- Story 6: expecting an error. Double softmax raises nothing, which is why it survives in real code.

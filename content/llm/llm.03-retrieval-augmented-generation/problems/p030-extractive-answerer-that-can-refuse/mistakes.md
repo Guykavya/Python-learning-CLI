@@ -1,0 +1,3 @@
+- Counting `how`, `does` or `the` as question terms (stop words).
+- Treating `refunds` and `refund` as different (both stem to `refund`).
+- Forgetting that a coverage of exactly 0.5 passes `min_coverage = 0.5` (the refusal test is `< min_coverage`).

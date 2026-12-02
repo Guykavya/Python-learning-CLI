@@ -15,7 +15,7 @@ def test_writes_and_replaces(tmp_path):
     target = tmp_path / "state.json"
     atomic_write_text(target, '{"last_run": 1}')
     atomic_write_text(target, '{"last_run": 2}')
-    assert target.read_text(encoding="utf-8") == '{"last_run": 2}'
+    assert target.read_text(encoding="utf-8") == '{"last_run": 2}', "The target file must hold the full new content after the write."
     assert files_in(tmp_path) == ["state.json"], "No temp files may be left after a successful write."
 
 
@@ -39,7 +39,7 @@ def test_temp_file_is_in_the_same_folder(tmp_path, monkeypatch):
     assert len(seen) == 1, "Finish with exactly one os.replace(tmp, path)."
     src, dst = seen[0]
     assert src.parent == tmp_path, f"The temp file must be in the SAME folder as the target (atomic rename); it was in {src.parent}"
-    assert dst == target
+    assert dst == target, "The function must return the target path."
 
 
 def test_fsync_is_called(tmp_path, monkeypatch):

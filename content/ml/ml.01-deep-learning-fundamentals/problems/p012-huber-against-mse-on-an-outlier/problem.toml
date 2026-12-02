@@ -1,0 +1,6 @@
+id = "ml.01.p012"
+title = "Huber against MSE on an outlier"
+tier = "applied"
+kind = "code"
+topics = ["Huber loss", "mean squared error", "outliers", "gradient"]
+minutes = 25

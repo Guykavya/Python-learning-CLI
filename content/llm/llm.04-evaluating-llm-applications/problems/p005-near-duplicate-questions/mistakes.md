@@ -1,0 +1,3 @@
+- Counting each pair twice (`a, b` and `b, a`).
+- Dividing by zero for empty word sets.
+- Dropping unanswerable synthetic cases because their gold pair `(None, None)` matches.

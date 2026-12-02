@@ -32,3 +32,14 @@ Defences for user input: rewrite the pattern so there is no ambiguity (or use at
 forms), and **limit the input length** before matching (a 200-character cap turns minutes into
 nothing for many patterns). Where the job is really parsing, use a real parser or plain string
 methods instead of a regex. `re` has no timeout, so the pattern itself must be safe.
+
+**Checklist: your answer should mention**
+- [ ] ★ The engine backtracks through every way to split the `a`s into groups: 2^(n-1) ways
+- [ ] Each +2 letters gives about 4× the time: exponential
+- [ ] ★ A matching input succeeds on the first try; backtracking explodes only when the match fails
+- [ ] Rewrite: `a+b` matches the same strings with only one choice
+- [ ] Python 3.11+ atomic groups `(?>...)` or possessive quantifiers `a++` stop the backtracking
+- [ ] Dangerous shapes with examples: nested quantifiers `(a+)+`, overlapping alternatives `(a|aa)*`
+- [ ] Defences: unambiguous patterns, limit input length, or use a parser/string methods
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

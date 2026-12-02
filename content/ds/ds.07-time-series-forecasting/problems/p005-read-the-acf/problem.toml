@@ -1,0 +1,6 @@
+id = "ds.07.p005"
+title = "Read the ACF"
+tier = "drill"
+kind = "trace"
+topics = ["ACF", "white noise", "trend", "random walk", "trace"]
+minutes = 20

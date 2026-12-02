@@ -16,11 +16,12 @@
 - (Also good) **Task 2 with `KMP`:** correct, but slower in Python than the C built-in and more code; nothing about the task needs KMP's special powers.
 
 **Checklist: your answer should mention**
-- [ ] task 1 `TRIE` (or sorted list + bisect): many prefix queries
-- [ ] task 2 `BUILTIN`: one plain search, do not write an algorithm
-- [ ] task 3 `KMP`: **stream**, state is one integer
-- [ ] task 4 `KMP`: period `n - pi[n - 1]` that **divides** `n`
-- [ ] task 5 `RK`: many patterns of **equal length**, one pass, verify hash hits
-- [ ] task 6 `MANACHER`: `O(n)` for all centres
-- [ ] task 7 `Z`: "matches **starting at** each position"
-- [ ] task 8 `RK`: hashing **plus binary search** on the length
+- [ ] ★ labels: 1 `TRIE`, 2 `BUILTIN`, 3 `KMP`, 4 `KMP`, 5 `RK`, 6 `MANACHER`, 7 `Z`, 8 `RK`
+- [ ] tasks 1 and 2: many prefix queries (or sorted list + bisect); one plain search, no algorithm
+- [ ] tasks 3, 4: a **stream** with a one-integer state; period `n - pi[n - 1]` **divides** `n`
+- [ ] task 5: many patterns of **equal length**, one pass, verify hash hits
+- [ ] task 6: `O(n)` for all centres; task 7: matches **starting at** each position
+- [ ] task 8: hashing **plus binary search** on the length
+- [ ] ★ two tempting tools explained (e.g. `BUILTIN` for task 5 reads the book 500 times)
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

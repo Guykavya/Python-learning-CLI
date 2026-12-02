@@ -1,0 +1,4 @@
+- `y.iloc[:o + 1]`: the training data then contain the first target day.
+- Passing the whole `X` as `X_future`: the model sees covariates of days it is not forecasting (and, if they hold outcomes, the future).
+- `origin` = the first target date instead of the last training date.
+- Letting a forecaster return a wrong number of values silently: every later step is then misaligned.

@@ -1,0 +1,6 @@
+id = "ml.03.p011"
+title = "TinyResNet within a budget"
+tier = "challenge"
+kind = "code"
+topics = ["TinyResNet", "ResBlock", "parameter budget", "global average pooling", "digits", "training"]
+minutes = 45

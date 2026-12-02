@@ -1,0 +1,6 @@
+id = "llm.03.p030"
+title = "Extractive answerer that can refuse"
+tier = "deep"
+kind = "trace"
+topics = ["extractive QA", "refusal", "coverage", "trace"]
+minutes = 35

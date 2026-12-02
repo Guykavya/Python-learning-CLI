@@ -1,0 +1,6 @@
+id = "ds.08.p019"
+title = "Split by time per user"
+tier = "drill"
+kind = "code"
+topics = ["recommender evaluation", "temporal split", "leakage", "leave-last-k"]
+minutes = 25

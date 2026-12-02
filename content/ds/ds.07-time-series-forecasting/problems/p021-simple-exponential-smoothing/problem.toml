@@ -1,0 +1,6 @@
+id = "ds.07.p021"
+title = "Simple exponential smoothing"
+tier = "drill"
+kind = "code"
+topics = ["exponential smoothing", "SES", "level", "alpha", "statsmodels"]
+minutes = 25

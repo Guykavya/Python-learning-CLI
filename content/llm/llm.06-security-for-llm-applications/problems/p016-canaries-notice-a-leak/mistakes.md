@@ -1,0 +1,6 @@
+- Hard-coding the canary in the code or taking it from `random.random()` without the `rng` argument: tests cannot repeat and two services cannot agree.
+- Searching only for the verbatim string: spaces, dashes, a reversal or base64 each defeat it.
+- Lower-casing the output **before** looking for base64: the decoded text changes. (The reference decodes the original runs.)
+- Stripping separators but forgetting the reversed form.
+- Matching a fragment (`CANARY-abc`) as a leak: too many false alarms make the alert useless.
+- Letting a decoding error escape: `base64.b64decode` raises on bad padding and `.decode("utf-8")` on bad bytes; both are `ValueError`s.

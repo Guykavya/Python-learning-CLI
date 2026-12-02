@@ -65,4 +65,4 @@ def test_the_table_is_untouched():
     db = build()
     for sql in INDEXES:
         db.execute(sql)
-    assert db.execute("SELECT COUNT(*) FROM orders").fetchone()[0] == 20000
+    assert db.execute("SELECT COUNT(*) FROM orders").fetchone()[0] == 20000, "Creating indexes must not change or lose any rows in the table."

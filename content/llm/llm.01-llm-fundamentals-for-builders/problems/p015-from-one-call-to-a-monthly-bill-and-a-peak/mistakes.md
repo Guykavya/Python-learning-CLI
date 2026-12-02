@@ -1,0 +1,4 @@
+- Using the average rate for the capacity: the peak decides.
+- Applying the retry overhead to latency instead of cost.
+- Forgetting `86400` (seconds per day) when converting calls per day.
+- Using the whole `in_tok` at the full price when part of it is cached.

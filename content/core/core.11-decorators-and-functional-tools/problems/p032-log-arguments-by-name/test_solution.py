@@ -39,7 +39,7 @@ def test_star_args():
     def total(first, *rest):
         return first + sum(rest)
 
-    assert total(1, 2, 3) == 6
+    assert total(1, 2, 3) == 6, "The wrapper must still return the function's result: total(1, 2, 3) is 6."
     assert log == ["total(first=1, rest=(2, 3))"], "A *args parameter is bound as a tuple."
 
 
@@ -67,7 +67,7 @@ def test_signature_is_kept():
     assert str(inspect.signature(send)) == "(user, text, urgent=False)", (
         "Use functools.wraps: it sets __wrapped__, which inspect.signature follows."
     )
-    assert send.__name__ == "send" and send.__doc__ == "Send a message."
+    assert send.__name__ == "send" and send.__doc__ == "Send a message.", "Use functools.wraps so the wrapper keeps the original name and docstring."
 
 
 def shout(func):

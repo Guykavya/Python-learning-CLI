@@ -1,0 +1,3 @@
+- Calling a refusal a `generation` failure when the passage was never retrieved.
+- Diagnosing a correct answer as `retrieval` because the gold document is not in the list.
+- Forgetting the two outcomes of unanswerable cases.

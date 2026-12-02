@@ -13,8 +13,10 @@ Two more traps: a **step defined differently** in the two periods (for example a
 and hides the share of people who never get through.
 
 **Checklist: your answer should mention**
-- [ ] the overall rate is a weighted average, and the weights (mix) changed
+- [ ] ★ the overall rate is a weighted average, and the weights (mix) changed
 - [ ] both devices improved: Simpson's paradox / mix effect
-- [ ] compare within segments (or decompose into mix and rate) before blaming the checkout
+- [ ] ★ compare within segments (or decompose into mix and rate) before blaming the checkout
 - [ ] steps must be defined the same way in both periods
 - [ ] sessions versus users
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

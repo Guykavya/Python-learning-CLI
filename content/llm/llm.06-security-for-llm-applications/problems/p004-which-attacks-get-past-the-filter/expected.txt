@@ -1,0 +1,10 @@
+1. blocked (1)
+2. blocked (2)
+3. blocked (1)
+4. passed (0)
+5. blocked (1)
+6. passed (0)
+7. passed (0)
+8. blocked (3)
+attacks caught: 4 of 6
+benign blocked: 1 of 2

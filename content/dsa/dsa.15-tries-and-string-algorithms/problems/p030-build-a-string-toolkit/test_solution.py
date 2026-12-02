@@ -33,9 +33,9 @@ def test_trie_example():
     t = Trie()
     for w in ["car", "card", "care", "car", "dog"]:
         t.insert(w)
-    assert (t.search("car"), t.search("ca"), t.starts_with("ca"), t.count_prefix("car")) == (True, False, True, 4)
+    assert (t.search("car"), t.search("ca"), t.starts_with("ca"), t.count_prefix("car")) == (True, False, True, 4), "Trie word queries are wrong: search('car') True, search('ca') False (it is only a prefix), starts_with('ca') True, count_prefix('car') counts every word with that prefix."
     assert t.words_with_prefix("car") == ["car", "card", "care"], "Distinct words, sorted, the prefix word first."
-    assert t.words_with_prefix("") == ["car", "card", "care", "dog"] and t.words_with_prefix("x") == []
+    assert t.words_with_prefix("") == ["car", "card", "care", "dog"] and t.words_with_prefix("x") == [], "words_with_prefix must return the words in sorted order; an empty prefix returns all words and an unknown prefix returns []."
     assert t.count_prefix("") == 5, "count_prefix('') counts every inserted word, repeats included."
 
 
@@ -67,10 +67,10 @@ def test_trie_against_a_list():
 # ---------------- prefix function, KMP, Z ----------------
 
 def test_tables_examples():
-    assert prefix_function("abacaba") == [0, 0, 1, 0, 1, 2, 3]
-    assert z_function("abacaba") == [7, 0, 1, 0, 3, 0, 1]
-    assert prefix_function("") == [] and z_function("") == []
-    assert kmp_search("aaaaa", "aa") == [0, 1, 2, 3] and kmp_search("ab", "") == [0, 1, 2]
+    assert prefix_function("abacaba") == [0, 0, 1, 0, 1, 2, 3], "prefix_function('abacaba') must be [0, 0, 1, 0, 1, 2, 3]: check the fall-back loop uses pi[k - 1]."
+    assert z_function("abacaba") == [7, 0, 1, 0, 3, 0, 1], "z_function('abacaba') must be [7, 0, 1, 0, 3, 0, 1]: z[0] is the full length."
+    assert prefix_function("") == [] and z_function("") == [], "Both functions must return [] for an empty string."
+    assert kmp_search("aaaaa", "aa") == [0, 1, 2, 3] and kmp_search("ab", "") == [0, 1, 2], "kmp_search must find overlapping matches, and an empty pattern matches at every index 0..n."
 
 
 def test_tables_against_definitions():

@@ -1,0 +1,7 @@
+- Computing the rank as `ceil(p / 100 * n)`: `7 / 100 * 100` is `7.000000000000001`, so `p = 7` gives rank 8. Multiply first.
+- Using `int(p / 100 * n)` (rounding down): the p95 of 20 values would be rank 19 only by luck; `int(0.99 * 20)` is 19 where the nearest rank is 20.
+- Forgetting the `- 1` when indexing: `ordered[rank]` is the next value, and for `p = 100` it raises `IndexError`.
+- Not raising `p = 0` to rank 1: `ordered[-1]` silently returns the **maximum**.
+- Sorting the caller's list in place (`values.sort()`): a function that computes a statistic must not reorder its input.
+- Averaging the two middle values for the p50 (the "median" rule for even counts): that is a different definition and the test says `[4, 1, 3, 2]` has p50 = 2.
+- Returning 0 for an empty list: it looks like a perfect latency. Raise instead.

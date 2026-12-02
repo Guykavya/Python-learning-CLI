@@ -12,11 +12,11 @@ def test_example():
     bag = MinuteBag(10)
     for v in (7, 3, 3, 9, 1, 3, 7):
         bag.insert(v)
-    assert [bag.kth(k) for k in range(1, 8)] == [1, 3, 3, 3, 7, 7, 9]
+    assert [bag.kth(k) for k in range(1, 8)] == [1, 3, 3, 3, 7, 7, 9], "kth(k) must return the k-th smallest including duplicates: check the Fenwick descent counts repeated values."
     assert bag.kth(8) == -1 and bag.kth(0) == -1, "k outside 1..size() gives -1."
     assert (bag.remove(3), bag.remove(3), bag.remove(5)) == (True, True, False), (
         "remove returns False (and changes nothing) when there is no copy of the value.")
-    assert [bag.kth(k) for k in range(1, 6)] == [1, 3, 7, 7, 9] and bag.size() == 5
+    assert [bag.kth(k) for k in range(1, 6)] == [1, 3, 7, 7, 9] and bag.size() == 5, "After removals kth and size must reflect the removed value: did remove decrease the count?"
 
 
 def test_not_power_of_two_and_edges():
@@ -26,7 +26,7 @@ def test_not_power_of_two_and_edges():
     assert [bag.kth(k) for k in (1, 2, 3)] == [0, 4, 4], "m = 5: the descent must stay inside 1..m."
     bag2 = MinuteBag(1)
     bag2.insert(0)
-    assert bag2.kth(1) == 0 and bag2.remove(0) and bag2.kth(1) == -1
+    assert bag2.kth(1) == 0 and bag2.remove(0) and bag2.kth(1) == -1, "After removing the only element kth(1) must return -1 (nothing left), and before that kth(1) must find 0."
 
 
 def test_random_against_sorted_list():
@@ -46,7 +46,7 @@ def test_random_against_sorted_list():
                 bag.insert(v)
                 items.append(v)
             ordered = sorted(items)
-            assert bag.size() == len(items)
+            assert bag.size() == len(items), "size() must equal the number of inserted items, after every insert."
             for k in range(0, len(items) + 2):
                 want = ordered[k - 1] if 1 <= k <= len(items) else -1
                 assert bag.kth(k) == want, f"m={m}, items={ordered}: kth({k}) should be {want}."

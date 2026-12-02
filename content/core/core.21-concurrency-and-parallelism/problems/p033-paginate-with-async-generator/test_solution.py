@@ -48,7 +48,7 @@ def test_all_items_in_order():
 def test_stops_early_without_fetching_more():
     fetch, calls = make_fetch([[1, 2], [3, 4], [5, 6], [7], [8]])
     items = asyncio.run(collect(paginate(fetch), limit=4))
-    assert items == [1, 2, 3, 4]
+    assert items == [1, 2, 3, 4], f"Got {items}: take the first four items across pages, in order, then stop."
     assert calls == [1, 2], (
         f"The caller stopped after page 2's last item, but pages {calls} were fetched. Fetch the "
         "next page only when the next item is asked for: yield items as you go, do not build a "

@@ -60,7 +60,7 @@ P = 10**9 + 7
 
 
 def test_example():
-    assert run("5\n5 2\n10 0\n10 10\n3 5\n0 0\n") == ["10", "1", "1", "0", "1"]
+    assert run("5\n5 2\n10 0\n10 10\n3 5\n0 0\n") == ["10", "1", "1", "0", "1"], "nCr mod p must be 1 for r = 0 or r = n, and 0 when r > n."
 
 
 def test_r_larger_than_n_gives_zero():
@@ -85,7 +85,7 @@ def test_large_values_pascal_and_symmetry():
         qs += [(n, r), (n, r + 1), (n + 1, r + 1), (n, n - r), (10**6, 500000)]
     stdin = f"{len(qs)}\n" + "".join(f"{n} {r}\n" for n, r in qs)
     got = [int(x) for x in run(stdin, timeout=15)]
-    assert len(got) == len(qs)
+    assert len(got) == len(qs), "The program must print one answer per query: did you stop early or print extra lines?"
     for i in range(0, len(qs), 5):
         (n, r) = qs[i]
         a, b, c, d, e = got[i:i + 5]

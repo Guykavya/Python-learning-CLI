@@ -1,0 +1,6 @@
+id = "llm.03.p023"
+title = "Reciprocal rank fusion"
+tier = "drill"
+kind = "code"
+topics = ["hybrid retrieval", "rank fusion", "RRF", "ranking"]
+minutes = 20

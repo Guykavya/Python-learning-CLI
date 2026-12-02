@@ -1,0 +1,6 @@
+id = "ml.03.p023"
+title = "Different learning rates per part"
+tier = "applied"
+kind = "code"
+topics = ["parameter groups", "discriminative learning rates", "fine-tuning", "AdamW", "frozen parameters"]
+minutes = 25

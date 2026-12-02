@@ -1,0 +1,3 @@
+- Refilling without the `min(capacity, ...)` cap, so a long idle period allows a huge burst.
+- Forgetting to update `last`, so the same elapsed time is added again and again.
+- Taking tokens on a refused request.

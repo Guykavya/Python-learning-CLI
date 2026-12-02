@@ -1,0 +1,3 @@
+- Reporting the naive difference 33.25 as "the feature's effect".
+- Averaging `y1 − y0` over adopters only: with a constant effect it happens to give 2, but in general that is the effect on the adopters, not on everybody.
+- Printing `2` instead of `2.0`: the means are floats.

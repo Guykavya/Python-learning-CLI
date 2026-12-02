@@ -1,0 +1,4 @@
+- Including the reply itself in what step `k` sends: the model is sent what comes **before** its reply.
+- Capping the user message (index 0) or assistant messages: only old `tool` messages are compacted.
+- Step 3 with keep 2: capping the 1,200 result. It is one of the last two messages sent, so it is still in full.
+- Computing the estimate from `str(dict)` (single quotes) instead of `json.dumps` (double quotes).

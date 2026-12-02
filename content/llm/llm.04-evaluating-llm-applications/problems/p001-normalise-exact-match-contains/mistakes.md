@@ -1,0 +1,3 @@
+- Comparing the raw strings.
+- Matching on the raw strings, so `2.9 kg` is found inside `12.9 kg`: with this rule the normalised text of the answer is `it weighs 12.9 kg`, which contains the string `2.9 kg`; the test `contains_phrase("It weighs 12.9 kg", "2.9 kg")` shows what the chapter's rule really does, so check it.
+- Treating `1,000` and `1000` as equal without saying so.

@@ -9,8 +9,10 @@
 **What each worker does.** Each worker receives its own generator once, keeps it for the whole job, and draws everything from it (passing it into functions as an argument, Ch. 13.2). It must not create new generators with fixed seeds inside loops (that repeats numbers), must not use the global `np.random.seed` functions, and must not share or reuse one generator across workers. Record the parent seed and the NumPy version with the results.
 
 **Checklist: your answer should mention**
-- [ ] A: `seed + i` makes runs with nearby seeds share streams (the output shows the shift)
-- [ ] B: copies of one generator have the same **state**, so every worker draws the same numbers; do not reuse a generator across workers
-- [ ] C: **spawn** derives **independent streams** from one seed
+- [ ] ★ A: `seed + i` makes runs with nearby seeds share streams (the output shows the shift)
+- [ ] ★ B: copies of one generator share the same **state**, so every worker draws the same numbers
+- [ ] ★ C: **spawn** derives **independent streams** from one seed
 - [ ] C is **reproducible**: same parent seed, same children
-- [ ] each worker keeps and passes around its own generator; no global seeding
+- [ ] each worker keeps and passes around its own generator; no global seeding, no sharing
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

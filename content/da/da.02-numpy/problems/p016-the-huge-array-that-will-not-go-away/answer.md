@@ -10,8 +10,10 @@
 
 **Checklist: your answer should mention**
 - [ ] a basic slice is a view, not a copy
-- [ ] the view keeps a reference to its base array
-- [ ] memory is freed only when no reference remains, so the whole base stays alive
+- [ ] ★ the view keeps a reference to its base array, so the whole base stays alive
+- [ ] memory is freed only when no reference remains
 - [ ] how to check: `.base`, `OWNDATA` or `np.shares_memory`
-- [ ] the fix: copy the small part (`.copy()`), whose base is `None`
+- [ ] ★ the fix: copy the small part (`.copy()`), whose base is `None`
 - [ ] when a view is the better choice
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

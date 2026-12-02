@@ -1,0 +1,3 @@
+- Thinking consistent numbers across seeds make a distance claim safe.
+- Printing `0.1` as `0.10`: the f-string prints the literal text "0.1" here, it is part of the string.
+- Counting the perplexity-5 run as agreeing.

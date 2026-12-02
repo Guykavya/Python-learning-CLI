@@ -1,0 +1,3 @@
+- `"pass" in text`: matches `passing`, `compass` and ignores negation.
+- Reading `"incorrect"` as positive because it contains `correct`.
+- Defaulting an unreadable reply to pass (or to fail): both hide a broken judge.

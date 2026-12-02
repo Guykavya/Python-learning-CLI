@@ -82,7 +82,7 @@ def test_shell_and_exec_forms():
     assert lint_dockerfile(base + 'CMD ["python", "app.py"]\n') == [], "Exec form (a JSON list) is fine."
     assert lint_dockerfile(base + "CMD python app.py\n") == [(3, "shell-cmd")], "Shell form CMD: finding at its line."
     assert lint_dockerfile(base + "ENTRYPOINT /run.sh\n") == [(3, "shell-cmd")], "ENTRYPOINT in shell form is the same problem."
-    assert lint_dockerfile(base + 'ENTRYPOINT ["/run.sh"]\n') == []
+    assert lint_dockerfile(base + 'ENTRYPOINT ["/run.sh"]\n') == [], "A Dockerfile with ENTRYPOINT in exec (JSON) form must produce no findings."
     assert lint_dockerfile(base + "cmd python app.py\n") == [(3, "shell-cmd")], "Instruction names are case-insensitive."
 
 
@@ -147,7 +147,7 @@ def test_apt_cleanup():
     bad = base + "RUN apt-get update && apt-get install -y curl\n"
     assert lint_dockerfile(bad) == [(3, "apt-no-cleanup")], "apt-get install without removing the package lists."
     good = base + "RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*\n"
-    assert lint_dockerfile(good) == []
+    assert lint_dockerfile(good) == [], "A well written Dockerfile must produce no findings: check for false positives."
     split = base + "RUN apt-get update \\\n && apt-get install -y curl \\\n && rm -rf /var/lib/apt/lists/*\n"
     assert lint_dockerfile(split) == [], "The cleanup on a continuation line belongs to the same RUN."
 

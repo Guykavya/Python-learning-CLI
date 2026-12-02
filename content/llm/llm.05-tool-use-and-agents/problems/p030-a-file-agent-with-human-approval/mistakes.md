@@ -1,0 +1,5 @@
+- Calling `input()` or `print()` directly instead of `input_fn`/`print_fn`: the program cannot be tested or embedded.
+- Letting `EOFError` crash the run, or treating it as yes.
+- Exit status 0 for every run: a script that calls the agent cannot tell "done" from "stopped by a limit".
+- Creating the folder (or filling it with the practice files) when `--root` does not exist: the agent should only touch what the person pointed it at.
+- Not printing the trash name: the undo exists, but nobody can use it.

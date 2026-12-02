@@ -1,0 +1,7 @@
+id = "ml.01.p040"
+title = "Build: a NumPy NN library"
+tier = "challenge"
+kind = "code"
+topics = ["neural-network library", "backpropagation", "batch norm", "dropout", "optimisers", "training loop", "project"]
+minutes = 120
+assessment = "build"

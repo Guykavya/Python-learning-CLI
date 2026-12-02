@@ -1,0 +1,5 @@
+smallest to largest |w|: [0.01, 1, 100, 1000000.0]
+C=0.01 below 0.1: True
+larger C, larger |w|: True
+C=1e6 more than twice C=100: True
+separable: True

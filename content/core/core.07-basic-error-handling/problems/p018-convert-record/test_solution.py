@@ -38,7 +38,7 @@ def test_cause_is_the_original_error():
         "Chain the original error: `raise ValueError(...) from e`. __cause__ was "
         f"{err.__cause__!r}.")
     assert "tall" in str(err.__cause__), "The cause should be the ValueError raised by float('tall') itself."
-    assert "field 'height'" in str(err)
+    assert "field 'height'" in str(err), "The main message must name the failing field, like \"field 'height'\"."
 
 
 def test_missing_field():
@@ -60,7 +60,7 @@ def test_any_converter():
             raise ValueError("percent out of range")
         return value
 
-    assert convert_record({"p": "45%"}, {"p": percent}) == {"p": 45}
+    assert convert_record({"p": "45%"}, {"p": percent}) == {"p": 45}, "Any converter must work, not only int and float: the percent converter turns '45%' into 45."
     expect_raise(ValueError, convert_record, {"p": "120%"}, {"p": percent},
                  match="field 'p': could not convert '120%' with percent")
 

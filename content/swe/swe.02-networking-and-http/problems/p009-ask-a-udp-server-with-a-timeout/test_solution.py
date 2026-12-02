@@ -44,20 +44,20 @@ def udp_server(drop_first=0, rogue_first=False, silent=False):
 
 def test_simple_answer():
     with udp_server() as (port, seen):
-        assert udp_ask(port, "ping", 1.0, 3) == "pong:ping"
+        assert udp_ask(port, "ping", 1.0, 3) == "pong:ping", "The reply from the server must be returned as text, here 'pong:ping'."
         assert seen == [b"ping"], "Exactly one datagram is needed when the first one is answered."
 
 
 def test_resends_after_a_lost_datagram():
     with udp_server(drop_first=1) as (port, seen):
         assert udp_ask(port, "hi", 0.3, 3) == "pong:hi", "The first datagram was lost: send again after the timeout."
-        assert len(seen) == 2
+        assert len(seen) == 2, "Exactly two datagrams must arrive at the server: one lost, one resent."
 
 
 def test_all_lost_gives_none_after_all_tries():
     with udp_server(silent=True) as (port, seen):
         t0 = time.monotonic()
-        assert udp_ask(port, "x", 0.15, 3) is None
+        assert udp_ask(port, "x", 0.15, 3) is None, "When every try is lost, return None (do not raise) after all tries."
         elapsed = time.monotonic() - t0
         time.sleep(0.1)
         assert len(seen) == 3, f"tries=3 means three datagrams in all, got {len(seen)}."
@@ -92,7 +92,7 @@ def test_stray_datagrams_do_not_extend_the_wait():
     t.start()
     try:
         t0 = time.monotonic()
-        assert udp_ask(port, "q", 0.3, 1) is None
+        assert udp_ask(port, "q", 0.3, 1) is None, "With one try and no answer, return None: catch the timeout instead of letting it escape."
         assert time.monotonic() - t0 < 0.9, "Junk must not restart the timeout: wait for the REST of the deadline."
     finally:
         stop.set()

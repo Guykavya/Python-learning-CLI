@@ -1,0 +1,6 @@
+id = "ml.04.p027"
+title = "A pre-norm transformer block"
+tier = "applied"
+kind = "code"
+topics = ["transformer block", "pre-norm", "LayerNorm", "residual connection", "MLP", "parameter count"]
+minutes = 35

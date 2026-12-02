@@ -1,0 +1,6 @@
+id = "ds.09.p002"
+title = "The naive comparison lies"
+tier = "drill"
+kind = "trace"
+topics = ["potential outcomes", "confounding", "selection bias", "ATE", "trace"]
+minutes = 20

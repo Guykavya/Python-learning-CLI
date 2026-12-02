@@ -1,0 +1,6 @@
+id = "ds.06.p017"
+title = "The curse of dimensionality"
+tier = "deep"
+kind = "code"
+topics = ["curse of dimensionality", "distances", "k-NN", "simulation"]
+minutes = 25

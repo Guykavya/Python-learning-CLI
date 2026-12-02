@@ -1,0 +1,6 @@
+id = "llm.03.p002"
+title = "Remove running headers and footers"
+tier = "drill"
+kind = "code"
+topics = ["PDF text", "boilerplate", "headers and footers", "cleaning"]
+minutes = 25
