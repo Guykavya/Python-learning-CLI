@@ -26,3 +26,7 @@ library/*
 Python Learning.lnk
 Python Learning.desktop
 Python Learning.command
+
+# MLflow and tokenizer test leftovers
+mlruns/
+toktmp/
