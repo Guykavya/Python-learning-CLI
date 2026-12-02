@@ -46,7 +46,7 @@ def test_close_runs_once():
     r.close()
     r.close()
     assert log == ["open t-once", "close t-once"], "close() twice must log 'close' only once."
-    assert r.closed is True
+    assert r.closed is True, "After close() the resource must say closed is True."
     del r
     gc.collect()
     assert log.count("close t-once") == 1, "A resource closed by hand must not be closed again when it is collected."
@@ -62,9 +62,9 @@ def test_with_block():
     log = []
     with TempResource("t-with", log) as r:
         assert isinstance(r, TempResource), "__enter__ must return the resource itself."
-        assert not r.closed
+        assert not r.closed, "Inside the with block the resource must not be closed yet."
     assert r.closed, "Leaving the with block must close the resource."
-    assert log == ["open t-with", "close t-with"]
+    assert log == ["open t-with", "close t-with"], "The log must show one open and one close, in that order."
 
 
 def test_with_block_on_error():

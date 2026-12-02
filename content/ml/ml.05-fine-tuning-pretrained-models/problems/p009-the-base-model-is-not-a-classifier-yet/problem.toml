@@ -1,0 +1,6 @@
+id = "ml.05.p009"
+title = "The base model is not a classifier yet"
+tier = "drill"
+kind = "explain"
+topics = ["classification head", "random initialisation", "linear probe", "frozen features", "explain"]
+minutes = 15

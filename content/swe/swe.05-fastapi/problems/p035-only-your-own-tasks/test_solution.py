@@ -74,7 +74,7 @@ def test_owner_can_edit_and_delete(client):
     r = client.delete("/tasks/1", headers=ASHA)
     assert r.status_code == 204 and r.content == b"", f"Deleting your own task is 204 with no body; got {r.status_code} {r.content!r}"
     assert client.get("/tasks/1", headers=ASHA).status_code == 404, "After DELETE the task is gone."
-    assert [t["id"] for t in client.get("/tasks", headers=ASHA).json()] == [2]
+    assert [t["id"] for t in client.get("/tasks", headers=ASHA).json()] == [2], "After deleting task 1 only task 2 may be left in the list."
 
 
 def test_missing_task_is_404_for_every_method(client):
@@ -87,7 +87,7 @@ def test_missing_task_is_404_for_every_method(client):
 def test_login_is_required(client):
     assert client.get("/tasks").status_code == 401, "Without a token: 401."
     assert client.get("/tasks/1", headers={"Authorization": "Bearer nope"}).status_code == 401, "A bad token: 401."
-    assert client.delete("/tasks/1").status_code == 401
+    assert client.delete("/tasks/1").status_code == 401, "Deleting without a token must be 401."
     assert client.get("/tasks/1", headers=ASHA).status_code == 200, "The failed attempts must not have changed anything."
 
 

@@ -39,8 +39,10 @@ assert abs(report["revenue"].sum() - items["revenue"].sum()) < 0.01
 
 **Checklist: your answer should mention**
 - [ ] grain of each table (what one row is)
-- [ ] row count before and after every merge
+- [ ] ★ row count before and after every merge
 - [ ] `validate=` (m:1 / 1:1) raises instead of fanning out
 - [ ] `indicator=True` shows unmatched rows (`left_only`, `right_only`)
-- [ ] fan-out: duplicated keys repeat rows and inflate sums
+- [ ] ★ lost rows (default inner join) and fan-out (duplicated keys repeat rows, inflate sums)
 - [ ] check a total (a measure) before and after
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

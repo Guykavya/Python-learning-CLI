@@ -77,7 +77,7 @@ def test_only_shared_sizes_are_hashed(tree, monkeypatch):
 def test_no_duplicates(tmp_path):
     (tmp_path / "a").write_bytes(b"1")
     (tmp_path / "b").write_bytes(b"22")
-    assert find_duplicates(tmp_path) == []
+    assert find_duplicates(tmp_path) == [], "A folder without duplicates must give an empty list: same size alone does not make a duplicate."
 
 
 @pytest.mark.skipif(os.name == "nt", reason="creating symlinks needs extra rights on Windows")

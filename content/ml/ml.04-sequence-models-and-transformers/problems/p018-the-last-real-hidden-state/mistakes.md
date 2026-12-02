@@ -1,0 +1,5 @@
+- **`outputs[:, -1]`**: that is the naive state after the pads; only the longest sequences are right.
+- **`outputs[:, lengths - 1]`**: indexes the time axis with a vector **for every row**, giving `(B, B, H)`.
+- **Forgetting the `- 1`**: off by one step, or an index error for the full-length sequences.
+- **A Python loop with `torch.stack`**: correct, but the task asks for one indexing expression; it is also slow for big batches.
+- **Lengths as a float tensor**: indices must be integers (`.long()`).

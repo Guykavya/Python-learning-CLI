@@ -10,12 +10,12 @@
 8. **A dot with an interval** (error bar, labelled "95% CI"): the dot shows the difference, the whisker shows how sure we are. Avoid bare bars with no uncertainty.
 
 **Checklist: your answer should mention**
-- [ ] sorted bars (not a pie) to compare categories
-- [ ] a line for change over time
-- [ ] histogram or ECDF for a distribution
-- [ ] a scatter plot for a relationship of two numbers
-- [ ] 100% stacked bars for shares of a whole
-- [ ] diverging bars for a Likert scale
-- [ ] a heatmap for a matrix
-- [ ] error bars or a dot with an interval for uncertainty
+- [ ] ★ a chart and a one-sentence reason for each of the eight questions
+- [ ] sorted bars (not a pie) to compare categories; 100% stacked bars for shares
+- [ ] a line for change over time; a histogram or ECDF for a distribution
+- [ ] a scatter plot for two numbers; a heatmap for the weekday-hour matrix
+- [ ] diverging stacked bars for the 1 to 5 satisfaction scale
+- [ ] a dot with an interval (error bars) to show how sure we are
 - [ ] at least three charts to avoid, with the reason
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

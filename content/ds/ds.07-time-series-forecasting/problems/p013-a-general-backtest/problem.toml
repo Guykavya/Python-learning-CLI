@@ -1,0 +1,6 @@
+id = "ds.07.p013"
+title = "A general backtest"
+tier = "applied"
+kind = "code"
+topics = ["backtest", "forecaster protocol", "leakage", "covariates"]
+minutes = 40

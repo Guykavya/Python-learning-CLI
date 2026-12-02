@@ -1,0 +1,6 @@
+id = "ds.06.p037"
+title = "Bagging versus boosting"
+tier = "drill"
+kind = "explain"
+topics = ["bagging", "boosting", "bias-variance", "explain"]
+minutes = 20

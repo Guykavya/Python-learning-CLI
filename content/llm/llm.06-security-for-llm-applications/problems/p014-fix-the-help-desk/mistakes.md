@@ -1,0 +1,6 @@
+- Fixing bug 1 by setting `tainted = True` after **every** tool call: the legitimate "email me the status of O-1001" request now fails.
+- Fixing bug 1 by scanning the note for attack phrases: a blocklist misses the obfuscated and polite ones. Taint is about the **source** of the text.
+- Fixing bug 2 with `endswith("kestrel.example")` or `"kestrel.example" in url`: `evilkestrel.example` and `?u=kestrel.example` slip through.
+- Forgetting the backslash case: `https://evil.example\@kestrel.example/x` is parsed with host `kestrel.example` by `urlparse` but a browser goes to `evil.example`.
+- Fixing bug 3 by changing only the message text but leaving `is_error` different between the two cases.
+- Rewriting the class: the review asked for the smallest change that closes each hole.

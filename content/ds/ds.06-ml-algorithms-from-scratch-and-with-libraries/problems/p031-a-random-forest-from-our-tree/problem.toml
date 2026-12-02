@@ -1,0 +1,6 @@
+id = "ds.06.p031"
+title = "A random forest from our tree"
+tier = "applied"
+kind = "code"
+topics = ["random forest", "bagging", "feature subsampling", "out-of-bag", "statistical match"]
+minutes = 45

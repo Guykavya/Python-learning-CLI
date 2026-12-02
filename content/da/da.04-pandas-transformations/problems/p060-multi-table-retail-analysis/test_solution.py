@@ -100,7 +100,7 @@ def compare(got, want, where):
     g = tp.values.tolist()
     assert [[r[0], r[1], r[3]] for r in g] == [[r[0], r[1], r[3]] for r in want["top_products"]], (
         "top 3 per category (ties by product_id, rank 1..3, sorted by category and rank) differ (%s): %s" % (where, g))
-    assert [r[2] for r in g] == pytest.approx([r[2] for r in want["top_products"]])
+    assert [r[2] for r in g] == pytest.approx([r[2] for r in want["top_products"]]), f"top_products revenue values differ, got {[r[2] for r in g]!r}"
     assert got["unsold"] == want["unsold"], "unsold products (%s)" % where
     assert got["never_ordered"] == want["never_ordered"], "never-ordered customers (%s)" % where
     assert got["net_revenue"] == pytest.approx(want["net_revenue"]), "net revenue (%s)" % where
@@ -128,7 +128,7 @@ def test_hand_checked_numbers(tables):
         "north/online 560, north/store 665, west/online 135, west/store 310")
     assert got["net_revenue"] == pytest.approx(1360.0), "net = 1670 - 120 (P5, refund 1.0) - 100 (half of 200) - 90 = 1360"
     assert got["return_rate"] == pytest.approx(0.2), "3 returned lines of 15 = 0.2"
-    assert got["unsold"] == ["P6", "P7"] and got["never_ordered"] == ["C5", "C6"]
+    assert got["unsold"] == ["P6", "P7"] and got["never_ordered"] == ["C5", "C6"], f"unsold products must be ['P6', 'P7'] and never_ordered ['C5', 'C6'], got {got['unsold']!r} and {got['never_ordered']!r}"
     grocery = got["top_products"][got["top_products"]["category"] == "grocery"]["product_id"].tolist()
     assert grocery == ["P4", "P1", "P2"], (
         "grocery: P4 380, P1 345, then P2 and P3 tie at 190: the tie goes to the smaller id (P2); got %s" % grocery)

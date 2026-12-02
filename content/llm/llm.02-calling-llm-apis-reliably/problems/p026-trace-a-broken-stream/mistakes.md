@@ -1,0 +1,3 @@
+- Expecting a fourth piece for `fail_after = 3` (indices start at 0).
+- Printing "complete" after an interruption (the `print` is inside the `try`, after the loop).
+- Forgetting that the empty partial text makes the retry safe.

@@ -25,7 +25,7 @@ def test_columns_order_and_sorting():
     t = segment_table(make(), "channel", BEFORE, AFTER)
     assert list(t.columns) == ["before share %", "after share %", "before churn %", "after churn %", "change (points)"], f"columns, got {list(t.columns)}"
     assert list(t.index) == ["organic", "paid"], f"sorted by change, largest first: organic (+20) then paid (+15), got {list(t.index)}"
-    assert t.index.name == "channel"
+    assert t.index.name == "channel", "The table index must be named after the segment column ('channel')."
 
 
 def test_hand_values():

@@ -20,7 +20,7 @@ def test_workers_float_trap():
 
 def test_workers_at_least_one():
     assert workers_needed(0, 2) == 1, "No traffic still needs one worker."
-    assert workers_needed(0.1, 0.1) == 1
+    assert workers_needed(0.1, 0.1) == 1, "At minimum one worker must be returned."
 
 
 def test_workers_bad_input():
@@ -44,4 +44,4 @@ def test_never_drains():
 def test_admit():
     assert admit(2, 3) == (202, {}), "Below the limit: accept (202) with no extra headers."
     assert admit(3, 3) == (503, {"Retry-After": "30"}), "At the limit: refuse with 503 and Retry-After (a string)."
-    assert admit(10, 3, retry_after=60) == (503, {"Retry-After": "60"})
+    assert admit(10, 3, retry_after=60) == (503, {"Retry-After": "60"}), "When over the limit, admit must give 503 with a Retry-After header string."

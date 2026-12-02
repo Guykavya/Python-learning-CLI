@@ -1,0 +1,6 @@
+id = "llm.02.p018"
+title = "Lenient JSON parsing"
+tier = "drill"
+kind = "code"
+topics = ["JSON", "parsing", "structured output", "string scanning"]
+minutes = 35

@@ -31,7 +31,7 @@ def test_strings_become_typed_values(env):
     s = Settings.from_env()
     assert s.debug is True and s.token_minutes == 30, (
         f"'true' must become True and '30' must become 30 (got {s.debug!r}, {s.token_minutes!r}): declare the types bool and int.")
-    assert s.database_url == "postgresql://db/tasks"
+    assert s.database_url == "postgresql://db/tasks", "The database_url must be read from APP_DATABASE_URL as given."
 
 
 def test_a_plain_dict_also_works(env):

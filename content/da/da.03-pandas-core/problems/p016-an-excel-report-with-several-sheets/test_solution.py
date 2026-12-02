@@ -59,4 +59,4 @@ def test_a_single_sheet(tmp_path):
     path = tmp_path / "one.xlsx"
     write_report(path, {"only": pd.DataFrame({"a": [1, 2]})})
     back = pd.read_excel(path, sheet_name=None)
-    assert list(back) == ["only"] and back["only"]["a"].tolist() == [1, 2]
+    assert list(back) == ["only"] and back["only"]["a"].tolist() == [1, 2], f"a single sheet must be written and read back as sheet 'only' with its values, got {list(back)!r}"

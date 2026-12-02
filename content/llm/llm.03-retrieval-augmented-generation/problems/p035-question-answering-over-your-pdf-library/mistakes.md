@@ -1,0 +1,4 @@
+- Returning the store's hit list as citations instead of only the sources the answer used.
+- Mapping citation numbers to `sources[n]` (off by one: numbers start at 1).
+- Calling the answerer with no sources.
+- Citing sources for a refusal.

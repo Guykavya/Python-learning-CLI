@@ -27,7 +27,7 @@ def test_second_copy_is_refused(tmp_path):
             with single_instance(lock, is_alive=ALIVE):
                 pytest.fail("the second copy must never enter its with block")
         assert lock.exists(), "The refused copy must NOT delete the running copy's lock."
-        assert lock.read_text(encoding="utf-8").strip() == str(os.getpid())
+        assert lock.read_text(encoding="utf-8").strip() == str(os.getpid()), "The lock file must contain the current process id."
 
 
 def test_is_alive_gets_the_pid_as_an_int(tmp_path):
@@ -51,7 +51,7 @@ def test_stale_lock_is_taken_over(tmp_path):
     lock.write_text("99999999", encoding="utf-8")
     with single_instance(lock, is_alive=DEAD):
         assert lock.read_text(encoding="utf-8").strip() == str(os.getpid()), "A dead pid means a stale lock: take it over with our pid."
-    assert not lock.exists()
+    assert not lock.exists(), "The lock file must be removed after the run finishes."
 
 
 @pytest.mark.parametrize("content", ["", "abc", "  \n"])
@@ -75,7 +75,7 @@ def test_lock_already_gone_is_fine(tmp_path):
     lock = tmp_path / "job.lock"
     with single_instance(lock, is_alive=DEAD):
         lock.unlink()                       # someone removed it by hand
-    assert not lock.exists()
+    assert not lock.exists(), "The lock file must be removed even when the job raises an error."
 
 
 def test_uses_an_exclusive_create():

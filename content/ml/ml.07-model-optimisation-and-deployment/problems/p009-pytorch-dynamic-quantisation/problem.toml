@@ -1,0 +1,6 @@
+id = "ml.07.p009"
+title = "PyTorch dynamic quantisation"
+tier = "applied"
+kind = "code"
+topics = ["dynamic quantisation", "quantize_dynamic", "qint8", "model size", "parity"]
+minutes = 25

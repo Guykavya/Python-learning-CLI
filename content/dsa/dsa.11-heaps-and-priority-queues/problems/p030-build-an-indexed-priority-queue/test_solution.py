@@ -56,8 +56,8 @@ def test_update_to_a_better_priority_moves_the_key_up():
         pq.push(key, pr)
     pq.update("g", 0)
     assert tuple(pq.peek()) == ("g", 0), "g was a leaf; with priority 0 it must move up to the root. Sift UP after a smaller priority."
-    assert tuple(pq.pop_min()) == ("g", 0)
-    assert tuple(pq.pop_min()) == ("a", 1)
+    assert tuple(pq.pop_min()) == ("g", 0), "pop_min must remove and return the root (g, 0) after the update moved it up."
+    assert tuple(pq.pop_min()) == ("a", 1), "After popping g, the next smallest must be (a, 1): check the sift down after the pop and the index map."
 
 
 def test_update_to_a_worse_priority_moves_the_key_down():

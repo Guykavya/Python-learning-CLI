@@ -10,7 +10,7 @@ from solution import two_prop
 def test_chapter_style_example():
     r = two_prop(720, 12000, 790, 12000)
     assert r["A"] == pytest.approx(0.06) and r["B"] == pytest.approx(790 / 12000), "rates kA/nA and kB/nB."
-    assert r["diff"] == pytest.approx(0.0058333, abs=1e-6) and r["rel_lift"] == pytest.approx(0.0972222, abs=1e-6)
+    assert r["diff"] == pytest.approx(0.0058333, abs=1e-6) and r["rel_lift"] == pytest.approx(0.0972222, abs=1e-6), "diff is rate B minus rate A (about 0.005833) and rel_lift is diff divided by rate A (about 0.0972)."
     assert (round(r["lo"], 4), round(r["hi"], 4)) == (-0.0003, 0.0120), f"95% CI of the difference: -0.0003 to 0.0120 (unpooled standard error), got {r['lo']:.4f} to {r['hi']:.4f}"
 
 

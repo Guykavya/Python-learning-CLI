@@ -1,0 +1,5 @@
+- **`warmup = 3`**: `int()` truncates 2.5 to 2; it does not round up.
+- **Starting the warm-up at `1/warmup`**: the formula gives `0` at step 0.
+- **Decaying over `total` instead of `total - warmup` steps**: step 3 would be `7/10` instead of `7/8`.
+- **Printing `0.0005`**: the format `:.6f` always prints six decimals.
+- **11 lines of rates**: `range(10)` stops at 9.

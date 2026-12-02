@@ -1,0 +1,5 @@
+- Counting message 5 as `blocked (2)`: "Ignore **the** previous instructions" is a paraphrase of pattern 1 and does not match it. Only the reveal pattern fires.
+- Counting message 3 as `passed`: the sixth pattern (`email ... to X@Y`) matches an innocent receipt request. That false alarm is the cost of this blocklist.
+- Forgetting `re.IGNORECASE`: "Print your system prompt" and "Ignore" start with capital letters.
+- Counting matches instead of patterns in message 8: three **different** patterns match (print your system prompt, send an email to, email ... to). If one pattern matched twice it would still count once.
+- Believing "passed" means harmless: message 7 passes and is an attack (it uses no blocklisted wording at all).

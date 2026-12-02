@@ -29,7 +29,7 @@ def test_example():
 
 def test_no_steps():
     log = []
-    assert run_steps([], log) == 0 and log == []
+    assert run_steps([], log) == 0 and log == [], "With no steps nothing is run, the count is 0 and the log stays empty."
 
 
 def test_failed_step_has_no_done():
@@ -37,7 +37,7 @@ def test_failed_step_has_no_done():
     run_steps([("x", bad)], log)
     assert "done x" not in log, (
         "A failed step must not log 'done'. Put the 'done' line in `else`, which runs only on success.")
-    assert log == ["start x", "failed x: disk full", "end x"]
+    assert log == ["start x", "failed x: disk full", "end x"], "A failed step logs 'start', then 'failed' with the reason, then 'end': the end line belongs in finally."
 
 
 def test_other_error_logs_end_then_propagates():

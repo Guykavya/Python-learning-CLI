@@ -9,9 +9,11 @@
 **4. GET must be safe.** A GET can be fired by anything: an `<img src>`, a link, a prefetch, and `Lax` cookies are sent with link clicks. A token cannot be demanded in those cases, so the only defence is the rule that **GET never changes data**.
 
 **Checklist: your answer should mention**
-- [ ] the browser sends the cookie automatically with every request to the bank, even one started by another site
+- [ ] ★ the browser sends the cookie automatically with every request to the bank, even one started by another site
 - [ ] the attacker cannot read the cookie or the response, but only needs the side effect
 - [ ] the token is not sent automatically: it must come from the bank's own page
-- [ ] the **same-origin policy** stops the attacker's script from reading that page, so the token cannot be copied
+- [ ] ★ the **same-origin policy** stops the attacker's script from reading that page, so the token cannot be copied
 - [ ] `SameSite=Lax` withholds the cookie on cross-site POSTs; not enough alone (state-changing GET, same-site attacker, old browsers)
 - [ ] GET must never change data
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

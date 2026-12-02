@@ -1,0 +1,4 @@
+- **Depthwise as `32 x 32 x 9`.** With `groups=32` each filter sees one input channel, so the weight is `(32, 1, 3, 3)`.
+- **Adding a bias to the `bias=False` layer** (18,496 instead of 18,432).
+- **`BatchNorm2d(64)` as 256**, counting `running_mean` and `running_var`. They are buffers, not parameters.
+- **Thinking a `1x1` conv has no weights worth counting.** It is a `Linear(C_in, C_out)` at every pixel: `C_in x C_out + C_out`.

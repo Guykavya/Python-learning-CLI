@@ -22,7 +22,7 @@ def test_one_item_per_post_in_order():
     soup = page(posts)
     items = soup.select("li.post")
     assert len(items) == 2, f"Expected one <li class='post'> per post, found {len(items)}."
-    assert [li.h2.get_text(strip=True) for li in items] == ["First", "Second"]
+    assert [li.h2.get_text(strip=True) for li in items] == ["First", "Second"], "The items must be listed in order, each title in an h2 inside its li"
 
 
 def test_title_filter():
@@ -43,7 +43,7 @@ def test_truncate_filter():
 
 def test_short_body_is_not_cut():
     soup = page([{"title": "t", "body": "short text", "created": datetime.date(2026, 1, 1)}])
-    assert soup.select_one("p.summary").get_text(strip=True) == "short text"
+    assert soup.select_one("p.summary").get_text(strip=True) == "short text", "The summary filter must show the text of a short item unchanged (no cutting)"
 
 
 def test_empty_list_uses_else_branch():
@@ -61,5 +61,5 @@ def test_list_with_posts_has_no_empty_message():
 def test_user_text_is_escaped():
     soup = page([{"title": "<script>alert(1)</script>", "body": "<b>bold</b>", "created": datetime.date(2026, 1, 1)}])
     assert soup.find("script") is None, "The title must be escaped: never use |safe on user text."
-    assert soup.select_one("p.summary b") is None
+    assert soup.select_one("p.summary b") is None, "The summary must not contain a <b> tag: markup must be escaped or removed, not rendered"
     assert "<script>" in soup.select_one("h2").get_text().lower(), "The escaped text is shown as visible characters."

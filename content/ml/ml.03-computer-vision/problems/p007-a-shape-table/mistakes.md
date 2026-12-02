@@ -1,0 +1,5 @@
+- **Rows for `features` and `head`** (or for the model itself). They have children, so the `if` skips them.
+- **`(2, 6, 8, 8)` after the first conv.** That layer has no padding: 8 - 3 + 1 = 6.
+- **`(2, 12, 3, 3)` or `(2, 12, 1, 1)` after the stride-2 conv.** Apply the formula: `(3 + 2 - 2 - 1) // 2 + 1 = 2`.
+- **`(2, 12, 1, 1)` after `Flatten`.** Flatten keeps dimension 0 and merges the rest: `(2, 12)`.
+- **Counting 809 parameters**, adding batch norm's `running_mean` and `running_var` (6 values each). They are buffers.

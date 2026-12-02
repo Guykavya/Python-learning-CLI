@@ -14,9 +14,9 @@ def slow(s):
 
 
 def test_examples():
-    assert z_function("aabxaab") == [7, 1, 0, 0, 3, 1, 0]
-    assert z_function("abacaba") == [7, 0, 1, 0, 3, 0, 1]
-    assert z_function("aaaa") == [4, 3, 2, 1]
+    assert z_function("aabxaab") == [7, 1, 0, 0, 3, 1, 0], "z_function values are wrong: z[0] is the full length, and each other z[i] is the match length with the prefix."
+    assert z_function("abacaba") == [7, 0, 1, 0, 3, 0, 1], "z_function('abacaba') is wrong: check the Z-box (l, r) update and the copy from z[i - l]."
+    assert z_function("aaaa") == [4, 3, 2, 1], "For a string of one repeated letter every z[i] is n - i: check the case i < r reuses z[i - l] capped by r - i."
     assert z_function("") == [] and z_function("q") == [1], "'' gives []; z[0] = len(s)."
 
 

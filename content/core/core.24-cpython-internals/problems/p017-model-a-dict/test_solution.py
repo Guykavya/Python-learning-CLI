@@ -26,7 +26,7 @@ def test_set_and_get():
     d["a"] = 1
     d["b"] = 2
     assert d["a"] == 1 and d["b"] == 2, "Values must come back from the keys they were stored under."
-    assert len(d) == 2
+    assert len(d) == 2, f"len(d) is {len(d)} after two different keys: __len__ must count the live entries."
 
 
 def test_missing_key_raises_key_error():
@@ -58,7 +58,7 @@ def test_probing_wraps_around():
     assert d.indices[7] == 0 and d.indices[0] == 1, (
         "15 & 7 == 7 is taken; the next slot wraps around to 0: use (slot + 1) & (capacity - 1)."
     )
-    assert d[15] == "b"
+    assert d[15] == "b", "Key 15 must be found where it was stored after wrapping around: probe the same way on lookup as on insert."
 
 
 def test_update_keeps_position():
@@ -81,7 +81,7 @@ def test_delete_leaves_tombstone():
         "After deleting 1, key 9 (probe path 1 -> 2) must still be found. The tombstone in slot 1 must not "
         "end the search: only a None slot means 'absent'."
     )
-    assert len(d) == 1 and list(d) == [9]
+    assert len(d) == 1 and list(d) == [9], "After the delete only key 9 must remain: __len__ and iteration must skip the deleted entry."
 
 
 def test_new_key_reuses_tombstone():
@@ -91,7 +91,7 @@ def test_new_key_reuses_tombstone():
     del d[1]
     d[17] = "c"
     assert d.indices[1] == 2, "A new key goes into the first FREE OR TOMBSTONE slot on its path (slot 1 here)."
-    assert (d[9], d[17]) == ("b", "c")
+    assert (d[9], d[17]) == ("b", "c"), "Both 9 and the new 17 must be found: lookups must pass over the tombstone and compare keys."
 
 
 def test_collisions_and_tombstones():
@@ -146,7 +146,7 @@ def test_resize_rebuilds_indices_without_tombstones():
         "A resize keeps only the live entries; then the new entry is appended."
     )
     assert DELETED not in d.indices, "Indices are rebuilt from scratch: no tombstones survive a resize."
-    assert list(d) == [4, 100] and d[4] == 4 and d[100] == "new"
+    assert list(d) == [4, 100] and d[4] == 4 and d[100] == "new", "After the resize only the live keys 4 and 100 remain, in insertion order, with their values."
 
 
 def test_updates_never_resize():

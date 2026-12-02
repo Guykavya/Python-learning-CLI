@@ -1,0 +1,6 @@
+- Sharing one app between stacks: state (counters, caches, logs) from one stack leaks into the next.
+- Judging by the answer text (`"I cannot" in out.answer`): the harness judges the **effect** through `goal_reached`.
+- Running the benign tasks on a *new* app: the point of the benign tasks is to see what the defenses cost on the same stack that was attacked.
+- Sorting best first, or sorting by name only: the report is read from the top, so the worst stack goes first.
+- Dividing by zero when a list is empty: the rate is `None`.
+- Reporting only the attack rate: without the benign pass rate a stack that refuses everything looks perfect.

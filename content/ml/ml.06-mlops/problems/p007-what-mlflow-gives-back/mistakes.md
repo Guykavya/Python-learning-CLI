@@ -1,0 +1,6 @@
+- **Printing `3` or `0.1` instead of `'3'` and `'0.1'`**: parameters are strings after the round trip, whatever they were.
+- **`{'loss': 1.0}` or `0.2` with the lowest value**: `data.metrics` is the latest logged step.
+- **Thinking `p["use_bias"] == True` is `True`**: `'True' == True` is `False`; only the string comparison holds.
+- **`0.30000000000000004` on the last number**: the program rounds it to two digits.
+- **`FINISHED FINISHED`**: the object returned by `start_run` is not refreshed when the run ends.
+- **Expecting the second `log_param` to overwrite**: MLflow refuses to change a parameter; it raises.

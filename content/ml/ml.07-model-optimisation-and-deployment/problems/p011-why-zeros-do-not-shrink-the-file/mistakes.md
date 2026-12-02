@@ -1,0 +1,6 @@
+- **"Zeros take no space"**: in a dense float32 array each zero takes 4 bytes like any number.
+- **"Fewer non-zeros means fewer multiplications"**: a dense kernel multiplies by zeros too.
+- **Reporting sparsity as a size reduction**: the honest numbers are the file size in KB and the latency on the target machine.
+- **Believing zip is a model optimisation**: a compressed archive is smaller on disk, but the model in memory and the speed are unchanged.
+- **Forgetting the index overhead of sparse formats**: storing a position for each non-zero costs bytes too; at 50% sparsity it can be bigger than dense.
+- **Pruning and never measuring**: always compare accuracy **and** size **and** latency against the baseline.

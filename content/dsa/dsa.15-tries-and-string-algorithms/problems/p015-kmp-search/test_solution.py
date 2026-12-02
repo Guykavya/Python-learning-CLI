@@ -21,7 +21,7 @@ def by_find(text, pattern):
 def test_examples():
     assert kmp_search("abcabcabd", "abcabd") == [3], "Expected [3]."
     assert kmp_search("abababab", "abab") == [0, 2, 4], "Expected [0, 2, 4]."
-    assert kmp_search("hello", "xyz") == [] and kmp_search("abc", "abc") == [0]
+    assert kmp_search("hello", "xyz") == [] and kmp_search("abc", "abc") == [0], "No match must give [] and a full-string match must give [0]."
 
 
 def test_overlapping():
@@ -34,7 +34,7 @@ def test_overlapping():
 def test_edges():
     assert kmp_search("abc", "abcd") == [], "A pattern longer than the text: []."
     assert kmp_search("ab", "") == [0, 1, 2], "The empty pattern occurs at 0, 1, ..., len(text)."
-    assert kmp_search("", "") == [0] and kmp_search("", "a") == []
+    assert kmp_search("", "") == [0] and kmp_search("", "a") == [], "Empty pattern edge case: an empty pattern matches at index 0 in an empty text, and nothing in a non-empty pattern against empty text."
     assert kmp_search("a#b#a#b", "#") == [1, 3, 5], "Any characters may appear."
 
 

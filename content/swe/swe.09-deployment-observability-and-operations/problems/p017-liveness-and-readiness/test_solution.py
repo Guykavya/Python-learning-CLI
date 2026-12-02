@@ -20,7 +20,7 @@ class Check:
 
 def test_all_healthy():
     client = TestClient(create_app({"database": Check(), "redis": Check()}))
-    assert client.get("/healthz").json() == {"status": "alive"}
+    assert client.get("/healthz").json() == {"status": "alive"}, "/healthz must return {'status': 'alive'} and must not depend on the database."
     r = client.get("/readyz")
     assert (r.status_code, r.json()) == (200, {"status": "ready"}), f"Everything works: 200 and ready; got {r.status_code} {r.text}"
 
@@ -60,7 +60,7 @@ def test_empty_message_falls_back_to_the_class_name():
 def test_draining_turns_readiness_red_but_not_liveness():
     app = create_app({"database": Check()})
     client = TestClient(app)
-    assert client.get("/readyz").status_code == 200
+    assert client.get("/readyz").status_code == 200, "/readyz must return 200 when the database is up and the app is not draining."
     app.state.draining = True
     r = client.get("/readyz")
     assert (r.status_code, r.json()) == (503, {"status": "not ready", "problems": {"draining": "shutting down"}}), \
@@ -71,13 +71,13 @@ def test_draining_turns_readiness_red_but_not_liveness():
 def test_draining_and_a_failure_together():
     app = create_app({"database": Check(RuntimeError("down"))})
     app.state.draining = True
-    assert TestClient(app).get("/readyz").json()["problems"] == {"draining": "shutting down", "database": "down"}
+    assert TestClient(app).get("/readyz").json()["problems"] == {"draining": "shutting down", "database": "down"}, "When both draining and the database are bad, /readyz problems must list both reasons."
 
 
 def test_recovery_without_restart():
     database = Check(RuntimeError("down"))
     client = TestClient(create_app({"database": database}))
-    assert client.get("/readyz").status_code == 503
+    assert client.get("/readyz").status_code == 503, "/readyz must return 503 when any check fails."
     database.error = None
     assert client.get("/readyz").status_code == 200, "When the dependency returns, readiness recovers by itself (the chapter's Redis experiment)."
 

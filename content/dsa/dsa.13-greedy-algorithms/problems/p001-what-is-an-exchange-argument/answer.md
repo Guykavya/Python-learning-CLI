@@ -13,11 +13,12 @@
 **6. Shortest first breaks.** On `[(0, 5), (4, 7), (6, 10)]` the shortest event is `(4, 7)` and the optimal schedule is `(0, 5), (6, 10)`. Swapping `(4, 7)` in for `(0, 5)` gives `(4, 7), (6, 10)`, which **overlaps** (6 < 7). The step "the result is still valid" fails, because a short event can still end **late**. Only "ends earliest" guarantees `end(g) <= end(f)`, which is what made the swap legal.
 
 **Checklist: your answer should mention**
-- [ ] the two properties: greedy choice and optimal substructure; the exchange proves the greedy choice
+- [ ] the two properties: greedy choice and optimal substructure; the exchange proves the first
 - [ ] start from **any** optimal answer `O`, not from greedy's answer
 - [ ] `end(g) <= end(f)` because `g` ends first of all events
-- [ ] the swapped schedule is valid: `start(h) >= end(f) >= end(g)` (touching is fine)
-- [ ] it has the same size, so it is still optimal ("no worse")
-- [ ] conclusion: **some** optimal answer contains `g` (not "every" one)
+- [ ] ★ the swap is valid (`start(h) >= end(f) >= end(g)`) and keeps the size, so still optimal
+- [ ] ★ conclusion: **some** optimal answer contains `g` (not "every" one)
 - [ ] what is left is the same problem, so induction / repeating finishes the proof
 - [ ] for "shortest first" the swap creates an overlap, so the validity step breaks
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

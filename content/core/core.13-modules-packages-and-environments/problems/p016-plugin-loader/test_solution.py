@@ -83,7 +83,7 @@ def test_reloads_fresh_each_call(tmp_path):
     folder = write(tmp_path / "p", {"hello.py": 'def register(app):\n    app["v"] = 1\n'})
     app = {}
     load_plugins(folder)[0]["hello"](app)
-    assert app == {"v": 1}
+    assert app == {"v": 1}, "After the file changes the first value should be replaced by the second call: make sure the loaded plugin still registers app['v'] = 1 on the first load."
     (folder / "hello.py").write_text('def register(app):\n    app["v"] = 22  # new size, so no stale bytecode\n', encoding="utf-8")
     app = {}
     load_plugins(folder)[0]["hello"](app)

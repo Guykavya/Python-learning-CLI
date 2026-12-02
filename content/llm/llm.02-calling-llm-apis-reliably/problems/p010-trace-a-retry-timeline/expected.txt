@@ -1,0 +1,18 @@
+run 1
+  attempt 1: RateLimitError at t=0.25
+  wait 2.00 s
+  attempt 2: ServerError at t=2.50
+  wait 1.00 s
+  attempt 3: ServerError at t=3.75
+  wait 2.00 s
+  attempt 4: ok 'hi' at t=6.00
+run 2
+  attempt 1: AuthError at t=0.25
+  stop: not retryable
+run 3
+  attempt 1: ServerError at t=0.25
+  wait 0.50 s
+  attempt 2: ServerError at t=1.00
+  wait 1.00 s
+  attempt 3: ServerError at t=2.25
+  stop: gave up after 3 attempts: down

@@ -1,0 +1,3 @@
+- Rounding `12.5` up to 13 (that is school rounding, not Python's).
+- Printing `Out of 100` for the fourth call: the `n` argument is 1000.
+- Forgetting that the error line is printed with `"error:"` and the exception message.

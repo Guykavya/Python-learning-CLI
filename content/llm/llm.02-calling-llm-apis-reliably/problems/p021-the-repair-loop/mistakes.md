@@ -1,0 +1,4 @@
+- Counting only the tokens of the last attempt.
+- Repairing a truncated reply (same cap, same truncation, double the cost).
+- An off-by-one in the limit: `max_repairs=2` means three attempts.
+- Sending only the complaint without the rejected reply.

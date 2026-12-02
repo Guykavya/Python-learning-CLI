@@ -11,7 +11,7 @@ def check(module, source):
 
 
 def test_clean_domain_and_services():
-    assert check("domain", "from dataclasses import dataclass\nfrom .errors import InvalidInput, RuleViolation\n") == []
+    assert check("domain", "from dataclasses import dataclass\nfrom .errors import InvalidInput, RuleViolation\n") == [], "The domain layer may import the standard library and errors: this must give no violations."
     assert check("services", "from datetime import datetime\nfrom .domain import Task, drain_events\nfrom .errors import NotFound\n") == [], \
         "Services may import the domain (an inner layer) and the standard library."
 
@@ -33,7 +33,7 @@ def test_the_web_layer_may_import_everything_inside_it():
 
 
 def test_infrastructure_may_use_sqlite_and_the_domain_but_not_the_web():
-    assert check("repo", "import sqlite3\nimport json\nfrom .domain import Task\nfrom .errors import NotFound\n") == []
+    assert check("repo", "import sqlite3\nimport json\nfrom .domain import Task\nfrom .errors import NotFound\n") == [], "The repo layer may import sqlite3, json, domain and errors: this must give no violations."
     assert check("uow", "from .db import connect\nfrom .repo import SqliteRepos\n") == [], "Same layer: allowed."
     assert check("uow", "from .main import task_json\n") == [("uow", "main")], "Infrastructure must not import the web layer."
 
@@ -73,12 +73,12 @@ def test_unknown_project_modules_are_ignored():
 
 def test_the_result_is_sorted_and_unique():
     source = "import sqlite3\nimport sqlite3\nfrom .repo import A\nfrom .repo import B\nfrom .mailer import send\n"
-    assert check("services", source) == [("services", "mailer"), ("services", "repo"), ("services", "sqlite3")]
+    assert check("services", source) == [("services", "mailer"), ("services", "repo"), ("services", "sqlite3")], "services must be reported for each forbidden import (mailer, repo, sqlite3), sorted: check both imports and from-imports."
 
 
 def test_several_modules_at_once():
     sources = {"domain": "from .services import x\n", "services": "from .domain import Task\n", "main": "from . import services\n"}
-    assert violations(sources, LAYERS) == [("domain", "services")]
+    assert violations(sources, LAYERS) == [("domain", "services")], "violations over several sources must report the pair ('domain', 'services'): a lower layer imports a higher one."
 
 
 def test_a_module_missing_from_the_table_is_an_error():

@@ -1,0 +1,6 @@
+id = "ml.01.p029"
+title = "A training loop on two moons"
+tier = "applied"
+kind = "code"
+topics = ["training loop", "mini-batches", "shuffling", "SGD", "validation"]
+minutes = 35

@@ -20,15 +20,15 @@ def run(stdin: str, timeout: float = 10) -> list[str]:
 
 
 def test_example():
-    assert run("100 4 200 1 3 2 101 4\n") == ["Length: 4", "Run: 1 to 4"]
+    assert run("100 4 200 1 3 2 101 4\n") == ["Length: 4", "Run: 1 to 4"], "Find the longest run of consecutive integers after removing duplicates. Compare Length and the 'Run: a to b' line with the example."
 
 
 def test_empty():
-    assert run("\n") == ["Length: 0"]
+    assert run("\n") == ["Length: 0"], "An empty input has length 0 and no 'Run:' line."
 
 
 def test_single():
-    assert run("7\n") == ["Length: 1", "Run: 7 to 7"]
+    assert run("7\n") == ["Length: 1", "Run: 7 to 7"], "A single number is a run of length 1, from that number to itself."
 
 
 def test_tie_smallest_start():

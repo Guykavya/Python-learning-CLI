@@ -22,6 +22,12 @@ against runaway recursion. Snippet F needs a depth of `n + 1`, so `n = 5000` exc
 `RecursionError`. Snippet A keeps one variable and loops: no calls pile up, so it is O(1) space and works for any
 `n`. Recursion depth is a space cost, and in Python it has a hard ceiling.
 
-Key ideas to check: A O(1); B O(n); C O(n) space but O(n^2) time because slicing copies; D O(n^2); E O(1) because at
-most 10 keys; F O(n) because n frames are open on the call stack; Python's recursion limit (about 1000) causes the
-crash; a loop uses O(1) space.
+**Checklist: your answer should mention**
+- [ ] ★ extra space: A O(1), B O(n), C O(n), D O(n^2), E O(1), F O(n)
+- [ ] C: `rest[1:]` copies the list each pass, so time is O(n^2)
+- [ ] E: at most 10 different keys, so O(1) space
+- [ ] ★ F: all `n + 1` calls are open at once, each with a stack frame: O(n) space
+- [ ] the recursion limit (about 1000) causes the `RecursionError` at `n = 5000`
+- [ ] a loop like A keeps one variable and works for any `n`
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

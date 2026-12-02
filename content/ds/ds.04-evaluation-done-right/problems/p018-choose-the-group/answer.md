@@ -5,8 +5,10 @@
 3. **Group by `machine_id` (and respect time inside each machine).** New machines are the deployment case, and readings one minute apart on the same machine are nearly copies; a row split would let the model memorise each machine. Within the training machines, features must use only past readings.
 
 **Checklist: your answer should mention**
-- [ ] the group is the entity that is new in deployment
+- [ ] ★ the group is the entity that is new in deployment
 - [ ] patients: group by patient_id, not hospital
-- [ ] receipts: a time split, with lines of one receipt kept together
+- [ ] ★ receipts: a time split, with lines of one receipt kept together
 - [ ] sensors: group by machine_id
 - [ ] near-identical rows of one entity on both sides inflate the score
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

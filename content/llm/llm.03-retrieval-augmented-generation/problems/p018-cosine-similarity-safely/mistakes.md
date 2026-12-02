@@ -1,0 +1,3 @@
+- Dividing by a zero norm and getting `nan` rows.
+- Normalising along the wrong axis (columns instead of rows).
+- Modifying the caller's array with `/=`.

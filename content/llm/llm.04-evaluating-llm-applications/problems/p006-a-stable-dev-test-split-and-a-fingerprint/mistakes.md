@@ -1,0 +1,3 @@
+- `random.shuffle` with a seed: adding one case moves many others.
+- Hashing the question text instead of the id: editing a typo moves the case between dev and test.
+- A fingerprint that depends on the order of the list.

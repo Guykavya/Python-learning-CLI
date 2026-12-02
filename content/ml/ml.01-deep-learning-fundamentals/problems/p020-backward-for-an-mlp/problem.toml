@@ -1,0 +1,6 @@
+id = "ml.01.p020"
+title = "Backward for an MLP"
+tier = "deep"
+kind = "code"
+topics = ["backpropagation", "MLP", "chain rule", "ReLU", "tanh", "gradient check"]
+minutes = 40

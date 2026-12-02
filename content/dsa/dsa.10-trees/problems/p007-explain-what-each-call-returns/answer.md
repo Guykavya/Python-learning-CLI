@@ -12,12 +12,13 @@ If the `is_leaf` case is deleted, `count_leaves` can only return sums of `0`s: t
 
 The rule for the base case: choose the value that is **correct for the sentence**, the answer for a tree with no nodes, and that does not disturb the combining step (0 for sums and counts, `None` or negative infinity for a maximum).
 
-Checklist: your answer should mention
-- [ ] each function's meaning in words: a count of nodes, a path length in nodes, a count of leaves
-- [ ] the base case for `None` follows from the meaning: 0 nodes, an empty path, 0 leaves
+**Checklist: your answer should mention**
+- [ ] ★ each meaning in words: count of nodes, longest path in nodes, count of leaves
+- [ ] ★ the base case for `None` follows from the meaning: 0 nodes, an empty path, 0 leaves
 - [ ] `is_leaf(None)` is `False`: an empty child is not a node, so it is not a leaf
 - [ ] a single node: `1 + 0 + 0` and `1 + max(0, 0)`, and the leaf case for `count_leaves`
-- [ ] without the leaf case `count_leaves` returns 0 for every tree, because the recursion only ends in `None`
-- [ ] `max_value(None)` returns `None`, not `0`, because `0` can be a real value
-- [ ] the combining step must skip or handle the `None` answer
-- [ ] the rule: the base value is the answer for "no nodes" and must be neutral for the combining step
+- [ ] without the leaf case `count_leaves` returns 0 for every tree (recursion ends in `None`)
+- [ ] `max_value(None)` returns `None`, not `0` (0 can be real); the combining step skips it
+- [ ] the rule: the base value is the answer for "no nodes" and neutral for combining
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

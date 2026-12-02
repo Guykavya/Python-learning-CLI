@@ -1,0 +1,3 @@
+- `inverse_transform` without adding `mean_` back.
+- Using `side="left"` in `searchsorted`: differs from scikit-learn only when a cumulative ratio equals the share exactly, but then it does.
+- Treating `n_components=1.0` as "100%": in scikit-learn an int-like float is ambiguous; the problem asks for a float strictly between 0 and 1.

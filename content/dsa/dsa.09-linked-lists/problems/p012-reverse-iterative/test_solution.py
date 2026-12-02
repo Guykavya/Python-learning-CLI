@@ -68,7 +68,7 @@ def test_values_not_swapped():
     got = reverse_list(head)
     assert first.val == 1, (
         "The node that held 1 must still hold 1: reverse the arrows, do not swap values between nodes.")
-    assert got.val == 3
+    assert got.val == 3, "The new head after reversing must be the old last node (value 3): did you return the old head or prev?"
 
 
 def test_two_nodes_no_cycle():

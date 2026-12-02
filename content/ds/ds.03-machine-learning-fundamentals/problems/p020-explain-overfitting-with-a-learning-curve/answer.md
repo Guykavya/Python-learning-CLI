@@ -7,9 +7,11 @@
 5. An underfitting (high-bias) curve has a **small gap** and **both errors high and flat** (about 0.51 and 0.53 for the line at 320 rows); the curves converge at a poor level, so more data do not help. The overfitting curve has a **large gap that narrows** and low training error.
 
 **Checklist: your answer should mention**
-- [ ] low training error with a much higher validation error means overfitting (a large gap)
-- [ ] the gap narrows as the training set grows, because variance falls with n
+- [ ] ★ low training error with a much higher validation error means overfitting (a large gap)
+- [ ] ★ the gap narrows as the training set grows, because variance falls with n
 - [ ] the training error rises with n because the model can no longer memorise
 - [ ] both errors end near the noise floor when the data are enough
 - [ ] remedies: more data, a simpler model, regularisation, fewer features
 - [ ] contrast with underfitting: small gap, both errors high and flat, more data do not help
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

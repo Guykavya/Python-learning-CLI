@@ -27,3 +27,13 @@ on `AttributeError` meaning "not there". A hook that returns something for every
 `hasattr` always `True`, and one that raises `KeyError` crashes `getattr` even with a default.
 A hook that reads `self._data` before `__init__` has run (as `copy` does) must also be careful,
 or it recurses.
+
+**Checklist: your answer should mention**
+- [ ] ★ `__getattribute__` runs for every attribute read; `__getattr__` only after normal lookup fails
+- [ ] (a) proxy and (b) defaults: `__getattr__`; (c) log every read: `__getattribute__`
+- [ ] Danger: infinite recursion from any `self.x` inside it
+- [ ] Danger: it is slow and global, and a bug breaks the whole object
+- [ ] Get the normal value with `super().__getattribute__(name)`
+- [ ] ★ When no value: raise `AttributeError`; otherwise `hasattr`, `getattr` default, `copy`, `pickle` break
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

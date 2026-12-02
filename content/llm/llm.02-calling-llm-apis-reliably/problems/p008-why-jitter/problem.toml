@@ -1,0 +1,6 @@
+id = "llm.02.p008"
+title = "Why jitter?"
+tier = "applied"
+kind = "trace"
+topics = ["thundering herd", "retries", "jitter", "load", "trace"]
+minutes = 20

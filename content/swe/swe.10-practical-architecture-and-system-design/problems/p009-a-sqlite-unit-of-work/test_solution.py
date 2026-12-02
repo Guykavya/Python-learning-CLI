@@ -52,7 +52,7 @@ def test_all_repositories_share_one_transaction(db_path):
         assert uow.tasks.conn is uow.projects.conn is uow.users.conn is uow.conn, "All repositories must use the unit of work's own connection."
         uow.commit()
     with SqliteUnitOfWork(db_path) as check:
-        assert check.tasks.audit_for(1) == ["created"]
+        assert check.tasks.audit_for(1) == ["created"], "The audit for task 1 should be exactly ['created']: did the unit of work commit the audit row together with the task?"
 
 
 def test_task_and_audit_line_succeed_or_fail_together(db_path):
@@ -76,7 +76,7 @@ def test_the_connection_is_closed_after_the_block(db_path):
 def test_enter_returns_the_unit_of_work_and_each_use_opens_a_new_connection(db_path):
     uow = SqliteUnitOfWork(db_path)
     with uow as first:
-        assert first is uow
+        assert first is uow, "Entering the unit of work must give back the same object (return self from __enter__)."
         c1 = uow.conn
     with uow:
         c2 = uow.conn

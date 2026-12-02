@@ -1,0 +1,3 @@
+- Checking the suffixes in another order (`s` before `es`).
+- Stemming before removing stop words, so a stemmed stop word slips through.
+- A regex that splits `2.9` into `2` and `9`.

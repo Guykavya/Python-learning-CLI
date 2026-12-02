@@ -1,0 +1,6 @@
+id = "ml.03.p001"
+title = "NCHW and per-channel normalisation"
+tier = "drill"
+kind = "code"
+topics = ["NCHW", "permute", "channels first", "per-channel statistics", "normalisation", "data leakage"]
+minutes = 20

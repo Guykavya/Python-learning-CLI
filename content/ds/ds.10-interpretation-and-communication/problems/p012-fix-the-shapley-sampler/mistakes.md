@@ -1,0 +1,3 @@
+- Fixing only one of the two lines and concluding the estimator is still "noisy".
+- Using the same seed inside the walk loop so that every walk repeats.
+- Testing only on a linear model: for a linear model the sampler is right even with the bugs (try it), so the tests use an interaction and a spread-out background.

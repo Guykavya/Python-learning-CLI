@@ -21,11 +21,11 @@ def run(stdin: str, timeout: float = 10) -> list[str]:
 
 def test_example():
     assert run("5\npune tea 3\ndelhi rice 10\npune rice 2\npune tea 4\ndelhi dal 1\n") == [
-        "delhi: 11", "  dal 1", "  rice 10", "pune: 9", "  rice 2", "  tea 7"]
+        "delhi: 11", "  dal 1", "  rice 10", "pune: 9", "  rice 2", "  tea 7"], "Group the quantities by city, then by product, and print in the order the example shows (check sorting). Check you add quantities for repeated rows."
 
 
 def test_empty():
-    assert run("0\n") == []
+    assert run("0\n") == [], "With zero rows print nothing at all."
 
 
 def test_cities_do_not_share_items():

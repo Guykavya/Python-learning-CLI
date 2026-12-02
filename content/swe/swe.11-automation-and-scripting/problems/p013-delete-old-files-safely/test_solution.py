@@ -43,8 +43,8 @@ def test_dry_run_is_the_default(root):
 
 def test_real_run_deletes_only_old_files(root):
     deleted = delete_older_than(root, 30, NOW, dry_run=False)
-    assert rel(deleted, root) == ["just-over.log", "old.log", "sub/old2.tmp"]
-    assert not (root / "old.log").exists() and not (root / "sub" / "old2.tmp").exists()
+    assert rel(deleted, root) == ["just-over.log", "old.log", "sub/old2.tmp"], "The deleted list must contain the old files (relative paths, sorted) and include the ones just over the age limit."
+    assert not (root / "old.log").exists() and not (root / "sub" / "old2.tmp").exists(), "The old files must really be deleted from disk."
     assert (root / "new.log").exists() and (root / "exactly30.log").exists(), "Young files and the boundary file stay."
     assert (root / "sub").is_dir(), "Delete files only, never folders."
 

@@ -16,7 +16,7 @@ def periods_slow(s):
 def test_examples():
     assert smallest_period("abcabcab") == 3 and all_periods("abcabcab") == [3, 6, 8], (
         "abcabcab: periods 3, 6 and 8 (the borders abcab, ab and the empty one).")
-    assert smallest_period("aaaa") == 1 and smallest_period("abcd") == 4
+    assert smallest_period("aaaa") == 1 and smallest_period("abcd") == 4, "smallest_period: a string of one repeated letter has period 1, and a string with no repeat has period equal to its length."
     assert smallest_period("z") == 1 and all_periods("z") == [1], "One letter: period 1."
 
 

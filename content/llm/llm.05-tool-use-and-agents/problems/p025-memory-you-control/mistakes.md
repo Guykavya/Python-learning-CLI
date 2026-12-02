@@ -1,0 +1,5 @@
+- `KEY_PATTERN.match` or `search` instead of `fullmatch`: `date style` or `a\nb` slip through.
+- Truncating long values silently.
+- Allowing newlines: one note can add any number of fake lines to the system prompt.
+- Counting the key limit on updates too: the model can no longer update its progress note when full.
+- Returning the internal dict from `as_dict`.

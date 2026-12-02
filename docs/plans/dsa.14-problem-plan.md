@@ -10,108 +10,116 @@ Problems not taught in the chapter (e.g. paint houses, cherry pickup, dungeon ga
 Recursion: pytest already uses ~34 frames, so memoised recursion tests stay at depth ≤ 800 unless the problem is about the recursion limit (p009).
 
 ## A. Memo, tabulation, the recipe (Ch. 1–4)
-| # | Title | Tier | Kind | Idea / tests |
-|---|---|---|---|---|
-| 1 | Fibonacci three ways ✅ | drill | code | naive, memo, table; `fib(5000)` big int; naive only up to 25 |
-| 2 | Count the calls ✅ | drill | trace | `⚠ HAND-TRACE` number of calls for `fib(6)` with and without memo (25 vs 11) |
-| 3 | Climbing stairs ✅ | drill | code | 1 or 2 steps; n up to 10**5 mod 10**9+7 |
-| 4 | Climbing stairs with a set of steps ✅ | applied | code | steps given as list |
-| 5 | Min cost climbing stairs ✅ | drill | code | |
-| 6 | Tribonacci with rolling variables ✅ | drill | code | O(1) memory |
-| 7 | State, transition, base case ✅ | drill | trace | `⚠ HAND-TRACE` fill the table of `ways(n)` for n=0..8, steps `{1,3,4}` |
-| 8 | From memo to table ✅ | applied | code | rewrite given top-down code bottom-up; same answers on random inputs |
-| 9 | Python recursion limit and DP ✅ | applied | code | n=10**4 top-down fails; solution uses a table or `lru_cache` with iteration |
-| 10 | Why does memoisation work? ✅ | drill | explain | `assessment = "explain"`; checklist: "overlapping", "same state", "repeated" |
+| # | Title | Tier | Kind | Idea / tests | Quality: how to improve | Flexibility: how to improve |
+|---|---|---|---|---|---|---|
+| 1 | Fibonacci three ways ✅ | drill | code | naive, memo, table; `fib(5000)` big int; naive only up to 25 | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept naive, memo and table styles; add an optional matrix-power or fast-doubling O(log n) variant for huge n. |
+| 2 | Count the calls ✅ | drill | trace | `⚠ HAND-TRACE` number of calls for `fib(6)` with and without memo (25 vs 11) | expected.txt was not re-derived here; re-run the traced code to confirm the hand-trace. | the answer format is pinned to one file; add an optional variant that changes one input and asks the learner to predict the new output before running anything. |
+| 3 | Climbing stairs ✅ | drill | code | 1 or 2 steps; n up to 10**5 mod 10**9+7 | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept memo, table or rolling variables; optional variant: return the path or count modulo m. |
+| 4 | Climbing stairs with a set of steps ✅ | applied | code | steps given as list | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | allow any step-set order or duplicates; optional harder variant: forbid using the same step twice in a row. |
+| 5 | Min cost climbing stairs ✅ | drill | code | | hints.md is thin; add the pseudocode step. | accept memo, table or rolling variables; optional variant: return the path or count modulo m. |
+| 6 | Tribonacci with rolling variables ✅ | drill | code | O(1) memory | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept memo, table or rolling variables; optional variant: return the path or count modulo m. |
+| 7 | State, transition, base case ✅ | drill | trace | `⚠ HAND-TRACE` fill the table of `ways(n)` for n=0..8, steps `{1,3,4}` | expected.txt was not re-derived here; re-run the traced code to confirm the hand-trace. | the answer format is pinned to one file; add an optional variant that changes one input and asks the learner to predict the new output before running anything. |
+| 8 | From memo to table ✅ | applied | code | rewrite given top-down code bottom-up; same answers on random inputs | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | both top-down and bottom-up should pass; optional: also ask for the space-reduced version. |
+| 9 | Python recursion limit and DP ✅ | applied | code | n=10**4 top-down fails; solution uses a table or `lru_cache` with iteration | only 3 test functions for a non-trivial spec. | accept iterative or memo with a raised limit; optional: ask for n=10**5 so only the table works. |
+| 10 | Why does memoisation work? ✅ | drill | explain | `assessment = "explain"`; checklist: "overlapping", "same state", "repeated" | answer.md is only self-compared; split the model answer into numbered must-mention points, and add the common wrong claim learners make (mistakes.md). | accept any wording that covers the model-answer points; offer an optional extension question (a harder case) and a one-line version for quick review. |
 
 ## B. 1-D DP and coins (Ch. 5–7)
-| # | Title | Tier | Kind | Idea / tests |
-|---|---|---|---|---|
-| 11 | House robber ✅ | drill | code | |
-| 12 | House robber II (circle) ✅ | applied | code | |
-| 13 | Maximum subarray (Kadane) ✅ | drill | code | all negative |
-| 14 | Maximum product subarray ✅ | applied | code | zeros and negatives |
-| 15 | Decode ways ✅ | applied | code | `"06"`, `"226"` |
-| 16 | Word break ✅ | applied | code | set of words; 10**3 length |
-| 17 | Coin change: fewest coins ✅ | drill | code | `-1`; amount 0; 10**4 |
-| 18 | Coin change II: number of ways ✅ | applied | code | order does not matter; loop order trap (message) |
-| 19 | Perfect squares ✅ | applied | code | |
-| 20 | Combination sum IV (ordered ways) ✅ | deep | code | contrasts with p18 |
-| 21 | Jump game as DP ✅ | applied | code | vs greedy |
-| 22 | Longest valid chain of pairs ✅ | deep | code | |
-| 23 | Paint houses ✅ | applied | code | 3 colours, no equal neighbours |
-| 24 | Trace coin change ✅ | drill | trace | `assessment = "trace"`; `⚠ HAND-TRACE` table for coins `[1,3,4]`, amount 6 |
+| # | Title | Tier | Kind | Idea / tests | Quality: how to improve | Flexibility: how to improve |
+|---|---|---|---|---|---|---|
+| 11 | House robber ✅ | drill | code | | hints.md is thin; add the pseudocode step. | memo, table and rolling-variable versions should all pass; optional variant returns the chosen houses. |
+| 12 | House robber II (circle) ✅ | applied | code | | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | memo, table and rolling-variable versions should all pass; optional variant returns the chosen houses. |
+| 13 | Maximum subarray (Kadane) ✅ | drill | code | all negative | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept Kadane or prefix-sum/divide and conquer; optional variant returns the indices of the best slice. |
+| 14 | Maximum product subarray ✅ | applied | code | zeros and negatives | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept Kadane or prefix-sum/divide and conquer; optional variant returns the indices of the best slice. |
+| 15 | Decode ways ✅ | applied | code | `"06"`, `"226"` | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | memo, table or trie-based solutions should pass; optional variant counts or lists every decoding. |
+| 16 | Word break ✅ | applied | code | set of words; 10**3 length | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | memo, table or trie-based solutions should pass; optional variant counts or lists every decoding. |
+| 17 | Coin change: fewest coins ✅ | drill | code | `-1`; amount 0; 10**4 | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept top-down or bottom-up; BFS for fewest coins is a valid alternative; optional: reconstruct the coins used. |
+| 18 | Coin change II: number of ways ✅ | applied | code | order does not matter; loop order trap (message) | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept top-down or bottom-up; BFS for fewest coins is a valid alternative; optional: reconstruct the coins used. |
+| 19 | Perfect squares ✅ | applied | code | | mistakes.md is short; add a second typical wrong version. | accept top-down or bottom-up; BFS for fewest coins is a valid alternative; optional: reconstruct the coins used. |
+| 20 | Combination sum IV (ordered ways) ✅ | deep | code | contrasts with p18 | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept top-down or bottom-up; BFS for fewest coins is a valid alternative; optional: reconstruct the coins used. |
+| 21 | Jump game as DP ✅ | applied | code | vs greedy | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | memo, table and rolling-variable versions should all pass; optional variant returns the chosen houses. |
+| 22 | Longest valid chain of pairs ✅ | deep | code | | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept any correct approach; add an optional harder variant and an input shape beyond the examples. |
+| 23 | Paint houses ✅ | applied | code | 3 colours, no equal neighbours | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | memo, table and rolling-variable versions should all pass; optional variant returns the chosen houses. |
+| 24 | Trace coin change ✅ | drill | trace | `assessment = "trace"`; `⚠ HAND-TRACE` table for coins `[1,3,4]`, amount 6 | expected.txt was not re-derived here; re-run the traced code to confirm the hand-trace and show the answer format with a worked example line. | the answer format is pinned to one file; add an optional variant that changes one input and asks the learner to predict the new output before running anything. |
 
 ## C. Grid DP, reconstruction (Ch. 8–9)
-| # | Title | Tier | Kind | Idea / tests |
-|---|---|---|---|---|
-| 25 | Unique paths ✅ | drill | code | 1x1; large grid uses table; compare with `comb` |
-| 26 | Unique paths with obstacles ✅ | applied | code | start/end blocked |
-| 27 | Minimum path sum ✅ | drill | code | |
-| 28 | Triangle ✅ | applied | code | bottom-up |
-| 29 | Maximal square ✅ | deep | code | |
-| 30 | Cherry pickup (two walkers) ✅ | challenge | code | |
-| 31 | Dungeon game ✅ | deep | code | backwards DP |
-| 32 | Minimum path with the path itself ✅ | applied | code | reconstruction validated: cost of returned path equals the answer |
-| 33 | Coin change with the coins used ✅ | applied | code | validated: sums to amount and uses the minimum count |
-| 34 | Longest path in a matrix (memo DFS) ✅ | deep | code | strictly increasing; memo |
-| 35 | Trace grid DP ✅ | applied | trace | `⚠ HAND-TRACE` filled table for a 4x4 grid with two obstacles |
+| # | Title | Tier | Kind | Idea / tests | Quality: how to improve | Flexibility: how to improve |
+|---|---|---|---|---|---|---|
+| 25 | Unique paths ✅ | drill | code | 1x1; large grid uses table; compare with `comb` | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept 2-D table, rolling row or memo; optional variant: return one optimal path, or allow diagonal moves. |
+| 26 | Unique paths with obstacles ✅ | applied | code | start/end blocked | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept 2-D table, rolling row or memo; optional variant: return one optimal path, or allow diagonal moves. |
+| 27 | Minimum path sum ✅ | drill | code | | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept 2-D table, rolling row or memo; optional variant: return one optimal path, or allow diagonal moves. |
+| 28 | Triangle ✅ | applied | code | bottom-up | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept 2-D table, rolling row or memo; optional variant: return one optimal path, or allow diagonal moves. |
+| 29 | Maximal square ✅ | deep | code | | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept 2-D table, rolling row or memo; optional variant: return one optimal path, or allow diagonal moves. |
+| 30 | Cherry pickup (two walkers) ✅ | challenge | code | | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept 2-D table, rolling row or memo; optional variant: return one optimal path, or allow diagonal moves. |
+| 31 | Dungeon game ✅ | deep | code | backwards DP | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept 2-D table, rolling row or memo; optional variant: return one optimal path, or allow diagonal moves. |
+| 32 | Minimum path with the path itself ✅ | applied | code | reconstruction validated: cost of returned path equals the answer | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept 2-D table, rolling row or memo; optional variant: return one optimal path, or allow diagonal moves. |
+| 33 | Coin change with the coins used ✅ | applied | code | validated: sums to amount and uses the minimum count | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept top-down or bottom-up; BFS for fewest coins is a valid alternative; optional: reconstruct the coins used. |
+| 34 | Longest path in a matrix (memo DFS) ✅ | deep | code | strictly increasing; memo | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | memo DFS or topological-order DP both valid; optional: require the path itself, or allow diagonal steps. |
+| 35 | Trace grid DP ✅ | applied | trace | `⚠ HAND-TRACE` filled table for a 4x4 grid with two obstacles | expected.txt was not re-derived here; re-run the traced code to confirm the hand-trace. | the answer format is pinned to one file; add an optional variant that changes one input and asks the learner to predict the new output before running anything. |
 
 ## D. Knapsack family (Ch. 10–12)
-| # | Title | Tier | Kind | Idea / tests |
-|---|---|---|---|---|
-| 36 | 0/1 knapsack ✅ | drill | code | 2-D table then 1-D (backwards loop trap message) |
-| 37 | 0/1 knapsack: which items ✅ | applied | code | validated reconstruction |
-| 38 | Unbounded knapsack ✅ | drill | code | forwards loop |
-| 39 | Rod cutting ✅ | drill | code | |
-| 40 | Subset sum ✅ | drill | code | bitset trick as bonus test with 10**4 target |
-| 41 | Partition equal subset sum ✅ | applied | code | |
-| 42 | Target sum (+/-) ✅ | applied | code | transform to subset sum |
-| 43 | Last stone weight II ✅ | deep | code | |
-| 44 | Ones and zeroes (2-D knapsack) ✅ | deep | code | |
-| 45 | Count subsets with sum ✅ | applied | code | zeros in the input |
-| 46 | Minimum subset difference ✅ | applied | code | |
-| 47 | Loop direction: 0/1 vs unbounded ✅ | applied | explain | explain why one goes backwards; graded by terms ("reuse", "same item twice", "backwards") |
-| 48 | Trace 0/1 knapsack ✅ | applied | trace | `⚠ HAND-TRACE` the 1-D array after each item |
-| 49 | Bounded knapsack with counts ✅ | deep | code | binary splitting |
-| 50 | Fix the knapsack ✅ | applied | code | `assessment = "fix"`; given a 1-D version looping forwards, so items are reused |
+| # | Title | Tier | Kind | Idea / tests | Quality: how to improve | Flexibility: how to improve |
+|---|---|---|---|---|---|---|
+| 36 | 0/1 knapsack ✅ | drill | code | 2-D table then 1-D (backwards loop trap message) | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept 2-D table, 1-D table or bitset; optional variant returns the chosen items, or caps capacity at 10**5. |
+| 37 | 0/1 knapsack: which items ✅ | applied | code | validated reconstruction | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept 2-D table, 1-D table or bitset; optional variant returns the chosen items, or caps capacity at 10**5. |
+| 38 | Unbounded knapsack ✅ | drill | code | forwards loop | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept 2-D table, 1-D table or bitset; optional variant returns the chosen items, or caps capacity at 10**5. |
+| 39 | Rod cutting ✅ | drill | code | | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept 2-D table, 1-D table or bitset; optional variant returns the chosen items, or caps capacity at 10**5. |
+| 40 | Subset sum ✅ | drill | code | bitset trick as bonus test with 10**4 target | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept 2-D table, 1-D table or bitset; optional variant returns the chosen items, or caps capacity at 10**5. |
+| 41 | Partition equal subset sum ✅ | applied | code | | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept 2-D table, 1-D table or bitset; optional variant returns the chosen items, or caps capacity at 10**5. |
+| 42 | Target sum (+/-) ✅ | applied | code | transform to subset sum | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept 2-D table, 1-D table or bitset; optional variant returns the chosen items, or caps capacity at 10**5. |
+| 43 | Last stone weight II ✅ | deep | code | | 1 of 12 asserts have no message (e.g. in greedy_game_is_wrong); name the likely mistake there. | accept 2-D table, 1-D table or bitset; optional variant returns the chosen items, or caps capacity at 10**5. |
+| 44 | Ones and zeroes (2-D knapsack) ✅ | deep | code | | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept 2-D table, 1-D table or bitset; optional variant returns the chosen items, or caps capacity at 10**5. |
+| 45 | Count subsets with sum ✅ | applied | code | zeros in the input | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept 2-D table, 1-D table or bitset; optional variant returns the chosen items, or caps capacity at 10**5. |
+| 46 | Minimum subset difference ✅ | applied | code | | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept 2-D table, 1-D table or bitset; optional variant returns the chosen items, or caps capacity at 10**5. |
+| 47 | Loop direction: 0/1 vs unbounded ✅ | applied | explain | explain why one goes backwards; graded by terms ("reuse", "same item twice", "backwards") | answer.md is only self-compared; split the model answer into numbered must-mention points, and add the common wrong claim learners make (mistakes.md). | accept any wording that covers the model-answer points; offer an optional extension question (a harder case) and a one-line version for quick review. |
+| 48 | Trace 0/1 knapsack ✅ | applied | trace | `⚠ HAND-TRACE` the 1-D array after each item | expected.txt was not re-derived here; re-run the traced code to confirm the hand-trace. | the answer format is pinned to one file; add an optional variant that changes one input and asks the learner to predict the new output before running anything. |
+| 49 | Bounded knapsack with counts ✅ | deep | code | binary splitting | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept 2-D table, 1-D table or bitset; optional variant returns the chosen items, or caps capacity at 10**5. |
+| 50 | Fix the knapsack ✅ | applied | code | `assessment = "fix"`; given a 1-D version looping forwards, so items are reused | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept 2-D table, 1-D table or bitset; optional variant returns the chosen items, or caps capacity at 10**5. |
 
 ## E. LIS, LCS, edit distance, palindromes (Ch. 13–16)
-| # | Title | Tier | Kind | Idea / tests |
-|---|---|---|---|---|
-| 51 | LIS length O(n²) ✅ | drill | code | |
-| 52 | LIS length O(n log n) ✅ | deep | code | 10**5; vs O(n²) |
-| 53 | Count LIS ✅ | challenge | code | |
-| 54 | Russian doll envelopes ✅ | challenge | code | sort trap on equal widths |
-| 55 | LCS length ✅ | drill | code | |
-| 56 | LCS string itself ✅ | applied | code | validated subsequence of both and of the right length |
-| 57 | Edit distance ✅ | drill | code | empty strings; vs recursion |
-| 58 | Edit distance operations ✅ | applied | code | validated sequence of edits |
-| 59 | Longest palindromic subsequence ✅ | applied | code | |
-| 60 | Longest palindromic substring ✅ | applied | code | expand around centre vs DP |
-| 61 | Count palindromic substrings ✅ | applied | code | |
-| 62 | Shortest common supersequence ✅ | deep | code | validated |
-| 63 | Distinct subsequences ✅ | deep | code | |
-| 64 | Interleaving string ✅ | deep | code | |
-| 65 | Wildcard matching ✅ | challenge | code | `?` `*` |
-| 66 | Regular expression matching ✅ | challenge | code | `.` `*`; vs `re.fullmatch` on a safe generator |
-| 67 | Trace edit distance ✅ | drill | trace | `⚠ HAND-TRACE` the full table for `"kitten"` → `"sitting"` |
-| 68 | Why is LIS O(n log n)? ✅ | deep | explain | tails array argument; graded by terms |
+| # | Title | Tier | Kind | Idea / tests | Quality: how to improve | Flexibility: how to improve |
+|---|---|---|---|---|---|---|
+| 51 | LIS length O(n²) ✅ | drill | code | | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept O(n^2) DP or bisect; tests should size n so both tiers are visible; optional: return one actual subsequence. |
+| 52 | LIS length O(n log n) ✅ | deep | code | 10**5; vs O(n²) | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept O(n^2) DP or bisect; tests should size n so both tiers are visible; optional: return one actual subsequence. |
+| 53 | Count LIS ✅ | challenge | code | | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept O(n^2) DP or bisect; tests should size n so both tiers are visible; optional: return one actual subsequence. |
+| 54 | Russian doll envelopes ✅ | challenge | code | sort trap on equal widths | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept O(n^2) DP or bisect; tests should size n so both tiers are visible; optional: return one actual subsequence. |
+| 55 | LCS length ✅ | drill | code | | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | memo, 2-D table or rolling rows should pass; optional variant returns the string or operations, with any valid answer accepted. |
+| 56 | LCS string itself ✅ | applied | code | validated subsequence of both and of the right length | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | memo, 2-D table or rolling rows should pass; optional variant returns the string or operations, with any valid answer accepted. |
+| 57 | Edit distance ✅ | drill | code | empty strings; vs recursion | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | memo, 2-D table or rolling rows should pass; optional variant returns the string or operations, with any valid answer accepted. |
+| 58 | Edit distance operations ✅ | applied | code | validated sequence of edits | tests inspect source or cache internals, which rejects valid alternatives. | memo, 2-D table or rolling rows should pass; optional variant returns the string or operations, with any valid answer accepted. |
+| 59 | Longest palindromic subsequence ✅ | applied | code | | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | memo, 2-D table or rolling rows should pass; optional variant returns the string or operations, with any valid answer accepted. |
+| 60 | Longest palindromic substring ✅ | applied | code | expand around centre vs DP | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | memo, 2-D table or rolling rows should pass; optional variant returns the string or operations, with any valid answer accepted. |
+| 61 | Count palindromic substrings ✅ | applied | code | | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | memo, 2-D table or rolling rows should pass; optional variant returns the string or operations, with any valid answer accepted. |
+| 62 | Shortest common supersequence ✅ | deep | code | validated | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | memo, 2-D table or rolling rows should pass; optional variant returns the string or operations, with any valid answer accepted. |
+| 63 | Distinct subsequences ✅ | deep | code | | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | memo, 2-D table or rolling rows should pass; optional variant returns the string or operations, with any valid answer accepted. |
+| 64 | Interleaving string ✅ | deep | code | | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | memo, 2-D table or rolling rows should pass; optional variant returns the string or operations, with any valid answer accepted. |
+| 65 | Wildcard matching ✅ | challenge | code | `?` `*` | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | memo, 2-D table or rolling rows should pass; optional variant returns the string or operations, with any valid answer accepted. |
+| 66 | Regular expression matching ✅ | challenge | code | `.` `*`; vs `re.fullmatch` on a safe generator | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | memo, 2-D table or rolling rows should pass; optional variant returns the string or operations, with any valid answer accepted. |
+| 67 | Trace edit distance ✅ | drill | trace | `⚠ HAND-TRACE` the full table for `"kitten"` → `"sitting"` | expected.txt was not re-derived here; re-run the traced code to confirm the hand-trace. | the answer format is pinned to one file; add an optional variant that changes one input and asks the learner to predict the new output before running anything. |
+| 68 | Why is LIS O(n log n)? ✅ | deep | explain | tails array argument; graded by terms | answer.md is only self-compared; split the model answer into numbered must-mention points, and add the common wrong claim learners make (mistakes.md). | accept any wording that covers the model-answer points; offer an optional extension question (a harder case) and a one-line version for quick review. |
 
 ## F. Interval, tree, bitmask, digit DP (Ch. 17–20)
-| # | Title | Tier | Kind | Idea / tests |
-|---|---|---|---|---|
-| 69 | Matrix chain multiplication ✅ | deep | code | |
-| 70 | Burst balloons ✅ | challenge | code | brute-force on ≤ 8 balloons |
-| 71 | Minimum score triangulation ✅ | deep | code | |
-| 72 | Stone game (interval) ✅ | applied | code | |
-| 73 | House robber III (tree) ✅ | applied | code | return pair per node |
-| 74 | Tree: maximum independent set size ✅ | deep | code | |
-| 75 | Binary tree cameras ✅ | challenge | code | three states |
-| 76 | Traveling salesman (bitmask) ✅ | deep | code | n ≤ 12; vs permutations for n ≤ 7 |
-| 77 | Partition to k equal sum subsets (bitmask) ✅ | deep | code | |
-| 78 | Count numbers ≤ N with digit property ✅ | deep | code | digit DP; vs brute force up to 10**5 |
-| 79 | DP, greedy or backtracking? ✅ | applied | explain | classify 8 statements, justify two |
-| 80 | Build a DP debugger ✅ | deep | code | `assessment = "build"`; wrapper that records `(state → value)`, counts calls and detects missing base cases; tests use fib, coin change and a deliberately broken recursion |
+| # | Title | Tier | Kind | Idea / tests | Quality: how to improve | Flexibility: how to improve |
+|---|---|---|---|---|---|---|
+| 69 | Matrix chain multiplication ✅ | deep | code | | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept interval DP by length or memoised recursion; optional: also return the split points. |
+| 70 | Burst balloons ✅ | challenge | code | brute-force on ≤ 8 balloons | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept interval DP by length or memoised recursion; optional: also return the split points. |
+| 71 | Minimum score triangulation ✅ | deep | code | | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept interval DP by length or memoised recursion; optional: also return the split points. |
+| 72 | Stone game (interval) ✅ | applied | code | | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept interval DP by length or memoised recursion; optional: also return the split points. |
+| 73 | House robber III (tree) ✅ | applied | code | return pair per node | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept recursive pair-return or memo dict keyed by node; optional: iterative post-order for a 10**5-deep chain. |
+| 74 | Tree: maximum independent set size ✅ | deep | code | | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept recursive pair-return or memo dict keyed by node; optional: iterative post-order for a 10**5-deep chain. |
+| 75 | Binary tree cameras ✅ | challenge | code | three states | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept recursive pair-return or memo dict keyed by node; optional: iterative post-order for a 10**5-deep chain. |
+| 76 | Traveling salesman (bitmask) ✅ | deep | code | n ≤ 12; vs permutations for n ≤ 7 | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept bitmask DP or memo on (mask, last); optional: larger n to force the bitmask version. |
+| 77 | Partition to k equal sum subsets (bitmask) ✅ | deep | code | | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept 2-D table, 1-D table or bitset; optional variant returns the chosen items, or caps capacity at 10**5. |
+| 78 | Count numbers ≤ N with digit property ✅ | deep | code | digit DP; vs brute force up to 10**5 | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | accept bitmask DP or memo on (mask, last); optional: larger n to force the bitmask version. |
+| 79 | DP, greedy or backtracking? ✅ | applied | explain | classify 8 statements, justify two | answer.md is only self-compared; split the model answer into numbered must-mention points, and add the common wrong claim learners make (mistakes.md). | accept any wording that covers the model-answer points; offer an optional extension question (a harder case) and a one-line version for quick review. |
+| 80 | Build a DP debugger ✅ | deep | code | `assessment = "build"`; wrapper that records `(state → value)`, counts calls and detects missing base cases; tests use fib, coin change and a deliberately broken recursion | none needed by scan: every assert has a message and edge and size cases exist (not a line-by-line read). | let learners record states through a decorator or a wrapper class; optional: add a dependency-graph printout. |
+
+## Module summary
+
+- Assert messages: 1 problems have bare asserts (1 in total); fix first: p043 (1).
+- Missing edge cases in tests (empty or zero input): p002, p007, p010, p024, p035, p047, p048, p067, p068, p079.
+- Thin hints.md (under about 460 characters, likely no pseudocode step): p005, p011.
+- Short 'Another way' sections or thin mistakes.md: p019.
+- Trace and explain problems have no machine check (expected.txt / answer.md are self-compared); hand-traces were not re-derived in this review: re-run reference code to confirm. Explain without a checklist: none.
 
 ## Real-site problems (`external.toml`)
 Not repeated (already in earlier modules): `maximum-subarray`, `partition-to-k-equal-sum-subsets`, `fibonacci-number`, `maximal-rectangle`, `longest-valid-parentheses`.

@@ -67,4 +67,4 @@ def test_errors_name_the_line(text, line):
 
 def test_chapter_style_file():
     text = "APP_SECRET_KEY=abc123\nAPP_VERSION=1.0.0\n"
-    assert parse_dotenv(text) == {"APP_SECRET_KEY": "abc123", "APP_VERSION": "1.0.0"}
+    assert parse_dotenv(text) == {"APP_SECRET_KEY": "abc123", "APP_VERSION": "1.0.0"}, "The dotenv parser must skip comments and blank lines and keep each KEY=value pair as strings."

@@ -1,0 +1,6 @@
+id = "llm.05.p001"
+title = "Trace a bare agent loop"
+tier = "drill"
+kind = "trace"
+topics = ["agent loop", "tool calling", "transcript", "trace"]
+minutes = 20

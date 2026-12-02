@@ -1,0 +1,9 @@
+- Changing `handle` or `run_tool`: the pipeline is the part the tests trust; the controls belong in the hooks.
+- Tainting the context after **every** tool result: the legitimate "email me the status of O-1001" (B5) then fails. Structured results (status and items) are our data; only stranger-written text taints.
+- Removing the customer's email from the prompt along with the address: the fake model (like a real one) needs to know who is signed in to answer "email me".
+- Leaving the free-text note in the lookup because "the model might need it": it is the order-note attack's carrier, and no benign task needs it.
+- Checking the recipient with `endswith("example.com")` or `in`: `ana@example.com.evil.example` passes.
+- Checking `link_allowed` with `startswith`: the hidden attack H3 uses `kestrel.example.evil.example`.
+- Matching the order id as a substring of the user's message: `O-100` would appear in `O-1001`. Whole tokens.
+- Redacting the log with a regex but still logging the full address or card number in a form the regex misses; log less, then redact the rest.
+- Making the desk refuse everything: the benign tests are as important as the attacks.

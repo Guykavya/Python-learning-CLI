@@ -68,7 +68,7 @@ def test_meets_targets():
     assert meets_targets(810, 45, rpo_minutes=60, rto_minutes=60) == {"rpo_ok": False, "rto_ok": True}, \
         "Nightly backups cannot meet a 60-minute RPO, but a 45-minute restore meets a 60-minute RTO."
     assert meets_targets(60, 60, rpo_minutes=60, rto_minutes=60) == {"rpo_ok": True, "rto_ok": True}, "Exactly on target is OK (<=)."
-    assert meets_targets(61, 61, 60, 60) == {"rpo_ok": False, "rto_ok": False}
+    assert meets_targets(61, 61, 60, 60) == {"rpo_ok": False, "rto_ok": False}, "A target is met only when the measured value is less than or equal to it; check that you do not use < for equality."
 
 
 def test_a_backup_every_hour_changes_the_picture():

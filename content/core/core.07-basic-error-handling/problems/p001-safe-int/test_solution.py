@@ -23,7 +23,7 @@ def expect_raise(exc_type, func, *args, match=None, why=""):
 def test_valid_numbers():
     assert to_int("42") == 42, "to_int('42') should be 42."
     assert to_int("  -7 ") == -7, "int() accepts a sign and surrounding spaces; just call int(text)."
-    assert to_int("0") == 0
+    assert to_int("0") == 0, "to_int('0') must be 0, not the default: a valid zero is still a valid number."
 
 
 def test_invalid_text_gives_default():
@@ -34,7 +34,7 @@ def test_invalid_text_gives_default():
 
 def test_custom_default():
     assert to_int("abc", None) is None, "Return the default the caller passed, not a fixed 0."
-    assert to_int("x", default=-1) == -1
+    assert to_int("x", default=-1) == -1, "Return the default the caller passed by keyword too: default=-1 must give -1."
 
 
 def test_type_error_is_not_caught():

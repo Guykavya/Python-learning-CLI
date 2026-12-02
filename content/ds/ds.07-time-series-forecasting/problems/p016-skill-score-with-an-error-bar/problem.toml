@@ -1,0 +1,6 @@
+id = "ds.07.p016"
+title = "Skill score with an error bar"
+tier = "applied"
+kind = "code"
+topics = ["skill score", "bootstrap", "paired comparison", "origins"]
+minutes = 40

@@ -1,0 +1,3 @@
+- Fitting PCA on all rows before cross-validation: the components have seen the validation rows (a mild leak, but a leak).
+- PCA before scaling on mixed-unit data: the first component is just the largest-unit column.
+- Expecting PCA to always improve accuracy.

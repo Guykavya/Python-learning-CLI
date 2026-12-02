@@ -8,7 +8,7 @@ def test_example_and_alias():
     assert data == [3, 4, 0], (
         "The caller's list did not change. `numbers = [...]` rebinds the local name only; "
         "use slice assignment numbers[:] = [...].")
-    assert alias is data and alias == [3, 4, 0]
+    assert alias is data and alias == [3, 4, 0], "The alias must still be the same list object and now hold [3, 4, 0]: change the caller\'s list in place, do not build and return a new list."
     assert result is None, "Return None from an in-place function."
 
 
@@ -22,7 +22,7 @@ def test_adjacent_negatives():
 def test_all_negative():
     data = [-1, -1]
     drop_negatives(data)
-    assert data == []
+    assert data == [], "If every item is negative the caller's list must become empty."
 
 
 def test_nothing_to_remove():
@@ -34,4 +34,4 @@ def test_nothing_to_remove():
 def test_empty():
     data = []
     drop_negatives(data)
-    assert data == []
+    assert data == [], "An empty list has nothing to remove and must stay empty."

@@ -10,8 +10,10 @@ which is the right behaviour: the problem is stopped before it reaches a total.
 **Before the lookup.** Check that the key is unique (`COUNTIF` > 1 in Excel, `duplicated()` / `validate="m:1"` in pandas), decide which row is valid for each order (add the validity dates and look up by code **and** date, or keep the latest row and say so), and add a control total: the number of lines and the revenue must be the same before and after the join.
 
 **Checklist: your answer should mention**
-- [ ] a lookup returns the first match and ignores the other duplicate silently
-- [ ] a left join keeps all matches: the order lines are duplicated (fan-out)
+- [ ] ★ a lookup returns the first match and ignores the other duplicate silently
+- [ ] ★ a left join keeps all matches: the order lines are duplicated (fan-out)
 - [ ] validate="m:1" (or a COUNTIF uniqueness check) stops the problem early
 - [ ] neither total is right until you decide which price applies (dates)
 - [ ] control totals before and after the join
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

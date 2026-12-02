@@ -16,7 +16,7 @@ def test_identical_summaries(x, y):
     assert mx == pytest.approx(9.0) and my == pytest.approx(7.50, abs=0.01), "Means 9.0 and 7.50."
     assert vx == pytest.approx(11.0), "Sample variance of x (ddof=1) is 11.0."
     assert r == pytest.approx(0.816, abs=0.002), "r = 0.816 for all four sets: the summary cannot tell them apart."
-    assert slope == pytest.approx(0.5, abs=0.005) and icpt == pytest.approx(3.0, abs=0.01)
+    assert slope == pytest.approx(0.5, abs=0.005) and icpt == pytest.approx(3.0, abs=0.01), "The slope must be about 0.5 and the intercept about 3.0 for all four sets: check the least-squares formulas."
 
 
 def test_only_set_one_looks_linear():

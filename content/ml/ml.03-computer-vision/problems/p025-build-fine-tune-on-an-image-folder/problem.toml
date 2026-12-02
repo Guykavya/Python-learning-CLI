@@ -1,0 +1,7 @@
+id = "ml.03.p025"
+title = "Build: fine-tune on an image folder"
+tier = "challenge"
+kind = "code"
+topics = ["project", "ImageFolderDataset", "stratified split", "transfer learning", "fine-tuning", "frozen BatchNorm", "artefact", "Predictor", "Pillow"]
+minutes = 120
+assessment = "build"

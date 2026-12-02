@@ -37,4 +37,13 @@ Starting from the first number, as the original does, makes the invariant true f
 **The pattern.** Invariant true at the start, kept true by every pass, the loop stops, and at the stop the invariant
 says exactly what we wanted. Those four facts together prove the program correct for all inputs, not just tested ones.
 
-Key ideas to check: gcd(a, b) never changes, with the common-divisor reason using a % b = a - q*b both ways; b strictly decreases and stays >= 0, so the loop stops; gcd(a, 0) = a at the end; largest is the max of the numbers read so far; for loop stops after n - 1 passes; starting at 0 breaks the invariant and fails when all numbers are negative.
+**Checklist: your answer should mention**
+- [ ] ★ Euclid invariant: `gcd(a, b)` stays the gcd of the two numbers originally read
+- [ ] reason: `a % b = a - q*b`, so both pairs have the same common divisors
+- [ ] `b` strictly decreases and stays `>= 0`, so the loop stops; `gcd(a, 0) = a`
+- [ ] ★ Loop 2 invariant: `largest` is the biggest of the numbers read so far
+- [ ] `range(n - 1)` ends after `n - 1` passes, so all `n` numbers are read
+- [ ] starting at 0 breaks the invariant: all-negative input (`-5 -2 -9`) prints 0
+- [ ] invariant + the loop stopping together prove the answer for every input
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

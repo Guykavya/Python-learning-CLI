@@ -1,0 +1,6 @@
+id = "ml.07.p004"
+title = "Latency is not throughput"
+tier = "drill"
+kind = "explain"
+topics = ["latency", "throughput", "batching", "p95", "serving"]
+minutes = 15

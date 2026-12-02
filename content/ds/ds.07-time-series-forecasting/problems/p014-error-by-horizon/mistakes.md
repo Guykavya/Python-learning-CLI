@@ -1,0 +1,3 @@
+- Averaging over **all** rows: one number, and the horizon information is gone.
+- Using the signed error: positive and negative errors cancel.
+- Looking only at the average across horizons: a model can win at step 1 and lose at step 14.

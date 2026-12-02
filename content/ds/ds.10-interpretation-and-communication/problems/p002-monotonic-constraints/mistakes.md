@@ -1,0 +1,4 @@
+- Building the constraint list in the order of the **names you were given** instead of the order of the columns.
+- Constraining a feature whose direction you are not sure about: the model is then forced to be wrong.
+- Counting a flat prediction as a violation: a difference of 0 is allowed (the tolerance is `1e-9`).
+- Checking only the average curve (partial dependence): individual borrowers can still violate the rule.

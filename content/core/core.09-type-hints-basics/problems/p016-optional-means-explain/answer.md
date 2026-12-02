@@ -14,3 +14,13 @@ no attribute "upper"` (`[union-attr]`), because `to` might be `None`. The fix is
 
 **4. `to: str = None`.** `None` is not a `str`, so the default contradicts the hint, and mypy
 reports an incompatible default. The honest version is `to: str | None = None`.
+
+**Checklist: your answer should mention**
+- [ ] ★ `Optional[str]` means the value is `str` or `None`; written `str | None`
+- [ ] ★ Meera is wrong: only a default value (`= ...`) lets a caller leave an argument out
+- [ ] `send_b("hi")` and `send_c("hi")` work; `send_a("hi")` raises `TypeError` (missing argument)
+- [ ] `to.upper()` directly gives a `union-attr` error because `to` may be `None`
+- [ ] Narrow first with `if to is None: ...`, then mypy knows `to` is `str`
+- [ ] `to: str = None` contradicts the hint; write `to: str | None = None`
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

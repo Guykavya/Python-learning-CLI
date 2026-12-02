@@ -1,0 +1,6 @@
+id = "llm.03.p010"
+title = "Length normalisation: what b does"
+tier = "deep"
+kind = "trace"
+topics = ["BM25", "length normalisation", "ranking", "trace"]
+minutes = 25

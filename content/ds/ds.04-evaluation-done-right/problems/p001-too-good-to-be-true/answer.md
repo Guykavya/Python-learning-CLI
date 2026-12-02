@@ -8,8 +8,10 @@
 3. At prediction time that column does not exist yet (it is empty or zero for everybody). The model's ranking falls back to the honest level at best, and its probabilities are badly wrong: it learned "no offer means safe", so it predicts almost nobody will churn.
 
 **Checklist: your answer should mention**
-- [ ] a score far above the known ceiling suggests leakage
+- [ ] ★ a score far above the known ceiling suggests leakage
 - [ ] single-feature scores to find a column that contains the answer
 - [ ] shuffled-label check: an honest pipeline scores about 0.5
-- [ ] check the timeline: is every feature known at prediction time?
+- [ ] ★ check the timeline: is every feature known at prediction time?
 - [ ] in production the leaky column is missing, so the score and the probabilities collapse
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

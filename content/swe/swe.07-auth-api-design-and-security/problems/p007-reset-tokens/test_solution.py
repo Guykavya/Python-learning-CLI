@@ -60,7 +60,7 @@ def test_custom_ttl(clock):
 def test_expired_token_is_gone_for_good(tokens, clock):
     t = tokens.issue("asha")
     clock.t += 5000
-    assert tokens.consume(t) is None
+    assert tokens.consume(t) is None, "An expired token must give None."
     clock.t = 1000
     assert tokens.consume(t) is None, "An expired token must be removed when it is tried; it must not come back to life."
 
@@ -82,9 +82,9 @@ def test_other_users_are_not_affected(tokens):
 def test_using_a_token_does_not_revive_the_old_ones(tokens):
     first = tokens.issue("asha")
     second = tokens.issue("asha")
-    assert tokens.consume(second) == "asha"
+    assert tokens.consume(second) == "asha", "The newest token must be accepted, once the older one was cancelled."
     assert tokens.consume(first) is None, "The cancelled token stays cancelled after the newest one was used."
-    assert tokens.consume(second) is None
+    assert tokens.consume(second) is None, "A token must be single use: a second consume must give None."
 
 
 @pytest.mark.parametrize("junk", ["", "abc", "A" * 43, " ", "../../etc/passwd", "x" * 10_000])

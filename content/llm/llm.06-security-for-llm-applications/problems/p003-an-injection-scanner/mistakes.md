@@ -1,0 +1,7 @@
+- Lower-casing before looking for base64: `ignore...` encoded in base64 turns into a different, undecodable string.
+- Forgetting the padding: many encoders drop the `=` signs, and `b64decode` then raises an error.
+- Catching only `binascii.Error`: a blob that decodes to bytes which are not valid UTF-8 raises `UnicodeDecodeError`; both are `ValueError`s.
+- Using `str.lower()` and skipping `unicodedata.normalize("NFKC", ...)`: full-width letters survive lower-casing.
+- Collapsing whitespace with `replace("  ", " ")`: a newline or a tab stays. Use `" ".join(text.split())`.
+- Returning matches in the order they appear in the text instead of the order of `PATTERNS`, or returning a name twice.
+- "Fixing" the blind spots (spaced letters, polite requests): no blocklist can win that race, and the tests document it on purpose.

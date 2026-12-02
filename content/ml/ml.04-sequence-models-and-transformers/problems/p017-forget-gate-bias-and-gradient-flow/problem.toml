@@ -1,0 +1,6 @@
+id = "ml.04.p017"
+title = "Forget-gate bias and gradient flow"
+tier = "applied"
+kind = "code"
+topics = ["vanishing gradients", "LSTM", "forget gate", "bias initialisation", "backpropagation through time", "measurement"]
+minutes = 30

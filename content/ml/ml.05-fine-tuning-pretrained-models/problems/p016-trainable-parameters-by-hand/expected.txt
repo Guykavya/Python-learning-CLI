@@ -1,0 +1,9 @@
+embeddings 1280
+layer 0 8544
+pooler 1056
+classifier 66
+total 19490
+head (pooler + classifier) 1122
+lora 1024
+lora + classifier 1090
+lora share 5.25%

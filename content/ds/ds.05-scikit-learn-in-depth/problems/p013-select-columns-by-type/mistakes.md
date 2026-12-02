@@ -1,0 +1,3 @@
+- Selecting text by `dtype_include=object`: newer pandas stores text as the `str` dtype, so nothing is found.
+- Calling `make_column_selector()` yourself on the data instead of passing it to the transformer (the selection must happen again at every `fit`).
+- Forgetting that an ID stored as a number counts as numeric.

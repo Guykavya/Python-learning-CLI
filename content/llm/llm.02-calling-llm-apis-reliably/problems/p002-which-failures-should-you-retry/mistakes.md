@@ -1,0 +1,3 @@
+- Checking the general 400 branch before the "too long" one.
+- Thinking a 529 is unknown and therefore not retryable: the `>= 500` branch catches it.
+- Treating every 2xx as success without checking the body.

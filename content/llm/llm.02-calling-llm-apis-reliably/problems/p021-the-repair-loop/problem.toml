@@ -1,0 +1,6 @@
+id = "llm.02.p021"
+title = "The repair loop"
+tier = "applied"
+kind = "code"
+topics = ["structured output", "repair loop", "validation", "token accounting"]
+minutes = 50

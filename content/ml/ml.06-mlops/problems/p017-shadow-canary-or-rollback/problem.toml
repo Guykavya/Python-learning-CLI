@@ -1,0 +1,6 @@
+id = "ml.06.p017"
+title = "Shadow, canary or rollback?"
+tier = "drill"
+kind = "explain"
+topics = ["shadow mode", "canary release", "rollback", "release strategy", "guardrails"]
+minutes = 20

@@ -15,10 +15,10 @@ def run(targets, timeout=5):
 
 def test_simple_transfers_and_refusals():
     bank = Bank({1: 100, 2: 50})
-    assert bank.transfer(1, 2, 30) is True
-    assert bank.balances == {1: 70, 2: 80}
+    assert bank.transfer(1, 2, 30) is True, "A transfer of 30 from an account holding 100 must return True."
+    assert bank.balances == {1: 70, 2: 80}, "After the transfer the balances must be 70 and 80."
     assert bank.transfer(1, 2, 71) is False and bank.balances == {1: 70, 2: 80}, "Not enough money: False and no change."
-    assert bank.total() == 150
+    assert bank.total() == 150, "A transfer only moves money: the total must stay 150."
 
 
 def test_same_account_is_refused():

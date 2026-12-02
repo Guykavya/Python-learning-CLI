@@ -18,7 +18,7 @@ def kadane(xs):
 
 def test_example():
     br = BestRun([2, -5, 4, -1, 3, -6, 5])
-    assert (br.best(0, 7), br.best(2, 5), br.best(0, 2), br.best(5, 7)) == (6, 6, 2, 5)
+    assert (br.best(0, 7), br.best(2, 5), br.best(0, 2), br.best(5, 7)) == (6, 6, 2, 5), "best(l, r) is wrong: each node must store total, best prefix, best suffix and best subarray, and merge in left-to-right order."
     br.update(1, 10)
     assert br.best(0, 7) == 18, "After a[1] = 10: 2 + 10 + 4 - 1 + 3 = 18."
 
@@ -27,7 +27,7 @@ def test_non_empty_piece():
     br = BestRun([2, -5, -3, 4])
     assert br.best(1, 2) == -5, (
         "A single negative element: the piece must be non-empty, so the answer is -5, not 0. A leaf v is (v, v, v, v).")
-    assert br.best(1, 3) == -3
+    assert br.best(1, 3) == -3, "When all values are negative, the best subarray is the single largest element, not 0."
 
 
 def test_crossing_and_order():

@@ -1,0 +1,3 @@
+- Reporting `exp(w_j)` for raw columns and comparing it across columns with different units.
+- Using the sample standard deviation (`ddof=1`): it differs from the scaler's by a small factor.
+- Reading an odds ratio as a change in **probability**: it multiplies the odds, not the probability.

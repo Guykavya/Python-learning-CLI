@@ -1,0 +1,6 @@
+id = "ds.06.p022"
+title = "Gini and entropy"
+tier = "drill"
+kind = "code"
+topics = ["decision trees", "impurity", "Gini", "entropy"]
+minutes = 15

@@ -1,0 +1,6 @@
+id = "ds.08.p027"
+title = "ALS in closed form"
+tier = "challenge"
+kind = "code"
+topics = ["alternating least squares", "ridge regression", "matrix factorisation", "objective", "recommender"]
+minutes = 60

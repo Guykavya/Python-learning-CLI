@@ -26,5 +26,13 @@ doubles the average cost of each, so the total is about four times bigger.
 list in the order you need. If you truly need fast operations at both ends, use
 `collections.deque`, which is designed for that (core.17).
 
-Key ideas to check: array of references; O(1) indexing by address arithmetic; over-allocation
-and rare copies; definition of amortised; shifting makes front operations O(n); n² growth.
+**Checklist: your answer should mention**
+- [ ] A list stores a size and a pointer to a block of references; items live elsewhere
+- [ ] `a[i]` is O(1) by address arithmetic: start + i × reference size
+- [ ] ★ When full, `append` copies into a bigger over-allocated block; copies are rare
+- [ ] Amortised = averaged over a long run: total copy cost is O(n), so O(1) per append
+- [ ] ★ `insert(0, x)`/`pop(0)` shift every reference: O(n), so n of them is O(n²)
+- [ ] Doubling n gives about 4× the time because of the n² growth
+- [ ] Alternatives: append then `reverse()` once, or `collections.deque`
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

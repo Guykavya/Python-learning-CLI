@@ -36,13 +36,13 @@ def test_query_is_url_decoded():
 
 def test_other_query_parameters_are_ignored():
     _, _, body, _ = call("/hello", "x=1&name=Ravi&y=2")
-    assert body == b"Hello, Ravi"
+    assert body == b"Hello, Ravi", f"Greeting body must be the bytes b'Hello, <name>' (bytes, not str); got {body!r}"
 
 
 def test_unknown_path_is_404():
     status, _, body, _ = call("/nothing")
     assert status == "404 Not Found", f"unknown paths answer '404 Not Found', got {status!r}"
-    assert body == b"Not Found"
+    assert body == b"Not Found", f"An unknown path must return the body b'Not Found'; got {body!r}"
 
 
 def test_trailing_slash_is_a_different_path():
@@ -58,7 +58,7 @@ def test_body_is_an_iterable_of_bytes():
 
 def test_headers():
     _, headers, body, _ = call("/hello", "name=Zoë")
-    assert body == "Hello, Zoë".encode("utf-8")
+    assert body == "Hello, Zoë".encode("utf-8"), "Non-ASCII names must be encoded as UTF-8 bytes: did you encode the body with .encode('utf-8')?"
     assert headers.get("Content-Type", "").startswith("text/plain"), "Send a Content-Type header (text/plain; charset=utf-8)."
     assert headers.get("Content-Length") == str(len(body)), (
         f"Content-Length must count BYTES: {len(body)} for this body, got {headers.get('Content-Length')!r}.")

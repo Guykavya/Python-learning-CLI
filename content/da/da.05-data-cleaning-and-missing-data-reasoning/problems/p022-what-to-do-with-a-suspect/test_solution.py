@@ -42,7 +42,7 @@ def test_flagged_value_inside_the_fences_is_unchanged():
     flags = pd.Series([False, False, False, False, True])
     out = outlier_strategies(s, flags)
     assert out["cap"]["mean"] == pytest.approx(12.0), "14 is inside the fences, so capping must not change it."
-    assert out["remove"]["mean"] == pytest.approx(11.5)
+    assert out["remove"]["mean"] == pytest.approx(11.5), f"removing the one flagged value must leave a mean of 11.5, got {out['remove']['mean']!r}"
 
 
 def test_missing_values_are_skipped():
@@ -51,7 +51,7 @@ def test_missing_values_are_skipped():
     out = outlier_strategies(s, flags)
     assert out["keep"]["mean"] == pytest.approx(27.25), "the statistics skip missing values: (1+3+5+100)/4."
     assert out["remove"]["mean"] == pytest.approx(3.0), "removing the suspect leaves 1, 3, 5 (the missing values are skipped)."
-    assert out["flag_only"]["n_flagged"] == 1
+    assert out["flag_only"]["n_flagged"] == 1, f"flag_only must report n_flagged 1, got {out['flag_only']['n_flagged']!r}"
 
 
 def test_types_and_inputs_not_changed():

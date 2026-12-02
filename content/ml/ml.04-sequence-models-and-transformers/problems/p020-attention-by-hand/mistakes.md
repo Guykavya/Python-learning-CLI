@@ -1,0 +1,5 @@
+- **Dividing by `d` instead of `√d`**: scaled row 0 would be 0.500, 1.500.
+- **Softmax over columns** (`dim=0`) instead of rows: the weights would sum to 1 down each column.
+- **`k @ q.T`** in your head: the score matrix transposed; rows are queries, columns are keys.
+- **Writing `0.19557`** or rounding wrongly: each number prints with exactly three decimals.
+- **Causal row 0 as `0.196 0.804`**: the future key's score is `-inf` before the softmax, so its weight is exactly 0.

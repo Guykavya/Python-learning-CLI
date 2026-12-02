@@ -1,0 +1,6 @@
+id = "llm.05.p014"
+title = "Trace policy decisions"
+tier = "applied"
+kind = "trace"
+topics = ["policy", "least privilege", "approval", "trace"]
+minutes = 30

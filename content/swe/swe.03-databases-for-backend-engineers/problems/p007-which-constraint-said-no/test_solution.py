@@ -36,8 +36,8 @@ def db():
 
 
 def test_ok(db):
-    assert attempt(db, "INSERT INTO users(email, age, parent_id) VALUES ('a@x.com', 30, 1)") == "ok"
-    assert db.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 1
+    assert attempt(db, "INSERT INTO users(email, age, parent_id) VALUES ('a@x.com', 30, 1)") == "ok", "A statement that violates nothing must return the string 'ok'."
+    assert db.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 1, "A successful insert must really add the row: did you roll back or forget to run the statement?"
 
 
 @pytest.mark.parametrize("sql,kind", [
@@ -61,5 +61,5 @@ def test_other_errors_propagate(db):
 
 
 def test_the_connection_stays_usable(db):
-    assert attempt(db, "INSERT INTO users(email) VALUES (NULL)") == "NOT NULL"
-    assert attempt(db, "INSERT INTO users(email) VALUES ('ok@x.com')") == "ok"
+    assert attempt(db, "INSERT INTO users(email) VALUES (NULL)") == "NOT NULL", "A NOT NULL failure must be reported as 'NOT NULL'."
+    assert attempt(db, "INSERT INTO users(email) VALUES ('ok@x.com')") == "ok", "After a failed statement the connection must still work: do not close it, and roll back so it is usable."

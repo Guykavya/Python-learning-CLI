@@ -1,0 +1,6 @@
+id = "ds.10.p008"
+title = "ALE when features are correlated"
+tier = "deep"
+kind = "code"
+topics = ["ALE", "accumulated local effects", "partial dependence", "correlated features"]
+minutes = 45

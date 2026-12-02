@@ -56,7 +56,7 @@ def test_login_is_a_form_not_json(env):
     r = client.post("/token", json={"username": "asha", "password": "asha-pass"})
     assert r.status_code == 422, (
         f"POST /token reads a form (OAuth2PasswordRequestForm), so a JSON body has no form fields: 422; got {r.status_code}")
-    assert ["body", "username"] in [e["loc"] for e in r.json()["detail"]]
+    assert ["body", "username"] in [e["loc"] for e in r.json()["detail"]], "The 422 detail must name the missing form field username in the body."
 
 
 def test_me_without_token(env):
@@ -81,7 +81,7 @@ def test_me_with_a_good_token(env):
     assert r.status_code == 200, f"A fresh token must work, got {r.status_code}: {r.text}"
     assert r.json() == {"id": 1, "username": "asha"}, f"/me returns only id and username (never the hash); got {r.json()}"
     token = login(client, "ben", "ben-pass").json()["access_token"]
-    assert client.get("/me", headers=bearer(token)).json() == {"id": 2, "username": "ben"}
+    assert client.get("/me", headers=bearer(token)).json() == {"id": 2, "username": "ben"}, "The token of ben must identify ben (id 2), not asha."
 
 
 def test_expiry_uses_the_clock(env):

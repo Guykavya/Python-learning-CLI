@@ -1,0 +1,3 @@
+- `1 − Σ p` instead of `1 − Σ p²`: always 0.
+- Natural log instead of `log₂`: a 50/50 node gives 0.693 instead of 1 bit.
+- `p · log p` with `p = 0`: NumPy gives `nan` (0 × −inf) and a warning.

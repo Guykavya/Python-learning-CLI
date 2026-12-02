@@ -1,0 +1,6 @@
+id = "ds.06.p046"
+title = "Trace DBSCAN"
+tier = "drill"
+kind = "trace"
+topics = ["DBSCAN", "core points", "border points", "noise", "trace"]
+minutes = 15

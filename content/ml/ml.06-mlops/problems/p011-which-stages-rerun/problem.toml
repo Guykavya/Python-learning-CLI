@@ -1,0 +1,6 @@
+id = "ml.06.p011"
+title = "Which stages rerun?"
+tier = "deep"
+kind = "trace"
+topics = ["DVC", "pipelines", "stages", "dependencies", "fixpoint loop", "trace"]
+minutes = 30

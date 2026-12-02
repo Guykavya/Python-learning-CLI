@@ -1,0 +1,9 @@
+bin 1: ref 0.50 cur 0.30 term 0.1022
+bin 2: ref 0.30 cur 0.30 term 0.0000
+bin 3: ref 0.20 cur 0.40 term 0.1386
+PSI 0.2408 moderate
+bin 1: ref 0.50 cur 0.00 term 4.2577
+bin 2: ref 0.30 cur 0.50 term 0.1022
+bin 3: ref 0.20 cur 0.50 term 0.2749
+PSI 4.6348 major
+swapped 0.2408

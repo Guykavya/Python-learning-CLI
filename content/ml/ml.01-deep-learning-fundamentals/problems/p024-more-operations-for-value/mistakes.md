@@ -1,0 +1,7 @@
+- **tanh derivative from the input** (`1 − x²`). It must be `1 − tanh(x)²`. Symptom: "tanh(a * b): d/da = ... Hint: tanh: derivative 1 - tanh(x)**2".
+- **`__rsub__` returning `self − other`.** `2 − v` must be `2 − v`, not `v − 2`. Symptom: "2 - v must give a Value with data -2.0".
+- **`__rtruediv__` returning `self / other`.** `2 / v` is `2 · v⁻¹`, not `v / 2`. Symptom: "2 / v must give a Value with data 0.5".
+- **`log` derivative `1 / out.data`** (the output instead of the input).
+- **relu gradient `self.data > 0` written as `>= 0`.** Same here, but wrong exactly at 0, where the usual convention is 0.
+- **`__pow__` with a `Value` exponent.** This engine supports a number exponent only; `a ** b` with two Values would need `exp(b · log a)`.
+- **Forgetting `_prev`.** `out = Value(t)` without `(self,)` disconnects the graph and the gradient stops there.

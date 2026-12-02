@@ -38,3 +38,13 @@ dominates. (A hash set gives O(n) without sorting, but uses O(n) extra memory.)
 
 **Common traps.** Saying "it works because the array is sorted" without saying **which** comparison the
 sorting guarantees. Forgetting that the argument is about pairs still in play, not about all pairs.
+
+**Checklist: your answer should mention**
+- [ ] ★ too small: `a[j]` is the largest partner in play, so `a[i]` fits no remaining pair
+- [ ] too big: `a[i]` is the smallest partner in play, so `a[j]` fits no remaining pair
+- [ ] ★ invariant: a solution pair `(p, q)` always has `i <= p` and `q <= j`
+- [ ] the trace on `[1, 3, 4, 6, 8, 11]` returns `(2, 3)`; `(0, 1)` was safely skipped
+- [ ] an unsorted array like `[1, 9, 5, 4]` misses a pair; duplicates change nothing
+- [ ] at most `n - 1` passes, O(n); unsorted input needs an O(n log n) sort first
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

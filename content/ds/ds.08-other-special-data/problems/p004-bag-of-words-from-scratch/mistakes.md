@@ -1,0 +1,4 @@
+- Not sorting the vocabulary: the columns come in arbitrary (set) order and nothing matches.
+- A dense `np.zeros((n, V))`: out of memory on real corpora.
+- Putting a count of 1 for every occurrence of a word in `vals` as separate entries: duplicates are summed by `csr_matrix`, which happens to work, but it stores more than needed; aggregate first.
+- Splitting on spaces instead of the tokeniser pattern.

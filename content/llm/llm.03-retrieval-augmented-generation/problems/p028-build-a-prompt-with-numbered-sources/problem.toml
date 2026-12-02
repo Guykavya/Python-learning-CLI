@@ -1,0 +1,6 @@
+id = "llm.03.p028"
+title = "Build a prompt with numbered sources"
+tier = "applied"
+kind = "code"
+topics = ["RAG prompt", "citations", "delimiters", "prompt injection"]
+minutes = 30

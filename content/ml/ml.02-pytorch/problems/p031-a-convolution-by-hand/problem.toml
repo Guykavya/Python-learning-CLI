@@ -1,0 +1,6 @@
+id = "ml.02.p031"
+title = "A convolution by hand"
+tier = "applied"
+kind = "code"
+topics = ["convolution", "cross-correlation", "sliding window", "F.conv2d", "valid padding"]
+minutes = 25

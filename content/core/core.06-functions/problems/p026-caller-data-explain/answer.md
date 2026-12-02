@@ -21,5 +21,11 @@ way. Under true pass-by-reference, `f2`'s `lst = sorted(lst)` would change the c
 and it does not. Ints only look "passed by value" because they are immutable: no operation can
 change an int, so `n += 1` must rebind. The difference is mutability, not the way of passing.
 
-Key ideas to check: one object, two names; mutation vs rebinding decides; after rebinding, the
-caller's object is unreachable from the function; `+=` mutates lists; immutability explains ints.
+**Checklist: your answer should mention**
+- [ ] Results: f1 `[1, 2, 3]`, f2 `[3, 1, 2]`, f3 `[3, 1, 2]`, f4 `[3, 1, 2, 4]`, f5 `[3, 1, 2]`
+- [ ] ★ For each: mutating the caller's object vs rebinding the local name
+- [ ] `+=` on a list extends in place, so f4 changes the caller's list
+- [ ] ★ Rule: the parameter is bound to the same object; mutation is seen, rebinding is not
+- [ ] "By reference vs by value" is wrong: all objects pass the same way; ints are just immutable
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -1,0 +1,3 @@
+- Giving r2 the label `false_refusal` (it refused, but the passage never arrived).
+- Printing the labels in the order they appear instead of sorted.
+- Forgetting the column width: the label is padded to 16 characters, the kind to 13.

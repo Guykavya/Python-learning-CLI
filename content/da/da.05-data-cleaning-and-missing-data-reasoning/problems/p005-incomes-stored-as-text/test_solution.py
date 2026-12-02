@@ -80,7 +80,7 @@ def test_returns_float_series_with_same_index():
     out = parse_income(s)
     assert out.index.tolist() == [7, 8, 9], "keep the index of the input."
     assert str(out.dtype) == "float64", "return floats (so that missing values fit). Got dtype %s." % out.dtype
-    assert out.tolist()[0] == 1000.0 and out.tolist()[2] == 2000.0 and math.isnan(out.tolist()[1])
+    assert out.tolist()[0] == 1000.0 and out.tolist()[2] == 2000.0 and math.isnan(out.tolist()[1]), f"'₹1,000' must give 1000.0, '2k' 2000.0 and 'x' a missing value, got {out.tolist()!r}"
 
 
 def test_whole_column_and_input_unchanged():
@@ -92,4 +92,4 @@ def test_whole_column_and_input_unchanged():
     for got, w in zip(out.tolist(), want):
         assert (math.isnan(got) and math.isnan(w)) or math.isclose(got, w, rel_tol=1e-9), (
             "whole-column result differs: got %s, expected %s." % (out.tolist(), want))
-    assert int(out.isna().sum()) == sum(1 for c in CASES if c[1] is None)
+    assert int(out.isna().sum()) == sum(1 for c in CASES if c[1] is None), f"the number of missing results must match the cases that cannot be parsed, got {int(out.isna().sum())}"

@@ -1,0 +1,6 @@
+id = "ml.01.p039"
+title = "Save and load the library's state"
+tier = "applied"
+kind = "code"
+topics = ["saving models", "np.savez", "batch norm state", "validation of input"]
+minutes = 30

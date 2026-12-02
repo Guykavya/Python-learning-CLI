@@ -1,0 +1,6 @@
+id = "llm.01.p007"
+title = "What a long chat really costs"
+tier = "applied"
+kind = "code"
+topics = ["context window", "conversation history", "cost", "quadratic growth"]
+minutes = 30

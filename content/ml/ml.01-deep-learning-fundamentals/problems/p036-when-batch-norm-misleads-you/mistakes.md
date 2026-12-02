@@ -1,0 +1,4 @@
+- Saying (a) is "overfitting": the validation score was good; the failure comes from the mode, not from the weights.
+- Fixing (a) by collecting production requests into batches of 256: it hides the bug and makes every answer depend on the other users' requests.
+- Saying layer norm "uses running averages over the sequence": it uses none.
+- Saying batch norm "removes the need for initialisation and learning-rate choices": it makes them less delicate, not irrelevant.

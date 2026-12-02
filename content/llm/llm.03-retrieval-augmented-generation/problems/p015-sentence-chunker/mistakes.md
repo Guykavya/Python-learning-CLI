@@ -1,0 +1,3 @@
+- Checking the size **after** adding the sentence, so chunks end up longer than `max_chars`.
+- Closing an empty group when the very first sentence is too long.
+- `current[-0:]` is the whole list: handle `overlap_sentences == 0` separately.

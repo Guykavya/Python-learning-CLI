@@ -1,3 +1,13 @@
+import sys
+
+import pytest
+
+if sys.version_info < (3, 12):
+    pytest.skip(
+        "This problem needs Python 3.12 or newer (the `type` statement). Run it on 3.12+ to practise it.",
+        allow_module_level=True,
+    )
+
 from typing import TypeAliasType, get_args, get_type_hints
 
 import solution

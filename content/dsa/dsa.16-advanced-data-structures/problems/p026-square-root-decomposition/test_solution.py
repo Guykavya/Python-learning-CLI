@@ -17,15 +17,15 @@ def test_example():
     assert bs.B == 10 and bs.blocks[:3] == [55, 155, 255], "B = isqrt(100) = 10; blocks hold the block sums."
     assert bs.query(0, 100) == (5050, 10), "Ten whole blocks: 10 steps."
     assert bs.query(7, 93) == (4343, 14), "3 single elements + 8 whole blocks + 3 single elements = 14 steps."
-    assert bs.query(3, 5) == (9, 2)
+    assert bs.query(3, 5) == (9, 2), "query must return (total, steps): the sum of a[l:r] and the number of steps, where one single element or one whole block counts 1."
     bs.update(50, 0)
-    assert bs.query(7, 93) == (4292, 14)
+    assert bs.query(7, 93) == (4292, 14), "A wide query must return (total, steps): add the partial left elements, the whole blocks, then the partial right elements, counting each step once."
 
 
 def test_short_last_block():
     bs = BlockSum([1, 2, 3, 4, 5, 6, 7])          # n = 7, B = 2
     assert bs.B == 2 and bs.blocks == [3, 7, 11, 7], "The last block (only a[6]) still has its sum."
-    assert bs.query(0, 7)[0] == 28 and bs.query(5, 6) == (6, 1) and bs.query(3, 3) == (0, 0)
+    assert bs.query(0, 7)[0] == 28 and bs.query(5, 6) == (6, 1) and bs.query(3, 3) == (0, 0), "The first value of the pair must be the sum (28 for query(0, 7)), and an empty range must give (0, 0): check the steps count too."
 
 
 def test_random_ops_and_step_bound():

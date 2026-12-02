@@ -1,0 +1,4 @@
+- `pipe.fit(X, y, sample_weight=w)`: the pipeline does not know where to send it (an error).
+- Multiplying the target or the features by the weights.
+- Dropping the rows with weight 0 by hand and thinking the weights are used: the point is that the ridge step receives them.
+- Forgetting that earlier steps (a scaler) see all rows unless they also get weights.

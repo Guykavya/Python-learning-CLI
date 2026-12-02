@@ -12,9 +12,10 @@
 **Checklist: your answer should mention**
 - [ ] R-squared is the share of variance explained, not "accuracy"
 - [ ] the F p-value compares the whole model with an intercept-only model
-- [ ] the coefficient is the change in `y` per one unit of `x`, with the unit stated
-- [ ] the standard error measures sampling uncertainty of the estimate
-- [ ] t = coefficient / standard error
-- [ ] the p-value is computed assuming the true slope is zero (not the chance that it is zero)
+- [ ] ★ the coefficient is the change in `y` per one unit of `x`, with the unit stated
+- [ ] the standard error measures sampling uncertainty; t = coefficient / standard error
+- [ ] ★ the p-value is computed assuming the true slope is zero (not the chance that it is zero)
 - [ ] Durbin-Watson near 2 means no residual autocorrelation
 - [ ] Jarque-Bera checks normality of residuals through skew and kurtosis
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

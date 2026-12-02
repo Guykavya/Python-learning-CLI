@@ -45,7 +45,7 @@ def make_conflict(tmp_path, files=("prices.py",)):
     git(repo, "commit", "-qam", "Raise cake price (main)")
     r = git(repo, "merge", "feature", check=False)
     assert r.returncode != 0, "The test setup should produce a merge conflict."
-    assert (repo / ".git" / "MERGE_HEAD").exists()
+    assert (repo / ".git" / "MERGE_HEAD").exists(), "The test setup should have a merge in progress (MERGE_HEAD exists)."
     return repo
 
 
@@ -61,13 +61,13 @@ def test_resolves_and_commits(tmp_path):
     assert len(parents(repo)) == 2, "The commit must be a merge commit with two parents (use git commit, not a new branch)."
     assert (repo / "prices.py").read_bytes() == final.encode(), "The file must contain exactly resolved_text."
     assert not (repo / ".git" / "MERGE_HEAD").exists(), "The merge must be finished (MERGE_HEAD gone)."
-    assert "<<<<<<<" not in (repo / "prices.py").read_text(encoding="utf-8")
+    assert "<<<<<<<" not in (repo / "prices.py").read_text(encoding="utf-8"), "The file must not contain any conflict markers after you resolve it."
 
 
 def test_accepts_str_or_path_for_repo(tmp_path):
     repo = make_conflict(tmp_path)
     finish_merge(str(repo), "prices.py", BASE)
-    assert len(parents(repo)) == 2
+    assert len(parents(repo)) == 2, "The merge commit must have two parents: finish the merge with git commit, not a new commit on one branch."
 
 
 def test_no_merge_in_progress(tmp_path):
@@ -98,7 +98,7 @@ def test_other_unmerged_files_stop_the_commit(tmp_path):
     assert "drinks.py" in str(e.value), "The error message must name the files that are still unmerged."
     assert (repo / ".git" / "MERGE_HEAD").exists(), "Do not commit while another file is unresolved."
     finish_merge(repo, "drinks.py", BASE)
-    assert len(parents(repo)) == 2 and git(repo, "status", "--porcelain").stdout == ""
+    assert len(parents(repo)) == 2 and git(repo, "status", "--porcelain").stdout == "", "A real merge commit with two parents and a clean git status is expected, even when the path is a str."
     assert (repo / "prices.py").read_text(encoding="utf-8") == BASE, "The first file keeps its resolution."
 
 

@@ -1,0 +1,6 @@
+id = "llm.02.p012"
+title = "The client: one call over HTTP"
+tier = "applied"
+kind = "code"
+topics = ["httpx", "HTTP client", "error mapping", "JSON parsing", "timeouts"]
+minutes = 45

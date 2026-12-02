@@ -1,0 +1,4 @@
+- Computing the approval rate as the share **declined** (it is one minus that share).
+- Using `>` instead of `>=` for the cutoff; no row sits exactly at 0.2 here but the habit matters.
+- Dividing the declined defaulters by the number of declined people instead of by the number of defaulters.
+- Concluding "treated alike" from a single column.

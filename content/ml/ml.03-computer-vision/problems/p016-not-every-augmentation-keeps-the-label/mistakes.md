@@ -1,0 +1,5 @@
+- "Flips are bad for digits because the network gets confused": say **why**: the label changes, and such images never occur.
+- Saying augmentation always helps small datasets. The table shows a six-point cost on clean images for the shift.
+- Treating colour jitter as always safe. When colour carries the label (traffic lights, ripe fruit, some lab tests) it destroys it.
+- Augmenting the validation set too, to "be consistent". Validation must reflect deployment, not the training tricks.
+- Concluding from one seed. The differences of a point or two in the table are within the seed-to-seed noise.

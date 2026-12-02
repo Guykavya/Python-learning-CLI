@@ -38,4 +38,4 @@ def test_repeats_count_once():
 
 def test_disjoint():
     out = run("b a\nd c\n")
-    assert out == ["Both: -", "Only Python: a b", "Only Chess: c d", "Either: a b c d"]
+    assert out == ["Both: -", "Only Python: a b", "Only Chess: c d", "Either: a b c d"], "With no shared members, 'Both' must print '-' and the other three lines list the members. Check how you print an empty set."

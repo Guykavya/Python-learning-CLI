@@ -21,28 +21,28 @@ SITE = "http://shop.test"
 
 
 def test_the_default_group():
-    assert allowed(ROBOTS, "mybot", SITE + "/tea/green") is True
-    assert allowed(ROBOTS, "mybot", SITE + "/private/orders") is False
+    assert allowed(ROBOTS, "mybot", SITE + "/tea/green") is True, "A path that no Disallow rule covers must be allowed."
+    assert allowed(ROBOTS, "mybot", SITE + "/private/orders") is False, "A path under a Disallow rule must not be allowed."
     assert allowed(ROBOTS, "mybot", SITE + "/search?q=tea") is False, "'Disallow: /search' blocks every URL that starts with it."
 
 
 def test_a_group_for_one_agent():
     assert allowed(ROBOTS, "badbot", SITE + "/tea") is False, "badbot is disallowed everywhere."
     assert allowed(ROBOTS, "goodbot", SITE + "/search") is True, "The goodbot group has no rule for /search; the * group does not apply to it."
-    assert allowed(ROBOTS, "goodbot", SITE + "/private/public/x") is True
-    assert allowed(ROBOTS, "goodbot", SITE + "/private/y") is False
+    assert allowed(ROBOTS, "goodbot", SITE + "/private/public/x") is True, "A longer Allow rule must win over a shorter Disallow rule."
+    assert allowed(ROBOTS, "goodbot", SITE + "/private/y") is False, "A path that only matches the Disallow rule must be blocked."
 
 
 def test_empty_robots_allows_everything():
-    assert allowed("", "bot", SITE + "/anything") is True
-    assert allowed("# just a comment\n", "bot", SITE + "/anything") is True
+    assert allowed("", "bot", SITE + "/anything") is True, "An empty robots.txt must allow everything."
+    assert allowed("# just a comment\n", "bot", SITE + "/anything") is True, "A robots.txt with only comments must allow everything."
 
 
 def test_crawl_delay():
-    assert crawl_delay(ROBOTS, "mybot") == 2.0 and isinstance(crawl_delay(ROBOTS, "mybot"), float)
-    assert crawl_delay(ROBOTS, "goodbot") == 1.0
-    assert crawl_delay(ROBOTS, "badbot") is None
-    assert crawl_delay("User-agent: *\nDisallow: /x\n", "bot") is None
+    assert crawl_delay(ROBOTS, "mybot") == 2.0 and isinstance(crawl_delay(ROBOTS, "mybot"), float), "crawl_delay must return the delay as a float for the matching agent."
+    assert crawl_delay(ROBOTS, "goodbot") == 1.0, "The group for the named agent must be used, not the * group."
+    assert crawl_delay(ROBOTS, "badbot") is None, "An agent with no Crawl-delay must give None."
+    assert crawl_delay("User-agent: *\nDisallow: /x\n", "bot") is None, "A file without any Crawl-delay line must give None."
 
 
 class Fake:

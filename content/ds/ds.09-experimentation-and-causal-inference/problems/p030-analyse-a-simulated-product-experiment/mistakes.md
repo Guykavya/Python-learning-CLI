@@ -1,0 +1,5 @@
+- Reading the primary metric before the SRM check.
+- Using the unadjusted interval for the decision while reporting the adjusted one (or the reverse): say which one decides.
+- A two-sided 95% bound for the guardrail: a harm check is one-sided (use the 90% interval).
+- Correcting the segments with Bonferroni on the wrong family size, or not at all.
+- Letting a significant segment (the web segment of another seed) override a failed overall decision.

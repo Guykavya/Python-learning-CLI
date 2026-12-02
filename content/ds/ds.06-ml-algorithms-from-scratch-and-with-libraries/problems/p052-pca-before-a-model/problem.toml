@@ -1,0 +1,6 @@
+id = "ds.06.p052"
+title = "PCA before a model"
+tier = "deep"
+kind = "code"
+topics = ["PCA", "pipeline", "leakage", "k-NN", "cross-validation"]
+minutes = 30

@@ -1,0 +1,7 @@
+id = "ml.05.p030"
+title = "Build: fine-tune and prove it beats the base"
+tier = "challenge"
+kind = "code"
+topics = ["fine-tuning", "baselines", "linear probe", "paired bootstrap", "honest evaluation", "build"]
+minutes = 90
+assessment = "build"

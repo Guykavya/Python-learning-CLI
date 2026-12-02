@@ -1,0 +1,6 @@
+id = "ml.01.p003"
+title = "One neuron by hand"
+tier = "drill"
+kind = "trace"
+topics = ["neuron", "weighted sum", "ReLU", "trace"]
+minutes = 10

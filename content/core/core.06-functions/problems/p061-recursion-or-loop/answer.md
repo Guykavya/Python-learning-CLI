@@ -34,6 +34,12 @@ data or the problem **branches or nests**: flattening nested lists, walking a fo
 generating all subsets or permutations, or divide-and-conquer that halves the input (where the
 depth is only log n).
 
-Key ideas to check: one frame per pending call; limit about 1000 protects the C stack; raising it
-risks a crash; no tail-call optimisation; slicing makes it O(n²); loops for linear recursion,
-recursion for branching/nested problems.
+**Checklist: your answer should mention**
+- [ ] Each pending call keeps a frame alive: about n + 1 frames for n items
+- [ ] ★ Default limit about 1000 frames protects the small C stack, so 5000 items raises `RecursionError`
+- [ ] Raising the limit only hides the symptom and can crash the interpreter (segfault)
+- [ ] CPython has no tail-call optimisation, and this function is not even tail-recursive
+- [ ] ★ `items[1:]` copies the list each call: O(n²) time and memory
+- [ ] Use `sum(items)` or a loop; recursion for branching/nested problems (trees, subsets)
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

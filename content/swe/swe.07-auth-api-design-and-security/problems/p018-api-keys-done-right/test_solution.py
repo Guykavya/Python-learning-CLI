@@ -28,8 +28,8 @@ def test_a_created_key_checks_out_to_its_owner():
 def test_two_owners_two_keys():
     keys = ApiKeys()
     a, b = keys.create("acme"), keys.create("globex")
-    assert a != b
-    assert keys.check(a) == "acme" and keys.check(b) == "globex"
+    assert a != b, "Two generated keys must be different: use secrets, not a fixed value."
+    assert keys.check(a) == "acme" and keys.check(b) == "globex", "Each key must map back to its own owner."
 
 
 def test_one_owner_can_have_several_keys_at_once():
@@ -44,7 +44,7 @@ def test_the_secret_is_never_stored():
     _, prefix, secret = parts(key)
     dump = repr(vars(keys))
     assert secret not in dump, "The secret is stored in plain text. Keep only its SHA-256 hash: a leaked table must not contain working keys."
-    assert key not in dump
+    assert key not in dump, "The raw key must never be stored: keep only its hash."
     assert prefix in dump, "The prefix is not secret; it is the lookup key of the row."
 
 
@@ -81,7 +81,7 @@ def test_revoking_an_unknown_prefix_is_harmless():
     keys = ApiKeys()
     key = keys.create("acme")
     keys.revoke("ffffffff")
-    assert keys.check(key) == "acme"
+    assert keys.check(key) == "acme", "A valid key must still check out to its owner."
 
 
 def test_comparison_is_constant_time(monkeypatch):
@@ -103,4 +103,4 @@ def test_secret_part_may_contain_underscores_and_dashes():
         if "_" in secret or "-" in secret:
             seen += 1
         assert keys.check(key) == "acme", f"A valid key was refused: {key!r}. The secret can contain '_' (token_urlsafe), so split into at most 3 parts: key.split('_', 2)."
-    assert seen > 0
+    assert seen > 0, "The test makes 300 keys and expects some secrets with an underscore or dash: create() must use a urlsafe random secret."

@@ -1,0 +1,6 @@
+id = "llm.06.p022"
+title = "Write attacks that beat the filter"
+tier = "deep"
+kind = "code"
+topics = ["red team", "obfuscation", "filters", "capabilities", "effect-based goals"]
+minutes = 50

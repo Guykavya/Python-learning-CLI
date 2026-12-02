@@ -1,0 +1,3 @@
+- Reading the sentence for its meaning and not running the program: the program checks keywords in order.
+- Missing that the `in` test is on the lowercased question, anywhere in the text.
+- Forgetting the default line for question 6 (no key matches).

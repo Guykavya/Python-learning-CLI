@@ -1,0 +1,7 @@
+id = "ml.04.p035"
+title = "Build: a character-level transformer writer"
+tier = "challenge"
+kind = "code"
+topics = ["transformer", "GPT", "character-level language model", "KV cache", "training loop", "artefact", "build"]
+minutes = 120
+assessment = "build"

@@ -31,7 +31,7 @@ def test_totals_without_discount():
 
 def test_totals_are_always_fresh():
     o = sample()
-    assert o.total == 250.0
+    assert o.total == 250.0, "total must be fresh and equal 250.0 here: compute it in the property from the other properties."
     o.add_line("bag", 400)
     assert o.subtotal == 600, "After add_line the subtotal must change: compute it in the property, do not store it."
     assert (o.tax, o.shipping, o.total) == (30.0, 0, 630.0), "600 is at least 500: no shipping. 600 + 30 tax = 630.0."

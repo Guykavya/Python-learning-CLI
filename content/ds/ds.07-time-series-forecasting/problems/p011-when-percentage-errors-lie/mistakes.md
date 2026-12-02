@@ -1,0 +1,3 @@
+- Reading `best by MAPE` as the forecast with the larger MAPE: `min` picks the smaller error.
+- Dividing by the forecast in MAPE: for A that would give 0.667 on the 1-unit day.
+- Printing `0.333` as `0.3333`: three decimals.

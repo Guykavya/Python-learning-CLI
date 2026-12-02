@@ -10,8 +10,10 @@ The team should treat it as a **hypothesis**. Either decide the segments before 
 If the segments must be looked at now, test the interaction once and correct for the number of comparisons. Until then, no rollout on this evidence.
 
 **Checklist: your answer should mention**
-- [ ] multiple comparisons: about a one-in-three chance of at least one false hit with 8 segments
+- [ ] ★ multiple comparisons: about a one-in-three chance of at least one false hit with 8 segments
 - [ ] a small segment means a wide interval and an exaggerated estimate
 - [ ] the segment was picked after seeing the data
-- [ ] pre-register segments or run a follow-up test for the segment
+- [ ] ★ treat it as a hypothesis: pre-register segments or run a follow-up test for the segment
 - [ ] correct for the number of looks if you must decide inside the test
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

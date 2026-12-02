@@ -1,0 +1,5 @@
+- Computing the MASE scale from the whole series (it then depends on the test period).
+- Passing the whole `X` to `X_future`, or `X_tr` that extends beyond the origin.
+- Calling the model "better" because the point estimate of the skill is positive: the verdict comes from the interval.
+- Giving the model different origins from the baselines (for example because it needs more history): the comparison is no longer paired.
+- Comparing only with seasonal naive: the best baseline is often the seasonal average, and beating a weak baseline proves little.

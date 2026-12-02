@@ -1,0 +1,6 @@
+id = "ds.07.p022"
+title = "Alpha is a memory length"
+tier = "drill"
+kind = "trace"
+topics = ["exponential smoothing", "alpha", "memory", "trace"]
+minutes = 15

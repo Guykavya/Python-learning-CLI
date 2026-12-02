@@ -27,7 +27,7 @@ def test_example():
 
 
 def test_phone():
-    assert run("98765 43210\n") == ["Digits: 10", "Masked: ******3210"]
+    assert run("98765 43210\n") == ["Digits: 10", "Masked: ******3210"], "Count only the digits (10), then show the last 4 and replace the others by '*'; spaces are not kept."
 
 
 def test_short_not_masked():
@@ -36,13 +36,13 @@ def test_short_not_masked():
 
 
 def test_exactly_four():
-    assert run("1-2 3-4\n") == ["Digits: 4", "Masked: 1234"]
+    assert run("1-2 3-4\n") == ["Digits: 4", "Masked: 1234"], "With exactly 4 digits nothing is hidden: the mask must keep all of them."
 
 
 def test_empty():
-    assert run("\n") == ["Digits: 0", "Masked:"]
+    assert run("\n") == ["Digits: 0", "Masked:"], "With no digits the masked part is empty and the count is 0: do not crash."
 
 
 def test_long():
     num = "-".join(["1234"] * 100)
-    assert run(num + "\n") == ["Digits: 400", "Masked: " + "*" * 396 + "1234"]
+    assert run(num + "\n") == ["Digits: 400", "Masked: " + "*" * 396 + "1234"], "A long input must still work: mask all but the last 4 digits and ignore the dashes."

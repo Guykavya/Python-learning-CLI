@@ -21,11 +21,11 @@ def run(stdin: str, timeout: float = 10) -> list[str]:
 
 def test_example():
     assert run("5\nravi 70\nasha 90\nmeena 85\njohn 90\nzoe 85\n") == [
-        "1. asha 90", "1. john 90", "3. meena 85", "3. zoe 85", "5. ravi 70", "Distinct scores: 3"]
+        "1. asha 90", "1. john 90", "3. meena 85", "3. zoe 85", "5. ravi 70", "Distinct scores: 3"], "Equal scores share a rank (competition ranking), names break ties alphabetically, and the next rank skips. Compare with the example, including 'Distinct scores'."
 
 
 def test_all_equal():
-    assert run("3\nc 5\nb 5\na 5\n") == ["1. a 5", "1. b 5", "1. c 5", "Distinct scores: 1"]
+    assert run("3\nc 5\nb 5\na 5\n") == ["1. a 5", "1. b 5", "1. c 5", "Distinct scores: 1"], "When all scores are equal everyone is rank 1, listed alphabetically, and there is 1 distinct score."
 
 
 def test_skips_after_tie():
@@ -34,7 +34,7 @@ def test_skips_after_tie():
 
 
 def test_empty():
-    assert run("0\n") == ["Distinct scores: 0"]
+    assert run("0\n") == ["Distinct scores: 0"], "With no entries print only 'Distinct scores: 0'."
 
 
 def test_large_is_fast():

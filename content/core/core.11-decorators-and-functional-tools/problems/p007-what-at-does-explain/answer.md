@@ -25,3 +25,13 @@ docstring. Log lines and error reports that print `func.__name__` all say `wrapp
 function failed. A registry that stores handlers by `f.__name__` puts them all under the same key, so they
 overwrite each other. A second decorator stacked on top reads the wrong name. Test tools that list function
 names become useless. One line, `@wraps(func)`, fixes all of this.
+
+**Checklist: your answer should mention**
+- [ ] ★ `@log_calls` equals `total = log_calls(total)`, run once at definition time
+- [ ] `decorating total` prints when the module loads; `calling total` prints on each call
+- [ ] ★ The name `total` now points to `wrapper`, so `__name__` is `wrapper` and `__doc__` is `None`
+- [ ] `@wraps(func)` goes on the line above `def wrapper`
+- [ ] It copies `__name__`, `__qualname__`, `__doc__`, `__module__`, `__dict__`, sets `__wrapped__`
+- [ ] Two real problems without it (empty `help()`, logs say `wrapper`, registry keys collide)
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

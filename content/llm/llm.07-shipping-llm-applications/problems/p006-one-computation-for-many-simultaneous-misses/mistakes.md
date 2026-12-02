@@ -1,0 +1,7 @@
+- Holding the lock while `compute()` runs: it is correct but serialises everything, and different keys no longer run in parallel.
+- Checking the cache, releasing the lock, then computing (check-then-act): two threads both see "missing" and both compute. The decision and the registration of the flight must happen in one critical section.
+- Forgetting to remove the flight when `compute` raises: every later request for that key would wait for ever on an event nobody sets. Remove it and set the event also on failure.
+- Letting the followers retry `compute()` when the leader failed: it works, but 20 callers hit a failing provider 20 times.
+- Storing the exception (or `None`) as the value: an error would be served as an answer until the entry expires.
+- Setting the event **before** storing the value: a woken follower may read `None`.
+- Sleeping in a loop (`while key in inflight: time.sleep(0.01)`) instead of waiting on an `Event`: it burns time and makes the tests slow.

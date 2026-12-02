@@ -14,7 +14,7 @@ def test_draw_winners_matches_a_seeded_reference():
 
 
 def test_same_seed_same_result():
-    assert draw_winners(NAMES, 3, random.Random(1)) == draw_winners(NAMES, 3, random.Random(1))
+    assert draw_winners(NAMES, 3, random.Random(1)) == draw_winners(NAMES, 3, random.Random(1)), "The same seed must give the same winners: use only the rng you were given."
     assert roll_dice(5, random.Random(1)) == roll_dice(5, random.Random(1)), (
         "The same seed must give the same dice.")
 
@@ -30,7 +30,7 @@ def test_entries_are_not_changed_and_result_is_new():
     entries = list(NAMES)
     result = draw_winners(entries, 2, random.Random(3))
     assert entries == NAMES, "draw_winners must not change the list it was given (do not shuffle in place)."
-    assert result is not entries
+    assert result is not entries, "The result must be a new list, not the same object as entries."
 
 
 def test_winners_are_distinct_members():
@@ -44,8 +44,8 @@ def test_invalid_arguments():
             draw_winners(NAMES, k, random.Random(0))
     with pytest.raises(ValueError):
         roll_dice(-1, random.Random(0))
-    assert draw_winners(NAMES, 0, random.Random(0)) == []
-    assert roll_dice(0, random.Random(0)) == []
+    assert draw_winners(NAMES, 0, random.Random(0)) == [], "Asking for 0 winners is valid and gives an empty list."
+    assert roll_dice(0, random.Random(0)) == [], "Rolling 0 dice is valid and gives an empty list."
 
 
 def test_global_random_state_is_untouched():
@@ -63,4 +63,4 @@ def test_default_generator_gives_valid_results():
     dice = roll_dice(200)
     assert len(dice) == 200 and set(dice) <= {1, 2, 3, 4, 5, 6}, "Dice are integers from 1 to 6."
     assert len(set(dice)) > 1, "Without an rng the dice must still be random, not constant."
-    assert len(draw_winners(NAMES, 2)) == 2
+    assert len(draw_winners(NAMES, 2)) == 2, "Without an rng you must still return k winners: create random.Random() as the default."

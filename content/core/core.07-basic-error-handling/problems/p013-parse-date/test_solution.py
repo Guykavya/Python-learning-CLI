@@ -24,7 +24,7 @@ def test_valid_dates():
     assert parse_date("2025-03-14") == (2025, 3, 14), "Return a tuple of three ints."
     assert parse_date(" 2024-02-29 ") == (2024, 2, 29), "Strip spaces first; 2024 is a leap year."
     assert parse_date("2000-02-29") == (2000, 2, 29), "2000 is divisible by 400, so it is a leap year."
-    assert parse_date("1999-12-31") == (1999, 12, 31)
+    assert parse_date("1999-12-31") == (1999, 12, 31), "A plain valid date must give a tuple of three ints."
 
 
 def test_bad_shape():

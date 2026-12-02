@@ -14,9 +14,11 @@
 **5. When the classmate is right.** For a **small** dictionary with **short** words and only yes/no questions (`search` and `starts_with`), the sets are short, correct and fast in practice, because hashing is done in C. For a static list that needs prefix **ranges**, a **sorted list with `bisect`** is even better: all words with a prefix form one contiguous block, no nodes at all. A trie earns its memory when words are long, change often, or the questions follow the paths (listing, counting, wildcards, shortest roots).
 
 **Checklist: your answer should mention**
-- [ ] hashing a string reads all of it: a lookup is `O(p)`, not `O(1)`, in the length of the prefix
-- [ ] `insert` builds `L + 1` slices: `O(L**2)` characters, against `O(L)` for the trie
+- [ ] ★ hashing a string reads all of it: a lookup is `O(p)`, not `O(1)`, in the prefix length
+- [ ] ★ `insert` builds `L + 1` slices: `O(L**2)` characters, against `O(L)` for the trie
 - [ ] the memory count `L(L + 1)/2` (55 for `L = 10`), and string-object overhead per prefix
 - [ ] the trie stores each **shared** prefix once, as one node per letter
-- [ ] at least two operations that need the **path structure**: listing / autocomplete, counts, deletion, shortest root, wildcards
-- [ ] a fair case for the sets or a **sorted list + bisect** (small, static, short words, yes/no questions)
+- [ ] two operations needing the **path structure** (autocomplete, counts, deletion, wildcards)
+- [ ] a fair case for the sets or a **sorted list + bisect** (small, static, short words, yes/no)
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

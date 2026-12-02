@@ -97,7 +97,7 @@ def test_4xx_is_not_retried():
         f"A 404 was retried ({len(calls)} requests). 4xx means the request itself is wrong; "
         "retrying cannot help, so raise at once."
     )
-    assert info.value.response.status_code == 404
+    assert info.value.response.status_code == 404, "The raised HTTPStatusError must carry the 404 response."
 
 
 def test_other_4xx_not_retried_either():
@@ -114,8 +114,8 @@ def test_transport_error_is_retried():
     assert response.status_code == 200, (
         "ConnectError and ReadError are httpx.TransportError subclasses: retry them."
     )
-    assert len(calls) == 3
-    assert sleep.delays == pytest.approx([0.1, 0.2])
+    assert len(calls) == 3, f"Made {len(calls)} requests: two transport errors then a success must take exactly 3 attempts."
+    assert sleep.delays == pytest.approx([0.1, 0.2]), f"Delays were {sleep.delays}: wait 0.1 then 0.2 seconds (doubling) between attempts."
 
 
 def test_transport_error_every_time_raises_it():

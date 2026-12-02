@@ -1,0 +1,4 @@
+- Setting the feature to the edges for **all** rows instead of only the rows inside the bin: that is partial dependence again.
+- Forgetting the `np.unique` of the edges: repeated quantile values create empty bins.
+- Not clipping the bin index of the maximum value.
+- Centring by the plain mean of the `ale` array instead of the count-weighted average of the bin midpoints.

@@ -27,3 +27,12 @@ array is not ready until the prefix pass; with many interleaved questions you ne
 
 **General lesson.** The deciding properties are: contiguous or not, positive or not, sorted or not, fixed or variable
 size, many queries or one answer.
+
+**Checklist: your answer should mention**
+- [ ] ★ patterns: 1 Kadane, 2 prefix sums, 3 two pointers, 4 variable window, 5 difference array
+- [ ] ★ the input property behind each (negatives, many queries, sorted, positive, updates)
+- [ ] the time against brute force for each (O(n) or O(n + q) against O(n^2) or O(n q))
+- [ ] a trap for each (all losses, updates, unsorted, negative readings, reads in between)
+- [ ] general lesson: contiguous? positive? sorted? fixed size? many queries?
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

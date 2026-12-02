@@ -1,0 +1,6 @@
+id = "llm.06.p003"
+title = "An injection scanner"
+tier = "drill"
+kind = "code"
+topics = ["prompt injection", "unicode normalisation", "base64", "regex"]
+minutes = 35

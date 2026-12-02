@@ -25,7 +25,7 @@ def test_example():
 
 
 def test_empty():
-    assert run("\n") == ["(empty)", "Runs: 0"]
+    assert run("\n") == ["(empty)", "Runs: 0"], "An empty line has no runs: print '(empty)' and 'Runs: 0'."
 
 
 def test_single():
@@ -33,8 +33,8 @@ def test_single():
 
 
 def test_all_same():
-    assert run("7 7 7 7\n") == ["7*4", "Runs: 1"]
+    assert run("7 7 7 7\n") == ["7*4", "Runs: 1"], "Four equal items form one run, printed as value*count (7*4). Check you count the whole run and then print 'Runs: 1'."
 
 
 def test_no_repeats():
-    assert run("a b a b\n") == ["a b a b", "Runs: 4"]
+    assert run("a b a b\n") == ["a b a b", "Runs: 4"], "When no neighbours are equal, each item is its own run and is printed without '*1'. Check the run count equals the number of items."

@@ -32,7 +32,7 @@ def test_order():
     out = tag_counts(products())
     assert out["tag"].tolist() == ["eco", "gift", "kids", "toys"], (
         "sort by count descending, then tag alphabetically (eco before gift: both 3)")
-    assert out["products"].tolist() == [3, 3, 2, 1]
+    assert out["products"].tolist() == [3, 3, 2, 1], f"products per tag are wrong, got {out['products'].tolist()!r}: count each product once per tag after exploding"
 
 
 def test_no_tags_at_all():

@@ -1,0 +1,3 @@
+- Calling `engagement` a confounder because it is correlated with both `T` and `Y`: it is **caused by** `T`.
+- Adding every available variable "to be safe".
+- Mixing up the order of the checks: `refund` has an arrow from `T` and from `Y`, so the collider test comes first.

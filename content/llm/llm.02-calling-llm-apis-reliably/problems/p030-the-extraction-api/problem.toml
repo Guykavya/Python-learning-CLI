@@ -1,0 +1,7 @@
+id = "llm.02.p030"
+title = "The extraction API"
+tier = "challenge"
+kind = "code"
+topics = ["project", "FastAPI", "error mapping", "budgets", "structured output", "fallbacks"]
+minutes = 150
+assessment = "build"

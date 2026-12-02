@@ -1,0 +1,4 @@
+- Checking the total inside a `field_validator` on `total` (it cannot see the lines reliably).
+- Comparing floats with `==`: `3 × 0.1 + 2.2` is not exactly `2.5`.
+- `currency: str`, which accepts "dollars".
+- Testing Pydantic's message text instead of the error location.

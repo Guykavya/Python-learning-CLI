@@ -1,0 +1,6 @@
+id = "ml.02.p020"
+title = "Clip, then step"
+tier = "applied"
+kind = "code"
+topics = ["gradient clipping", "clip_grad_norm_", "global norm", "optimizer.step"]
+minutes = 20

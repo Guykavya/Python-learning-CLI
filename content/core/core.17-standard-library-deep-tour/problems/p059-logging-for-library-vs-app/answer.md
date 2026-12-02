@@ -52,3 +52,14 @@ def total(items):
         log.exception("item without price or qty in %r", items)
         raise
 ```
+
+**Checklist: your answer should mention**
+- [ ] `basicConfig` in a library configures the app's root logger: DEBUG everywhere, changed format
+- [ ] `"my_logger"` is outside the package tree; use `getLogger(__name__)`
+- [ ] The f-string is built even when DEBUG is off; pass `%` arguments instead
+- [ ] `log.error("bad item")` has no details or traceback (use `log.exception`); `print` cannot be filtered
+- [ ] ★ Library rule: only create loggers and emit; no `basicConfig`/handlers; optional `NullHandler`
+- [ ] ★ App rule: configure once at the entry point; `getLogger("pricing").setLevel(logging.DEBUG)`
+- [ ] `__name__` loggers form a tree, so a level on `pricing` applies to children; records propagate
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

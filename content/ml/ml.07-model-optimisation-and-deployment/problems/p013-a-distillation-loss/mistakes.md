@@ -1,0 +1,6 @@
+- **Passing probabilities instead of log-probabilities** as the first argument of `F.kl_div`: the result is wrong without an error.
+- **Swapping teacher and student**: KL is not symmetric; the teacher is the target.
+- **Forgetting `T * T`**: the soft term then shrinks as `T` grows, and the mix with the hard term is unbalanced.
+- **Dividing the hard-term logits by `T`**: the cross-entropy uses the raw logits.
+- **`reduction="mean"`** (the default) divides by batch * classes: it is not the KL divergence. Use `"batchmean"`.
+- **Letting the gradient flow into the teacher**: detach the teacher's logits (or compute them under `torch.no_grad()`).

@@ -24,10 +24,12 @@ a total beside parts that use another basis. A **bridge** lists every effect wit
 turns "probably timing" into named groups with job ids behind each line, so someone can act on each one.
 
 **Checklist: your answer should mention**
-- [ ] different date basis (created against started)
+- [ ] ★ different date basis (created against started)
 - [ ] cancelled and failed jobs are in the total but in neither part
 - [ ] jobs from earlier periods (created in January, started in February)
-- [ ] a pending job has no start date, so the pending line is zero
+- [ ] ★ a pending job has no start date, so the pending line is always zero
 - [ ] the net hides larger flows in both directions
 - [ ] one date basis and all statuses make the parts add up
 - [ ] a bridge explains each step and closes to zero
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

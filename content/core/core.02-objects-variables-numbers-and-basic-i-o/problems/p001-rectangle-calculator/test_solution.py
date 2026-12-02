@@ -14,7 +14,7 @@ def run(stdin: str) -> list[str]:
 
 
 def test_example():
-    assert run("3\n4.5\n") == ["Area: 13.50", "Perimeter: 15.00"]
+    assert run("3\n4.5\n") == ["Area: 13.50", "Perimeter: 15.00"], "Case run('3\\n4.5\\n'): Check the Area and Perimeter lines: read the numbers as float, in the order width then height, and format with 2 decimals."
 
 
 def test_whole_numbers_still_show_two_decimals():
@@ -27,8 +27,8 @@ def test_reads_decimals():
     out = run("0.5\n0.25\n")
     assert out[0] == "Area: 0.12" or out[0] == "Area: 0.13", (
         "input() returns a string. Convert it with float(), not int().")
-    assert out[1] == "Perimeter: 1.50"
+    assert out[1] == "Perimeter: 1.50", 'Case out[1]: Check the Area and Perimeter lines: read the numbers as float, in the order width then height, and format with 2 decimals.'
 
 
 def test_order_is_width_then_height():
-    assert run("10\n1\n")[1] == "Perimeter: 22.00"
+    assert run("10\n1\n")[1] == "Perimeter: 22.00", "Case run('10\\n1\\n')[1]: Check the Area and Perimeter lines: read the numbers as float, in the order width then height, and format with 2 decimals."

@@ -1,0 +1,6 @@
+id = "ds.10.p004"
+title = "Correlated features split the credit"
+tier = "deep"
+kind = "code"
+topics = ["permutation importance", "correlated features", "grouped importance", "random forest"]
+minutes = 40

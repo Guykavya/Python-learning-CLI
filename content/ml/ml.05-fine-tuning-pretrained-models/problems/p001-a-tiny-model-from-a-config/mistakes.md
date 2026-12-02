@@ -1,0 +1,5 @@
+- **Seeding after building the model**: the weights come from whatever the global generator held; the "same seed" test fails.
+- **Calling `from_pretrained`**: it tries to download; offline it fails (here with a clear message from the test).
+- **Forgetting `eval()`**: dropout makes two calls on the same input differ.
+- **`num_labels` left at the default**: the head has 2 outputs whatever the task.
+- **A larger `hidden_size`** "to be safe": the parameter count grows quadratically and the tests become slow.

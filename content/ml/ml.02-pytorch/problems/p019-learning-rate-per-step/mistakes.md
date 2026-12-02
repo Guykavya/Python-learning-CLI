@@ -1,0 +1,5 @@
+- **Halving one epoch too early** (`0.4000` at epoch 1): the print happens **before** that epoch's `sched.step()`.
+- **Halving every step.** `step_size=2` means every second call.
+- **Only changing the first group.** The scheduler scales every parameter group.
+- **Writing `0.05` instead of `0.0500`.** `:.4f` always prints four decimals.
+- **Forgetting the last halving** in the `after` line: by then `sched.step()` has run 6 times, `6 // 2 = 3`.

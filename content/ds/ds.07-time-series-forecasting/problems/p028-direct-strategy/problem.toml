@@ -1,0 +1,6 @@
+id = "ds.07.p028"
+title = "Direct strategy"
+tier = "deep"
+kind = "code"
+topics = ["direct forecasting", "multi-step forecast", "training table", "leakage"]
+minutes = 50

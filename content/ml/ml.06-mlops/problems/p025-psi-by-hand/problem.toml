@@ -1,0 +1,7 @@
+id = "ml.06.p025"
+title = "PSI by hand"
+tier = "applied"
+kind = "trace"
+topics = ["PSI", "drift", "epsilon clipping", "thresholds", "trace"]
+minutes = 30
+assessment = "trace"

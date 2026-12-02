@@ -1,0 +1,3 @@
+- Using the attempt's own ceiling as the arrival time instead of accumulating the waits.
+- Rounding 7.4 to slot 7 correctly but 1.4 to slot 2 (`int` truncates, it does not round).
+- Forgetting that the cap (8 s) is not reached in three attempts.

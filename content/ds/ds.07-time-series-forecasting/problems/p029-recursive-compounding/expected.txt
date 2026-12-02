@@ -1,0 +1,4 @@
+rule A from 40: [30.0, 25.0, 22.5, 21.25]
+rule A gap after each step: [1.0, 0.5, 0.25, 0.125]
+rule B from 40: [40.0, 40.0, 40.0, 40.0]
+rule B gap after each step: [2.4, 2.88, 3.456, 4.147]

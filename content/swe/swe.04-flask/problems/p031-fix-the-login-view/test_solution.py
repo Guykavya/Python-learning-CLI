@@ -17,13 +17,13 @@ def login(client, user, password, next=None):
 def test_normal_login_still_works(client):
     r = login(client, "asha", "correct horse")
     assert r.status_code == 302 and r.headers["Location"] == "/", f"A correct login redirects to '/', got {r.status_code} {r.headers.get('Location')}"
-    assert client.get("/").get_data(as_text=True) == "Hello asha"
+    assert client.get("/").get_data(as_text=True) == "Hello asha", "After a good login the home page must greet the user by name"
 
 
 def test_wrong_password_is_401_and_does_not_log_in(client):
     r = login(client, "asha", "bad")
-    assert r.status_code == 401
-    assert client.get("/").get_data(as_text=True) == "Hello anonymous"
+    assert r.status_code == 401, f"A wrong password must give 401; got {r.status_code}"
+    assert client.get("/").get_data(as_text=True) == "Hello anonymous", "After a failed login the user must still be anonymous"
 
 
 def test_unknown_user_and_wrong_password_look_the_same(client):
@@ -57,7 +57,7 @@ def test_login_starts_a_fresh_session(client):
     with client.session_transaction() as s:
         assert "cart" not in s and "csrf_token" not in s, (
             f"The old session content survived the login ({dict(s)}): call session.clear() first (session fixation).")
-        assert s["user"] == "asha"
+        assert s["user"] == "asha", "A good login must store the user name 'asha' in the session"
 
 
 @pytest.mark.parametrize("target", ["/dashboard", "/dashboard?tab=2", "/a/b/c", "/"])
@@ -78,4 +78,4 @@ def test_foreign_next_is_ignored(client, target):
 
 def test_empty_next_goes_home(client):
     r = login(client, "asha", "correct horse", next="")
-    assert r.headers["Location"] == "/"
+    assert r.headers["Location"] == "/", "An empty next value must send the user to '/', not to an empty address"

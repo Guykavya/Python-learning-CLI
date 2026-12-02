@@ -1,0 +1,3 @@
+- `pipe.get_feature_names_out()` fails: the last step (a model) has no output names.
+- `pipe[:1]` instead of `pipe[:-1]`: it only works while the pipeline has exactly two steps.
+- Returning a NumPy array (the tests ask for a list of strings).

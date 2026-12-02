@@ -24,10 +24,10 @@ def slow_count(s):
 
 
 def test_examples():
-    assert manacher("babad") == [0, 1, 0, 3, 0, 3, 0, 1, 0, 1, 0]
-    assert manacher("") == [0] and manacher("x") == [0, 1, 0]
+    assert manacher("babad") == [0, 1, 0, 3, 0, 3, 0, 1, 0, 1, 0], "manacher('babad') radii are wrong: check the transformed string and the centre/right-edge mirror update."
+    assert manacher("") == [0] and manacher("x") == [0, 1, 0], "Edge cases: the empty string gives [0] and one letter gives [0, 1, 0] on the transformed string."
     assert count_palindromes("aaa") == 6, "a three times, aa twice, aaa once: 6. Each centre gives (p + 1) // 2."
-    assert count_palindromes("abba") == 6 and count_palindromes("abc") == 3
+    assert count_palindromes("abba") == 6 and count_palindromes("abc") == 3, "count_palindromes must sum the palindromes at every centre: 'abba' has 6, 'abc' has 3."
 
 
 def test_cap_at_the_edge():
@@ -37,8 +37,8 @@ def test_cap_at_the_edge():
 
 
 def test_hash_inside_s():
-    assert manacher("#a#") == [0, 1, 0, 3, 0, 1, 0]
-    assert count_palindromes("a#b#a") == slow_count("a#b#a")
+    assert manacher("#a#") == [0, 1, 0, 3, 0, 1, 0], "Input that already contains '#' must still work: use a separator that cannot be confused with the text characters."
+    assert count_palindromes("a#b#a") == slow_count("a#b#a"), "Text containing '#' must be handled like any other: compare against the slow count to find the difference."
 
 
 def test_random_against_expansion():

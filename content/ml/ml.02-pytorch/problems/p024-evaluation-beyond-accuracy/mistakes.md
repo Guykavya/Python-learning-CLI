@@ -1,0 +1,5 @@
+- **Rows and columns swapped.** The convention (also sklearn's) is `cm[true, predicted]`; recall then uses rows.
+- **No `minlength`.** If the highest class never appears, `bincount` returns a shorter vector and the reshape fails or misplaces cells.
+- **`nan` for empty classes.** `0 / 0` is `nan` in torch, and a mean over classes with one `nan` is `nan`.
+- **Integer division.** `cm.diag() // cm.sum(1)` is 0 for everything below 100%.
+- **A Python double loop.** Correct, but slow on large evaluation sets; `bincount` does it in one call.

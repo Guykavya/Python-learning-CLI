@@ -1,0 +1,6 @@
+id = "ml.01.p002"
+title = "Why XOR needs a hidden layer"
+tier = "drill"
+kind = "explain"
+topics = ["XOR", "linear boundary", "non-linearity", "hidden layer", "explain"]
+minutes = 15

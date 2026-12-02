@@ -1,0 +1,6 @@
+id = "ds.06.p050"
+title = "PCA two ways"
+tier = "applied"
+kind = "code"
+topics = ["PCA", "SVD", "eigenvectors", "sign convention", "match sklearn"]
+minutes = 35

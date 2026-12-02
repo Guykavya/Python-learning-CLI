@@ -1,0 +1,6 @@
+id = "ml.05.p003"
+title = "Padding and the attention mask"
+tier = "drill"
+kind = "trace"
+topics = ["tokeniser", "padding", "attention mask", "truncation", "special tokens", "trace"]
+minutes = 15

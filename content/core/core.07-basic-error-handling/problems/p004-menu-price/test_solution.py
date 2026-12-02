@@ -23,7 +23,7 @@ def expect_raise(exc_type, func, *args, match=None, why=""):
 
 def test_item_on_menu():
     assert price_message(MENU, "tea") == "tea costs Rs 15", "Format: '<item> costs Rs <price>'."
-    assert price_message(MENU, "samosa") == "samosa costs Rs 20"
+    assert price_message(MENU, "samosa") == "samosa costs Rs 20", "Every item on the menu uses the same format: '<item> costs Rs <price>'."
 
 
 def test_missing_item_lists_sorted_menu():

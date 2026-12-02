@@ -76,7 +76,7 @@ def test_stops_at_first_difference_and_counts_trials():
         calls.append(1)
         return (rng.randint(0, 3),)
 
-    assert stress(lambda x: x, lambda x: x, counting_gen, trials=40) is None
+    assert stress(lambda x: x, lambda x: x, counting_gen, trials=40) is None, "stress must return None when the fast and slow functions always agree: do not report a failure for identical functions."
     assert len(calls) == 40, f"gen must be called once per trial: expected 40 calls, got {len(calls)}."
     calls.clear()
     res = stress(lambda x: 0, lambda x: x, counting_gen, trials=40)

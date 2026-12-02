@@ -1,0 +1,6 @@
+id = "ds.10.p013"
+title = "Global importance from local values"
+tier = "deep"
+kind = "code"
+topics = ["SHAP importance", "global importance", "local explanations", "aggregation"]
+minutes = 30

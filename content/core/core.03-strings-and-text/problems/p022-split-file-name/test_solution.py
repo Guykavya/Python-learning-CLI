@@ -36,12 +36,12 @@ def test_trailing_dot():
 
 
 def test_simple():
-    assert run("photo.JPG\n") == ["Name: photo", "Extension: jpg"]
+    assert run("photo.JPG\n") == ["Name: photo", "Extension: jpg"], "The extension is lowercased and does not include the dot: use rpartition('.') or rsplit."
 
 
 def test_unicode():
-    assert run("résumé final.Docx\n") == ["Name: résumé final", "Extension: docx"]
+    assert run("résumé final.Docx\n") == ["Name: résumé final", "Extension: docx"], "The name may contain accents and a space; keep it as typed and lowercase only the extension."
 
 
 def test_many_dots():
-    assert run("a.b.c.d.e\n") == ["Name: a.b.c.d", "Extension: e"]
+    assert run("a.b.c.d.e\n") == ["Name: a.b.c.d", "Extension: e"], "Split at the LAST dot: everything before it is the name, so use rpartition, not partition."

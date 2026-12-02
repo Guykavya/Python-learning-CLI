@@ -20,9 +20,11 @@
 
 **Checklist: your answer should mention**
 - [ ] read **all problems first**, and use the board (how many solved)
-- [ ] **time boxes** with a **skip rule**
+- [ ] ★ **time boxes** with a **skip rule**
 - [ ] test the sample plus a **smallest and an extreme case** before submitting
 - [ ] what to do when **stuck** (brute force, switch)
 - [ ] the **last minutes**: no new problem, check format
-- [ ] **upsolve**: retry alone, then editorial, then re-implement
+- [ ] ★ **upsolve**: retry alone, then editorial, then re-implement
 - [ ] a **log** of ideas and times
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

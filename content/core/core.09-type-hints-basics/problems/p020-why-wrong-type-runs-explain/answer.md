@@ -15,3 +15,13 @@ does nothing unless I run it. This is the difference between static and **runtim
 **4. A check inside the function.** Add `isinstance` tests that raise `TypeError`. They belong at
 the boundary where data enters (input, files, network); between my own annotated functions mypy is
 enough.
+
+**Checklist: your answer should mention**
+- [ ] ★ Python does not check hints; it only stores them in `__annotations__`
+- [ ] `"3" * 4` repeats the string, giving `"3333"`
+- [ ] A wrong value is worse than a crash: it looks normal and travels on unnoticed
+- [ ] ★ A static checker (mypy) rejects it by reading the code before it runs, not at runtime
+- [ ] To refuse strings at runtime, add `isinstance` checks that raise `TypeError`
+- [ ] Such runtime checks belong at boundaries where data enters (input, files, network)
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -67,7 +67,7 @@ def test_wikipedia_example():
     m = {"O": [], "A": ["O"], "B": ["O"], "C": ["O"], "D": ["O"], "E": ["O"],
          "K1": ["A", "B", "C"], "K2": ["D", "B", "E"], "K3": ["D", "A"], "Z": ["K1", "K2", "K3"]}
     check("Z", m, "This is the standard C3 example. Check that you remove a chosen head from EVERY list.")
-    assert mro("Z", m) == ["Z", "K1", "K2", "K3", "D", "A", "B", "C", "E", "O", "object"]
+    assert mro("Z", m) == ["Z", "K1", "K2", "K3", "D", "A", "B", "C", "E", "O", "object"], "The C3 order of Z is wrong: at each step take the first head that is in no other list's tail, then remove it from every list."
 
 
 def test_tuples_allowed():

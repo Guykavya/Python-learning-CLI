@@ -51,7 +51,7 @@ def test_orphans_count_rows_without_a_partner():
 
 def test_orphans_count_rows_not_distinct_keys():
     got = relationship(jobs(), items(), "job_id", "job_id")
-    assert got["relationship"] == "1:m"
+    assert got["relationship"] == "1:m", "One job has many items, so the relationship must be '1:m': check how you count duplicate keys on each side."
     assert got["left_orphans"] == 2, "jobs 5004 and 5005 have no line item: 2 jobs without items. Got %s." % got["left_orphans"]
     assert got["right_orphans"] == 1, "one item row (job 5099) has no job. Got %s." % got["right_orphans"]
     two = pd.DataFrame({"k": [1, 2]})

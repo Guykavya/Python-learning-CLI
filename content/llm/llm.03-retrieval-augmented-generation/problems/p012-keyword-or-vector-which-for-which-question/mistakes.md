@@ -1,0 +1,3 @@
+- "Vector search is always better because it understands meaning": it is often worse for codes, numbers and names.
+- Forgetting that the passage in question 2 never names the product.
+- Choosing a method without a way to measure it.

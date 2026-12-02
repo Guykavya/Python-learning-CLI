@@ -10,9 +10,11 @@
 
 **Checklist: your answer should mention**
 - [ ] WSGI calls `app(environ, start_response)` once and gets a whole response: synchronous and one-shot
-- [ ] the worker thread is blocked during the 2 s wait, so the second request waits too
+- [ ] ★ the worker thread is blocked during the 2 s wait, so the second request waits too
 - [ ] WSGI scales slow requests only with more threads or processes
-- [ ] `await` gives control back to the event loop, which runs another ready request meanwhile
+- [ ] ★ `await` gives control back to the event loop, which runs another ready request meanwhile
 - [ ] one thread can keep many requests in flight because most of their time is waiting
 - [ ] a WebSocket is one long connection with many messages; `receive`/`send` can be called many times in one ASGI call
 - [ ] async does not speed up CPU-bound work; it blocks the loop
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

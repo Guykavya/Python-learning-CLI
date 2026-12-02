@@ -1,0 +1,6 @@
+- **Starting a partial batch as soon as the worker is free** (ignoring `max_wait`): with `max_wait > 0` a batch that is not full waits.
+- **Waiting `max_wait` even when the batch is already full**: a full batch starts when its last member arrives (`max(start, arrivals[last])`).
+- **Using `<` instead of `<=`** at the deadline: an arrival exactly at `start + max_wait` still joins.
+- **Measuring latency from the batch start** instead of from each request's own arrival: latency = `finish - arrival[k]`.
+- **Forgetting that `start` is at least the arrival of the first waiting request**: `max(free_at, arrivals[i])`; an idle worker does not start early.
+- **A batch of size 0**: the first request is always a member, so the batch always has at least one request.

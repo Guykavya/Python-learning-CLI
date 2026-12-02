@@ -1,0 +1,5 @@
+- **Calling "requests per second" a latency**: it is a rate (throughput); latency is a time per request.
+- **Believing a faster machine-throughput means faster answers**: batch 64 finishes more work per second but makes every user wait longer.
+- **Ignoring the waiting time to fill the batch**: the 8 ms is only the computation; at light traffic the fill time dominates.
+- **Only reporting the mean**: the user who complains is in the tail; report p95.
+- **Choosing the batch size on a laptop and deploying on another machine**: the cost table is a property of the hardware.

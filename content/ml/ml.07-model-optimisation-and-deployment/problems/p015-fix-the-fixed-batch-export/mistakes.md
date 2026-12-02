@@ -1,0 +1,6 @@
+- **Re-exporting with a bigger example** (batch 64): the file then expects exactly 64. Mark the axis dynamic instead.
+- **Marking only the input** `{"x": {0: "batch"}}`: the output keeps a frozen size and may fail in the runtime or give a wrong shape.
+- **Using a name that is not in `input_names`**: `dynamic_axes={"input": ...}` has no effect when the input is called `x`.
+- **Catching the exception in production and padding** every request to batch 1: it hides the bug and makes the service slow; fix the file.
+- **Changing the names** `"x"`/`"logits"` while fixing: the clients call `sess.run(None, {"x": ...})` and break.
+- **Not testing a batch different from the example**: the colleague's one-example test cannot see this bug.

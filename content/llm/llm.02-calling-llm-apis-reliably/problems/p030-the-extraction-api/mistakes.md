@@ -1,0 +1,5 @@
+- Catching `BadRequestError` before `ContextLengthError` (413 becomes 500).
+- Returning the provider's error message (or the key) in a 500 response.
+- Calling the model before checking the budget, or not recording the tokens of a failed extraction.
+- Reporting the configured model instead of the one that answered after a fallback.
+- Letting an unexpected exception become an HTML stack trace instead of a JSON error.

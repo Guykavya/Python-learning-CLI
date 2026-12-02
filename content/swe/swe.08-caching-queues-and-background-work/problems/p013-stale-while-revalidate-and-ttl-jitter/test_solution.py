@@ -29,7 +29,7 @@ def test_cold_miss_then_fresh(r, clock):
     assert get_swr(r, "k", loader, clock, rng=MID) == (1, "cold miss"), "No entry: load and return status 'cold miss'."
     clock.advance(59)
     assert get_swr(r, "k", loader, clock, rng=MID) == (1, "fresh"), "Before the soft deadline (60 s): the cached value, 'fresh'."
-    assert loader.calls == 1
+    assert loader.calls == 1, "The loader must be called once for repeated reads."
 
 
 def test_entry_format_and_hard_ttl(r, clock):

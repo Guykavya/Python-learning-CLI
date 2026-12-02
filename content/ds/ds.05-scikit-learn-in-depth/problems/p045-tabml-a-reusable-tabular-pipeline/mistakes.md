@@ -1,0 +1,6 @@
+- Fitting the baseline's preprocessing on the full data or on the test rows.
+- Cross-validating on all rows (the test rows then influence the choice and the score).
+- `remainder="passthrough"`: a new column or an identifier slips into the model.
+- Passing `["description"]` instead of `"description"` for a text column.
+- Forgetting `random_state=cfg.seed` somewhere (split, folds, encoder, model): the same config then gives different reports.
+- Letting the `Predictor` use the column order of the request instead of selecting `cfg.features` by name.

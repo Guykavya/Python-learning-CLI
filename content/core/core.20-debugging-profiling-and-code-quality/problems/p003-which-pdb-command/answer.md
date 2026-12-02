@@ -25,3 +25,14 @@
 
 Small extra: `until` (`unt`) is handy on the last line of a loop: it continues until a line
 greater than the current one is reached, so it runs the rest of the loop and stops after it.
+
+**Checklist: your answer should mention**
+- [ ] 1: `s` steps into `apply_discount`; 2: `n` runs the whole call, then `p total`
+- [ ] 3: `r` runs until the current function returns
+- [ ] 4: conditional breakpoint `b 88, row["id"] == 4071`, then `c`
+- [ ] 5: `w` shows the stack, `u` twice moves up to the caller's frame
+- [ ] 6: post-mortem with `pdb.pm()` in the REPL or `python -m pdb script.py`
+- [ ] 7: `display i` etc.; 8: `PYTHONBREAKPOINT=0` turns `breakpoint()` off
+- [ ] ★ For each situation: the exact command and why not a near neighbour (`s` vs `n`, `r` vs `c`)
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -1,0 +1,7 @@
+id = "llm.05.p004"
+title = "Which paths escape?"
+tier = "drill"
+kind = "trace"
+topics = ["sandbox", "path traversal", "absolute paths", "trace"]
+minutes = 25
+assessment = "trace"

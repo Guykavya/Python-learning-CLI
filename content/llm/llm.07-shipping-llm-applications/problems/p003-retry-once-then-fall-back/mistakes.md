@@ -1,0 +1,8 @@
+- Waiting after the **last** failed attempt: the user waits 0.2 s for nothing before the fallback starts.
+- Using `time.sleep`: tests run on a virtual clock, so the wait must be `clock.sleep(...)`, and a real sleep would also make a test slow.
+- Retrying a non-retryable error (a 400 will fail again) or giving up on a retryable one after the first attempt.
+- Keeping a separate `state` string that you forget to update when the cool-down passes. Derive the state from `opened_at` and the clock.
+- In half-open state, letting the failed trial go through `max_attempts` attempts, or not resetting `opened_at` after a failed trial.
+- Not resetting `failures` after a success: three failures spread over a week would then open the breaker.
+- Calling the primary while the breaker is open "just to see": the whole point is to fail fast and leave the sick provider alone.
+- Catching `Exception` without checking `retryable`: a typo in your own code (a `KeyError`) would be treated as a provider outage and hidden behind the fallback.

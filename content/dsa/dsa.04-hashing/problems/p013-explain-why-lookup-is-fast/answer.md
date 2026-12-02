@@ -14,3 +14,12 @@ and building it costs more than appending to a list.
 
 **5. Requirement.** Items must be hashable: immutable, with a hash that never changes while stored, and equal values must
 have equal hashes. Otherwise the set would look in the wrong bucket and fail to find an item it holds.
+
+**Checklist: your answer should mention**
+- [ ] ★ a failed list lookup compares with all 100000 items; about 10^10 for all checks
+- [ ] ★ a set hashes `x` and jumps to one bucket, comparing only the items stored there
+- [ ] collisions can make one lookup O(n); with a good hash and resizing, O(1) average
+- [ ] costs of a set: more memory (spare slots), no order or positions
+- [ ] items must be hashable: the hash never changes and equal values hash equal
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

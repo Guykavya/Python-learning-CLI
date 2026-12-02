@@ -1,0 +1,4 @@
+- Standardising in `__init__` or storing `self.lr` instead of `self.learning_rate`: `get_params` and `clone` break.
+- Forgetting `return self`: `LinearRegressionGD().fit(X, y).predict(...)` fails.
+- Listing `BaseEstimator` first: newer scikit-learn versions want the mixin first.
+- Storing the scaler statistics from the last fit and reusing them in `predict` on raw data without converting the weights.

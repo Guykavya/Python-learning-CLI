@@ -1,0 +1,6 @@
+id = "llm.03.p011"
+title = "Search the library with FTS5"
+tier = "applied"
+kind = "code"
+topics = ["SQLite", "FTS5", "full-text search", "query sanitising"]
+minutes = 35

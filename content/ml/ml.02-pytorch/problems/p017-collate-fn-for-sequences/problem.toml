@@ -1,0 +1,6 @@
+id = "ml.02.p017"
+title = "collate_fn for sequences"
+tier = "applied"
+kind = "code"
+topics = ["collate_fn", "padding", "pad_sequence", "variable length", "DataLoader"]
+minutes = 20

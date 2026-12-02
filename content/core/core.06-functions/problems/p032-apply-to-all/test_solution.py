@@ -12,23 +12,23 @@ def called_names():
 
 
 def test_len():
-    assert apply_to_all(len, ["a", "bcd", ""]) == [1, 3, 0]
+    assert apply_to_all(len, ["a", "bcd", ""]) == [1, 3, 0], "Case apply_to_all(len, ['a', 'bcd', '']): apply_to_all must return a new list with f applied to every item, and must not change the input list."
 
 
 def test_method_and_lambda():
-    assert apply_to_all(str.title, ["asha", "ravi"]) == ["Asha", "Ravi"]
-    assert apply_to_all(lambda n: n * n, [1, 2, 3]) == [1, 4, 9]
+    assert apply_to_all(str.title, ["asha", "ravi"]) == ["Asha", "Ravi"], "Case apply_to_all(str.title, ['asha', 'ravi']): apply_to_all must return a new list with f applied to every item, and must not change the input list."
+    assert apply_to_all(lambda n: n * n, [1, 2, 3]) == [1, 4, 9], 'Case apply_to_all(lambda n: n * n, [1, 2, 3]): apply_to_all must return a new list with f applied to every item, and must not change the input list.'
 
 
 def test_empty():
-    assert apply_to_all(abs, []) == []
+    assert apply_to_all(abs, []) == [], 'Case apply_to_all(abs, []): apply_to_all must return a new list with f applied to every item, and must not change the input list.'
 
 
 def test_input_unchanged():
     data = [-1, -2]
     result = apply_to_all(abs, data)
     assert data == [-1, -2], "Build a new list; do not replace the items of the caller's list."
-    assert result == [1, 2] and result is not data
+    assert result == [1, 2] and result is not data, "A new list must be returned and the caller's list must stay unchanged."
 
 
 def test_returns_list():

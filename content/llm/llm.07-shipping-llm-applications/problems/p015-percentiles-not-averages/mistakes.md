@@ -1,0 +1,6 @@
+- Saying the mean is "wrong": it is correct arithmetic; it is the wrong **summary** for a skewed distribution. Say what it fails to show.
+- Claiming the p99 can be ignored because only 1 % of requests are that slow: for a customer who sends 100 requests, that is one per session.
+- Averaging percentiles "weighted by something" without merging the data: even a weighted average of p95s is not the p95 of the union.
+- Showing only the p50: it is the opposite mistake and hides the tail just as well.
+- Alerting on a high percentile of a tiny window: with fewer than 100 requests the p99 is the maximum, so one unlucky request would page someone.
+- Confusing latency percentiles with percentages of users: "the p95 is 5 s" means 5 % of requests take longer than 5 s, not that the service is 95 % good.

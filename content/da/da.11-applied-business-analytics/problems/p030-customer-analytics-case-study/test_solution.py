@@ -92,6 +92,6 @@ def test_check_accepts_the_page_and_catches_edits(case):
     edited = page.replace(fun, "99% against 11%")
     problems = check_case_study(edited, results)
     assert problems[0] == f"missing: {fun}", f"first the missing expected string, got {problems}"
-    assert "number not in the results" not in problems[0]
+    assert "number not in the results" not in problems[0], "A missing figure must be reported as 'missing: ...' only, not also as 'number not in the results'."
     padded = page + "\n- Extra claim: 12.7% growth"
     assert check_case_study(padded, results) == ["number not in the results: 12.7"], "a decimal number nobody computed is reported once."

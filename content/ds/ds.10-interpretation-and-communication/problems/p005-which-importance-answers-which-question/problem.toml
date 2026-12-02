@@ -1,0 +1,6 @@
+id = "ds.10.p005"
+title = "Which importance answers which question?"
+tier = "drill"
+kind = "trace"
+topics = ["feature importance", "impurity", "permutation importance", "SHAP", "trace"]
+minutes = 20

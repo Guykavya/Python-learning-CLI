@@ -41,7 +41,7 @@ def test_challenge_is_deterministic_and_matches_hashlib():
 
 
 def test_different_verifiers_give_different_challenges():
-    assert challenge_for("a" * 43) != challenge_for("b" * 43)
+    assert challenge_for("a" * 43) != challenge_for("b" * 43), "Different verifiers must give different challenges."
 
 
 @pytest.mark.parametrize("bad", ["", "short", "a" * 42, "a" * 129, "a" * 42 + " ", "a" * 42 + "+", "a" * 42 + "é"])

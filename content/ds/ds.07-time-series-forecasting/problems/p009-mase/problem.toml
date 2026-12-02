@@ -1,0 +1,6 @@
+id = "ds.07.p009"
+title = "MASE"
+tier = "applied"
+kind = "code"
+topics = ["MASE", "scaled errors", "seasonal naive", "scale"]
+minutes = 25

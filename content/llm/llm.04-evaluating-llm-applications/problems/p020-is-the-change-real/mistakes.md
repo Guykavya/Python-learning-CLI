@@ -1,0 +1,3 @@
+- Forgetting to double the tail probability.
+- Using the number of all questions instead of the number that changed.
+- Printing `p=0.727` as `0.73` (three decimals).

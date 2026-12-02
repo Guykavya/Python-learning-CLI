@@ -7,9 +7,11 @@
 3. **When it is not faster.** Calling a NumPy function has a fixed overhead (checking arguments, making the result array). For a handful of elements that overhead is larger than a short Python loop. NumPy wins when arrays are large (hundreds of elements or more), and only when the loop stays inside NumPy: `for v in arr:` is even slower than a list loop, because each element becomes a NumPy scalar object.
 
 **Checklist: your answer should mention**
-- [ ] a list stores pointers to objects; an array stores the raw values
+- [ ] ★ a list stores pointers to objects; an array stores the raw values
 - [ ] one type (dtype) for the whole array
 - [ ] one contiguous block of memory
-- [ ] the loop runs in C (compiled code), not in the interpreter
+- [ ] ★ the loop runs in C (compiled code), not in the interpreter
 - [ ] no per-element type checks or object creation
 - [ ] small arrays: the call overhead can make NumPy slower
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

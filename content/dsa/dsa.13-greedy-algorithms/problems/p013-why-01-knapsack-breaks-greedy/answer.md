@@ -11,10 +11,12 @@
 **5. What to use.** For an exact answer use **dynamic programming** (a later module), which considers both "take" and "skip" for every item and every capacity, `O(n * W)`; for tiny `n`, brute force over all `2^n` subsets. The quick approximation: take the better of "density greedy" and "the single most valuable item that fits". It is guaranteed to reach **at least half** of the optimum, but not the optimum.
 
 **Checklist: your answer should mention**
-- [ ] a concrete instance with capacity and items, greedy's total and the best total (greedy strictly worse)
-- [ ] greedy's densest item leaves space that no remaining item fits, and that space is the loss
-- [ ] the fractional proof needs "any amount" / "a little"; whole items make that step illegal
+- [ ] ★ a concrete instance with capacity and items, greedy's total and the better best total
+- [ ] greedy's densest item leaves space that no remaining item fits; that space is the loss
+- [ ] ★ the fractional proof needs "any amount" / "a little"; whole items make that step illegal
 - [ ] swapping whole items changes the weight, so the swapped bag may not fit
 - [ ] other keys (value first, lightest first) also fail, with an instance or a reason
 - [ ] the exact method: dynamic programming (or brute force for small `n`)
-- [ ] the approximation: better of density greedy and the best single item, at least half the optimum
+- [ ] the approximation: better of density greedy and the best single item, at least half
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

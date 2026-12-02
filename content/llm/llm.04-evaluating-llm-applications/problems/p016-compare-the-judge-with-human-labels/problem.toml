@@ -1,0 +1,6 @@
+id = "llm.04.p016"
+title = "Compare the judge with human labels"
+tier = "applied"
+kind = "code"
+topics = ["LLM as judge", "agreement", "Cohen's kappa", "false passes"]
+minutes = 40

@@ -1,0 +1,3 @@
+- Updating with `a + n` or `b + x`: the failures go to `b`.
+- Using the observed rate `x / n` as the "mean": the posterior mean includes the prior.
+- Forgetting that `x = 0` still leaves a non-zero upper bound: "no conversions" is not "rate 0".

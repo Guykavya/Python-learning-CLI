@@ -53,10 +53,10 @@ def test_stock_flag():
     assert got["Coffee Beans"]["in_stock"] is False, "'Out of stock' contains 'stock' but is not in stock."
     assert got["Mug"]["in_stock"] is True, "Case does not matter and extra text after 'in stock' is fine."
     assert got["Spoon"]["in_stock"] is False, "A missing stock cell means not in stock."
-    assert got["Kettle"]["in_stock"] is False
+    assert got["Kettle"]["in_stock"] is False, "The out-of-stock product must have in_stock False."
 
 
 def test_empty_pages():
-    assert parse_products("") == []
-    assert parse_products("<html><body><p>nothing here</p></body></html>") == []
-    assert parse_products('<table><tr><th>Name</th></tr></table>') == []
+    assert parse_products("") == [], "An empty page must give an empty list."
+    assert parse_products("<html><body><p>nothing here</p></body></html>") == [], "A page with no table must give an empty list."
+    assert parse_products('<table><tr><th>Name</th></tr></table>') == [], "A table with only a header row must give an empty list."

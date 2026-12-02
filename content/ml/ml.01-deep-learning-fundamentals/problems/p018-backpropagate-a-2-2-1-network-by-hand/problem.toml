@@ -1,0 +1,7 @@
+id = "ml.01.p018"
+title = "Backpropagate a 2-2-1 network by hand"
+tier = "applied"
+kind = "trace"
+topics = ["backpropagation", "chain rule", "tanh", "squared error", "trace"]
+minutes = 40
+assessment = "trace"

@@ -1,0 +1,3 @@
+- Returning the joined text when the stream ended without `message_stop`.
+- Losing the partial text when raising.
+- Taking the output tokens from the number of pieces instead of `message_delta`.

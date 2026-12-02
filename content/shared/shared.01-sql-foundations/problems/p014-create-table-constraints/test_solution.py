@@ -44,7 +44,7 @@ def test_good_rows_accepted():
 def test_email_required_and_unique():
     con = fresh()
     assert not accepts(con, INS, (None, "No Email", 20, "free")), "email must be NOT NULL."
-    assert accepts(con, INS, ("a@x.com", "Asha", 30, "free"))
+    assert accepts(con, INS, ("a@x.com", "Asha", 30, "free")), "A valid row (email, name, age 30, plan free) must be accepted: the constraints may be too strict"
     assert not accepts(con, INS, ("a@x.com", "Other", 40, "free")), "Two members may not share an email: add UNIQUE."
 
 

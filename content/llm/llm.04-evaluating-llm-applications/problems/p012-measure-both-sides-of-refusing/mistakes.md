@@ -1,0 +1,3 @@
+- Reporting 0.0 when there are no unanswerable cases.
+- Dividing both counts by the total number of records.
+- Counting refused answerable cases as correct refusals.

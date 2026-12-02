@@ -30,3 +30,13 @@ experiment to learn how a library behaves, is not worth a suite. Some things are
 automatically: how a page looks, a real printer or camera, timing on a slow network (they need
 manual or special tests). And no number of tests proves there are no bugs: tests only show the
 cases I tried work.
+
+**Checklist: your answer should mention**
+- [ ] ★ Red, green, refactor with `slugify`: failing test, least code to pass, then clean up
+- [ ] The test must fail first to prove it can detect the missing behaviour
+- [ ] Two benefits (test is an unbiased specification, only needed code, testable design) and one cost
+- [ ] ★ Copying output into the assert locks in bugs: there is no independent specification
+- [ ] Bug report: first reproduce it in a failing test, then fix; it stays as a regression test
+- [ ] Two cases where tests are not worth it or not enough (throw-away script, visuals, hardware)
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

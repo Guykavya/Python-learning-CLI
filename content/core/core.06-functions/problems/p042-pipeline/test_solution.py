@@ -2,7 +2,7 @@ from solution import run_pipeline
 
 
 def test_text():
-    assert run_pipeline("  Hello World ", str.strip, str.lower, str.split) == ["hello", "world"]
+    assert run_pipeline("  Hello World ", str.strip, str.lower, str.split) == ["hello", "world"], 'run_pipeline must pass the value through every step in order, and return it unchanged when there are no steps.'
 
 
 def test_order_left_to_right():
@@ -16,8 +16,8 @@ def test_collect():
 
 
 def test_no_steps():
-    assert run_pipeline(7) == 7
-    assert run_pipeline(7, collect=True) == [7]
+    assert run_pipeline(7) == 7, 'Case run_pipeline(7): run_pipeline must pass the value through every step in order, and return it unchanged when there are no steps.'
+    assert run_pipeline(7, collect=True) == [7], 'Case run_pipeline(7, collect=True): run_pipeline must pass the value through every step in order, and return it unchanged when there are no steps.'
 
 
 def test_collect_is_keyword_only():

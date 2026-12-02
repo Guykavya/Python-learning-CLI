@@ -1,0 +1,6 @@
+id = "ds.08.p013"
+title = "Top words per class"
+tier = "drill"
+kind = "code"
+topics = ["linear model coefficients", "feature names", "interpretation", "text classification"]
+minutes = 25

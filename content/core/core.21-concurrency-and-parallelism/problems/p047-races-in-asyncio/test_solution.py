@@ -61,7 +61,7 @@ def test_exact_amounts_drain_to_zero():
         f"Got {results}. 50 allows five spends of 10; the first five callers (in order) win "
         "because asyncio.Lock is first come, first served."
     )
-    assert wallet.balance == 0
+    assert wallet.balance == 0, f"balance is {wallet.balance}: five spends of 10 from 50 must leave exactly 0."
 
 
 def test_check_is_still_awaited_for_approved_spends():
@@ -105,7 +105,7 @@ def test_different_wallets_do_not_block_each_other():
         "the lock in __init__ (self._lock = asyncio.Lock()), not as a class attribute or a "
         "module global shared by all wallets."
     )
-    assert a.balance == 80 and b.balance == 80
+    assert a.balance == 80 and b.balance == 80, f"balances are {a.balance} and {b.balance}: each wallet must lose its own two spends of 10 and nothing from the other."
 
 
 def test_insufficient_returns_false_without_change():
@@ -120,7 +120,7 @@ def test_bad_amount_raises():
         asyncio.run(wallet.spend(0))
     with pytest.raises(ValueError):
         asyncio.run(wallet.spend(-5))
-    assert wallet.balance == 20
+    assert wallet.balance == 20, f"balance is {wallet.balance}: a refused bad amount must not change the balance."
 
 
 def test_lock_released_after_an_error():

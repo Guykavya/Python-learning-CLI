@@ -45,4 +45,13 @@ the code, so the program cannot persuade you.
 7. Answer at the first and at the last position.
 8. Exact output format (decimals, spaces, capitals).
 
-Key ideas to check: n = 0 causes ZeroDivisionError; initialising max/min to 0 is wrong for all-negative or all-positive data (initialise from the first value); n = 1 and all-equal cases; very large values; negative n is invalid input; boundaries and just-inside/just-outside values; work out expected output before running; a reusable checklist.
+**Checklist: your answer should mention**
+- [ ] at least 6 edge cases with expected output (`n = 0`, `n = 1`, all negative, huge, ...)
+- [ ] ★ `n = 0` crashes with `ZeroDivisionError`; handle `n <= 0` before dividing
+- [ ] ★ max/min start at 0: wrong for all-negative or all-positive data; use the first value
+- [ ] negative `n` does not crash but prints silent wrong output (`-0.00`, 0, 0)
+- [ ] test boundaries and just inside / just outside a limit (99, 100, 101)
+- [ ] work out the expected output by hand before running the code
+- [ ] a reusable checklist of 5 to 8 items
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

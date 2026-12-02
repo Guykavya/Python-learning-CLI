@@ -1,0 +1,6 @@
+id = "ds.09.p003"
+title = "Test of two proportions"
+tier = "drill"
+kind = "code"
+topics = ["A/B testing", "z-test", "confidence interval", "proportions", "statsmodels"]
+minutes = 30

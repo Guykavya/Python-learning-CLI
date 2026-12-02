@@ -54,5 +54,12 @@ again later in the program.
 short, line the `else` up exactly with `for`, and add a comment such as `# no break` or
 `# not found`.
 
-Key ideas to check: runs when no break; break is the only thing that skips it; runs for empty
-loops and with continue; designed for search; flag equivalent; readability tip.
+**Checklist: your answer should mention**
+- [ ] ★ The loop `else` runs when the loop ends normally; only `break` skips it
+- [ ] It also runs for an empty loop, and `continue` does not affect it
+- [ ] ★ Designed for searching: `break` when found, `else` handles "not found"
+- [ ] Equivalent flag version (`found = False` ... `if not found:`)
+- [ ] When to choose each: `else` is shorter; the flag is clearer to readers and reusable
+- [ ] Misleading because it looks like `if`/`else`; keep it short and comment `# no break`
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

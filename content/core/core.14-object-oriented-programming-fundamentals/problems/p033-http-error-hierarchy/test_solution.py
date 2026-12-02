@@ -94,7 +94,7 @@ def test_handle_app_errors():
     def check_age(age):
         raise ValidationError("age", "must be a number")
 
-    assert handle(check_age, "x") == (422, {"error": "ValidationError", "message": "age: must be a number", "status": 422})
+    assert handle(check_age, "x") == (422, {"error": "ValidationError", "message": "age: must be a number", "status": 422}), "A ValidationError must become (422, its to_dict()) with message 'age: must be a number': check the subclass sets status 422 and builds the message from field and reason."
 
 
 def test_handle_unexpected_errors_hide_details():

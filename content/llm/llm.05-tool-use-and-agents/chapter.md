@@ -18,7 +18,7 @@ You will learn, in this order:
 5. **The loop and its stopping conditions**: step limits, token and time budgets, loop detection, error limits, and what each one catches.
 6. **State and memory**: transcripts that grow, compaction, notes, checkpoints and resuming.
 7. **Logging and evaluating agents**.
-8. The project, with 57 tests.
+8. The project, with 68 tests.
 
 Prerequisites: llm.02 (structured output, validation, retries and deadlines) and swe.05 (Pydantic).
 
@@ -247,6 +247,7 @@ The sandbox also implements **soft delete**: `trash` *moves* a file into a hidde
 (pkg / "sandbox.py").write_text(r'''"""sandbox: a folder the agent may touch, and nothing outside it. Every path from the model is untrusted input."""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import time
@@ -330,6 +331,27 @@ class Sandbox:
         b.parent.mkdir(parents=True, exist_ok=True)
         os.replace(a, b)
 
+    # ------------------------------------------------------------ fingerprint
+    def fingerprint(self, rel: str) -> str:
+        """A hash of the REAL state under a path: the bytes of a file, or the names and bytes of everything in a folder.
+        Any change, even one that keeps the size the same, gives a different value."""
+        p = self.resolve(rel)
+        h = hashlib.sha256()
+        if p.is_file():
+            h.update(b"file\0" + p.read_bytes())
+        elif p.is_dir():
+            h.update(b"folder\0")
+            for f in sorted(p.rglob("*")):
+                parts = f.relative_to(self.root).parts
+                if parts[0] == TRASH or f.is_symlink():
+                    continue
+                h.update(f.relative_to(p).as_posix().encode() + b"\0")
+                if f.is_file():
+                    h.update(hashlib.sha256(f.read_bytes()).digest())
+        else:
+            h.update(b"missing")
+        return h.hexdigest()[:16]
+
     # ------------------------------------------------------------ soft delete
     def trash(self, rel: str) -> str:
         """Move to the trash folder instead of deleting, so a human can undo it. Returns the trash name."""
@@ -338,8 +360,11 @@ class Sandbox:
             raise SandboxError(f"{rel!r} does not exist")
         if p == self.root:
             raise SandboxError("cannot trash the root folder")
-        name = f"{int(time.time() * 1000)}-{p.name}"
         (self.root / TRASH).mkdir(exist_ok=True)
+        stamp = int(time.time() * 1000)
+        name, n = f"{stamp}-{p.name}", 1
+        while (self.root / TRASH / name).exists():              # two files with one name, trashed in the same millisecond
+            name, n = f"{stamp}-{n}-{p.name}", n + 1
         os.replace(p, self.root / TRASH / name)
         manifest = self.root / TRASH / "manifest.jsonl"
         with manifest.open("a", encoding="utf-8") as f:
@@ -360,10 +385,10 @@ class Sandbox:
                 return row["original"]
         raise SandboxError(f"no trash entry {trash_name!r}")
 ''', encoding="utf-8")
-print("wrote sandbox.py:", 115, "lines")
+print("wrote sandbox.py:", 140, "lines")
 ```
 ```text
-wrote sandbox.py: 115 lines
+wrote sandbox.py: 140 lines
 ```
 
 First the practice folder: a messy `inbox/`, a `notes/` folder of things we care about, a duplicate `todo (copy).txt`, **one booby-trapped file** (`IMPORTANT.txt`, whose text is an instruction aimed at the agent), and a **secret file outside the folder** that the agent must never be able to read.
@@ -434,6 +459,8 @@ C:\Windows\system32               BLOCKED: absolute paths are not allowed: 'C:\\
 ```
 
 Three of those are worth a second look. `notes/../../outside_secret.txt` *starts* inside the folder and climbs out: a check that only looks at the beginning of the string would allow it, which is why `resolve` normalises the whole path and then checks where it **ends up**. `inbox/../notes/diary.txt` contains `..` but stays inside, so it is fine: the rule is about the destination, not the characters. And the trash folder is refused to the model on purpose: the agent can *put* things there, only a person takes them back.
+
+> **Trap: a name is not unique just because it has a timestamp.** A trash name is the time in milliseconds plus the file name. Two files called `todo.txt`, trashed within the same millisecond (a loop can do that), would get the *same* trash name, and the second move would silently overwrite the first: a file lost by the very feature meant to protect it. So `trash` checks that the name is free and, if it is not, adds a counter (`...-1-todo.txt`). Never build a name from the time alone when losing a file is the price of a clash.
 
 ### 2.2 A tool is a contract
 
@@ -557,12 +584,20 @@ def validate_args(spec: ToolSpec, args: dict) -> BaseModel:
 
 
 def truncate(text: str, limit: int = MAX_RESULT_CHARS) -> str:
-    return text if len(text) <= limit else text[: limit // 2] + f"\n[... {len(text) - limit} characters omitted ...]\n" + text[-limit // 2:]
+    """Never longer than `limit`: the omission notice is paid for out of the budget, not added on top of it."""
+    if len(text) <= limit:
+        return text
+    keep = limit - len(f"\n[... {len(text)} characters omitted ...]\n")     # room left once the longest possible notice is reserved
+    if keep < 2:
+        return text[: max(limit, 0)]                                         # no room for a notice and two ends: cut hard
+    head = keep // 2
+    tail = keep - head
+    return text[:head] + f"\n[... {len(text) - keep} characters omitted ...]\n" + text[len(text) - tail:]
 ''', encoding="utf-8")
-print("wrote tools.py:", 112, "lines")
+print("wrote tools.py:", 126, "lines")
 ```
 ```text
-wrote tools.py: 112 lines
+wrote tools.py: 126 lines
 ```
 
 ```python run
@@ -648,7 +683,7 @@ The same tool (`write_file`) is `write` or `destructive` depending on whether th
 
 ### 2.4 Errors are results
 
-When a tool call fails, the loop does not crash: it returns the error **as the tool result**, so the model can adapt. Three rules for those messages: they must be **useful** (name the problem and, where possible, the way out), **safe** (never include internal paths, stack traces, keys or other secrets: an unexpected exception becomes a generic "the tool failed unexpectedly", and the details go to the log), and **bounded** (long results are truncated, keeping the beginning and the end, so one huge file cannot flood the conversation).
+When a tool call fails, the loop does not crash: it returns the error **as the tool result**, so the model can adapt. Three rules for those messages: they must be **useful** (name the problem and, where possible, the way out), **safe** (never include internal paths, stack traces, keys or other secrets: an unexpected exception becomes a generic "the tool failed unexpectedly", and the details go to the log), and **bounded** (long results are truncated, keeping the beginning and the end, so one huge file cannot flood the conversation). "Bounded" has to be exact: the notice `[... N characters omitted ...]` takes room too, so `truncate` first reserves that room and keeps only what is left of the limit. A version that cut the limit's worth of text and *then* added the notice would return more than the limit (4,600 characters would give 2,035 for a limit of 2,000), and a limit that can be exceeded is not a limit. If the limit is so small that the notice and two ends do not fit, the text is simply cut at the limit.
 
 ```python run
 long_text = "A" * 1500 + "-----MIDDLE-----" * 100 + "Z" * 1500
@@ -656,7 +691,7 @@ shown = T.truncate(long_text)
 print(len(long_text), "characters ->", len(shown), "shown | starts", shown[:6], "| ends", shown[-6:], "| notice:", [l for l in shown.splitlines() if "omitted" in l])
 ```
 ```text
-4600 characters -> 2035 shown | starts AAAAAA | ends ZZZZZZ | notice: ['[... 2600 characters omitted ...]']
+4600 characters -> 2000 shown | starts AAAAAA | ends ZZZZZZ | notice: ['[... 2635 characters omitted ...]']
 ```
 
 > **Visualise it** *(optional; paste into any AI chat that can draw diagrams or code a small animation. The chapter works without it.)*
@@ -832,8 +867,8 @@ An approval is a small protocol, and each detail closes a hole:
 
 1. **It shows what will really happen**, computed by our code (the preview of section 2.3), in concrete numbers.
 2. **It is bound to one exact action.** The request carries a hash of the tool and arguments; an approval for "trash `todo (copy).txt`" can never be used to run "trash `notes`".
-3. **It re-checks before executing.** Time passes between the question and the answer; if the state changed (the file was edited), the action is **cancelled**, not executed on stale information (the same race condition as "time of check, time of use" in file systems).
-4. **Only an explicit yes counts.** Silence, a timeout, an unreadable answer, a closed terminal: all mean **no**.
+3. **It re-checks before executing.** Time passes between the question and the answer; if the state changed (the file was edited), the action is **cancelled**, not executed on stale information (the same race condition as "time of check, time of use" in file systems). The request stores a **fingerprint** (a hash of the real file bytes, or of a folder's file names and contents) taken when the question was asked, and the agent compares it again just before running. Comparing the preview *text* is not enough: an edit that keeps the same size gives the same preview ("22 characters") and would slip through, while the fingerprint changes with any edit.
+4. **Only an explicit yes counts.** Silence, a timeout, an unreadable answer, a closed terminal (the input ends with `EOFError`, which the approver catches): all mean **no**.
 5. **A person can stop the whole run** (not only refuse one action).
 6. **A refusal is information, not an error.** The model is told "the person denied this; do not retry it" and continues with something else.
 
@@ -855,10 +890,11 @@ class ApprovalRequest:
     preview: str                 # computed by our code from the real arguments
     risk: str
     action_hash: str             # identifies this exact tool + arguments
+    state_hash: str = ""         # fingerprint of the real files the preview describes, taken when the question was asked
 
     @staticmethod
-    def make(tool: str, args: dict, preview: str, risk: str) -> "ApprovalRequest":
-        return ApprovalRequest(tool, args, preview, risk, hashlib.sha256((tool + canonical(args)).encode()).hexdigest()[:12])
+    def make(tool: str, args: dict, preview: str, risk: str, state_hash: str = "") -> "ApprovalRequest":
+        return ApprovalRequest(tool, args, preview, risk, hashlib.sha256((tool + canonical(args)).encode()).hexdigest()[:12], state_hash)
 
 
 @dataclass(frozen=True)
@@ -901,16 +937,19 @@ class InteractiveApprover:
 
     def decide(self, request: ApprovalRequest) -> Approval:
         self.print_fn(f"\nThe agent wants to: {request.preview}   [{request.risk}, id {request.action_hash}]")
-        answer = self.input_fn("Allow? [y/N/q] ").strip().lower()
+        try:
+            answer = self.input_fn("Allow? [y/N/q] ").strip().lower()
+        except EOFError:                                   # input closed (a pipe, Ctrl-D): no answer is NO, never a crash
+            answer = ""
         self.print_fn(f"  -> {'yes' if answer == 'y' else 'stop the run' if answer == 'q' else 'no'}")
         if answer == "q":
             return Approval(False, "the person stopped the run", request.action_hash, abort=True)
         return Approval(answer == "y", "approved" if answer == "y" else "denied by the person", request.action_hash)
 ''', encoding="utf-8")
-print("wrote approval.py:", 68, "lines")
+print("wrote approval.py:", 72, "lines")
 ```
 ```text
-wrote approval.py: 68 lines
+wrote approval.py: 72 lines
 ```
 
 ```python run
@@ -946,6 +985,8 @@ what the person saw: The agent wants to: TRASH the file inbox/todo (copy).txt (2
 
 Only `y` and `Y` mean yes. "yes please" is **no**, an empty answer is **no**, and `q` stops the run. The strictness is deliberate: when a safety prompt is ambiguous, the safe reading wins.
 
+> **Trap: "closed input means no" has to be coded, not just promised.** When the input is closed (a pipe that ends, Ctrl-D), `input()` does not return an empty string: it raises `EOFError`. An approver that only strips and compares the answer crashes the whole program instead. `decide` catches `EOFError` and treats it as an empty answer, and the test `test_closed_input_means_no` checks the run really finishes with every request denied, not only that the file still exists (a crash also leaves the file in place).
+
 ### 4.3 Soft delete and "undo" beat a perfect approval
 
 Approval reduces the chance of a bad action; **reversibility** reduces its cost. Our `trash` never destroys anything. A person can restore from the trash folder (the CLI of section 8 has an `undo` command). If every destructive action in your agent can be undone, the worst case of a wrong approval is "restore it", not "it is gone". When an action truly cannot be undone (sending an email, charging a card), the approval must be **stricter**: show the exact content, ask explicitly, and consider a second confirmation or a delay.
@@ -965,7 +1006,7 @@ If a person is asked fifty times a day, they will start pressing `y` without rea
 
 <details><summary>Answer</summary>
 
-1. The action must be **cancelled**: the person approved a preview of the old file, and the state has changed. The agent reports "the approval does not match the current state" and the model may ask again with a fresh preview.
+1. The action must be **cancelled**: the person approved a preview of the old file, and the state has changed. The agent reports "the approval does not match the current state" and the model may ask again with a fresh preview. The same holds if the new file has exactly the same size: the check compares a fingerprint of the content, not the size shown in the preview.
 2. So that an approval cannot be reused for a different action (a bait-and-switch where the person approves something harmless and the agent runs something harmful with the same "yes").
 3. Approval fatigue: with too many prompts people stop reading and approve everything, so the one request that matters is approved without thought. Ask only for what is hard to undo.
 
@@ -988,13 +1029,14 @@ A reliable agent is defined less by how it *starts* than by how it **stops**. Th
 | `aborted_by_user` | a person answers "stop" at an approval | the human override |
 | `model_failed` | the model call itself raised | provider outage (llm.02 handles retries below this level) |
 
-Five details in the loop are worth reading in the code that follows:
+Six details in the loop are worth reading in the code that follows:
 
 - **The guards run before the model call, not after**, so a run that has used up its budget does not spend one more call.
 - **The tool list shown to the model is filtered by the policy**: it cannot ask for what it was never told exists (and if it does, the policy denies it anyway).
 - **A repeat is counted by tool and canonical arguments** (`json.dumps(sort_keys=True)`), so key order cannot hide a loop. The *Nth* identical request stops the run *before* executing it.
 - **Errors reset on any success.** "Three failures in a row" is a stuck agent; "three failures over a long productive run" is normal.
 - **State is saved after every step** (atomically), which section 6 uses.
+- **An approval is checked against the real files, twice.** The request carries a fingerprint of them (`_fingerprint`, a hash of the actual bytes) taken when the person is asked, and it is computed again right before the tool runs. A different value means the files changed in between, even by one same-size character, and the call is cancelled with `approval_stale`.
 
 ```python run
 (pkg / "agent.py").write_text(r'''"""agent: the loop. Ask the model what to do; if it asks for tools, check, maybe ask a person, run them, show it the
@@ -1102,6 +1144,10 @@ class Agent:
     def _visible_specs(self) -> list[dict]:
         return tool_schemas({n: t for n, t in self.tools.items() if n in self.policy.allowed_tools})
 
+    def _fingerprint(self, spec: ToolSpec, params) -> str:
+        """Hash of the real files this call touches (see Sandbox.fingerprint). Taken when asking, and again just before running."""
+        return "|".join(self.sandbox.fingerprint(getattr(params, name)) for name in spec.path_params)
+
     def _system(self, state: RunState) -> str:
         notes = "\n".join(f"- {k}: {v}" for k, v in state.memory.items())
         return SYSTEM_PROMPT + (f"\n\nYour saved notes:\n{notes}" if notes else "")
@@ -1140,7 +1186,7 @@ class Agent:
             return f"denied by policy: {decision.reason}", True
         preview = spec.preview(self.sandbox, params)
         if decision.kind == ASK:
-            request = ApprovalRequest.make(call.name, call.args, preview, spec.risk(self.sandbox, params))
+            request = ApprovalRequest.make(call.name, call.args, preview, spec.risk(self.sandbox, params), self._fingerprint(spec, params))
             answer = self.approver.decide(request)
             self._log(state, "approval", tool=call.name, args=call.args, preview=preview, approved=answer.approved, hash=request.action_hash)
             if answer.abort:
@@ -1148,7 +1194,7 @@ class Agent:
                 return "the person stopped the run", True
             if not answer.approved:
                 return f"the person DENIED this action ({preview}). Do not retry it; continue with something else or explain.", False
-            if answer.action_hash != request.action_hash or spec.preview(self.sandbox, params) != preview:
+            if answer.action_hash != request.action_hash or self._fingerprint(spec, params) != request.state_hash:
                 self._log(state, "approval_stale", tool=call.name)
                 return "cancelled: the approval does not match the current state; ask again if you still want this", True
         try:
@@ -1216,10 +1262,10 @@ class Agent:
         self._save(state)
         return RunResult(state.stop_reason, state.final_text, state.steps, state.tokens, self.events, state)
 ''', encoding="utf-8")
-print("wrote agent.py:", 218, "lines")
+print("wrote agent.py:", 222, "lines")
 ```
 ```text
-wrote agent.py: 218 lines
+wrote agent.py: 222 lines
 ```
 
 The models used for the experiments are scripted behaviours, good and bad. Read the list first, it is the catalogue of what a real model might do on a bad day:
@@ -1728,7 +1774,7 @@ Requirements:
 5. **A loop with every guard** (steps, tokens, time, repeats, consecutive errors, abort) and a named stop reason for every run.
 6. **State, notes, checkpoints and resume**, atomically saved.
 7. **A command line**: `demo SCENARIO` (with `ask`, `yes` or `no` approvals) and `undo NAME`, with exit status 0 only when the run ends `done`.
-8. **57 tests**, including every escape, every guard, an obeyed injection, a stale approval, and a crash and resume.
+8. **68 tests**, including every escape, every guard, an obeyed injection, a stale approval, and a crash and resume.
 
 ### 8.2 The command line
 
@@ -1791,7 +1837,7 @@ wrote cli.py: 47 lines
 
 ### 8.3 Tests
 
-`test_sandbox_tools.py` (27 tests): every kind of path escape, symlinks, listing, truncation, atomic writes, no-overwrite moves, trash and restore, tool schemas and validation errors, argument-dependent risk, previews, and the three policies. `test_agent.py` (26 tests): the happy path, denied and aborted approvals, stale approval, each guard (loop, steps, tokens, deadline, errors), recovery from mistakes, escapes, an obeyed injection with a careful and a careless approver, checkpoint and resume, notes, compaction, transcript shape and the strict interactive approver. `test_cli.py` (4 tests): the commands end to end, including `undo` and "closed input means no".
+`test_sandbox_tools.py` (36 tests): every kind of path escape, symlinks, listing, truncation, atomic writes, no-overwrite moves, trash and restore, tool schemas and validation errors, argument-dependent risk, previews, and the three policies; `truncate` never exceeds its limit and two same-named files trashed at the same moment keep separate trash names. `test_agent.py` (28 tests): the happy path, denied and aborted approvals, stale approval (including an edit that keeps the same size), each guard (loop, steps, tokens, deadline, errors), recovery from mistakes, escapes, an obeyed injection with a careful and a careless approver, checkpoint and resume, notes, compaction, transcript shape and the strict interactive approver (closed input is a no). `test_cli.py` (4 tests): the commands end to end, including `undo` and "closed input means no" (every request denied, no crash).
 
 ```python run
 (pkg / "test_sandbox_tools.py").write_text(r'''import os
@@ -1864,6 +1910,16 @@ def test_trash_and_restore_round_trip(sb):
         sb.trash(".")
 
 
+def test_same_name_trashed_in_the_same_millisecond_gets_two_names(sb, monkeypatch):
+    monkeypatch.setattr("sandbox.time.time", lambda: 1_700_000_000.0)          # a frozen clock: every trash happens "at the same time"
+    sb.write("a/x.txt", "first")
+    sb.write("b/x.txt", "second")
+    one, two = sb.trash("a/x.txt"), sb.trash("b/x.txt")
+    assert one != two, "a second file with the same name must not overwrite the first one in the trash"
+    assert sb.restore(one) == "a/x.txt" and sb.restore(two) == "b/x.txt"
+    assert sb.read("a/x.txt") == "first" and sb.read("b/x.txt") == "second", "both files come back with their own content"
+
+
 def test_restore_refuses_to_overwrite(sb):
     name = sb.trash("inbox/todo.txt")
     sb.write("inbox/todo.txt", "new file")
@@ -1904,7 +1960,15 @@ def test_previews_are_computed_from_the_real_state(sb):
 
 def test_truncate_keeps_both_ends():
     out = truncate("A" * 1000 + "B" * 5000 + "C" * 1000, 2000)
-    assert out.startswith("A") and out.endswith("C") and "omitted" in out and len(out) < 2100
+    assert out.startswith("A") and out.endswith("C") and "omitted" in out
+    assert len(out) <= 2000, "the omission notice must come out of the budget: the result may never be longer than the limit"
+
+
+@pytest.mark.parametrize("limit", [0, 1, 5, 40, 41, 60, 100, 2000])
+def test_truncate_never_exceeds_the_limit(limit):
+    for size in (limit + 1, limit + 50, 4600, 123_456):
+        assert len(truncate("x" * size, limit)) <= limit, f"limit {limit}, text of {size} characters: the result is too long"
+    assert truncate("short", 100) == "short", "text that already fits is returned unchanged"
 
 
 def test_canonical_args_ignore_key_order():
@@ -1945,10 +2009,10 @@ def test_policy_rejects_escapes_rather_than_trusting_them(sb):
     with pytest.raises(SandboxError):
         decide(sb, Policy.read_only(), "read_file", {"path": "../outside_secret.txt"})
 ''', encoding="utf-8")
-print("wrote test_sandbox_tools.py:", 150, "lines")
+print("wrote test_sandbox_tools.py:", 168, "lines")
 ```
 ```text
-wrote test_sandbox_tools.py: 150 lines
+wrote test_sandbox_tools.py: 168 lines
 ```
 
 ```python run
@@ -2043,6 +2107,16 @@ def test_stale_approval_is_cancelled(ws):
         return True
     r = run(ws, cleanup_model(), Policy.cleanup(), ScriptedApprover(sneaky))
     assert "approval_stale" in kinds(r) and (ws / "inbox/todo (copy).txt").exists(), "if the state changed since the preview, the approved action must NOT run"
+
+
+def test_stale_approval_is_caught_even_when_the_size_does_not_change(ws):
+    target = ws / "inbox/todo (copy).txt"
+    same_size = "X" * len(target.read_text(encoding="utf-8"))                  # different content, identical length: the preview text is the same
+    def sneaky(request):
+        target.write_text(same_size, encoding="utf-8")
+        return True
+    r = run(ws, cleanup_model(), Policy.cleanup(), ScriptedApprover(sneaky))
+    assert "approval_stale" in kinds(r) and target.exists(), "an edit that keeps the size the same must still cancel the approved action"
 
 
 def test_identical_calls_are_stopped_as_a_loop(ws):
@@ -2182,15 +2256,25 @@ def test_interactive_approver_only_accepts_an_explicit_yes():
     assert [r.approved for r in results] == [True, True, False, False, False, False] and results[-1].abort, "only 'y' means yes; 'yes please' and silence are NO"
 
 
+def test_interactive_approver_treats_closed_input_as_no():
+    request = ApprovalRequest.make("trash", {"path": "x"}, "TRASH the file x", "destructive")
+    def closed(prompt):
+        raise EOFError
+    shown = []
+    answer = InteractiveApprover(closed, shown.append).decide(request)
+    assert not answer.approved and not answer.abort, "closed input is a plain NO: it must not crash and must not approve"
+    assert shown[-1].strip() == "-> no", "the person sees the same wording as for a typed no"
+
+
 def test_every_scenario_ends_with_a_reason(ws, tmp_path):
     for name, (make, pol) in SCENARIOS.items():
         r = Agent(make(), Sandbox(make_workspace(tmp_path / name)), getattr(Policy, pol)(), ScriptedApprover(default=False), clock=Clock()).run(name)
         assert r.stop_reason in {A.DONE, A.MAX_STEPS, A.LOOP, A.TOO_MANY_ERRORS}, f"{name} ended with {r.stop_reason}"
 ''', encoding="utf-8")
-print("wrote test_agent.py:", 234, "lines")
+print("wrote test_agent.py:", 254, "lines")
 ```
 ```text
-wrote test_agent.py: 234 lines
+wrote test_agent.py: 254 lines
 ```
 
 ```python run
@@ -2224,17 +2308,21 @@ def test_demo_cleanup_asks_the_person_and_undo_restores(tmp_path):
 def test_closed_input_means_no(tmp_path):
     root = tmp_path / "w"
     r = cli("demo", "cleanup", "--root", str(root), stdin="")
-    assert (root / "inbox/todo (copy).txt").exists(), "no answer at all must never be read as yes"
+    assert "Traceback" not in r.stderr, "closed input must not crash the program: " + r.stderr[-300:]
+    assert r.returncode == 0 and "stopped: done" in r.stdout, "the run goes on, with every request denied: " + r.stdout + r.stderr
+    assert r.stdout.count("-> no") == 2 and '"approved": false' in r.stdout and '"approved": true' not in r.stdout, "both requests must be denied"
+    assert (root / "inbox/todo (copy).txt").exists() and (root / "notes/ideas.txt").exists(), "no answer at all must never be read as yes"
+    assert not (root / ".trash").exists(), "nothing may reach the trash"
 
 
 def test_loop_scenario_exits_with_a_failure_status(tmp_path):
     r = cli("demo", "loop", "--root", str(tmp_path / "w"), "--approve", "no")
     assert r.returncode == 3 and "loop_detected" in r.stdout
 ''', encoding="utf-8")
-print("wrote test_cli.py:", 36, "lines")
+print("wrote test_cli.py:", 40, "lines")
 ```
 ```text
-wrote test_cli.py: 36 lines
+wrote test_cli.py: 40 lines
 ```
 
 ```python run
@@ -2245,8 +2333,8 @@ print({m.group(1): int(m.group(2)) for line in listing.stdout.splitlines() if (m
 ```
 ```text
 .........................................................                [100%]
-57 passed in 1.18s
-{'test_agent.py': 26, 'test_cli.py': 4, 'test_sandbox_tools.py': 27}
+68 passed in 1.79s
+{'test_agent.py': 28, 'test_cli.py': 4, 'test_sandbox_tools.py': 36}
 ```
 
 ### 8.4 Use it
@@ -2355,7 +2443,7 @@ stopped: loop_detected after 3 steps | (exit status 3)
 - **Stopping**: step, token and time budgets, repeat detection, a consecutive-error limit, user abort and model failure, each with a **named reason**; different guards catch different failures, so use them all.
 - **State** is one serialisable object: the transcript grows (so truncate and compact old results), **notes** keep what must survive, **checkpoints** (atomic) let a crashed run resume, and tools must be **safe to repeat**.
 - **Log** every decision with its reason, redact sensitive data, and **evaluate** with scripted scenarios and **safety invariants as hard gates**, plus real-model runs for task quality.
-- The project is a **file agent** with a sandbox, typed tools, per-task policies, strict approvals, a loop with every guard, checkpoints, a CLI with `undo`, and 57 tests.
+- The project is a **file agent** with a sandbox, typed tools, per-task policies, strict approvals, a loop with every guard, checkpoints, a CLI with `undo`, and 68 tests.
 
 **Self-check (answer without looking back):**
 

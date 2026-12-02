@@ -38,12 +38,12 @@ def test_path_converter_keeps_slashes(client):
 
 
 def test_user_without_name_is_404(client):
-    assert client.get("/user/").status_code == 404
+    assert client.get("/user/").status_code == 404, "An empty username must not match /user/<username>: it should give 404"
 
 
 def test_url_for_builds_the_url():
     app = create_app()
     with app.test_request_context():
         assert url_for("show_post", post_id=7) == "/post/7", "url_for('show_post', post_id=7) must build /post/7."
-        assert url_for("user_profile", username="asha") == "/user/asha"
-        assert url_for("show_file", subpath="x/y.txt") == "/files/x/y.txt"
+        assert url_for("user_profile", username="asha") == "/user/asha", "url_for must build /user/<username> from the endpoint name 'user_profile'"
+        assert url_for("show_file", subpath="x/y.txt") == "/files/x/y.txt", "The path converter must let url_for keep the slash in 'x/y.txt' (/files/x/y.txt)"

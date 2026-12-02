@@ -1,0 +1,3 @@
+- `text.split()`: keeps punctuation glued to words (`password,`) and one-letter words.
+- Lower-casing after matching: the pattern is the same, but a custom pattern with `[a-z]` would then miss capitals.
+- Using `\w+` (one or more): keeps one-letter tokens that scikit-learn drops.

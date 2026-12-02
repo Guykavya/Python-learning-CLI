@@ -57,7 +57,7 @@ import random
 
 
 def test_example():
-    assert run("2\n3\n1 2 6\n4\n5 5 5 5\n") == ["1", "0"]
+    assert run("2\n3\n1 2 6\n4\n5 5 5 5\n") == ["1", "0"], "Each test case must be answered independently: reset your variables per case and print one line each."
 
 
 def test_numbers_spread_over_lines_and_blank_lines():

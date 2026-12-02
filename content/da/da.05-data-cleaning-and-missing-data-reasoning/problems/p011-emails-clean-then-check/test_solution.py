@@ -71,6 +71,6 @@ def test_whole_column_index_and_input_unchanged():
     texts = [c[0] for c in CASES]
     s = pd.Series(texts, index=range(50, 50 + len(texts)))
     out = clean_email(s)
-    assert out.index.tolist() == s.index.tolist()
-    assert [None if pd.isna(v) else v for v in out.tolist()] == [c[1] for c in CASES]
+    assert out.index.tolist() == s.index.tolist(), f"the index of the input must be kept, got {out.index.tolist()[:5]!r} ..."
+    assert [None if pd.isna(v) else v for v in out.tolist()] == [c[1] for c in CASES], f"cleaned emails differ from the expected ones (clean, then check the shape of the address; invalid becomes missing), got {[None if pd.isna(v) else v for v in out.tolist()]!r}"
     assert s.tolist() == texts, "do not change the input."

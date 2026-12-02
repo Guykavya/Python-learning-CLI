@@ -23,7 +23,7 @@ def test_days_and_counts():
 def test_sorted_and_int():
     r = days_to_second(ORD)
     assert list(r["days"].index) == ["a", "c", "d"] and r["days"].dtype.kind == "i", "indexed by customer id (sorted), integer days."
-    assert type(r["one_order"]) is int and type(r["median"]) is float
+    assert type(r["one_order"]) is int and type(r["median"]) is float, "one_order must be a plain int and median a plain float: convert numpy values."
 
 
 def test_unsorted_input():

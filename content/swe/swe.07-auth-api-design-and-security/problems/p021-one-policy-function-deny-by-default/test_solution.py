@@ -62,5 +62,5 @@ def test_misspelt_actions_are_denied_for_every_role():
 
 def test_ownership_uses_the_ids_not_the_roles():
     other = User(1, "customer")                       # same id as Ada: same person
-    assert can(other, "read", pending) is True
-    assert can(User(99, "customer"), "read", pending) is False
+    assert can(other, "read", pending) is True, "Ownership must compare user ids: a user with the same id as the owner is the same person, whatever the role."
+    assert can(User(99, "customer"), "read", pending) is False, "A different user id must be denied access to a pending item: the default is deny."

@@ -1,0 +1,11 @@
+estimate: 25
+full step 1: sends 20
+full step 2: sends 450
+full step 3: sends 1680
+full step 4: sends 1790
+full total: 3940
+keep 2 step 1: sends 20
+keep 2 step 2: sends 450
+keep 2 step 3: sends 1330
+keep 2 step 4: sends 290
+keep 2 total: 2090

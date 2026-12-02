@@ -75,8 +75,8 @@ def test_evolving_twice_adds_nothing_the_second_time(conn):
 
 
 def test_no_new_columns_returns_empty(conn):
-    assert evolve_table(conn, "orders", [{"id": 1, "status": "x"}]) == []
-    assert evolve_table(conn, "orders", []) == []
+    assert evolve_table(conn, "orders", [{"id": 1, "status": "x"}]) == [], "When there are no new columns, return an empty list and change nothing."
+    assert evolve_table(conn, "orders", []) == [], "An empty list of rows has no new columns, so return an empty list."
 
 
 def test_unsafe_column_name_is_refused_and_nothing_changes(conn):
@@ -94,13 +94,13 @@ def test_unsupported_value_type_is_a_type_error(conn):
     with pytest.raises(TypeError) as info:
         evolve_table(conn, "orders", [{"id": 8, "items": [{"sku": "B1"}]}])
     assert "items" in str(info.value), "Name the column in the TypeError message."
-    assert "items" not in [c for c, _ in columns(conn)]
+    assert "items" not in [c for c, _ in columns(conn)], "When a value type is unsupported, raise TypeError before altering the table: no 'items' column may be added."
 
 
 # ---------- SQLite: load_rows ----------
 
 def test_load_rows_inserts_new_rows_with_new_columns(conn):
-    assert load_rows(conn, "orders", NEW_ROWS) == 2
+    assert load_rows(conn, "orders", NEW_ROWS) == 2, "load_rows must return how many rows it inserted. Check the count after adding new columns."
     got = conn.execute("SELECT id, status, coupon, discount_cents, gift_note FROM orders ORDER BY id").fetchall()
     assert got == [
         (1, "pending", None, None, None),
@@ -169,8 +169,8 @@ def test_old_and_new_files_read_together(tmp_path):
         f"Rows are {table.to_pylist()}. A column missing from a file is null for that file's rows "
         "(new columns in old files, removed columns in new files)."
     )
-    assert table.schema.field("coupon").type == pa.string()
-    assert table.schema.field("legacy_flag").type == pa.bool_()
+    assert table.schema.field("coupon").type == pa.string(), "A column present only in new files must read back with its own type (string). Check you unify schemas."
+    assert table.schema.field("legacy_flag").type == pa.bool_(), "An old-only column must read back as bool. Check the schema merge keeps old columns."
 
 
 def test_null_typed_column_is_compatible(tmp_path):
@@ -182,7 +182,7 @@ def test_null_typed_column_is_compatible(tmp_path):
         "A column of type null (all values missing when it was written) fits any type; the "
         "result takes the real type, string."
     )
-    assert table.column("coupon").to_pylist() == [None, "X"]
+    assert table.column("coupon").to_pylist() == [None, "X"], "A column missing from old files must be null there. Check the values: None for old rows, 'X' for the new one."
 
 
 def test_conflicting_types_raise_value_error_naming_the_column(tmp_path):
@@ -208,12 +208,12 @@ def test_three_versions_and_one_file(tmp_path):
     v2 = write(tmp_path / "v2.parquet", [{"id": 2, "coupon": "A"}], NEW.remove(1))
     v3 = write(tmp_path / "v3.parquet", [{"id": 3, "city": "Pune"}], pa.schema([("id", pa.int64()), ("city", pa.string())]))
     table = read_parquet_versions([v1, v2, v3])
-    assert table.schema.names == ["id", "coupon", "city"]
+    assert table.schema.names == ["id", "coupon", "city"], "The merged schema must list columns in order of first appearance: id, coupon, city."
     assert table.to_pylist() == [
         {"id": 1, "coupon": None, "city": None},
         {"id": 2, "coupon": "A", "city": None},
         {"id": 3, "coupon": None, "city": "Pune"},
-    ]
+    ], "Each row must keep its own values, with None for columns that older files lack."
     assert read_parquet_versions([v1]).to_pylist() == [{"id": 1}], "One file reads as itself."
 
 

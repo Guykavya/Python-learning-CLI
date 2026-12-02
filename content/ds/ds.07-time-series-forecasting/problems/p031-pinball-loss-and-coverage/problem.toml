@@ -1,0 +1,6 @@
+id = "ds.07.p031"
+title = "Pinball loss and coverage"
+tier = "drill"
+kind = "trace"
+topics = ["prediction intervals", "pinball loss", "coverage", "quantile forecast", "trace"]
+minutes = 20

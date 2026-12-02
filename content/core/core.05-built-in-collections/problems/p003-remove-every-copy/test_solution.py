@@ -20,7 +20,7 @@ def run(stdin: str, timeout: float = 10) -> list[str]:
 
 
 def test_example():
-    assert run("to be or not to be\nto\n") == ["be or not be", "Removed: 2"]
+    assert run("to be or not to be\nto\n") == ["be or not be", "Removed: 2"], "Remove every copy of the word, not just the first: remove() deletes one copy only. Also count how many were removed."
 
 
 def test_adjacent_copies():

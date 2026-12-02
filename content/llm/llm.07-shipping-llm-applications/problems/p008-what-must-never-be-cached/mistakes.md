@@ -1,0 +1,6 @@
+- Saying "set a shorter TTL" for every hazard: a TTL does not make another user's answer correct for the minutes it lives.
+- Treating the fallback answer as just a lower quality answer: the real damage is that it is **stored** and keeps being served after the primary has recovered.
+- Putting the model id in the key but forgetting the index version (or the prompt version): after a re-index, old answers stay reachable.
+- Caching a refusal that came from an error: a user who hit a timeout would then be told "I could not find that" by the cache for a day, long after the provider recovered.
+- Mixing up the two kinds of safety: a cache **flush** (clear everything now, a manual action) and a **version bump** (old entries become unreachable on their own).
+- Forgetting the cost side: the right fix for a personal answer is not "never cache it" in every case; a per-user scope keeps the savings for repeated questions from the same user.

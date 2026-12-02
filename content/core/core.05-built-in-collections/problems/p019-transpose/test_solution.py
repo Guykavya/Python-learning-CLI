@@ -20,7 +20,7 @@ def run(stdin: str, timeout: float = 10) -> list[str]:
 
 
 def test_example():
-    assert run("2 3\n1 2 3\n4 5 6\n") == ["1 4", "2 5", "3 6"]
+    assert run("2 3\n1 2 3\n4 5 6\n") == ["1 4", "2 5", "3 6"], "The transpose of a 2x3 grid is 3x2: row i of the result is column i of the input. Check you did not swap or reverse rows."
 
 
 def test_single_row():
@@ -32,8 +32,8 @@ def test_single_column():
 
 
 def test_square():
-    assert run("2 2\n1 2\n3 4\n") == ["1 3", "2 4"]
+    assert run("2 2\n1 2\n3 4\n") == ["1 3", "2 4"], "A square grid must still be flipped across the diagonal: element [r][c] goes to [c][r]."
 
 
 def test_one_by_one():
-    assert run("1 1\n-5\n") == ["-5"]
+    assert run("1 1\n-5\n") == ["-5"], "A 1x1 grid is its own transpose. Check negative numbers keep their sign when printed."

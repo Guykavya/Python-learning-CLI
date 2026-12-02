@@ -16,8 +16,8 @@ def test_known_values():
         f"Got {got!r}. Use hmac.new(key, value.encode('utf-8'), hashlib.sha256).hexdigest() and keep "
         "the first 16 hex characters. hashlib.sha256(key + value) is NOT the same as HMAC."
     )
-    assert pseudonymise("ravi@example.com", KEY) == "38a2d145463f6be2"
-    assert pseudonymise("asha@example.com", OTHER_KEY) == "c8130faab2512366"
+    assert pseudonymise("ravi@example.com", KEY) == "38a2d145463f6be2", "Use HMAC-SHA256 with the key and the normalised email, and return the hex digest in the length problem.md asks for. Check the key and message order."
+    assert pseudonymise("asha@example.com", OTHER_KEY) == "c8130faab2512366", "Use the key argument you were given, not a fixed key: another key must give another pseudonym."
 
 
 def test_shape_is_16_lowercase_hex_characters():
@@ -98,7 +98,7 @@ def test_short_secret_is_refused_without_printing_it():
         "The error message contains the secret itself. Error messages end up in logs; say what is "
         "wrong (too short), never the value."
     )
-    assert VAR in str(info.value)
+    assert VAR in str(info.value), "The error for a short secret must name the variable, but never print the secret. Check the message."
 
 
 def test_rows_replace_the_email_column():

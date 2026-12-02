@@ -1,0 +1,3 @@
+- Searching in the wrong direction (`hi = mid` when the formula asks for too many users).
+- An upper bound of 1: `p1 + δ` can leave (0, 1) and the formula yields `nan`.
+- Using the relative lift where the absolute one is meant.

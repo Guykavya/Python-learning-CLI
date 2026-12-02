@@ -48,7 +48,7 @@ def test_period_before_the_first_order():
     out = daily_sales(orders(), "2025-02-25", "2025-02-28")
     assert days(out) == ["2025-02-25", "2025-02-26", "2025-02-27", "2025-02-28"], (
         "the calendar must start at `start` even if there is no order that day (asfreq cannot do that)")
-    assert out["revenue"].tolist() == pytest.approx([0.0, 0.0, 999.0, 0.0])
+    assert out["revenue"].tolist() == pytest.approx([0.0, 0.0, 999.0, 0.0]), f"revenue must be 0.0 on days with no order and 999.0 on the one day with sales, got {out['revenue'].tolist()!r}"
 
 
 def test_single_day():

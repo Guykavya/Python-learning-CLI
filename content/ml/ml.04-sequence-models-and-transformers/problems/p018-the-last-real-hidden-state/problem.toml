@@ -1,0 +1,6 @@
+id = "ml.04.p018"
+title = "The last real hidden state"
+tier = "deep"
+kind = "code"
+topics = ["padding", "pack_padded_sequence", "last hidden state", "advanced indexing", "GRU", "variable-length sequences"]
+minutes = 30

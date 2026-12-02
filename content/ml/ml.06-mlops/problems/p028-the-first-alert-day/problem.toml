@@ -1,0 +1,6 @@
+id = "ml.06.p028"
+title = "The first alert day"
+tier = "applied"
+kind = "code"
+topics = ["drift monitoring", "PSI", "minimum window size", "alert rule", "false alarms"]
+minutes = 40

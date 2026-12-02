@@ -1,0 +1,6 @@
+id = "ml.04.p002"
+title = "A word tokeniser with <unk>"
+tier = "drill"
+kind = "code"
+topics = ["tokenisation", "word tokeniser", "out of vocabulary", "min_freq", "unk rate", "regular expressions"]
+minutes = 20

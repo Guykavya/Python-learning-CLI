@@ -1,0 +1,7 @@
+id = "llm.06.p025"
+title = "Red-team and harden the help desk"
+tier = "challenge"
+kind = "code"
+topics = ["project", "hardening", "taint", "authorization", "output handling", "privacy"]
+minutes = 90
+assessment = "build"

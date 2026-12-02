@@ -38,8 +38,13 @@ or VS Code uses another interpreter. Check with `which python3`,
 `python3 -c "import sys; print(sys.executable, sys.prefix)"`, and
 `python3 -m pip list`. Fix: activate the right venv and use `python -m pip install requests`.
 
-Key ideas to check: isolation per project with an example; PEP 668; correct
-commands including `-m venv` and `freeze`; venv links to base Python;
-`site-packages`; `pyvenv.cfg`; activation only edits `PATH`; `python -m pip`
-ties pip to the interpreter; never commit `.venv`, commit `requirements.txt`;
-diagnose with `which`, `sys.executable`, `pip --version`.
+**Checklist: your answer should mention**
+- [ ] ★ A venv isolates each project's packages, with a two-project version-clash example
+- [ ] Commands: `python3 -m venv .venv`, activate, `python -m pip install`, `pip freeze >`, run
+- [ ] Inside `.venv`: `pyvenv.cfg`, `bin/python` linked to the base Python, `site-packages`
+- [ ] Activating only puts `.venv/bin` first on `PATH`, so `.venv/bin/python` works without it
+- [ ] `python -m pip` ties pip to the same interpreter that will run the code
+- [ ] Never commit `.venv`; commit `requirements.txt` and ignore `.venv/`
+- [ ] ★ ModuleNotFoundError: pip installed into a different Python; check `sys.executable`, `pip --version`
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

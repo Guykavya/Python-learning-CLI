@@ -1,0 +1,6 @@
+id = "ds.06.p035"
+title = "Boosting for classification"
+tier = "deep"
+kind = "code"
+topics = ["gradient boosting", "classification", "log-odds", "Newton step"]
+minutes = 45

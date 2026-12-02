@@ -1,0 +1,6 @@
+id = "llm.03.p027"
+title = "Hybrid retrieval end to end"
+tier = "challenge"
+kind = "code"
+topics = ["hybrid retrieval", "BM25", "vector search", "rank fusion", "reranking"]
+minutes = 75

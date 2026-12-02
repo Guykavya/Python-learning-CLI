@@ -27,11 +27,11 @@ def test_example():
 
 
 def test_single_letter_user():
-    assert run("x@y.in\n") == ["User: x", "Domain: y.in", "Masked: x***@y.in"]
+    assert run("x@y.in\n") == ["User: x", "Domain: y.in", "Masked: x***@y.in"], "A one-letter user still gets the mask: first letter, then ***, then @ and the domain."
 
 
 def test_plus_address():
-    assert run("ravi+news@Mail.Example.org\n") == ["User: ravi+news", "Domain: mail.example.org", "Masked: r***@mail.example.org"]
+    assert run("ravi+news@Mail.Example.org\n") == ["User: ravi+news", "Domain: mail.example.org", "Masked: r***@mail.example.org"], "Only the part before '@' is the user ('+news' stays) and the domain must be lowercased."
 
 
 def test_user_case_kept():
@@ -39,4 +39,4 @@ def test_user_case_kept():
 
 
 def test_unicode_user():
-    assert run("élodie@exemple.fr\n")[2] == "Masked: é***@exemple.fr"
+    assert run("élodie@exemple.fr\n")[2] == "Masked: é***@exemple.fr", "The first character of the user may be accented: take user[0], not a byte, for the mask."

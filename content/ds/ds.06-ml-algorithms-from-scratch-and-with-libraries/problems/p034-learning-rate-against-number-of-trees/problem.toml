@@ -1,0 +1,6 @@
+id = "ds.06.p034"
+title = "Learning rate against number of trees"
+tier = "drill"
+kind = "trace"
+topics = ["gradient boosting", "learning rate", "shrinkage", "trace"]
+minutes = 15

@@ -1,0 +1,6 @@
+id = "ds.06.p014"
+title = "KNN classifier"
+tier = "applied"
+kind = "code"
+topics = ["k-NN", "majority vote", "argsort", "match sklearn"]
+minutes = 30

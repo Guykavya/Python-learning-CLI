@@ -36,7 +36,7 @@ def test_prices_are_rounded_and_missing_stays_missing():
     assert prices[0] == 1.23 and prices[1] == 2.5 and prices[3] == 3.14, (
         "Bug 2: df['price'][i] = ... is chained assignment too. Round the whole column at once: out['price'] = out['price'].round(2). Got %s." % prices)
     assert pd.isna(prices[2]), "a missing price must stay missing."
-    assert str(out["price"].dtype) == "float64"
+    assert str(out["price"].dtype) == "float64", f"price dtype must stay float64, got {out['price'].dtype}"
 
 
 def test_input_is_not_changed():
@@ -51,8 +51,8 @@ def test_result_is_a_new_frame_with_same_labels():
     out = call(df)
     assert out is not df, "return a new frame, not the input object."
     assert out.index.tolist() == [7, 8, 9, 10, 11], "keep the index labels: a loop over range(len(df)) assumes labels 0, 1, 2, ..."
-    assert out.columns.tolist() == ["order_id", "qty", "price"]
-    assert out["order_id"].tolist() == [100, 101, 102, 103, 104]
+    assert out.columns.tolist() == ["order_id", "qty", "price"], f"columns must stay order_id, qty, price, got {out.columns.tolist()!r}"
+    assert out["order_id"].tolist() == [100, 101, 102, 103, 104], f"order_id values must not change, got {out['order_id'].tolist()!r}"
 
 
 def test_bug3_works_on_a_big_table_quickly():

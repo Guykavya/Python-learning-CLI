@@ -1,0 +1,3 @@
+- Answering `StratifiedKFold` for line 3 because the labels are 0/1: the estimator type decides.
+- Answering `StratifiedKFold` for line 4: continuous targets are not stratified.
+- Printing `[2, 2, 2, 2, 2]` (the test fold size) instead of the number of positives (1 each).

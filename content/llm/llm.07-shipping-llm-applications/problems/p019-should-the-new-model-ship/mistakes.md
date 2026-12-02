@@ -1,0 +1,8 @@
+- Counting the `u` cases as worse: `ok` stays true for them (the answer is correct). It is the citation rule that catches them.
+- Computing the citation rate over all 20 cases: refused cases (`r` and `n`) are left out, so the denominator is 14 for the current model and the `cheapest` candidate.
+- Taking the p95 latency as the maximum (1.20 or 1.60) or the 20th value: with 20 values the rank is `ceil(0.95 x 20) = 19`.
+- Computing the sign test with `n = 20` or with the ties: only cases that changed count, `n = worse + better`.
+- Forgetting the factor 2 (the test is two-sided), or capping with `min(1.0, ...)` wrongly: `n = 0` gives `p = 1.0`.
+- Blocking `regressed` because its cost is lower than the current model's, or passing `cheapest` because "correctness is the same": read every failure rule.
+- Printing the p-value with 2 decimals (`0.04`): the failure line uses `.3f`, the warning line (not used here) `.2f`.
+- Writing `+0.100` for the cost change: all three costs went **down**, so the sign is `-`.

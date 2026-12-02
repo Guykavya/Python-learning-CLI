@@ -57,19 +57,19 @@ def test_text_matching_no_pattern_is_listed():
 
 def test_spaces_are_stripped_and_listed_stripped():
     dates, bad = run(["  05/03/2024 ", " 31/04/2024  "])
-    assert shown(dates) == ["2024-03-05", None]
+    assert shown(dates) == ["2024-03-05", None], f"after stripping, '  05/03/2024 ' is 5 March 2024 and ' 31/04/2024  ' is not a real date, got {shown(dates)!r}"
     assert bad == ["31/04/2024"], "list the STRIPPED text. Got %s." % bad
 
 
 def test_only_full_matches_count():
     dates, bad = run(["2024-03-05 extra", "x05/03/2024"])
     assert shown(dates) == [None, None], "the whole text must match a pattern, not just its start."
-    assert bad == ["2024-03-05 extra", "x05/03/2024"]
+    assert bad == ["2024-03-05 extra", "x05/03/2024"], f"texts that do not match a pattern completely must be listed as bad, got {bad!r}"
 
 
 def test_missing_values_stay_nat_and_are_not_bad():
     dates, bad = run(["2024-03-05", None, float("nan")])
-    assert shown(dates) == ["2024-03-05", None, None]
+    assert shown(dates) == ["2024-03-05", None, None], f"missing values must stay missing (NaT) and must not be listed as bad, got {shown(dates)!r} and bad={bad!r}"
     assert bad == [], "missing input is not 'bad'. Got %s." % bad
 
 
@@ -84,4 +84,4 @@ def test_same_bad_text_listed_once_and_index_kept():
 def test_input_unchanged():
     s = pd.Series([" 05/03/2024", "bad"])
     parse_signup(s)
-    assert s.tolist() == [" 05/03/2024", "bad"]
+    assert s.tolist() == [" 05/03/2024", "bad"], f"the input Series must not be changed, got {s.tolist()!r}"

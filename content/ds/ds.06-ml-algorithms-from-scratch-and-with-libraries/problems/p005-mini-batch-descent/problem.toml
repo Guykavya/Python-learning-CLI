@@ -1,0 +1,6 @@
+id = "ds.06.p005"
+title = "Mini-batch descent"
+tier = "applied"
+kind = "code"
+topics = ["mini-batch", "SGD", "learning rate decay", "random seed"]
+minutes = 30

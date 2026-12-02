@@ -1,0 +1,3 @@
+- Using `log2(pos + 1)` with `pos` starting at 0.
+- Taking the ideal list as 5 hits (the user has only 2 relevant items).
+- Printing `precision@5: 0.400` (the line prints the plain float `0.4`).

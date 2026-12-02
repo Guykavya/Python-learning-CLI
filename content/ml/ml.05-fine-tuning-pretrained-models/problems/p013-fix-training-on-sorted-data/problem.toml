@@ -1,0 +1,7 @@
+id = "ml.05.p013"
+title = "Fix: training on sorted data"
+tier = "applied"
+kind = "code"
+topics = ["fine-tuning", "shuffling", "sorted data", "debugging", "batches", "fix"]
+minutes = 30
+assessment = "fix"

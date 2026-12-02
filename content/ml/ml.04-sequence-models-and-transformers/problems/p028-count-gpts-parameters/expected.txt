@@ -1,0 +1,9 @@
+token embedding 1600
+position embedding 512
+attention, one block 4224
+mlp, one block 8352
+layer norms, one block 128
+final layer norm 64
+head 1600
+total 27584
+12*C^2*L estimate 24576

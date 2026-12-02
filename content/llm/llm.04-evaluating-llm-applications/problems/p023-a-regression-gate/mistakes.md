@@ -1,0 +1,4 @@
+- Comparing two runs made on different questions.
+- Treating cost or latency as higher-is-better.
+- Hiding an accepted trade-off instead of reporting it as a warning.
+- Failing a drop of exactly the allowed size because of floating point.

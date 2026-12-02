@@ -22,8 +22,10 @@
    in both shapes, and decide what a missing cell means (no sales = 0, or unknown = `NaN`).
 
 **Checklist: your answer should mention**
-- [ ] tidy/long for analysis (each variable a column, each observation a row)
-- [ ] wide for reading (reports, spreadsheets) and some matrix-shaped tools
+- [ ] ★ tidy/long for analysis (each variable a column, each observation a row)
+- [ ] ★ wide for reading (reports, spreadsheets) and some matrix-shaped tools
 - [ ] one fact per row
 - [ ] melt/pivot (and `pivot_table` when pairs repeat)
 - [ ] a check after reshaping (shape, totals, meaning of missing cells)
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -15,14 +15,14 @@ def test_the_example():
         "modified": ["b.py", "c.py"],
         "deleted": ["e.py", "f.py"],
         "untracked": ["d.py"],
-    }
+    }, "Each file must be sorted into the right group (staged, modified, untracked...) from its two status letters."
 
 
 def test_unstaged_modification_keeps_its_leading_space():
     got = parse_status(" M b.py\n")
     assert got["staged"] == [], (
         "' M b.py' is NOT staged: X (the first character) is a space. Do not strip the whole line.")
-    assert got["modified"] == ["b.py"]
+    assert got["modified"] == ["b.py"], "A file with an unstaged change in the second column must be listed as modified."
 
 
 def test_untracked_is_not_staged():

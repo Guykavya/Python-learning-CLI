@@ -1,0 +1,7 @@
+id = "llm.04.p025"
+title = "An evaluation suite with a CI gate"
+tier = "challenge"
+kind = "code"
+topics = ["project", "CI gate", "evaluation harness", "regression testing", "command line"]
+minutes = 100
+assessment = "build"

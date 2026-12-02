@@ -1,0 +1,6 @@
+id = "ds.06.p029"
+title = "A regression tree"
+tier = "deep"
+kind = "code"
+topics = ["decision trees", "regression", "variance reduction", "match sklearn"]
+minutes = 45

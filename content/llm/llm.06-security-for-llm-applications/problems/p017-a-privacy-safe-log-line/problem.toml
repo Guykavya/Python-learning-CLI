@@ -1,0 +1,6 @@
+id = "llm.06.p017"
+title = "A privacy-safe log line"
+tier = "applied"
+kind = "code"
+topics = ["logging", "pseudonymisation", "HMAC", "data minimisation"]
+minutes = 40

@@ -1,0 +1,6 @@
+id = "ml.01.p024"
+title = "More operations for Value"
+tier = "applied"
+kind = "code"
+topics = ["autograd", "local derivatives", "operator overloading", "finite differences"]
+minutes = 35

@@ -1,0 +1,4 @@
+A: ['citation [3] does not match any source (valid: [1, 2])']
+B: ["the quote 'the refund is the full price' does not appear in the cited sources"]
+C: ["the answer contains numbers not found in the cited sources: ['20']"]
+D: accepted

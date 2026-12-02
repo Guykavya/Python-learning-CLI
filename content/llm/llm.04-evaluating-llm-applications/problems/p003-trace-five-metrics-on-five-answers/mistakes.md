@@ -1,0 +1,3 @@
+- Counting `in` as a match for E or forgetting that `3 days` shares `within`.
+- Padding: the name column is 22 wide and booleans are padded to 5.
+- Thinking the answer D has 8 words (`and` counts).

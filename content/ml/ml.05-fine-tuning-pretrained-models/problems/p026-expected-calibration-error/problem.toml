@@ -1,0 +1,6 @@
+id = "ml.05.p026"
+title = "Expected calibration error"
+tier = "applied"
+kind = "code"
+topics = ["calibration", "ECE", "reliability", "binning", "confidence"]
+minutes = 30

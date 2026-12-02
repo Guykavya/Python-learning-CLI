@@ -1,0 +1,6 @@
+id = "ds.06.p041"
+title = "Two linear SVMs"
+tier = "deep"
+kind = "trace"
+topics = ["SVM", "LinearSVC", "SVC", "objectives", "trace"]
+minutes = 20

@@ -1,0 +1,6 @@
+- Redacting every run of 13 to 19 digits: order numbers, tracking numbers and timestamps vanish from the logs, and nobody can debug anything.
+- Letting the card pattern swallow the space after the number (`(?:\d[ -]?){13,19}\b`): `card 4111 1111 1111 1111 expires` becomes `card [card]expires`.
+- Running the phone pattern after a naive digit pattern, or the other way round, and reporting one number as two kinds.
+- Forgetting that `isdigit()` is true for other Unicode digits: `"٤"` is a digit to Python, not to the Luhn check (the reference also checks `isascii()`).
+- Masking an email by hiding the domain: the domain is what lets you debug (which provider bounces?).
+- Believing the redactor is complete: names and addresses have no pattern.

@@ -1,3 +1,6 @@
-- Rounding `mid` the wrong way: `(lo + hi) // 2` rounds down, so with two candidates `mid` is `lo`.
-- Moving `lo` to `mid` instead of `mid + 1` (or `hi` to `mid - 1` instead of `mid`), which belongs to a different template.
-- Stopping the trace one step early or late: write the loop condition next to every line.
+- Moving the wrong end: `mid * mid < 2` means `mid` is still below the root, so `lo = mid`; otherwise `hi = mid`.
+- Setting `lo = mid + 1`: that is an integer idea. Here the values are real numbers, so the end becomes `mid` itself.
+- Printing `1` instead of `1.0`: all values are floats, so they show a decimal point.
+- Computing the width from the old interval: `hi - lo` is printed after the update, so it is half the width of the step before.
+- Taking the estimate from `mid`: the estimate line uses the final `lo` and `hi`, `(lo + hi) / 2`.
+- Rounding the `true value` line: Python prints all the digits it has for `2 ** 0.5`.

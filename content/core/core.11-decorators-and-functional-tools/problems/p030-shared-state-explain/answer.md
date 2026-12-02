@@ -30,3 +30,13 @@ limit for one web API, where `get_user` and `get_orders` together may make only 
 second. Then make the sharing explicit: create the shared object once and pass it in,
 for example `limit = make_limiter(10)` and `@rate_limited(limit)` on both functions. A reader
 then sees that they share, instead of discovering it through a bug.
+
+**Checklist: your answer should mention**
+- [ ] ★ `calls` is one global shared by every wrapper, so `add` and `mul` count together
+- [ ] ★ The body of `count` runs once per decorated function; `wrapper` runs on every call
+- [ ] A variable made in `count` is new per function and kept alive by the closure
+- [ ] Fixed code: `calls = 0` in `count` with `nonlocal calls` in `wrapper` (or `wrapper.calls`)
+- [ ] Shared state on purpose, e.g. one rate limit for several API functions
+- [ ] Make sharing deliberate: create the shared object once and pass it in
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -1,0 +1,4 @@
+- Setting the feature on the caller's `X` and leaving it changed.
+- Using `model.predict` (labels 0/1) instead of the probability of class 1.
+- Averaging over the grid instead of over the rows.
+- Reading the partial dependence as the effect on **one** borrower: ICE shows that individual curves can differ.

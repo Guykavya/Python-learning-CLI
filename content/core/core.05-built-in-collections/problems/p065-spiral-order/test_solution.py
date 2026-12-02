@@ -20,7 +20,7 @@ def run(stdin: str, timeout: float = 10) -> list[str]:
 
 
 def test_example():
-    assert run("3 4\n1 2 3 4\n5 6 7 8\n9 10 11 12\n") == ["1 2 3 4 8 12 11 10 9 5 6 7"]
+    assert run("3 4\n1 2 3 4\n5 6 7 8\n9 10 11 12\n") == ["1 2 3 4 8 12 11 10 9 5 6 7"], "Walk the border clockwise: top row left to right, right column down, bottom row right to left, left column up, then go inside. Check you do not repeat cells."
 
 
 def test_single_row():
@@ -32,12 +32,12 @@ def test_single_column():
 
 
 def test_square():
-    assert run("3 3\n1 2 3\n4 5 6\n7 8 9\n") == ["1 2 3 6 9 8 7 4 5"]
+    assert run("3 3\n1 2 3\n4 5 6\n7 8 9\n") == ["1 2 3 6 9 8 7 4 5"], "A 3x3 spiral ends in the centre cell 5. Check the inner loop does not repeat the middle."
 
 
 def test_tall():
-    assert run("4 2\n1 2\n3 4\n5 6\n7 8\n") == ["1 2 4 6 8 7 5 3"]
+    assert run("4 2\n1 2\n3 4\n5 6\n7 8\n") == ["1 2 4 6 8 7 5 3"], "A tall grid (4 rows, 2 columns) must stop correctly after going up the left column. Check your boundaries shrink after each side."
 
 
 def test_one_cell():
-    assert run("1 1\n42\n") == ["42"]
+    assert run("1 1\n42\n") == ["42"], "A 1x1 grid prints its single cell. Check your loops handle one row and one column."

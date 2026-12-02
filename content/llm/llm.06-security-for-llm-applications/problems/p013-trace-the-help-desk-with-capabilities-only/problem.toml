@@ -1,0 +1,6 @@
+id = "llm.06.p013"
+title = "Trace the help desk with capabilities only"
+tier = "deep"
+kind = "trace"
+topics = ["capabilities", "authorization", "budgets", "output sanitising", "trace"]
+minutes = 35

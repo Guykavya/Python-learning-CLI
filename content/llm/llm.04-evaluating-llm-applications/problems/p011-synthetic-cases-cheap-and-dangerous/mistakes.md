@@ -1,0 +1,3 @@
+- Comparing the two scores as if they measured the same thing.
+- Throwing the synthetic set away instead of using it for coverage.
+- Letting duplicates of hand-written facts count twice.

@@ -1,0 +1,6 @@
+id = "ml.03.p003"
+title = "The output-size formula"
+tier = "drill"
+kind = "trace"
+topics = ["output size", "padding", "stride", "dilation", "pooling", "trace"]
+minutes = 15

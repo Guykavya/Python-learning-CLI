@@ -26,8 +26,8 @@ def test_cells_are_sums():
     t = region_month_table(items())
     assert t.loc["north", "2025-01"] == pytest.approx(155.0), (
         "north in January has three lines 100 + 50 + 5 = 155: use aggfunc='sum' (the default is the MEAN)")
-    assert t.loc["north", "2025-02"] == pytest.approx(30.0)
-    assert t.loc["west", "2025-03"] == pytest.approx(80.0)
+    assert t.loc["north", "2025-02"] == pytest.approx(30.0), f"north in February must be 30.0, got {t.loc['north', '2025-02']!r}: check aggfunc and the cell labels"
+    assert t.loc["west", "2025-03"] == pytest.approx(80.0), f"west in March must be 80.0, got {t.loc['west', '2025-03']!r}"
 
 
 def test_empty_cells_are_zero():
@@ -35,7 +35,7 @@ def test_empty_cells_are_zero():
     for r, m in [("north", "2025-03"), ("south", "2025-01"), ("south", "2025-03"), ("west", "2025-02")]:
         v = t.loc[r, m]
         assert not math.isnan(v), "%s had no sales in %s: show 0 (fill_value=0), not NaN" % (r, m)
-        assert v == 0
+        assert v == 0, f"{r} in {m} must be exactly 0 (fill_value=0), got {v!r}"
 
 
 def test_totals():

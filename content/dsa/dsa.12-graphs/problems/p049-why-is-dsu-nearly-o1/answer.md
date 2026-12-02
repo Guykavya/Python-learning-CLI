@@ -15,11 +15,12 @@
 **7. The price.** Each element only knows its parent, and only the roots carry information about a group. Splitting a group would require knowing which elements belong to which half, but the tree shape (after compression) no longer records the history of the unions, and there are no pointers downwards. Listing a group's members would mean checking every element's root, `O(n)`. Use Union-Find when edges only **arrive** and you ask "same group?" or "how many groups?" between arrivals; use BFS/DFS when the graph is fixed and you need paths, distances, or the members of a component, or when edges are removed.
 
 **Checklist: your answer should mention**
-- [ ] without tricks a line of unions builds a chain of depth `n - 1`, and `n` finds cost about `n^2`
-- [ ] with union by size an element gets deeper only when its group at least doubles
-- [ ] therefore every depth is at most `log2(n)`, and `find` is `O(log n)` even without compression
+- [ ] without tricks a line of unions builds a chain of depth `n - 1`; `n` finds cost about `n^2`
+- [ ] ★ union by size: an element goes deeper only when its group doubles, so depth `<= log2(n)`
 - [ ] an example of height 3 on 8 elements (pairs, then fours, then eight) and why 4 is impossible
-- [ ] path compression points every element on the walked path straight at the root
+- [ ] ★ path compression points every element on the walked path straight at the root
 - [ ] amortised = total cost over a sequence divided by its length; one call can still be slow
 - [ ] α is the inverse Ackermann function, at most 4 for any realistic `n`: practically constant
-- [ ] Union-Find can only merge, not split, and cannot list members quickly; BFS for fixed graphs, paths or deletions
+- [ ] Union-Find can only merge, not split or list members; BFS for fixed graphs, paths, deletions
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -1,0 +1,3 @@
+- Trying a cut between two equal values: rows with the same `x` would be split, which no threshold can do.
+- Using the values themselves as thresholds instead of midpoints: a different (and less robust) tree than scikit-learn's.
+- Returning the impurity of the children instead of the gain.

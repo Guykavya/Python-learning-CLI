@@ -7,7 +7,9 @@
 **Why `sigma / sqrt(n)`.** The variance of a sum of independent values is the sum of the variances: `n sigma^2`. Dividing the sum by `n` to get the mean divides the variance by `n^2`, leaving `sigma^2 / n`, so the standard deviation is `sigma / sqrt(n)`. The error shrinks with the **square root** of the sample size: to halve the error you need **four times** as many observations, and to get ten times more precise a hundred times more.
 
 **Checklist: your answer should mention**
-- [ ] the sample mean (not the data) is approximately normal for large `n`
+- [ ] ★ the sample mean (not the data) is approximately normal for large `n`
 - [ ] centred on the true mean, with spread `sigma / sqrt(n)`
-- [ ] the raw data stay skewed: the theorem is about the mean
+- [ ] ★ the raw data stay skewed: the theorem is about the mean
 - [ ] variances add, so the standard error falls as `1 / sqrt(n)` (four times the data to halve it)
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

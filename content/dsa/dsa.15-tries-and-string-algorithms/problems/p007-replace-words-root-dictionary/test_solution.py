@@ -36,8 +36,8 @@ def test_shortest_not_first_in_list():
 
 
 def test_no_roots():
-    assert replace_words([], "nothing changes") == "nothing changes"
-    assert replace_words(["xyz"], "abc") == "abc"
+    assert replace_words([], "nothing changes") == "nothing changes", "With no roots the sentence must come back unchanged."
+    assert replace_words(["xyz"], "abc") == "abc", "If no root is a prefix of a word, keep the word as it is."
 
 
 def test_random_against_slow():

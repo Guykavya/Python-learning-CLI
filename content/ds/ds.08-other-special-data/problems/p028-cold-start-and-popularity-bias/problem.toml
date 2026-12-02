@@ -1,0 +1,6 @@
+id = "ds.08.p028"
+title = "Cold start and popularity bias"
+tier = "deep"
+kind = "trace"
+topics = ["coverage", "Gini coefficient", "popularity bias", "exposure", "trace"]
+minutes = 25

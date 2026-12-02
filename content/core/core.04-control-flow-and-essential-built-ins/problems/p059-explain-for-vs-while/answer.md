@@ -49,5 +49,12 @@ words, these numbers), use `for`. If you are looping *until something happens*, 
 And if you catch yourself writing `i = 0 ... while i < len(x) ... i += 1`, that is a `for`
 loop written the long way.
 
-Key ideas to check: three manual steps; for and enumerate rewrites; sentinel and
-until-condition examples; half-open range benefits; the rule of thumb.
+**Checklist: your answer should mention**
+- [ ] `for` gets items through `iter()`/`next()` and stops by itself
+- [ ] ★ The three manual steps of the `while`: start value, correct comparison, increment
+- [ ] Rewrite with `for ch in word` and with `enumerate` for the position
+- [ ] ★ `while` fits when the count is unknown: a sentinel loop and a repeat-until-condition loop
+- [ ] `range` excludes its stop: `b - a` items, valid indexes of `range(len(s))`, ranges join
+- [ ] Rule: looping over a known thing -> `for`; looping until something happens -> `while`
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

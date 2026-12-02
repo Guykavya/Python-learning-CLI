@@ -10,11 +10,13 @@ The reversal follows the same rule. Line 2 overwrites `cur.next`, which is the o
 
 A good habit: before every `x.next = ...`, ask "what did `x.next` point to, and who else points to it?" If nobody, save it in a variable first. Drawing the boxes and arrows and numbering the steps makes this visible.
 
-Checklist: your answer should mention
+**Checklist: your answer should mention**
 - [ ] a variable or `next` holds a **reference** (a label), not a copy of the node
 - [ ] after line A, node `2` and node `3` are **lost**: nothing refers to them
-- [ ] after line A, `node.next` is the new node, so line B points the node to itself: a **cycle**
+- [ ] ★ after line A, `node.next` is the new node, so line B points it to itself: a **cycle**
 - [ ] the correct order: `new.next = node.next` first, then `node.next = new`
-- [ ] the rule: **save** the old `next` before you overwrite it
-- [ ] in the reversal, `nxt` saves the rest of the list before `cur.next = prev` overwrites the only link to it
-- [ ] a habit: draw the arrows / ask "who else points there?" before each assignment to `next`
+- [ ] ★ the rule: **save** the old `next` before you overwrite it
+- [ ] in the reversal, `nxt` saves the rest of the list before `cur.next = prev`
+- [ ] a habit: draw the arrows / ask "who else points there?" before each `next` assignment
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

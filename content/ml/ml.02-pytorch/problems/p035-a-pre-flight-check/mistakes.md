@@ -1,0 +1,6 @@
+- **Computing the loss before checking labels.** A label of `n_classes` raises an index error inside `cross_entropy`.
+- **Counting frozen parameters as "no gradient".** `requires_grad=False` parameters never get a `.grad`; that is intended.
+- **Checking `p.grad == 0` instead of `p.grad is None`.** A cut graph leaves `None`; zero means the graph reached the parameter.
+- **Running an optimiser step** to "test learning": the model the caller trains afterwards would start from changed weights.
+- **Evaluating in eval mode.** The loss check should see the model as training will (dropout and batch norm in train mode).
+- **Checking every batch.** The first batch is enough for a pre-flight; scanning the whole loader costs a full epoch.

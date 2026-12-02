@@ -1,0 +1,5 @@
+input: q 1.000
+relu, He: factor 1.000, q 1.000, rms 1.000 (healthy)
+relu, std 0.05: factor 0.250, q 0.250, rms 0.500 (shrinking)
+linear, Xavier: factor 0.500, q 0.125, rms 0.354 (shrinking)
+layer 2 needs std 0.100 to keep q at 1

@@ -1,0 +1,4 @@
+no correction: ['s1', 's2', 's3', 's4', 's5', 's6']
+Holm: ['s1']
+Benjamini-Hochberg: ['s1', 's2', 's3', 's4']
+chance of at least one false positive among 10 null segments: 0.401

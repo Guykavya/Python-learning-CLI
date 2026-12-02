@@ -1,0 +1,7 @@
+id = "llm.02.p010"
+title = "Trace a retry timeline"
+tier = "drill"
+kind = "trace"
+topics = ["retries", "backoff", "Retry-After", "virtual clock", "trace"]
+minutes = 25
+assessment = "trace"

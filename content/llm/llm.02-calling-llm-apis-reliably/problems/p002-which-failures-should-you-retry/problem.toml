@@ -1,0 +1,6 @@
+id = "llm.02.p002"
+title = "Which failures should you retry?"
+tier = "drill"
+kind = "trace"
+topics = ["HTTP status codes", "retries", "error classes", "trace"]
+minutes = 20

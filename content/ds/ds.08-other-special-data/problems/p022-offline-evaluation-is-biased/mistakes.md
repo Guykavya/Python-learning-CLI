@@ -1,0 +1,4 @@
+- Treating an unrated movie as a negative.
+- Claiming the offline NDCG proves the model "works": it only shows it beats the alternatives on logged data.
+- Comparing a personalised model with random instead of popularity.
+- Using a random split of the ratings: the future leaks and the numbers are inflated.

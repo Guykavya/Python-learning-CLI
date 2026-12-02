@@ -1,0 +1,4 @@
+series A: white noise (lag 1 = 0.01, lag 7 = -0.01)
+series B: trend (lag 1 = 0.98, lag 7 = 0.92)
+series C: weekly pattern (lag 1 = 0.40, lag 7 = 0.89)
+series D: random walk (lag 1 = 0.97, lag 7 = 0.75)

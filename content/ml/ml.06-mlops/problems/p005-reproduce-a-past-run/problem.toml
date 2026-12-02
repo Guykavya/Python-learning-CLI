@@ -1,0 +1,6 @@
+id = "ml.06.p005"
+title = "Reproduce a past run"
+tier = "applied"
+kind = "code"
+topics = ["reproducibility", "run record", "data hash", "refit", "ValueError"]
+minutes = 30

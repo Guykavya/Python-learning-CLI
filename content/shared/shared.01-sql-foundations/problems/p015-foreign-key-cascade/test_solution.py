@@ -54,7 +54,7 @@ def test_cascade_deletes_children_only():
     con.execute("DELETE FROM customers WHERE customer_id = 1")
     left = [r[0] for r in con.execute("SELECT order_id FROM orders ORDER BY order_id")]
     assert left == [12, 13], "Deleting customer 1 must delete exactly their orders (10, 11) and keep the others."
-    assert [r[0] for r in con.execute("SELECT customer_id FROM customers ORDER BY 1")] == [2, 3]
+    assert [r[0] for r in con.execute("SELECT customer_id FROM customers ORDER BY 1")] == [2, 3], "Deleting customer 1 must keep customers 2 and 3"
 
 
 def test_not_null_rules():

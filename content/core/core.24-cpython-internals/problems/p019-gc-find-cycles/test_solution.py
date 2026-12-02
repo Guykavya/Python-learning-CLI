@@ -67,7 +67,7 @@ def test_cycle_through_tuple_and_list():
     holder = []
     t = (1, holder)
     holder.append(t)
-    assert in_cycle(t) and in_cycle(holder)
+    assert in_cycle(t) and in_cycle(holder), "Both the tuple and the list are part of the cycle: in_cycle must follow references through tuples as well as lists."
 
 
 def test_instances_in_a_cycle():

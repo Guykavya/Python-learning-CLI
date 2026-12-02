@@ -27,7 +27,7 @@ def test_example_from_the_statement():
     assert set(report) == {"rows", "null_rate", "duplicate_ids", "out_of_range", "newest", "fresh"}, (
         f"Keys were {sorted(report)}."
     )
-    assert report["rows"] == 5
+    assert report["rows"] == 5, "The report must count all rows in the batch. Check 'rows' with the example from the statement."
     assert report["null_rate"] == {"id": 0.0, "amount": 0.2, "updated_at": 0.2, "city": 0.4}, (
         f"null_rate was {report['null_rate']}. Row 4 has no 'city' key: count a missing key as None "
         "(use row.get(column))."
@@ -82,7 +82,7 @@ def test_freshness_uses_the_newest_row_not_the_last_one():
     rows = [{"id": 1, "updated_at": t(3, 9)}, {"id": 2, "updated_at": t(1, 9)}]
     report = quality_report(rows, [], now=t(3, 10))
     assert report["newest"] == t(3, 9), "newest is max(updated_at), not the last row's value."
-    assert report["fresh"] is True
+    assert report["fresh"] is True, "Freshness must use the newest timestamp, not the last row. Check you take max() over the values."
 
 
 def test_no_timestamps():
@@ -91,7 +91,7 @@ def test_no_timestamps():
     assert report["newest"] is None and report["fresh"] is False, (
         "With no updated_at at all, newest is None and the batch is not fresh (max() of an empty list would crash)."
     )
-    assert report["null_rate"] == {"updated_at": 1.0}
+    assert report["null_rate"] == {"updated_at": 1.0}, "When no row has a timestamp, the null rate for that column is 1.0. Check you do not divide by zero or skip the column."
 
 
 def test_empty_batch():
@@ -109,7 +109,7 @@ def test_duplicates_sorted_listed_once_and_none_ignored():
         f"duplicate_ids was {report['duplicate_ids']}. Sorted, each id once (9 appears 3 times), "
         "and None ids are not duplicates (they are nulls)."
     )
-    assert report["null_rate"] == {"id": 0.25}
+    assert report["null_rate"] == {"id": 0.25}, "One missing id in four rows is a null rate of 0.25. Check you count None values over all rows."
 
 
 def test_custom_amount_range():

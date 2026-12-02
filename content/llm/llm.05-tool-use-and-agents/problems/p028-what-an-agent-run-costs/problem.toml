@@ -1,0 +1,6 @@
+id = "llm.05.p028"
+title = "What an agent run costs"
+tier = "applied"
+kind = "trace"
+topics = ["token cost", "transcript growth", "compaction", "trace"]
+minutes = 30

@@ -1,0 +1,6 @@
+id = "ml.05.p007"
+title = "A stratified subset"
+tier = "drill"
+kind = "code"
+topics = ["sampling", "stratification", "class balance", "seeds", "numpy"]
+minutes = 20

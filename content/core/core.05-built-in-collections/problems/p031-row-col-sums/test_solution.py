@@ -20,7 +20,7 @@ def run(stdin: str, timeout: float = 10) -> list[str]:
 
 
 def test_example():
-    assert run("2 3\n1 2 3\n4 5 6\n") == ["1 2 3 = 6", "4 5 6 = 15", "Columns: 5 7 9", "Total: 21"]
+    assert run("2 3\n1 2 3\n4 5 6\n") == ["1 2 3 = 6", "4 5 6 = 15", "Columns: 5 7 9", "Total: 21"], "Each row line shows the row and its sum, then the column sums, then the grand total. Check you sum columns by index, not by row."
 
 
 def test_tall():
@@ -29,4 +29,4 @@ def test_tall():
 
 
 def test_wide():
-    assert run("1 4\n1 -1 2 -2\n") == ["1 -1 2 -2 = 0", "Columns: 1 -1 2 -2", "Total: 0"]
+    assert run("1 4\n1 -1 2 -2\n") == ["1 -1 2 -2 = 0", "Columns: 1 -1 2 -2", "Total: 0"], "A single-row grid: the column sums equal the row itself, and the total equals the row sum. Check negative values."

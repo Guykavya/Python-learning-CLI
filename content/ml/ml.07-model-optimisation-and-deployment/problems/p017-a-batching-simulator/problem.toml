@@ -1,0 +1,6 @@
+id = "ml.07.p017"
+title = "A batching simulator"
+tier = "challenge"
+kind = "code"
+topics = ["batching", "simulation", "queue", "max_wait", "latency", "step-by-step"]
+minutes = 50

@@ -1,0 +1,3 @@
+- Applying `np.log` by hand before `fit` and forgetting `np.exp` after `predict`.
+- Using `np.log` and `np.exp`: they fail for a price of 0 where `log1p`/`expm1` do not.
+- Fitting `base` yourself before wrapping it; the wrapper clones and refits it anyway.

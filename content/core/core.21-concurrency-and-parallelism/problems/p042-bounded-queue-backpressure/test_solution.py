@@ -114,8 +114,8 @@ def test_consumers_finish_cleanly():
 def test_one_consumer_maxsize_one():
     result, others, tracker = run(5, maxsize=1, n_consumers=1)
     assert result == [0, 1, 4, 9, 16], "Must also work with a single consumer and maxsize=1."
-    assert tracker.max_ahead <= 2
-    assert others == []
+    assert tracker.max_ahead <= 2, f"max_ahead was {tracker.max_ahead}: with maxsize=1 the producer may be at most 2 items ahead, so put on a bounded queue."
+    assert others == [], f"{len(others)} task(s) were still alive: stop the single consumer too."
 
 
 def test_empty_items():

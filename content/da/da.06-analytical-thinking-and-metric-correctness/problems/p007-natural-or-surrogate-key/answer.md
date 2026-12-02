@@ -19,7 +19,9 @@
    unique".
 
 **Checklist: your answer should mention**
-- [ ] a natural key changes over time (or is reused)
+- [ ] ★ a natural key changes over time (or is reused)
 - [ ] a natural key can be not unique (shared) or written in different formats
-- [ ] a surrogate key is stable but meaningless (cannot spot duplicate people)
+- [ ] ★ a surrogate key is stable but meaningless (cannot spot duplicate people)
 - [ ] keep a unique constraint or test on the natural columns too
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

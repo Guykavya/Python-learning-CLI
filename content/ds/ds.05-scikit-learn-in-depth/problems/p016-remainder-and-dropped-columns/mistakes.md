@@ -1,0 +1,4 @@
+- Ordering the columns by the table (`a`, `b`, `c`, `d`) instead of by the transformer list.
+- Forgetting the prefixes `sc__`, `oh__`, `remainder__`.
+- Putting the remainder columns first.
+- Printing `0` instead of `0.0`: the output array is float.

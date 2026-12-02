@@ -1,0 +1,6 @@
+id = "ds.07.p029"
+title = "Recursive compounding"
+tier = "deep"
+kind = "trace"
+topics = ["recursive forecasting", "error compounding", "AR rule", "trace"]
+minutes = 20

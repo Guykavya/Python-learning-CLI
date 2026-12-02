@@ -30,7 +30,7 @@ def test_stack_example():
     assert len(s) == 3, "Three pushes: length 3."
     assert s.pop() == 3, "A stack returns the LAST value pushed first (LIFO). Push and pop at the head."
     assert s.peek() == 2 and len(s) == 2, "peek returns the top without removing it."
-    assert s.pop() == 2 and s.pop() == 1
+    assert s.pop() == 2 and s.pop() == 1, "A stack pops LIFO: the last pushed value comes out first (2 then 1)."
     with pytest.raises(IndexError):
         s.pop()
     with pytest.raises(IndexError):
@@ -42,7 +42,7 @@ def test_queue_example():
     for x in (1, 2, 3):
         q.enqueue(x)
     assert q.dequeue() == 1, "A queue returns the FIRST value enqueued first (FIFO): add at the tail, remove at the head."
-    assert q.peek() == 2 and len(q) == 2
+    assert q.peek() == 2 and len(q) == 2, "peek must show the front (oldest) item without removing it, and len must count the remaining items."
     with pytest.raises(IndexError):
         LinkedQueue().dequeue()
     with pytest.raises(IndexError):
@@ -52,7 +52,7 @@ def test_queue_example():
 def test_queue_refill_after_empty():
     q = LinkedQueue()
     q.enqueue("a")
-    assert q.dequeue() == "a"
+    assert q.dequeue() == "a", "A queue dequeues FIFO: the first value added must come out first."
     q.enqueue("b")
     q.enqueue("c")
     msg = ("After the queue became empty, new items got lost: when the last item is dequeued, set the tail to None "
@@ -70,8 +70,8 @@ def test_falsy_values():
         s.push(v)
         q.enqueue(v)
     assert len(s) == 3 and len(q) == 3, "0, None and '' are values; count them."
-    assert [s.pop() for _ in range(3)] == ["", None, 0]
-    assert [q.dequeue() for _ in range(3)] == [0, None, ""]
+    assert [s.pop() for _ in range(3)] == ["", None, 0], "The stack must accept falsy values like '' and 0 and return None only when empty: test with 'is None' not truthiness."
+    assert [q.dequeue() for _ in range(3)] == [0, None, ""], "The queue must accept falsy values like 0 and '' and return None only when empty: test with 'is None' not truthiness."
 
 
 def test_random_against_deque():

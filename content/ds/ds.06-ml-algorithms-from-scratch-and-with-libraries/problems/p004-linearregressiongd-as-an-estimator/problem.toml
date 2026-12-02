@@ -1,0 +1,6 @@
+id = "ds.06.p004"
+title = "LinearRegressionGD as an estimator"
+tier = "applied"
+kind = "code"
+topics = ["estimator class", "BaseEstimator", "RegressorMixin", "gradient descent", "cross_val_score"]
+minutes = 35

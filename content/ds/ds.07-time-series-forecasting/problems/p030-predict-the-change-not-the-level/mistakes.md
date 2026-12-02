@@ -1,0 +1,4 @@
+- Predicting `ly[T]` (the raw level): the model plateaus at the highest level in its training data.
+- Computing the level from a window that includes the target dates (use `ly[o − 27 : o + 1]`, the 28 days up to the origin).
+- Using the same-weekday lag `T − 7` for every `k`: for `k > 7` that day lies in the future of the origin. That is what `J = ceil(k/7)` prevents.
+- Forgetting `exp(level + prediction)`: the forecast would be a log.

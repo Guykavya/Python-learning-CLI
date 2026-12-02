@@ -19,7 +19,7 @@ def test_assign_refuses_a_full_person():
     t = task()
     with pytest.raises(RuleViolation, match="3 open tasks"):
         t.assign(1, is_member=True, open_count=3)
-    assert t.assignee_id is None
+    assert t.assignee_id is None, "A new task must start with no assignee."
     t.assign(1, is_member=True, open_count=2)
     assert t.assignee_id == 1, "With 2 open tasks there is room for a third."
 
@@ -29,7 +29,7 @@ def test_the_limit_is_a_parameter():
         task().assign(1, is_member=True, open_count=5, limit=5)
     t = task()
     t.assign(1, is_member=True, open_count=4, limit=5)
-    assert t.assignee_id == 1
+    assert t.assignee_id == 1, "assign() must store the assignee id on the task."
 
 
 def test_membership_is_checked_even_when_the_task_is_free_of_load():
@@ -53,14 +53,14 @@ def test_reassigning_an_open_task_to_a_full_person_is_refused():
     t = task(assignee=1)
     with pytest.raises(RuleViolation, match="3 open tasks"):
         t.assign(2, is_member=True, open_count=3)
-    assert t.assignee_id == 1
+    assert t.assignee_id == 1, "The assignee must stay unchanged when the assignment is rejected or repeated: check which rule ran first."
 
 
 # ----------------------------------------------------------------------------- status moves
 def test_the_happy_flow_and_completed_at():
     t = task()
     t.start()
-    assert t.status == "doing"
+    assert t.status == "doing", "The task status must become 'doing' after this step."
     t.finish("2026-02-02T00:00:00")
     assert (t.status, t.completed_at) == ("done", "2026-02-02T00:00:00"), "finish sets completed_at to `now`."
     t.reopen(open_count=0)
@@ -70,7 +70,7 @@ def test_the_happy_flow_and_completed_at():
 def test_pause_goes_back_to_todo():
     t = task(status="doing")
     t.pause()
-    assert t.status == "todo"
+    assert t.status == "todo", "The task status must stay 'todo': a rejected change must not alter the task."
 
 
 @pytest.mark.parametrize("status, method, args, target", [
@@ -94,7 +94,7 @@ def test_reopening_needs_a_free_slot():
         t.reopen(open_count=3)
     assert (t.status, t.completed_at) == ("done", "x"), "A refused reopen leaves the task done."
     t.reopen(open_count=2)
-    assert t.status == "todo"
+    assert t.status == "todo", "The task status must stay 'todo' after a failed change: do not modify the task before the rules are checked."
 
 
 def test_reopening_an_unassigned_task_needs_no_slot():

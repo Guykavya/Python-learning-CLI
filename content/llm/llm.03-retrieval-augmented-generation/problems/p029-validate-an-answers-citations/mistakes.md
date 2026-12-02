@@ -1,0 +1,4 @@
+- Checking quotes against all sources instead of the cited ones (a wrong citation then passes).
+- Comparing quotes without normalising case and spaces.
+- Counting repeated words when computing the support.
+- Returning after the first content problem instead of reporting all of them.

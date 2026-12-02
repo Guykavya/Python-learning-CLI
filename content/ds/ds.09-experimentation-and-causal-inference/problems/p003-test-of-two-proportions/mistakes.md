@@ -1,0 +1,4 @@
+- Using the pooled standard error for the interval (or the unpooled one for z): small differences from statsmodels, big differences in what you claim.
+- A one-sided p-value: experiments that can hurt users use two-sided tests.
+- Dividing by `p_control = 0` for the relative lift: guard it.
+- Reading `p > 0.05` as "no effect".

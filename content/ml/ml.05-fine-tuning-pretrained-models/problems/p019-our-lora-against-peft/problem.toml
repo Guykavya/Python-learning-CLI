@@ -1,0 +1,6 @@
+id = "ml.05.p019"
+title = "Our LoRA against peft"
+tier = "challenge"
+kind = "code"
+topics = ["LoRA", "peft", "LoraConfig", "get_peft_model", "verification", "state dict"]
+minutes = 45

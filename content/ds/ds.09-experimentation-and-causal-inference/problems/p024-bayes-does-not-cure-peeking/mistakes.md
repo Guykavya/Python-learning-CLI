@@ -1,0 +1,3 @@
+- "Bayesian methods are immune to peeking": true for the posterior, false for the long-run launch rate.
+- "Frequentist methods are wrong and Bayesian right" (or the reverse): the arithmetic of repeated looks applies to both.
+- Forgetting that P(better) > 95% is already a one-sided test at a single look.

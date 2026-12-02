@@ -29,7 +29,7 @@ def test_snapshot_keys_and_values(root):
 
 
 def test_snapshot_of_empty_folder(tmp_path):
-    assert snapshot(tmp_path) == {}
+    assert snapshot(tmp_path) == {}, "The snapshot of an empty folder must be an empty dict."
 
 
 def test_added_removed_modified(root):
@@ -37,7 +37,7 @@ def test_added_removed_modified(root):
     write(root / "a.txt", "123456")
     (root / "b.txt").unlink()
     write(root / "sub" / "new.txt", "n")
-    assert changes(before, snapshot(root)) == {"added": ["sub/new.txt"], "removed": ["b.txt"], "modified": ["a.txt"]}
+    assert changes(before, snapshot(root)) == {"added": ["sub/new.txt"], "removed": ["b.txt"], "modified": ["a.txt"]}, "changes must list added, removed and modified files as sorted relative paths."
 
 
 def test_same_size_new_mtime_is_modified(root):

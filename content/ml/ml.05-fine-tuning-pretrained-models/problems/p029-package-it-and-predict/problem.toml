@@ -1,0 +1,6 @@
+id = "ml.05.p029"
+title = "Package it and predict"
+tier = "applied"
+kind = "code"
+topics = ["artefact", "save_pretrained", "from_pretrained", "input validation", "padding", "inference"]
+minutes = 40

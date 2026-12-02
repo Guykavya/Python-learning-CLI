@@ -26,7 +26,7 @@ def test_changed_body_is_a_bad_signature():
 
 
 def test_wrong_secret_is_a_bad_signature():
-    assert receive(BODY, NOW, sign(BODY, NOW, b"other"), NOW, SECRET) == "bad signature"
+    assert receive(BODY, NOW, sign(BODY, NOW, b"other"), NOW, SECRET) == "bad signature", "A signature made with another secret must give 'bad signature'."
 
 
 def test_the_timestamp_is_part_of_the_signature():
@@ -43,7 +43,7 @@ def test_odd_spacing_is_signed_as_received():
 def test_reserialised_json_does_not_verify():
     raw = b'{"id":"evt_2",   "amount":  500}'
     again = json.dumps(json.loads(raw)).encode()           # same data, different bytes
-    assert again != raw
+    assert again != raw, "Test setup: the re-serialised body must differ from the raw bytes; if this fails the test data was changed."
     assert receive(again, NOW, sign(raw, NOW), NOW, SECRET) == "bad signature", "Never parse and re-serialise before checking: spacing and key order change the bytes."
 
 
@@ -62,7 +62,7 @@ def test_future_timestamps_boundary(delta, expected):
 
 @pytest.mark.parametrize("junk", ["", "0" * 64, "zz", "abc", "é" * 64, sign(BODY, NOW).upper()[:10]])
 def test_junk_signatures_are_bad_never_a_crash(junk):
-    assert receive(BODY, NOW, junk, NOW, SECRET) == "bad signature"
+    assert receive(BODY, NOW, junk, NOW, SECRET) == "bad signature", "A junk signature must give 'bad signature', not an exception."
 
 
 def test_uses_constant_time_comparison(monkeypatch):
@@ -74,4 +74,4 @@ def test_uses_constant_time_comparison(monkeypatch):
 
 
 def test_empty_body_works():
-    assert receive(b"", NOW, sign(b"", NOW), NOW, SECRET) == "ok"
+    assert receive(b"", NOW, sign(b"", NOW), NOW, SECRET) == "ok", "An empty body must still be signed and checked normally."

@@ -40,12 +40,12 @@ def simulate(n, moves, source="A", target="C", spare="B"):
 
 def test_small():
     assert hanoi(0) == [], "Zero discs need no moves: that is the base case."
-    assert hanoi(1) == [("A", "C")]
-    assert hanoi(2) == [("A", "B"), ("A", "C"), ("B", "C")]
+    assert hanoi(1) == [("A", "C")], 'Case hanoi(1): hanoi must move n-1 discs to the spare peg, move the biggest disc, then move n-1 discs onto it: check the move order and pegs.'
+    assert hanoi(2) == [("A", "B"), ("A", "C"), ("B", "C")], 'Case hanoi(2): hanoi must move n-1 discs to the spare peg, move the biggest disc, then move n-1 discs onto it: check the move order and pegs.'
 
 
 def test_custom_pegs():
-    assert hanoi(2, source="X", target="Y", spare="Z") == [("X", "Z"), ("X", "Y"), ("Z", "Y")]
+    assert hanoi(2, source="X", target="Y", spare="Z") == [("X", "Z"), ("X", "Y"), ("Z", "Y")], "Case hanoi(2, source='X', target='Y', spare='Z'): hanoi must move n-1 discs to the spare peg, move the biggest disc, then move n-1 discs onto it: check the move order and pegs."
 
 
 @pytest.mark.parametrize("n", [3, 5, 10])
@@ -63,4 +63,4 @@ def test_called_twice():
 
 
 def test_recursive():
-    assert calls_itself("hanoi")
+    assert calls_itself("hanoi"), "hanoi must call itself (recursion) for this exercise."

@@ -1,0 +1,6 @@
+id = "ml.01.p007"
+title = "Saturation in numbers"
+tier = "applied"
+kind = "trace"
+topics = ["sigmoid", "saturation", "vanishing gradients", "trace"]
+minutes = 15

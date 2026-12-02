@@ -87,7 +87,7 @@ def test_f1_throttled_name_is_refused_even_with_the_right_password_until_the_win
 
 def test_f1_unknown_names_are_throttled_too(world):
     for i in range(5):
-        assert world.login("ghost", f"guess-{i}").status_code == 401
+        assert world.login("ghost", f"guess-{i}").status_code == 401, "The first wrong guesses for an unknown name must answer 401, the same as for a real name."
     assert world.login("ghost", "guess-6").status_code == 429, (
         "Throttle by the name that was typed, whether or not it exists; otherwise a 429 would reveal that the name is real")
 
@@ -198,7 +198,7 @@ def test_f4_every_user_sees_only_his_own_orders(world):
     ids = {}
     for name, headers in (("asha", asha), ("ravi", ravi)):
         ids[name] = world.client.post("/orders", json={"total_cents": 100 if name == "asha" else 200}, headers=headers).json()["id"]
-    assert world.client.get(f"/orders/{ids['ravi']}", headers=ravi).json()["total_cents"] == 200
+    assert world.client.get(f"/orders/{ids['ravi']}", headers=ravi).json()["total_cents"] == 200, "A user must be able to read their own order."
     assert world.client.get(f"/orders/{ids['ravi']}", headers=asha).status_code == 404, "Asha must not read Ravi's order either"
 
 
@@ -223,8 +223,8 @@ def test_f5_repeating_a_payment_with_the_same_key_charges_once(world):
 def test_f5_a_new_key_is_a_new_payment_and_a_reused_key_with_another_body_is_422(world):
     uid, headers = world.signup("asha")
     start = balance(world, uid)
-    assert world.client.post("/payments", json={"amount_cents": 1000}, headers=headers | {"Idempotency-Key": "k-a"}).status_code == 201
-    assert world.client.post("/payments", json={"amount_cents": 1000}, headers=headers | {"Idempotency-Key": "k-b"}).status_code == 201
+    assert world.client.post("/payments", json={"amount_cents": 1000}, headers=headers | {"Idempotency-Key": "k-a"}).status_code == 201, "The first payment with a new Idempotency-Key must succeed with 201."
+    assert world.client.post("/payments", json={"amount_cents": 1000}, headers=headers | {"Idempotency-Key": "k-b"}).status_code == 201, "A payment with a different Idempotency-Key must also succeed with 201 (it is a new payment)."
     assert balance(world, uid) == start - 2000, "A different key is a different payment"
     r = world.client.post("/payments", json={"amount_cents": 7777}, headers=headers | {"Idempotency-Key": "k-a"})
     assert r.status_code == 422, f"Same key, other amount: 422; got {r.status_code}"
@@ -238,7 +238,7 @@ def test_f5_keys_belong_to_one_user(world):
     r = world.client.post("/payments", json={"amount_cents": 3000}, headers=ravi | {"Idempotency-Key": "shared"})
     assert r.status_code == 201 and r.json()["payment_id"] != a.json()["payment_id"], (
         f"Ravi's key text 'shared' is his own payment, not Asha's replay; got {r.status_code} {r.text}")
-    assert balance(world, ravi_id) == 100000 - 3000 and balance(world, asha_id) == 100000 - 1000
+    assert balance(world, ravi_id) == 100000 - 3000 and balance(world, asha_id) == 100000 - 1000, "Balances must change once per distinct payment: a repeated key must not move money twice."
 
 
 def test_f5_the_key_header_is_required_and_funds_are_still_checked(world):
@@ -246,7 +246,7 @@ def test_f5_the_key_header_is_required_and_funds_are_still_checked(world):
     r = world.client.post("/payments", json={"amount_cents": 100}, headers=headers)
     assert r.status_code == 400, f"A payment without Idempotency-Key is refused with 400; got {r.status_code}"
     assert balance(world, uid) == 100000, "The refused request must not charge"
-    assert world.client.post("/payments", json={"amount_cents": 90000}, headers=headers | {"Idempotency-Key": "big-1"}).status_code == 201
+    assert world.client.post("/payments", json={"amount_cents": 90000}, headers=headers | {"Idempotency-Key": "big-1"}).status_code == 201, "The first large payment that the balance can cover must succeed with 201."
     r = world.client.post("/payments", json={"amount_cents": 90000}, headers=headers | {"Idempotency-Key": "big-2"})
     assert r.status_code == 402, f"Not enough money left: 402; got {r.status_code}"
     assert balance(world, uid) == 10000, "The balance must never go below zero or change on a 402"
@@ -272,7 +272,7 @@ def test_f6_foreign_redirect_targets_go_home(world, target):
 
 
 def test_f6_no_next_goes_home(world):
-    assert world.client.get("/logout", follow_redirects=False).headers["location"] == "/"
+    assert world.client.get("/logout", follow_redirects=False).headers["location"] == "/", "Logout must redirect to '/' only, never to an attacker supplied address."
 
 
 # ------------------------------------------------ Finding 7: logs

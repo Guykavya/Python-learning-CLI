@@ -1,0 +1,7 @@
+id = "ml.03.p010"
+title = "Why residual connections help"
+tier = "deep"
+kind = "explain"
+topics = ["residual connections", "gradient flow", "vanishing gradients", "degradation", "identity mapping", "explain"]
+minutes = 30
+assessment = "explain"

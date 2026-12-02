@@ -5,10 +5,10 @@ first. If it is false, the loop body is skipped.
 
 ## Hint 2
 
-For 17: `2 * 2 = 4`, `3 * 3 = 9`, `4 * 4 = 16` are all `<= 17`, but `5 * 5 = 25` is not. So the tries are 2, 3, 4.
-Each `n % i` is nonzero, so the loop never returns early.
+For a larger number such as 17, list `i`, `i * i` and whether the condition holds, until it first fails. Each `try` line
+is one value of `i`. Does any `n % i` come out as zero, or does the loop run to the end?
 
 ## Hint 3
 
-For 1 and 2 the condition `4 <= n` is false straight away, so `check` prints "no divisor found" and returns
-`True`. The last `print` has an extra test `n > 1` that rejects 1.
+For 1 and 2, what does the condition give straight away? Which line does `check` print when the loop never runs, and what
+does it return? The last `print` has an extra test: which of the five numbers does it change?

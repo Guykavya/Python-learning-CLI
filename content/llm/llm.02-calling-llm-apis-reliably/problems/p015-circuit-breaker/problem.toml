@@ -1,0 +1,6 @@
+id = "llm.02.p015"
+title = "Circuit breaker"
+tier = "applied"
+kind = "code"
+topics = ["circuit breaker", "resilience", "state machine", "virtual clock"]
+minutes = 35

@@ -48,7 +48,7 @@ def test_dropdown_validation():
 
 def test_other_input_cell_and_save_round_trip():
     ws = make(input_cell="K3")
-    assert str(ws.data_validations.dataValidation[0].sqref) == "K3"
+    assert str(ws.data_validations.dataValidation[0].sqref) == "K3", "The validation must apply to the input cell you were given: K3."
     buf = io.BytesIO()
     ws.parent.save(buf)
     buf.seek(0)

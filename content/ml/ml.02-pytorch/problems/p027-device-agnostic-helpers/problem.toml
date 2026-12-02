@@ -1,0 +1,6 @@
+id = "ml.02.p027"
+title = "Device-agnostic helpers"
+tier = "drill"
+kind = "code"
+topics = ["device", ".to(device)", "cuda.is_available", "recursion", "nested containers", "monkeypatch"]
+minutes = 20

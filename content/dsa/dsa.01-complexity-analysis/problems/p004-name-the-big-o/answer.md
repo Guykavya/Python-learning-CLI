@@ -22,6 +22,12 @@ start until it finds `x` or reaches the end. That scan is O(m) in the worst case
 total is `n * m`, and O(n^2) if both lists have size `n`. Converting `b` to a set first (`bs = set(b)`, cost
 O(m)) makes each `x in bs` O(1) on average, and the total becomes O(n + m).
 
-Key ideas to check: count how often the innermost line runs; nested loops multiply and sequential loops add;
-halving gives log n; constants like 100 and 1/2 are dropped; two different sizes stay as two letters; `in` on a list
-is a hidden O(m) loop.
+**Checklist: your answer should mention**
+- [ ] ★ Big-O for each: A n, B n^2, C log n, D n log n, E n, F n + m, G n * m
+- [ ] count how often the innermost line runs
+- [ ] nested loops multiply, loops one after another add
+- [ ] halving `n` each pass gives about `log n` passes
+- [ ] constants like 100 and 1/2 are dropped; two sizes stay two letters
+- [ ] ★ G: `x in b` on a list is a hidden O(m) loop
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

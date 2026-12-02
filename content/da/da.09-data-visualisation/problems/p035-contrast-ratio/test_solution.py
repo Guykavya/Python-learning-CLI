@@ -36,7 +36,7 @@ def test_known_values():
 
 
 def test_passes_aa():
-    assert passes_aa("#555555") is True
+    assert passes_aa("#555555") is True, "#555555 on white has contrast 7.46, which passes AA: passes_aa must return True."
     assert passes_aa("#777777") is False, "4.48 is just under 4.5: normal text fails."
     assert passes_aa("#777777", large=True) is True, "large text and graphics need only 3."
     assert passes_aa("#bbbbbb", large=True) is False, "light grey (1.92) fails even the large-text limit."

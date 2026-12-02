@@ -1,0 +1,6 @@
+id = "ml.01.p001"
+title = "Forward pass of a 2-layer network"
+tier = "drill"
+kind = "code"
+topics = ["forward pass", "layers", "batch shapes", "activation"]
+minutes = 20

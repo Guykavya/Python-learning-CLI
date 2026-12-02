@@ -1,3 +1,5 @@
-- Rounding `mid` the wrong way: `(lo + hi) // 2` rounds down, so with two candidates `mid` is `lo`.
-- Moving `lo` to `mid` instead of `mid + 1` (or `hi` to `mid - 1` instead of `mid`), which belongs to a different template.
-- Stopping the trace one step early or late: write the loop condition next to every line.
+- Moving `lo` to `mid + 1`: that is the fixed version, this program uses `lo = mid`.
+- Stopping the trace when the values stop changing: the loop still runs until `steps` reaches 6, and each step prints a line.
+- Printing the old `lo` or `hi`: the numbers on a step line are after the update.
+- Using `steps < 6` wrongly: the last printed step is number 6, and `steps` is 6 on the final line.
+- Thinking `lo == hi` ends the loop here: the range never gets to `lo == hi`.

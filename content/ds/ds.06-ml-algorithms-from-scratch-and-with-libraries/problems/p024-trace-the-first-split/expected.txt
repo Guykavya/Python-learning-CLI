@@ -1,0 +1,8 @@
+feature 0 <= 2.5: left 2, right 6, weighted gini 0.333
+feature 0 <= 3.5: left 3, right 5, weighted gini 0.467
+feature 0 <= 4.5: left 4, right 4, weighted gini 0.375
+feature 0 <= 5.5: left 5, right 3, weighted gini 0.200
+feature 1 <= 3.5: left 3, right 5, weighted gini 0.467
+feature 1 <= 4.5: left 4, right 4, weighted gini 0.500
+feature 1 <= 5.5: left 5, right 3, weighted gini 0.467
+chosen: feature 0 <= 5.5, gain 0.300

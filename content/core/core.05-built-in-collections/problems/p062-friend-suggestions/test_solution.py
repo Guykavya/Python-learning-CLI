@@ -21,7 +21,7 @@ def run(stdin: str, timeout: float = 10) -> list[str]:
 
 def test_example():
     data = "5\nasha ravi\nasha meena\nravi john\nmeena john\nravi kiran\n2\nasha\nkiran\n"
-    assert run(data) == ["asha: john (2), kiran (1)", "kiran: asha (1), john (1)"]
+    assert run(data) == ["asha: john (2), kiran (1)", "kiran: asha (1), john (1)"], "Suggest friends of friends who are not already friends and not the person, with the count of shared friends. Check the order: highest count first, then name."
 
 
 def test_unknown_person():

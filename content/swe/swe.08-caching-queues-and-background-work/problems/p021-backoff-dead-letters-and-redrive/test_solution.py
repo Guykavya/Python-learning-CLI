@@ -39,14 +39,14 @@ def test_nothing_to_do(queue):
 def test_success_and_payload(queue):
     h = Handler()
     jid = queue.enqueue("email", {"to": "ada"})
-    assert process_one(queue, h, "w1") == "done"
+    assert process_one(queue, h, "w1") == "done", "A handler that succeeds must give 'done'."
     assert h.seen == [{"to": "ada"}], "The handler gets the payload as a dict (json.loads of the stored text)."
-    assert queue.get(jid)["state"] == "done"
+    assert queue.get(jid)["state"] == "done", "The job state must be 'done' after success."
 
 
 def test_retry_with_backoff(queue, clock):
     jid = queue.enqueue("email", {"to": "ada"})
-    assert process_one(queue, Handler(failures=9), "w1", rng=MID) == "retry"
+    assert process_one(queue, Handler(failures=9), "w1", rng=MID) == "retry", "A failing handler with attempts left must give 'retry'."
     job = queue.get(jid)
     assert job["state"] == "queued" and job["run_at"] == pytest.approx(1.5), \
         f"Attempt 1 failed: retry at now + backoff_delay(1) = 1.5; got {job['state']}, run_at={job['run_at']}"
@@ -61,7 +61,7 @@ def test_until_dead(queue, clock):
         outcomes.append(process_one(queue, h, "w1", rng=MID))
         clock.advance(100)
     assert outcomes == ["retry", "retry", "dead"], f"Three attempts allowed: retry, retry, dead; got {outcomes}"
-    assert queue.get(jid)["state"] == "dead"
+    assert queue.get(jid)["state"] == "dead", "After the attempts run out the job state must be 'dead'."
 
 
 def test_permanent_error_is_dead_at_once(queue):
@@ -70,7 +70,7 @@ def test_permanent_error_is_dead_at_once(queue):
     assert process_one(queue, h, "w1", permanent=(BadPayload,)) == "dead", \
         "An instance of a `permanent` type must bury the job at once (fail(..., permanent=True))."
     job = queue.get(jid)
-    assert (job["state"], job["attempts"], job["last_error"]) == ("dead", 1, "BadPayload: no @ in address")
+    assert (job["state"], job["attempts"], job["last_error"]) == ("dead", 1, "BadPayload: no @ in address"), "A permanent error must go dead at once and store the error as 'Type: message'."
 
 
 def test_dead_letters_inbox(queue, clock):
@@ -89,7 +89,7 @@ def test_dead_letters_inbox(queue, clock):
 def test_redrive(queue, clock):
     jid = queue.enqueue("email", {}, max_attempts=1)
     process_one(queue, Handler(failures=1), "w1")
-    assert redrive(queue, jid) is True
+    assert redrive(queue, jid) is True, "redrive must return True for a dead job."
     job = queue.get(jid)
     assert job["state"] == "queued" and job["attempts"] == 0, "Redrive resets the job to queued with 0 attempts."
     assert process_one(queue, Handler(), "w1") == "done", "After the fix, the redriven job runs and succeeds."
@@ -103,7 +103,7 @@ def test_redrive_a_few_first(queue):
     assert redrive_all(queue, limit=2) == 2, "With limit=2 only two jobs are redriven."
     assert [d["id"] for d in dead_letters(queue)] == ids[2:], "The FIRST two dead jobs (by id) were redriven."
     assert redrive_all(queue) == 3, "Without a limit, all remaining dead jobs."
-    assert dead_letters(queue) == []
+    assert dead_letters(queue) == [], "After redrive the job must no longer be in the dead-letter list."
 
 
 def test_lease_lost(queue, clock):

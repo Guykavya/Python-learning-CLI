@@ -1,0 +1,3 @@
+- Saying Naive Bayes is over-confident "because the data are small": the cause is the double counting.
+- Saying the accuracy must then be bad too.
+- Recommending calibration on the training rows: calibrate on held-out data, or the calibrator learns the same bias.

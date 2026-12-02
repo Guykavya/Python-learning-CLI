@@ -27,7 +27,7 @@ def test_example():
     assert (m.pop(), m.pop(), m.get_min()) == (8, 3, 3), "After popping 8 and one 3, the other 3 is still there."
     assert (m.pop(), m.pop(), m.get_min()) == (7, 3, 5), (
         "After popping 7 and the last 3, only 5 is left: the minimum must go back to 5.")
-    assert m.top() == 5
+    assert m.top() == 5, "top() must return the most recently pushed value, not the minimum."
 
 
 def test_empty_raises():

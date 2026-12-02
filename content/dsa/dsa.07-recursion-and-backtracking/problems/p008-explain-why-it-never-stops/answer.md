@@ -12,9 +12,11 @@
 
 Every call gets a **stack frame** that stays on the **call stack** until the call returns. A recursion that never stops keeps adding frames. CPython counts them and, at its **recursion limit** (about 1000 by default, see `sys.getrecursionlimit()`), raises `RecursionError: maximum recursion depth exceeded`. The limit exists to protect the interpreter: without it the real C stack would overflow and the whole program would crash instead of raising a clean exception you can read.
 
-Checklist: your answer should mention
-- [ ] the labels **1-A, 2-B, 3-C, 4-D**
+**Checklist: your answer should mention**
+- [ ] ★ the labels **1-A, 2-B, 3-C, 4-D**
 - [ ] snippet 2 fails only for **odd** `n` (it skips 0)
 - [ ] snippet 3 copies the whole list (`xs[:]`), so there is **no progress**
-- [ ] **RecursionError** and the **recursion limit** (about 1000)
+- [ ] ★ **RecursionError** and the **recursion limit** (about 1000)
 - [ ] the **stack frames** piling up on the **call stack**
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

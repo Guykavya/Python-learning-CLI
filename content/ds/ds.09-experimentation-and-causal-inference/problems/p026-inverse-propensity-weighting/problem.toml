@@ -1,0 +1,6 @@
+id = "ds.09.p026"
+title = "Inverse propensity weighting"
+tier = "deep"
+kind = "code"
+topics = ["propensity score", "IPW", "weighting", "balance", "effective sample size"]
+minutes = 50

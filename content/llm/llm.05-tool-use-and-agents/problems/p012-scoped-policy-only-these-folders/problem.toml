@@ -1,0 +1,6 @@
+id = "llm.05.p012"
+title = "Scoped policy: only these folders"
+tier = "applied"
+kind = "code"
+topics = ["least privilege", "policy", "path scope", "call limits"]
+minutes = 45

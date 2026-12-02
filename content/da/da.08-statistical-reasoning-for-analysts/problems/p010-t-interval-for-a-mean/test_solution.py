@@ -30,4 +30,4 @@ def test_other_level():
 
 def test_returns_plain_tuple_of_floats():
     r = ci_mean([1.0, 2.0, 3.0])
-    assert isinstance(r, tuple) and len(r) == 2
+    assert isinstance(r, tuple) and len(r) == 2, "Return a plain tuple with exactly two numbers: (low, high)."

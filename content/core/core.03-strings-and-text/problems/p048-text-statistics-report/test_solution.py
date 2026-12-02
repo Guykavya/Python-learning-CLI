@@ -44,7 +44,7 @@ def test_target_is_whole_words_only():
     out = run("There, the other theme.\nthe\n")
     assert out[8] == row("Target count", 1), (
         "Count whole words (words.count), not substrings. 'the' inside 'there' and 'other' must not count.")
-    assert out[9] == row("Target share", "25.0%")
+    assert out[9] == row("Target share", "25.0%"), "The share is the target count divided by the number of words, as a percent with 1 decimal."
 
 
 def test_punctuation_removed_before_splitting():
@@ -65,15 +65,15 @@ def test_empty_text_no_crash():
 def test_only_punctuation():
     out = run("... !!! ???\nx\n")
     assert out[2] == row("Characters", 11), "Characters counts the text exactly as typed, punctuation included."
-    assert out[4] == row("Words", 0)
-    assert out[6] == row("Longest word", "-")
+    assert out[4] == row("Words", 0), "Punctuation-only words are stripped away, so the word count must be 0."
+    assert out[6] == row("Longest word", "-"), "With no words the longest word is shown as '-'."
 
 
 def test_unicode_words():
     out = run("Café, CAFÉ et crème brûlée 🙂\ncafé\n")
     assert out[4] == row("Words", 6), "The emoji is a 'word' too: split() only splits on whitespace."
     assert out[8] == row("Target count", 2), "Casefold makes 'Café' and 'CAFÉ' equal to 'café'."
-    assert out[6] == row("Longest word", "brûlée")
+    assert out[6] == row("Longest word", "brûlée"), "The longest word must keep its accents and its original spelling."
 
 
 def test_longest_first_on_tie():
@@ -84,5 +84,5 @@ def test_thousands_separators():
     text = " ".join(["word"] * 1500)
     out = run(text + "\nword\n")
     assert out[2] == row("Characters", "7,499"), "Counts use thousands separators: {value:>10,}."
-    assert out[4] == row("Words", "1,500")
-    assert out[9] == row("Target share", "100.0%")
+    assert out[4] == row("Words", "1,500"), "Counts use thousands separators: 1,500 words."
+    assert out[9] == row("Target share", "100.0%"), "Every word is the target, so the share is 100.0%."

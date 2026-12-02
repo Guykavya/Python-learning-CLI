@@ -1,0 +1,3 @@
+- A cap per arm: the arms are then treated differently and the comparison is biased.
+- Choosing the percentile after looking at the results: a way to fool yourself.
+- Removing (instead of capping) the large values: the arm with more whales appears worse.

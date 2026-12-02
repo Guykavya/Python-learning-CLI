@@ -26,7 +26,7 @@ def test_chapter_example():
     it = IterSeg([5, 3, 8, 6, 2, 7, 4, 1], add, 0)
     assert it.t[1:] == [36, 22, 14, 8, 14, 9, 5, 5, 3, 8, 6, 2, 7, 4, 1], f"t[1:] got {it.t[1:]}."
     assert len(it.t) == 16, "The iterative tree has exactly 2n entries."
-    assert (it.query(2, 7), it.query(0, 8), it.query(3, 4), it.query(6, 6)) == (27, 36, 6, 0)
+    assert (it.query(2, 7), it.query(0, 8), it.query(3, 4), it.query(6, 6)) == (27, 36, 6, 0), "Iterative segment tree sums are wrong: with half-open [l, r), add the node when l is odd (then l += 1) or r is odd (then r -= 1)."
 
 
 def test_order_with_strings():
@@ -35,7 +35,7 @@ def test_order_with_strings():
     assert got == "gment", (
         f"Concatenation of a[2:7] should be 'gment', got {got!r}. Keep two accumulators: resl = f(resl, t[l]) "
         "and resr = f(t[r], resr); return f(resl, resr).")
-    assert words.query(0, 11) == "segmenttree" and words.query(4, 4) == ""
+    assert words.query(0, 11) == "segmenttree" and words.query(4, 4) == "", "The tree must work for a non-numeric operation (string concatenation in order): keep left-to-right order and return '' for an empty range."
 
 
 def test_random_strings_and_matrices():

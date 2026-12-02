@@ -77,13 +77,13 @@ def test_remove_cases():
     lst = LinkedList()
     for v in (1, 2, 1, 3):
         lst.push_back(v)
-    assert lst.remove(1)
+    assert lst.remove(1), "remove(1) must return True when the value exists and remove only its first node."
     check(lst, [2, 1, 3], "remove(1) removes only the FIRST 1 (the head here)")
-    assert lst.remove(3)
+    assert lst.remove(3), "remove(3) must return True when removing the tail node."
     check(lst, [2, 1], "remove(3) removes the tail: the tail moves back")
     lst.push_back(4)
     check(lst, [2, 1, 4], "push_back after removing the tail")
-    assert lst.remove(2) and lst.remove(1) and lst.remove(4)
+    assert lst.remove(2) and lst.remove(1) and lst.remove(4), "remove must return True each time it finds the value: check the head, middle and tail cases."
     check(lst, [], "after removing every node")
     lst.push_back(7)
     check(lst, [7], "push_back on a list that was emptied by remove")
@@ -115,7 +115,7 @@ def test_random_against_list():
                 model.remove(v)
             assert lst.remove(v) is want, f"step {step}: remove({v}) should return {want}."
         else:
-            assert lst.remove(100) is False
+            assert lst.remove(100) is False, "remove must return False (not None) when the value is absent."
         check(lst, model, f"step {step} ({op})")
 
 

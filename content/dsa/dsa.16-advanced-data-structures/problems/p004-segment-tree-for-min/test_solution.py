@@ -11,9 +11,9 @@ HERE = pathlib.Path(__file__).parent
 
 def test_example():
     mt = MinTree([5, 3, 8, 6, 2, 7, 4, 1])
-    assert (mt.query(0, 4), mt.query(4, 8), mt.query(2, 7)) == (3, 1, 2)
+    assert (mt.query(0, 4), mt.query(4, 8), mt.query(2, 7)) == (3, 1, 2), "Min queries are wrong: a disjoint node must return a large value (infinity), not 0."
     mt.update(5, -9)
-    assert (mt.query(2, 7), mt.query(0, 2)) == (-9, 3)
+    assert (mt.query(2, 7), mt.query(0, 2)) == (-9, 3), "Min queries after the values include negatives: the neutral element must be infinity, not 0."
 
 
 def test_identity():

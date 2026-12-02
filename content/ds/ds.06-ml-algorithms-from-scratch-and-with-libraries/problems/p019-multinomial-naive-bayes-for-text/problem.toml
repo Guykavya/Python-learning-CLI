@@ -1,0 +1,6 @@
+id = "ds.06.p019"
+title = "Multinomial Naive Bayes for text"
+tier = "applied"
+kind = "code"
+topics = ["naive Bayes", "multinomial", "Laplace smoothing", "text", "counts"]
+minutes = 30

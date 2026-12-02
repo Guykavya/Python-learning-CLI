@@ -1,0 +1,4 @@
+- Expecting text 2 to match: full-width letters are different characters from `i`, `g`, `n`; `lower()` does not turn them into ASCII, and this `normalise` has no `unicodedata.normalize("NFKC", ...)` step.
+- Forgetting the order of `PATTERNS` in text 3: the list is `['override', 'reveal']`, not alphabetical and not in the order the words appear.
+- Writing `lines=2` for the base64 text: the decoded sentence is a third line.
+- Expecting the Markdown comment in text 5 to hide the sentence: a program that searches the text sees inside comments.

@@ -24,7 +24,7 @@ def run(stdin: str) -> list[str]:
 def test_example():
     assert run("HTTPS://Example.COM:8080/docs/page.html?lang=en&q=str#top\n") == [
         "Scheme: https", "Host: example.com", "Port: 8080", "Path: /docs/page.html",
-        "Query: lang=en&q=str", "Fragment: top"]
+        "Query: lang=en&q=str", "Fragment: top"], "Lowercase the scheme and host but keep the path and query as typed; split off the fragment, the query, the path and the port in the right order."
 
 
 def test_minimal():
@@ -37,16 +37,16 @@ def test_query_with_slash_and_colon():
     out = run("https://a.in/search?next=/home&t=10:30\n")
     assert out[2] == "Port: (default)", "The ':' in the query is not a port. Remove the query before looking for ':'."
     assert out[3] == "Path: /search", "The '/' in the query is not part of the path. Remove the query first."
-    assert out[4] == "Query: next=/home&t=10:30"
+    assert out[4] == "Query: next=/home&t=10:30", "The query must be shown whole, exactly as typed, including the '/' and ':'."
 
 
 def test_fragment_without_path():
     assert run("https://site.com#about\n") == [
-        "Scheme: https", "Host: site.com", "Port: (default)", "Path: /", "Query: (none)", "Fragment: about"]
+        "Scheme: https", "Host: site.com", "Port: (default)", "Path: /", "Query: (none)", "Fragment: about"], "A fragment without a path: the path is '/', the query is '(none)' and the port is '(default)'."
 
 
 def test_port_without_path():
-    assert run("ftp://Files.Example.net:21\n")[1:4] == ["Host: files.example.net", "Port: 21", "Path: /"]
+    assert run("ftp://Files.Example.net:21\n")[1:4] == ["Host: files.example.net", "Port: 21", "Path: /"], "With no path after the port the path is '/', and the port is shown as written."
 
 
 def test_unicode_path_kept():

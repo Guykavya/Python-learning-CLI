@@ -1,0 +1,6 @@
+id = "ds.09.p023"
+title = "Probability that B beats A"
+tier = "applied"
+kind = "code"
+topics = ["Bayesian A/B testing", "Monte Carlo", "expected loss", "posterior"]
+minutes = 35

@@ -70,4 +70,4 @@ def test_find(values, target, want, why):
 def test_long():
     head = build(range(10**5))
     assert find(head, 99_999) == 99_999, "The last of 100,000 nodes is index 99,999."
-    assert find(head, -5) == -1
+    assert find(head, -5) == -1, "find must return -1 when the value is not in the list: did you return an index or None instead?"

@@ -1,0 +1,5 @@
+- Comparing `full.iloc[t]` with `part.iloc[-1]` is the same row, but comparing the whole tables fails on rows where `NaN` appears at the end of a truncated rolling window.
+- Treating `NaN != NaN`: the first rows (lags) would all be flagged as leaks; use `equal_nan=True`.
+- Stopping at the first leaky **column** instead of naming all of them at the cut.
+- Cutting at `series.iloc[:t]`: the row `t` is then missing from the truncated table.
+- Expecting this test to catch a rolling mean that includes today: it cannot (see the note in the statement).

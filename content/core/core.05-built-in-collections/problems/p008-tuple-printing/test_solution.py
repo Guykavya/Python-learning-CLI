@@ -20,7 +20,7 @@ def run(stdin: str, timeout: float = 10) -> list[str]:
 
 
 def test_example():
-    assert run("3 8 1 6\n") == ["(3, 8, 1, 6)", "(1, 8)", "(8, 6)"]
+    assert run("3 8 1 6\n") == ["(3, 8, 1, 6)", "(1, 8)", "(8, 6)"], "Check the full tuple, then the tuple of first and last items, then the tuple of the two middle items, exactly as the example prints them."
 
 
 def test_single_number():
@@ -35,4 +35,4 @@ def test_one_even():
 
 
 def test_negatives():
-    assert run("-2 -9\n") == ["(-2, -9)", "(-9, -2)", "(-2,)"]
+    assert run("-2 -9\n") == ["(-2, -9)", "(-9, -2)", "(-2,)"], "Negative numbers must keep their sign. A one-item tuple prints with a trailing comma, like (-2,): check how you build and print it."

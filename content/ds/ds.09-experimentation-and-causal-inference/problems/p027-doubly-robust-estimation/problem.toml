@@ -1,0 +1,6 @@
+id = "ds.09.p027"
+title = "Doubly robust estimation"
+tier = "challenge"
+kind = "code"
+topics = ["AIPW", "doubly robust", "propensity score", "outcome model", "misspecification"]
+minutes = 60

@@ -1,0 +1,6 @@
+- **Initialising both `A` and `B` randomly**: the model no longer starts as the pretrained one; the first steps undo pretraining.
+- **Initialising both to zero**: neither gets a gradient (each one's gradient passes through the other); nothing trains.
+- **`B @ A` with the wrong shapes**, e.g. `A: (d_in, r)`: the merge fails or, for square layers, silently computes the transpose.
+- **Forgetting to freeze `base`**: you train all of `W` plus the adapter, i.e. full fine-tuning with extra steps.
+- **`merged()` modifying `self.base.weight` in place**: the LoRA layer then adds the update twice.
+- **Copying the bias of a layer without bias**: `None.copy_` crashes.

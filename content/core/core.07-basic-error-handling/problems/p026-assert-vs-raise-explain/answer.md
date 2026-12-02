@@ -47,6 +47,13 @@ A non-empty tuple is always truthy, so the assertion can **never** fail, whateve
 Python 3.14 even warns: "assertion is always true, perhaps remove parentheses?". Write
 `assert amount > 0, "message"` without parentheses around the pair.
 
-Key ideas to check: `-O` removes asserts; the two concrete wrong results; assert for programmer
-invariants, raise for input; the right exception types and messages; the internal invariant may
-stay an assert; `AssertionError` is the wrong signal for callers; the tuple is always truthy.
+**Checklist: your answer should mention**
+- [ ] ★ `-O` removes every `assert`, so no check runs in production
+- [ ] `pay(100, "-50")` returns `150` and `pay(100, "500")` returns `-400`: money lost silently
+- [ ] ★ `assert` for programmer invariants; `if ...: raise` for user input that can be wrong
+- [ ] Rewrite: `raise ValueError` with helpful messages for non-number, `<= 0` and over balance
+- [ ] `new_balance >= 0` is a true invariant: it may stay an `assert` (or be removed)
+- [ ] Callers catch `ValueError`; `AssertionError` signals a bug and slips past their handlers
+- [ ] `assert (cond, "msg")` is a non-empty tuple, always truthy, so it never fails
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

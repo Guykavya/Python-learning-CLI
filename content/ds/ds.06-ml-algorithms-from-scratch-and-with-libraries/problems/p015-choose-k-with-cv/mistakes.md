@@ -1,0 +1,3 @@
+- Scaling all rows before cross-validation: each fold's scaler has seen the validation rows (a small leak, ds.04).
+- Picking `k` by training accuracy: always `k = 1`.
+- Returning the best score instead of the best `k`.

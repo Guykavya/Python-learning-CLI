@@ -1,0 +1,3 @@
+- Ranks starting at 0 (`1/60` for the first item).
+- Taking the maximum contribution instead of the sum.
+- Ties ordered by dictionary insertion, so the result depends on the order of the lists.

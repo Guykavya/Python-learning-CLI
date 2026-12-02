@@ -10,12 +10,12 @@ def test_defaults():
 
 @pytest.mark.parametrize("sort", ["created", "-created", "total"])
 def test_allowed_sorts(sort):
-    assert parse_listing({"sort": sort})["sort"] == sort
+    assert parse_listing({"sort": sort})["sort"] == sort, "Each allowed sort field must be accepted unchanged."
 
 
 @pytest.mark.parametrize("status", ["pending", "paid", "cancelled"])
 def test_allowed_statuses(status):
-    assert parse_listing({"status": status})["status"] == status
+    assert parse_listing({"status": status})["status"] == status, "Each allowed status must be accepted unchanged."
 
 
 @pytest.mark.parametrize("raw,value", [("1", 1), ("20", 20), ("100", 100), ("007", 7)])
@@ -25,7 +25,7 @@ def test_allowed_limits_become_ints(raw, value):
 
 
 def test_all_parameters_together():
-    assert parse_listing({"sort": "total", "status": "paid", "limit": "5"}) == {"sort": "total", "status": "paid", "limit": 5}
+    assert parse_listing({"sort": "total", "status": "paid", "limit": "5"}) == {"sort": "total", "status": "paid", "limit": 5}, "All valid parameters together must be returned as parsed values."
 
 
 @pytest.mark.parametrize("sort", [
@@ -47,7 +47,7 @@ def test_bad_status_is_refused_and_names_the_allowed_values(status):
     with pytest.raises(ListingError) as info:
         parse_listing({"status": status})
     message = str(info.value)
-    assert "status" in message
+    assert "status" in message, "The error message must name the parameter that was wrong, here 'status'."
     for allowed in ("pending", "paid", "cancelled"):
         assert allowed in message, f"The message must list the allowed statuses; {allowed!r} is missing."
 
@@ -78,8 +78,8 @@ def test_one_bad_parameter_spoils_the_request_even_if_others_are_fine():
 def test_the_input_dict_is_not_changed():
     params = {"sort": "total", "limit": "5"}
     parse_listing(params)
-    assert params == {"sort": "total", "limit": "5"}
+    assert params == {"sort": "total", "limit": "5"}, "Only known parameters must remain, unchanged, when rebuilding the query."
 
 
 def test_listing_error_has_status_400_on_the_class():
-    assert ListingError.status == 400
+    assert ListingError.status == 400, "ListingError must carry the HTTP status 400."

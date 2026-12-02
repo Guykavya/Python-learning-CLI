@@ -1,0 +1,4 @@
+- Taking the quantile of the final `|Z_K|` only: the boundaries are then those of a single look.
+- Using `sqrt(k/K)` the wrong way round: the early boundaries become the smallest instead of the largest.
+- Forgetting the absolute value (a two-sided test).
+- Reusing the same simulation to *check* the error rate: it is then optimistic by construction (the tests use fresh simulations).

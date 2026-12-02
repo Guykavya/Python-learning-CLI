@@ -1,0 +1,4 @@
+DCG 1.500
+ideal DCG 1.631
+NDCG 0.920
+precision@5: 0.4

@@ -1,0 +1,4 @@
+- Treating every 200 as success and crashing with a `KeyError` on an HTML page.
+- Forgetting the `x-api-key` header (the fake answers 401, a real provider too).
+- Reading `Retry-After` as a string and passing it to `max()` later.
+- Catching `httpx.TimeoutException` after `httpx.TransportError` (the timeout is a subclass, so it would become a ServerError).

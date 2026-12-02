@@ -55,7 +55,7 @@ def test_check_errors_are_quarantined_and_transform_not_called(tmp_path):
     path = tmp_path / "orders.jsonl"
     transform = Transform()
     result = process_batch([{"id": 5, "status": "shipped"}, {"id": None, "amount": None}], check, transform, path, "run-2")
-    assert result["ok"] == 0 and result["quarantined"] == 2 and result["total"] == 2
+    assert result["ok"] == 0 and result["quarantined"] == 2 and result["total"] == 2, "Rows that fail the check are quarantined and the transform is not called for them. Check ok, quarantined and total."
     assert transform.calls == 0, (
         f"transform was called {transform.calls} times for records that failed the check. "
         "A record with check errors goes to quarantine without being transformed."
@@ -82,13 +82,13 @@ def test_transform_exceptions_of_any_type_are_caught(tmp_path):
     )
     assert reasons[1] == "ValueError: negative amount -1.00", f"Reason was {reasons[1]!r}; use f'{{type(e).__name__}}: {{e}}'."
     assert reasons[2] == "KeyError: 'status'", f"Reason was {reasons[2]!r}."
-    assert result["quarantined"] == 3 and result["ok"] == 2 and result["total"] == 5
+    assert result["quarantined"] == 3 and result["ok"] == 2 and result["total"] == 5, "The transform can raise any kind of exception: catch Exception, quarantine the record and carry on. Check the three counts."
 
 
 def test_non_dict_records(tmp_path):
     path = tmp_path / "orders.jsonl"
     result = process_batch([None, "oops", [1, 2], rec(9)], check, Transform(), path, "run-4")
-    assert result["ok"] == 1 and result["quarantined"] == 3
+    assert result["ok"] == 1 and result["quarantined"] == 3, "A record that is not a dict must be quarantined, not crash the batch. Check the counts for ok and quarantined."
     lines = read_lines(path)
     assert [line["reason"] for line in lines] == ["not an object"] * 3, (
         "A record that is not a dict (null, a string, a list) is quarantined with reason 'not an object' "
@@ -145,5 +145,5 @@ def test_keyboard_interrupt_is_not_swallowed(tmp_path):
 
 def test_empty_batch(tmp_path):
     path = tmp_path / "orders.jsonl"
-    assert process_batch([], check, Transform(), path, "run-9") == {"good": [], "total": 0, "ok": 0, "quarantined": 0}
-    assert not path.exists()
+    assert process_batch([], check, Transform(), path, "run-9") == {"good": [], "total": 0, "ok": 0, "quarantined": 0}, "An empty batch returns zero counts and an empty good list. Check the exact dict keys."
+    assert not path.exists(), "An empty batch must not create the quarantine file. Only write it when there is something to quarantine."

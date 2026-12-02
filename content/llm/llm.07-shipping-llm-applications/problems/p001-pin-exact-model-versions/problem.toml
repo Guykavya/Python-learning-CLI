@@ -1,0 +1,6 @@
+id = "llm.07.p001"
+title = "Pin exact model versions"
+tier = "drill"
+kind = "code"
+topics = ["model registry", "version pinning", "validation"]
+minutes = 20

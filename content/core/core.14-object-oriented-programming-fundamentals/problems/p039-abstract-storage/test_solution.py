@@ -107,8 +107,8 @@ def test_concrete_methods_work_for_any_subclass():
     assert s.items() == [("x", 1), ("y", 2)], (
         "The concrete methods must use only get/set/delete/keys, so they work for every subclass."
     )
-    assert s.get_or("nope", "d") == "d" and s.count() == 2
-    assert s.pop("x") == 1 and s.keys() == ["y"]
+    assert s.get_or("nope", "d") == "d" and s.count() == 2, "get_or must return the default for a missing key without raising, and count must count keys: build them from get/keys only."
+    assert s.pop("x") == 1 and s.keys() == ["y"], "pop must return the removed value and delete the key: build it from get and delete."
 
 
 def test_prefix_storage():

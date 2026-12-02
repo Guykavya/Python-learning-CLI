@@ -7,13 +7,13 @@ from solution import get_single_flight
 def test_hit_does_not_load(r, make_loader):
     loader = make_loader(delay=0)
     r.set("hot", json.dumps({"key": "hot", "value": 1}))
-    assert get_single_flight(r, "hot", loader) == {"key": "hot", "value": 1}
+    assert get_single_flight(r, "hot", loader) == {"key": "hot", "value": 1}, "A cached value must be returned straight from Redis without calling the loader."
     assert loader.calls == 0, "A cache hit must not call the loader."
 
 
 def test_single_miss_loads_and_stores(r, make_loader):
     loader = make_loader(delay=0)
-    assert get_single_flight(r, "k", loader, ttl=60) == {"key": "k", "value": 42}
+    assert get_single_flight(r, "k", loader, ttl=60) == {"key": "k", "value": 42}, "A miss must call the loader, return its value and store it."
     assert json.loads(r.get("k")) == {"key": "k", "value": 42}, "After loading, store the value as JSON under the key."
     assert 0 < r.ttl("k") <= 60, "Store with ex=ttl."
     assert r.get("lock:k") is None, "Delete the lock after loading."
@@ -51,7 +51,7 @@ def test_waiter_falls_back_after_timeout(r, make_loader):
     value = get_single_flight(r, "k", loader, poll=0.01, timeout=0.2)
     took = time.monotonic() - start
     assert value == {"key": "k", "value": 42}, "After the timeout the waiter loads the value itself."
-    assert loader.calls == 1
+    assert loader.calls == 1, "After the wait times out the waiter must call the loader exactly once itself."
     assert 0.15 <= took < 3, f"The waiter should wait about `timeout` (0.2 s) before loading itself; it took {took:.2f} s."
 
 

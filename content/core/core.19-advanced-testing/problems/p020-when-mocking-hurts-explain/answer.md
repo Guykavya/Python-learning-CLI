@@ -35,3 +35,14 @@ with these arguments?" is the behaviour. Also use one for something slow or dang
 simple fake (a payment gateway), and to force rare errors (`side_effect=TimeoutError`). Rule of
 thumb: fake or use real objects for **data and logic**, mock only the **edges where the outside world
 is touched**, and always assert on results before you assert on calls.
+
+**Checklist: your answer should mention**
+- [ ] ★ The mocks return fixed values, so `result == 11` holds whatever `checkout` computes
+- [ ] `assert_called_once_with("pen")` and 100% coverage only show code ran, not that results are right
+- [ ] ★ The test checks wiring/implementation, not behaviour
+- [ ] Untested: multiplying by quantity, summing several items, an empty cart
+- [ ] Better test: a fake repo (dict) and simple tax with a hand-computed expected value (e.g. 88)
+- [ ] Mocks fit when the call is the result (email, charge) or to force rare errors
+- [ ] Rule: fake data and logic; mock only outside-world edges; assert results before calls
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

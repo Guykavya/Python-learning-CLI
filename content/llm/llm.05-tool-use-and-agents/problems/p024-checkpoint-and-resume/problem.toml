@@ -1,0 +1,6 @@
+id = "llm.05.p024"
+title = "Checkpoint and resume"
+tier = "deep"
+kind = "code"
+topics = ["state", "checkpoints", "crash recovery", "at most once", "atomic write"]
+minutes = 60

@@ -20,25 +20,25 @@ def text(r):
 
 def test_blueprints_are_registered(app):
     assert set(app.blueprints) == {"auth", "blog"}, f"register both blueprints; found {sorted(app.blueprints)}"
-    assert auth.name == "auth" and blog.name == "blog"
+    assert auth.name == "auth" and blog.name == "blog", "The blueprints must be named 'auth' and 'blog'"
 
 
 def test_endpoint_names_have_the_blueprint_prefix(app):
     assert "auth.login" in app.view_functions and "blog.index" in app.view_functions and "blog.show" in app.view_functions, (
         f"Endpoints are '<blueprint>.<function>'; found {sorted(app.view_functions)}")
-    assert "login" not in app.view_functions
+    assert "login" not in app.view_functions, "Blueprint views must be registered as 'auth.login', not as plain 'login'"
 
 
 def test_url_for(app):
     with app.test_request_context():
         assert url_for("auth.login") == "/auth/login", "The auth blueprint has url_prefix='/auth'."
-        assert url_for("blog.index") == "/"
-        assert url_for("blog.show", post_id=1) == "/post/1"
+        assert url_for("blog.index") == "/", "url_for('blog.index') must give '/': use the blueprint name in the endpoint"
+        assert url_for("blog.show", post_id=1) == "/post/1", "url_for('blog.show', post_id=1) must give '/post/1'"
 
 
 def test_auth_routes(client):
-    assert text(client.get("/auth/login")) == "login page"
-    assert text(client.get("/auth/profile/asha")) == "profile asha"
+    assert text(client.get("/auth/login")) == "login page", "The auth blueprint must serve /auth/login"
+    assert text(client.get("/auth/profile/asha")) == "profile asha", "The auth blueprint must serve /auth/profile/<username>"
 
 
 def test_logout_redirects_to_the_blog_home(client):
@@ -48,8 +48,8 @@ def test_logout_redirects_to_the_blog_home(client):
 
 
 def test_blog_routes(client):
-    assert text(client.get("/")) == "home"
-    assert text(client.get("/post/2")) == "Flask"
+    assert text(client.get("/")) == "home", "The blog blueprint must serve the home page at /"
+    assert text(client.get("/post/2")) == "Flask", "The blog blueprint must serve /post/<id> with the post title"
 
 
 def test_auth_view_404_uses_the_auth_handler(client):

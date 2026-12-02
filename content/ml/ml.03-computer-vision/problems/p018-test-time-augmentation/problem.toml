@@ -1,0 +1,6 @@
+id = "ml.03.p018"
+title = "Test-time augmentation"
+tier = "applied"
+kind = "code"
+topics = ["test-time augmentation", "TTA", "averaging probabilities", "eval mode", "no_grad", "flip invariance"]
+minutes = 25

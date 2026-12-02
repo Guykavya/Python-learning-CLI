@@ -14,8 +14,10 @@
    table as `created` and as `completed`.
 
 **Checklist: your answer should mention**
-- [ ] each grain is written as "one row per ..." (a thing, plus a time part where there is one)
-- [ ] a composite key for the line table (`job_id` + `line_no`) and for the daily aggregate
+- [ ] ★ each grain is written as "one row per ..." (a thing, plus a time part where there is one)
+- [ ] ★ a composite key for the line table (`job_id` + `line_no`) and for the daily aggregate
 - [ ] the shape names: entity, line, aggregate, snapshot, event
 - [ ] the snapshot table counts job-days, not jobs (use distinct)
 - [ ] a header value repeated on lines (fan-out) or a count of rows that is not a count of jobs
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

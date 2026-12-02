@@ -23,7 +23,7 @@ def test_totals_and_causes():
     b = bridge(DF, REGIONS, VALID)
     assert b["control_total"] == pytest.approx(380.0), f"the revenue of all lines is 380, got {b['control_total']}"
     assert b["grid_total"] == pytest.approx(170.0), f"lines with a found code and a matched region: 100 + 60 + 10 = 170, got {b['grid_total']}"
-    assert b["gap"] == pytest.approx(210.0)
+    assert b["gap"] == pytest.approx(210.0), "The gap is the control total minus the grid total: 380 - 170 = 210."
     assert b["causes"] == {"product code not found": pytest.approx(140.0), "region not matched": pytest.approx(70.0)}, f"code: 100 + 40, region: 50 + 20; got {b['causes']}"
 
 
@@ -42,4 +42,4 @@ def test_clean_data_has_no_gap():
 
 def test_unexplained_shows_what_the_rules_miss():
     odd = pd.DataFrame([("North", 1, 10.0, 0.0, "P01")], columns=DF.columns)
-    assert bridge(odd, REGIONS, VALID)["unexplained"] == 0
+    assert bridge(odd, REGIONS, VALID)["unexplained"] == 0, "A fault the rules cannot explain must show up as unexplained, so a row with a known cause must give 0 here."

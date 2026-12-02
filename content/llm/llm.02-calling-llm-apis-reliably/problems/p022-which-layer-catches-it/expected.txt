@@ -1,0 +1,8 @@
+prose around the JSON  ok
+trailing comma         parse
+quantity is a word     schema
+negative quantity      schema
+total does not add up  rule
+invented vendor        grounding
+cut off                truncated
+valid                  ok

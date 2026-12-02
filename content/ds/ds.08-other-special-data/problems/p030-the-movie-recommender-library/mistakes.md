@@ -1,0 +1,4 @@
+- Computing the metrics over **all** users: users without a relevant test item would count as zeros (or divide by zero).
+- Fitting the models on `train + test`: the test ratings are no longer held out.
+- `recommend` that ignores the seen matrix of the **training** data (for example one built from `test`).
+- Reporting only RMSE: the model with the best RMSE is not the one with the best top-N ranking (the chapter's table).

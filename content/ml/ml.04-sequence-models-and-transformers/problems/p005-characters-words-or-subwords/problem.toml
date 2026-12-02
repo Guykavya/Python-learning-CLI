@@ -1,0 +1,6 @@
+id = "ml.04.p005"
+title = "Characters, words or subwords?"
+tier = "drill"
+kind = "explain"
+topics = ["tokenisation", "vocabulary size", "sequence length", "out of vocabulary", "BPE", "explain"]
+minutes = 20

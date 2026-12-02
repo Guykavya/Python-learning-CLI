@@ -39,10 +39,11 @@ if __name__ == "__main__":
 
 **Checklist: your answer should mention**
 - [ ] the folder as an argument (or config), not a constant
-- [ ] dry run by planning first, and a journal for undo
+- [ ] ★ dry run by planning first, and a journal for undo
 - [ ] errors to stderr / logging, data to stdout
-- [ ] a non-zero exit code when something failed, and why cron and CI need it
+- [ ] ★ a non-zero exit code when something failed, and why cron and CI need it
 - [ ] the working directory: relative paths depend on where the script is started (cron starts in your home)
-- [ ] `pathlib` instead of `+ "/"`
-- [ ] never overwrite: a unique destination name
-- [ ] at least one extra problem (import runs it, `.PDF`, broad `except`, no lock, no log file)
+- [ ] `pathlib` instead of `+ "/"`; never overwrite: a unique destination name
+- [ ] at least one extra problem (import runs it, `.PDF`, broad `except`, no lock), and a `main()` skeleton
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

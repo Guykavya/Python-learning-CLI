@@ -1,0 +1,5 @@
+- **Clipping after `opt.step()`**: the explosion has already happened; the clipped gradient is never used.
+- **Clipping before `backward()`**: there is no gradient yet (or the previous step's, if `zero_grad` is missing).
+- **Clipping only one parameter's gradient**: `clip_grad_norm_` must receive all parameters so the *global* norm is bounded.
+- **Stopping the loop when the loss is `nan`**: the test expects exactly `steps` values.
+- **Recording `loss` instead of `loss.item()`**: you keep 50 graphs alive and return tensors, not floats.

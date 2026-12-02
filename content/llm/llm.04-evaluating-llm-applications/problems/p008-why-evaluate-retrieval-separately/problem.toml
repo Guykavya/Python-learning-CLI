@@ -1,0 +1,7 @@
+id = "llm.04.p008"
+title = "Why evaluate retrieval separately?"
+tier = "drill"
+kind = "explain"
+topics = ["evaluation", "retrieval", "generation", "diagnosis", "explain"]
+minutes = 25
+assessment = "explain"

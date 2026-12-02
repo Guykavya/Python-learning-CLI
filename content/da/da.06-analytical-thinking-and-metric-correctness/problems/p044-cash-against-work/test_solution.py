@@ -77,7 +77,7 @@ def test_march_uses_the_same_rules_and_boundaries():
         "March: payment of job 3 exactly at the start (1,500), refund of job 5 exactly at the start (400). Got %s." % {k: r[k] for k in ("cash_gross", "refunds", "net_cash")})
     assert r["steps"] == [(L1, -300), (L2, 0), (L3, -1300), (L4, 1500), (L5, 0), (L6, 0), (L7, -400)], "March steps. Got %s." % r["steps"]
     assert r["ids"][L3] == [7, 9] and r["ids"][L4] == [3] and r["ids"][L7] == [5], "ids of March: not paid yet 7 and 9 (job 7 is only part paid), job 3, job 5. Got %s." % r["ids"]
-    assert r["closes"] is True
+    assert r["closes"] is True, "closes must be True when the bridge steps add up exactly to the gap between work and net cash."
 
 
 def test_empty_month_all_zero_and_inputs_untouched():

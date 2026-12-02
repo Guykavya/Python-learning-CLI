@@ -1,0 +1,4 @@
+- Pairs with `t + k > n − 1`: the target does not exist yet (index error) or, worse, uses `NaN`.
+- Reusing one fitted model for every horizon: all steps then get the same forecast.
+- Training on `y[t+1]` for every `k` (always one step): the model never learns the longer horizons.
+- Building the features of the last row from `y[-n_lags - 1:-1]` (one step too old).

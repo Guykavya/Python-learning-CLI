@@ -1,0 +1,8 @@
+- Setting `end` after the block only in the success path: a failing step then has no end, and the waterfall shows a zero or negative duration for exactly the step that matters.
+- Swallowing the exception (`except: pass`) or returning `True` from `__exit__`: the program would continue as if nothing had happened and hide the error. A tracer observes, it does not handle.
+- Using `except Exception`: `KeyboardInterrupt` and `GeneratorExit` would then leave the span open; `finally` handles the closing either way.
+- Forgetting to pop the open stack in `finally`: after one error every later span gets the wrong depth.
+- Computing depth from indentation or from the name: depth is the number of spans open at the moment the span starts.
+- Storing absolute clock times instead of offsets from the start of the trace: the waterfall would show `+1000250ms`.
+- Appending the span when it **ends**: parents would come after their children and the waterfall would read upside down.
+- Rounding in `:.0f` too early (rounding the seconds first, then multiplying): multiply by 1000 first, format last.

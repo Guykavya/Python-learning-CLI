@@ -36,7 +36,7 @@ def test_list_interests_still_work(client):
 def test_interests_default_is_empty(client):
     r = client.post("/signups", json={"name": "Ravi", "email": "ravi@example.com"})
     assert r.status_code == 201, r.text
-    assert r.json()["interests"] == []
+    assert r.json()["interests"] == [], "interests must default to an empty list when it is not sent."
 
 
 def test_validators_work_without_fastapi():

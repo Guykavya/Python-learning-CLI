@@ -11,8 +11,10 @@
 **Instead.** Keep every relationship **single-direction** (one to many), and answer the business question with an **explicit measure**: for example "customers who bought" = `DISTINCTCOUNT(Sales[CustomerKey])`, which is filtered by the product slicer through the fact table. Both directions is acceptable in narrow, tested cases (a many-to-many bridge table, or a slicer list that should only show members with data), and then only after the reachability test and the grid against pandas still pass.
 
 **Checklist: your answer should mention**
-- [ ] the direction of the filter flow (dimension to fact) and what "both" adds
+- [ ] ★ the direction of the filter flow (dimension to fact) and what "both" adds
 - [ ] the 40-product example becoming smaller when slicers on other tables are used
 - [ ] ambiguous paths
 - [ ] leaks into unrelated dimensions / numbers changing when a slicer is added
-- [ ] the safer alternative: single direction plus a measure; narrow exceptions and tests
+- [ ] ★ the safer alternative: single direction plus a measure; narrow exceptions and tests
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

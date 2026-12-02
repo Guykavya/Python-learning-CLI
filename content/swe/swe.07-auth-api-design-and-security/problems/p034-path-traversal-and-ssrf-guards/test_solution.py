@@ -137,7 +137,7 @@ def test_a_public_host_is_approved_and_the_addresses_are_returned():
 
 
 def test_http_is_allowed_too():
-    assert check_url("http://hooks.example.com/", Resolver({"hooks.example.com": [PUBLIC]})) == [PUBLIC]
+    assert check_url("http://hooks.example.com/", Resolver({"hooks.example.com": [PUBLIC]})) == [PUBLIC], "A hostname that resolves to a public address must be accepted and return its addresses."
 
 
 @pytest.mark.parametrize("url", [
@@ -224,4 +224,4 @@ def test_host_case_does_not_matter():
 
 
 def test_unsafe_url_is_a_value_error():
-    assert issubclass(UnsafeURL, ValueError)
+    assert issubclass(UnsafeURL, ValueError), "UnsafeURL must subclass ValueError."

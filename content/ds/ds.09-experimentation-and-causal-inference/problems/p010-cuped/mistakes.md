@@ -1,0 +1,4 @@
+- Computing `θ` separately in each arm: the adjustment then differs between arms and creates a bias.
+- Using a covariate measured **after** the start (engagement during the test): the treatment may have changed it.
+- Forgetting to centre (`x − mean(x)`): the adjusted metric changes its mean.
+- Not checking the balance of `x`: a broken assignment would go unnoticed.

@@ -25,4 +25,4 @@ def test_zero_spend_segments_are_kept_and_unknown_customers_ignored():
 def test_sorted_best_first():
     t = future_value_by_segment(RFM, AFTER)
     assert list(t.index) == ["Champions", "Hibernating", "Loyal"], f"largest future spend per customer first, got {list(t.index)}"
-    assert t["customers"].dtype.kind == "i"
+    assert t["customers"].dtype.kind == "i", "The customers column must hold whole numbers (integer dtype), not floats."

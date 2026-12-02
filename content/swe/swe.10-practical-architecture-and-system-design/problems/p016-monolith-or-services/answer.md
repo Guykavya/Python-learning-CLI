@@ -14,9 +14,11 @@
 **Splitting safely.** The **strangler fig**: put a router in front, build the new service for one slice of behaviour, send a fraction of the traffic to it, compare, grow until the old code for that slice is unused and delete it. Each step is reversible; the "big rewrite" is the classic way to lose a year. The **event format** (the outbox payload) is a contract between independent deployments: add optional fields only, never rename or remove one without a version, because a renamed field silently breaks every consumer you do not control. An event format is an API.
 
 **Checklist: your answer should mention**
-- [ ] A: modular monolith plus a separate worker for transcoding; B: a (modular) monolith; C: modular monolith first, then strangler fig, starting with payments
+- [ ] ★ A: modular monolith plus a separate worker for transcoding; B: a (modular) monolith; C: modular monolith first, then strangler fig, starting with payments
 - [ ] availability tax: 0.999^5 is about 99.5% (about 216 minutes a month); more services in the request path means less availability
-- [ ] good reasons (independent deployment, different scaling, failure tolerance, compliance boundary) versus poor ones (fashion, mess, "it will scale")
+- [ ] ★ good reasons (independent deployment, different scaling, failure tolerance, compliance boundary) versus poor ones (fashion, mess, "it will scale")
 - [ ] Conway's law, and the distributed monolith as the failure to fear
 - [ ] modular monolith: modules with small interfaces, owned tables, events plus enforced boundaries
 - [ ] strangler fig instead of a rewrite; the event format is an API (add fields, never rename)
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

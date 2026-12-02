@@ -61,7 +61,7 @@ def test_missing_values_are_never_flagged_and_index_is_kept():
         assert flags.dtype == bool, "%s must return a Boolean Series, got dtype %s." % (name, flags.dtype)
     assert flag_z(x).index.tolist() == x.index.tolist(), "keep the index of x."
     assert not flag_z(x)["v"], "the missing value must be False."
-    assert where_true(flag_z(x)) == ["u"]
+    assert where_true(flag_z(x)) == ["u"], f"only the value u must be flagged by flag_z, got {where_true(flag_z(x))!r}"
     m = flag_mad(pd.Series(TOY + [None]))
     assert where_true(m) == [7, 8, 9] and not m.iloc[10], "MAD ignores the missing value and never flags it."
 

@@ -1,0 +1,6 @@
+- **`sched.step()` forgotten**: with warm-up the learning rate stays at 0 and nothing trains (loss stuck at `ln 2 = 0.693`).
+- **Clipping before `backward()`**: there are no gradients to clip yet; or after `opt.step()`: too late.
+- **No attention mask**: padding is read as words; it still trains here, but the model's answer depends on the batch.
+- **A new `default_rng(seed)` every epoch**: every epoch sees the same order.
+- **`loss.item()` without `* len(y)`**: the last, smaller batch counts as much as a full one in the mean.
+- **Importing scikit-learn for accuracy**: with torch loaded the runner's memory limit is exceeded.

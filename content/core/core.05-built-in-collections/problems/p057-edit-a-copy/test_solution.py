@@ -21,7 +21,7 @@ def run(stdin: str, timeout: float = 10) -> list[str]:
 
 def test_example():
     assert run("2\n123\n45\n3\n0 0 9\n1 1 5\n1 0 7\n") == [
-        "Original:", "123", "45", "Edited:", "923", "75", "Changed cells: 2"]
+        "Original:", "123", "45", "Edited:", "923", "75", "Changed cells: 2"], "The edited grid changes only the given cells, and the original must stay as it was. Compare both grids and the changed-cell count with the example."
 
 
 def test_original_unchanged():
@@ -29,11 +29,11 @@ def test_original_unchanged():
     assert out[1] == "000", (
         "The original must not change. work = grid is an alias, and grid.copy() is shallow: "
         "both share the rows. Copy each row.")
-    assert out[3] == "080" and out[4] == "Changed cells: 1"
+    assert out[3] == "080" and out[4] == "Changed cells: 1", "Exactly one cell changed from 0 to 8, so the edited grid has 080 and the count is 1. Count cells that differ, not edits."
 
 
 def test_no_edits():
-    assert run("1\n42\n0\n") == ["Original:", "42", "Edited:", "42", "Changed cells: 0"]
+    assert run("1\n42\n0\n") == ["Original:", "42", "Edited:", "42", "Changed cells: 0"], "With no edits, the edited grid equals the original and 'Changed cells: 0'."
 
 
 def test_edit_back_to_original():

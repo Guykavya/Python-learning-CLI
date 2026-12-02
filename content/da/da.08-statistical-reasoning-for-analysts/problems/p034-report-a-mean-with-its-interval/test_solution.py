@@ -17,7 +17,7 @@ def expected(x, label, unit, level):
 
 
 def test_hand_example():
-    assert report_mean([10, 12, 14, 16, 18], "Mean weight", " kg") == "Mean weight: 14.0 kg (95% CI 10.1 to 17.9; n = 5)"
+    assert report_mean([10, 12, 14, 16, 18], "Mean weight", " kg") == "Mean weight: 14.0 kg (95% CI 10.1 to 17.9; n = 5)", "The report line must match the format exactly: label, mean and unit, then the 95% CI and n."
 
 
 def test_nan_is_dropped_and_not_counted():
@@ -35,7 +35,7 @@ def test_level_90_and_thousands_separator_in_n():
     x = np.random.default_rng(6).normal(100, 20, 1500)
     r = report_mean(x, "Mean", "", level=0.9)
     assert "(90% CI " in r and "n = 1,500" in r, "level=0.9 prints '90% CI'; n = 1,500 has a thousands separator."
-    assert r == expected(x, "Mean", "", 0.9)
+    assert r == expected(x, "Mean", "", 0.9), "The report must equal the reference formatting for level 0.9: check the level is used for the interval."
 
 
 def test_too_few_values():

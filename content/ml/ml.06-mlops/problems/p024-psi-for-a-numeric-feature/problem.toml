@@ -1,0 +1,6 @@
+id = "ml.06.p024"
+title = "PSI for a numeric feature"
+tier = "drill"
+kind = "code"
+topics = ["drift", "PSI", "histogram", "quantile bins", "epsilon clipping"]
+minutes = 25

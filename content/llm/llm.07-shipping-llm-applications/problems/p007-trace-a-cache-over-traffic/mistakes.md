@@ -1,0 +1,6 @@
+- Treating a hit as a fresh put: the stored time does **not** change on a hit, so the entry still expires 30 seconds after its put (request 9).
+- Evicting the entry with the oldest **put** (FIFO) instead of the least recently **used**: at t=12 FIFO would evict `A`, not `B`.
+- Forgetting that the order list changes on every hit (request 3, 6, 8, 10).
+- Off-by-one at the boundary: an age of exactly 30 is still valid (request 8 is a hit, request 9 with age 31 is a miss).
+- Counting an eviction when an expired entry is removed: that is an expiry, and the cache is not over its limit afterwards.
+- Writing the order after the request with the most recent key first: the program prints the least recently used key first.

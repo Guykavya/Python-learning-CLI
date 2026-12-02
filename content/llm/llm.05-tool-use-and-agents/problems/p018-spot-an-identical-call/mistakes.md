@@ -1,0 +1,5 @@
+- `str(args)` as the key: `{'a': 1, 'b': 2}` and `{'b': 2, 'a': 1}` print differently.
+- Counting only consecutive repeats: a model alternating between two calls is never caught.
+- Stopping on the first repeat (`>= 2` with `max_repeats=3`): one honest retry ends the run.
+- Sorting lists inside the arguments: `[1, 2]` and `[2, 1]` can mean different things.
+- A class-level `counts = {}`: every tracker (every run) shares one dict.

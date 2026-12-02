@@ -1,0 +1,6 @@
+id = "llm.05.p002"
+title = "Why a bare loop is dangerous"
+tier = "drill"
+kind = "explain"
+topics = ["agent loop", "risks", "guards", "explain"]
+minutes = 20

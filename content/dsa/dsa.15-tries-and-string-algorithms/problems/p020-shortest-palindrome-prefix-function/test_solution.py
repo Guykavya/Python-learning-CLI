@@ -16,10 +16,10 @@ def slow(s):
 
 
 def test_examples():
-    assert shortest_palindrome("aacecaaa") == "aaacecaaa"
-    assert shortest_palindrome("abcd") == "dcbabcd"
+    assert shortest_palindrome("aacecaaa") == "aaacecaaa", "The shortest palindrome needs the longest palindromic prefix: check the prefix-function of s + '#' + reverse(s)."
+    assert shortest_palindrome("abcd") == "dcbabcd", "When no prefix longer than 1 is a palindrome, the whole reversed tail must be added in front."
     assert shortest_palindrome("aba") == "aba", "Already a palindrome: add nothing."
-    assert shortest_palindrome("") == "" and shortest_palindrome("x") == "x"
+    assert shortest_palindrome("") == "" and shortest_palindrome("x") == "x", "Empty and one-character strings are already palindromes and must come back unchanged."
 
 
 def test_separator_inside_the_string():

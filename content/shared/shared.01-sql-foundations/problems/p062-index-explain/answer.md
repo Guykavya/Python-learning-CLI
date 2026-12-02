@@ -21,3 +21,13 @@ This index also serves `WHERE customer_id = ?` alone, so `idx_orders_customer` b
 |---|---|---|
 | `WHERE customer_id = 7` | SCAN orders | SEARCH ... USING INDEX (customer_id=?) |
 | same + `ORDER BY ordered` | SCAN + TEMP B-TREE | SEARCH ... COVERING INDEX, no sort |
+
+**Checklist: your answer should mention**
+- [ ] ★ SCAN reads every row (O(n)); SEARCH descends a sorted B-tree (O(log n + k))
+- [ ] ★ an expression on the column (`+ 0`, `substr`) cannot use an index on the raw value
+- [ ] rewrite as a comparison on the bare column (a date range) or use an expression index
+- [ ] an index on `(customer_id, ordered)` removes the temp sort (and covers the query)
+- [ ] costs: slower writes (insert, update, delete) and disk space and memory
+- [ ] no help for counting the whole table or a query that returns half of it
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

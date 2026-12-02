@@ -53,6 +53,13 @@ at the cost of a few more lines.
 value instead of a stale copy. The same rule that causes the trap also makes such "live" closures
 possible.
 
-Key ideas to check: closures capture variables not values; one shared variable; lookup at call
-time; defaults evaluated at definition time; each factory call makes a new cell; the signature
-drawback of `label=label`.
+**Checklist: your answer should mention**
+- [ ] ★ The closures capture the one shared variable `label`, not its value at creation
+- [ ] ★ Late binding: `label` is looked up when the lambda is called, after the loop, so `Quit`
+- [ ] A `def` inside the loop behaves the same: not lambda's fault
+- [ ] Default-argument fix `lambda label=label:` works because defaults are evaluated at definition
+- [ ] Factory fix works because each call creates a new scope/cell holding its own value
+- [ ] Drawback of `label=label`: changes the signature, a caller can override it
+- [ ] Late binding helps for "live" closures that read a current setting
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

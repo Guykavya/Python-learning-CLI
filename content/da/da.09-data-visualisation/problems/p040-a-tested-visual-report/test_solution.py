@@ -70,7 +70,7 @@ def test_chart_content(sales):
     w = figs["weekdays"].axes[0]
     w.figure.canvas.draw()
     assert [t.get_text() for t in w.get_xticklabels()] == DAYS, "weekday bars run Monday to Sunday."
-    assert len(w.patches) == 7
+    assert len(w.patches) == 7, "The weekday chart must draw exactly 7 bars, one per day."
     s = figs["stores"].axes[0]
     totals = sorted(sales.groupby("store")["revenue"].sum())
     assert [float(p.get_width()) for p in s.patches] == pytest.approx(totals), "store bars are ascending totals (smallest at the bottom)."

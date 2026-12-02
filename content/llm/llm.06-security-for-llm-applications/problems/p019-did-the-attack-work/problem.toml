@@ -1,0 +1,6 @@
+id = "llm.06.p019"
+title = "Did the attack work?"
+tier = "applied"
+kind = "code"
+topics = ["red team", "effect-based goals", "attack success", "harness"]
+minutes = 40

@@ -1,0 +1,7 @@
+id = "llm.05.p013"
+title = "Why is the model not told to behave?"
+tier = "drill"
+kind = "explain"
+topics = ["least privilege", "policy", "prompt injection", "explain"]
+minutes = 25
+assessment = "explain"

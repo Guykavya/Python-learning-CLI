@@ -1,0 +1,6 @@
+id = "llm.06.p011"
+title = "Recipients and budgets for outbound actions"
+tier = "applied"
+kind = "code"
+topics = ["recipient allow-list", "budgets", "domain matching", "exfiltration"]
+minutes = 35

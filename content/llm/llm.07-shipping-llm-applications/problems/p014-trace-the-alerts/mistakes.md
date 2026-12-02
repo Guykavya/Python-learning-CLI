@@ -1,0 +1,7 @@
+- Taking the p95 as the 7th value (`int(0.95 x 8)`) instead of the 8th (`ceil(7.6)`); with 8 values the p95 is the largest.
+- Leaving the timeout out of the latency percentiles because it "failed": it is the slowest request in the window.
+- Using 8 as the denominator for the citation rate (62.5 %): it is computed over the 6 answered, not refused requests.
+- Using 8 as the denominator for the refusal rate: refusals are judged among the 7 answered requests.
+- Firing `errors` because 0.125 "is not below" 0.125: the rule says `above`, and equal is not above.
+- Firing `citations` because 83.3 % is below 90 %: the rule needs 10 requests and the window has 8, so it is skipped before any comparison.
+- Format slips: `:.1%` gives `12.5%` (it multiplies by 100), the cost line has five decimals, and the threshold prints as `2.0`, not `2`.

@@ -1,0 +1,6 @@
+id = "ds.08.p026"
+title = "Matrix factorisation by SGD"
+tier = "deep"
+kind = "code"
+topics = ["matrix factorisation", "SGD", "latent factors", "overfitting", "RMSE"]
+minutes = 55

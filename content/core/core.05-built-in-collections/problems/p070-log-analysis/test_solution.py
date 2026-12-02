@@ -23,16 +23,16 @@ def test_example():
     data = "6\n1 asha home\n1 ravi cart\n2 asha home\n2 meena home\n3 asha about\n3 ravi home\n"
     assert run(data) == [
         "Events: 6", "Distinct users: 3", "Top pages:", "  home 4", "  about 1", "  cart 1",
-        "Loyal users: asha", "Busiest day: 1 (2)"]
+        "Loyal users: asha", "Busiest day: 1 (2)"], "Compare each report line with the example: events, distinct users, busiest day, loyal users, and so on. Check how you count and sort."
 
 
 def test_empty():
-    assert run("0\n") == ["Events: 0"]
+    assert run("0\n") == ["Events: 0"], "With zero events print only 'Events: 0'."
 
 
 def test_no_loyal_users():
     out = run("2\n1 a x\n2 b x\n")
-    assert out[-2] == "Loyal users: none"
+    assert out[-2] == "Loyal users: none", "If nobody was active on enough days, the line must say 'Loyal users: none'. Check the empty case when you join names."
 
 
 def test_busiest_tie_smaller_day():
@@ -42,7 +42,7 @@ def test_busiest_tie_smaller_day():
 
 def test_single_day_everyone_loyal():
     out = run("3\n7 z p\n7 y p\n7 z q\n")
-    assert out[1] == "Distinct users: 2" and out[-2] == "Loyal users: y z"
+    assert out[1] == "Distinct users: 2" and out[-2] == "Loyal users: y z", "With one day, both users are loyal and listed sorted. Check 'Distinct users' counts people, not events."
 
 
 def test_large_is_fast():
@@ -51,4 +51,4 @@ def test_large_is_fast():
     out = run("\n".join(lines) + "\n")
     assert out[1] == "Distinct users: 50000", (
         "Use a set for distinct users; checking a list for each of 200,000 lines is O(n^2).")
-    assert out[-1].startswith("Busiest day: 0 (")
+    assert out[-1].startswith("Busiest day: 0 ("), "The busiest day line must start with 'Busiest day: 0 ('. Check you pick the day with the most events and break ties by the smaller day."

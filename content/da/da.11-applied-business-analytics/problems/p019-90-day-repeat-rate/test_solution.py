@@ -21,7 +21,7 @@ def test_counts():
     r = repeat_rate_90d(ORD, CUS, ASOF)
     assert r["eligible"] == 5, f"d is not eligible (89 days); a, b, c, e, f are: 5, got {r['eligible']}"
     assert r["repeaters"] == 3, f"a (75 days), c (exactly 90 days) and f (same day) repeat; got {r['repeaters']}"
-    assert r["rate_pct"] == pytest.approx(60.0)
+    assert r["rate_pct"] == pytest.approx(60.0), "The rate is repeaters over eligible customers: 3 of 5 is 60.0 percent."
 
 
 def test_boundary_customers():
@@ -38,4 +38,4 @@ def test_naive_denominator_is_wrong():
 
 def test_plain_types():
     r = repeat_rate_90d(ORD, CUS, ASOF)
-    assert type(r["eligible"]) is int and type(r["repeaters"]) is int and type(r["rate_pct"]) is float
+    assert type(r["eligible"]) is int and type(r["repeaters"]) is int and type(r["rate_pct"]) is float, "Return plain Python types: int for eligible and repeaters, float for rate_pct."

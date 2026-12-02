@@ -1,0 +1,6 @@
+id = "ml.05.p014"
+title = "A learning rate that destroys the model"
+tier = "deep"
+kind = "explain"
+topics = ["learning rate", "catastrophic forgetting", "warm-up", "collapse", "ln 2", "explain"]
+minutes = 25

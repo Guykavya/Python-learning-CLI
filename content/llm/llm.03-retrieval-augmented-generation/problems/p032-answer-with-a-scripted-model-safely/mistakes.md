@@ -1,0 +1,4 @@
+- Returning the last reply's answer when it is still invalid.
+- Letting a `ValueError` from parsing escape.
+- Repairing without sending back the rejected reply.
+- Accepting `answerable: true` without validation because the JSON parsed.

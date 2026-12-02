@@ -31,7 +31,7 @@ def test_same_labels_in_different_order():
 
 def test_no_common_labels_and_empty():
     out = combine_months(pd.Series([1], index=["a"]), pd.Series([2], index=["b"]))
-    assert out.to_dict() == {"a": 1, "b": 2}
+    assert out.to_dict() == {"a": 1, "b": 2}, f"labels in only one month must still appear (add with fill_value=0), got {out.to_dict()!r}"
     empty = pd.Series([], dtype="int64")
     out = combine_months(empty, pd.Series([4], index=["q"]))
     assert out.to_dict() == {"q": 4} and str(out.dtype) == "int64", "an empty month adds nothing; dtype stays int64."

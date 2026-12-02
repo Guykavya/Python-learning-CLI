@@ -35,7 +35,7 @@ def test_symptom1_total_revenue_counts_each_order_once():
         "total_revenue must equal the orders' own total, 530. Got %s: merging orders with SEVERAL payments per order "
         "repeats each order once per payment (fan-out), so its amount is summed again. Aggregate the payments to one "
         "row per order BEFORE the merge." % total)
-    assert type(total) is float
+    assert type(total) is float, f"total_revenue must be a plain float (use float()), got {type(total).__name__}"
 
 
 def test_symptom2_row_count_of_the_base_table_is_preserved():
@@ -74,8 +74,8 @@ def test_orphan_payment_ignored():
 def test_no_payments_at_all():
     empty = payments().iloc[:0]
     r = revenue_report(orders(), empty)
-    assert r["total_revenue"] == pytest.approx(530.0) and r["orders"] == 5 and r["paid_orders"] == 0
-    assert r["table"]["n_payments"].tolist() == [0] * 5
+    assert r["total_revenue"] == pytest.approx(530.0) and r["orders"] == 5 and r["paid_orders"] == 0, f"with no payments every order stays: expected total 530.0, 5 orders, 0 paid orders, got {r['total_revenue']!r}, {r['orders']!r}, {r['paid_orders']!r}"
+    assert r["table"]["n_payments"].tolist() == [0] * 5, f"every order must show n_payments 0 (fill the missing counts with 0), got {r['table']['n_payments'].tolist()!r}"
 
 
 def test_random_against_a_loop():
@@ -89,7 +89,7 @@ def test_random_against_a_loop():
     paid_ids = {oid for _, oid, st, _ in rows if st == "paid"}
     r = revenue_report(o, p)
     assert r["total_revenue"] == pytest.approx(sum(o["amount"])), "total must equal the order total on random data."
-    assert r["orders"] == 60 and len(r["table"]) == 60
+    assert r["orders"] == 60 and len(r["table"]) == 60, f"the report must have 60 orders and 60 table rows, got orders={r['orders']!r} and {len(r['table'])} rows: do not repeat or drop orders"
     assert r["paid_orders"] == len(paid_ids & set(range(1, 61))), "paid_orders differs from a plain loop."
 
 

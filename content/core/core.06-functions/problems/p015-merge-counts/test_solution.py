@@ -2,7 +2,7 @@ from solution import merge_counts
 
 
 def test_example():
-    assert merge_counts({"tea": 3, "milk": 1}, {"milk": 2, "bread": 5}) == {"tea": 3, "milk": 3, "bread": 5}
+    assert merge_counts({"tea": 3, "milk": 1}, {"milk": 2, "bread": 5}) == {"tea": 3, "milk": 3, "bread": 5}, "Case merge_counts({'tea': 3, 'milk': 1}, {'milk': 2, 'bread': 5}): merge_counts must add the counts of equal keys across all dicts, without changing the inputs."
 
 
 def test_order_first_seen():
@@ -21,7 +21,7 @@ def test_none_given():
 def test_one_dict_is_copied():
     d = {"x": 1}
     r = merge_counts(d)
-    assert r == {"x": 1}
+    assert r == {"x": 1}, "A single dict must be copied into a new dict: the result must be equal to it and not change it."
     assert r is not d, "Return a NEW dict, even for one input."
 
 
@@ -36,4 +36,4 @@ def test_inputs_unchanged():
 
 def test_many():
     dicts = [{"n": 1} for _ in range(100)]
-    assert merge_counts(*dicts) == {"n": 100}
+    assert merge_counts(*dicts) == {"n": 100}, 'Case merge_counts(*dicts): merge_counts must add the counts of equal keys across all dicts, without changing the inputs.'

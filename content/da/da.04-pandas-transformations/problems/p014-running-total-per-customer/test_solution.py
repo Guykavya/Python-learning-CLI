@@ -21,7 +21,7 @@ def test_sorted_and_reindexed():
         "sort by customer_id, then order_date, then order_id: A(1, 2, 3), B(5 on Jan 1, then 4), C(6). "
         "Got %s." % out["order_id"].tolist())
     assert out.index.tolist() == list(range(6)), "index 0..n-1 after sorting (ignore_index=True or reset_index(drop=True))."
-    assert list(out.columns) == ["order_id", "customer_id", "order_date", "amount", "running_spend"]
+    assert list(out.columns) == ["order_id", "customer_id", "order_date", "amount", "running_spend"], f"columns must be order_id, customer_id, order_date, amount, running_spend, got {list(out.columns)!r}"
 
 
 def test_running_total_restarts_per_customer():

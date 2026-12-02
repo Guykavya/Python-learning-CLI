@@ -1,0 +1,7 @@
+LinearSVC loss: squared_hinge
+LinearSVC penalty: l2
+LinearSVC intercept_scaling: 1
+SVC has a 'loss' parameter: False
+same default C: True
+same objective by default: False
+after loss='hinge', intercept_scaling=100: hinge 100

@@ -57,7 +57,7 @@ import random
 
 
 def test_example():
-    assert run("3\n1000000000000 6 1000000007\n6 3 7\n10 7 7\n") == ["333332169", "2", "-1"]
+    assert run("3\n1000000000000 6 1000000007\n6 3 7\n10 7 7\n") == ["333332169", "2", "-1"], "Modular answers are wrong: use pow(a, b, p) and pow(b, p - 2, p) style inverses, and print -1 when there is no inverse."
 
 
 def test_small_primes_and_zero_numerator():
@@ -78,7 +78,7 @@ def test_large_values_satisfy_the_definition():
         cases.append((rng.randint(0, 10**18), rng.randint(0, 10**18), p))
     stdin = f"{len(cases)}\n" + "".join(f"{a} {b} {p}\n" for a, b, p in cases)
     got = run(stdin, timeout=10)
-    assert len(got) == len(cases)
+    assert len(got) == len(cases), "The program must print one line per test case: did you stop early or print extra lines?"
     for (a, b, p), g in zip(cases, got):
         if b % p == 0:
             assert g == "-1", f"b = {b} is a multiple of p = {p}: expected -1, got {g}."

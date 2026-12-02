@@ -41,11 +41,11 @@ def test_no_line_too_long():
     out = run("25\n" + text + "\n")
     body = out[:out.index("-" * 25)]
     assert all(len(line) <= 25 for line in body), "Every wrapped line must be at most `width` characters."
-    assert body == textwrap.wrap(text, 25)
+    assert body == textwrap.wrap(text, 25), "The wrapped lines must match textwrap.wrap(text, width): do not break words and do not add extra spaces."
 
 
 def test_preview_fits():
     text = "Unicode text like café and naïve wraps just like ASCII text does"
     out = run("24\n" + text + "\n")
     assert out[-1] == "Unicode text like ...", "The preview must fit in the width, including ' ...'."
-    assert len(out[-1]) <= 24
+    assert len(out[-1]) <= 24, "The preview line must fit in the width, counting the ' ...' at the end."

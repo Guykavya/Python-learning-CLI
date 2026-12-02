@@ -1,0 +1,6 @@
+id = "ml.04.p024"
+title = "Sinusoidal positions"
+tier = "applied"
+kind = "code"
+topics = ["positional encoding", "sinusoidal", "relative position", "self-attention", "permutation", "broadcasting"]
+minutes = 25

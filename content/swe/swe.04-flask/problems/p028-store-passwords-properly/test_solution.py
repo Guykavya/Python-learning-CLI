@@ -20,10 +20,10 @@ def add_user(name, password):
 def test_correct_and_wrong_password(app):
     with app.app_context():
         user = add_user("asha", "correct horse")
-        assert user.check_password("correct horse") is True
+        assert user.check_password("correct horse") is True, "check_password must return True for the right password"
         assert user.check_password("wrong") is False, "A wrong password must give False."
         assert user.check_password("Correct horse") is False, "Passwords are case-sensitive."
-        assert user.check_password("") is False
+        assert user.check_password("") is False, "check_password must return False for the empty password"
 
 
 def test_the_plain_password_is_not_stored(app):
@@ -46,7 +46,7 @@ def test_same_password_gives_different_hashes(app):
         a = add_user("asha", "same password")
         b = add_user("ravi", "same password")
         assert a.password_hash != b.password_hash, "Two equal passwords must not give equal hashes: a random salt is part of each hash."
-        assert a.check_password("same password") and b.check_password("same password")
+        assert a.check_password("same password") and b.check_password("same password"), "Two users with the same password must both be able to log in: salt each hash separately"
 
 
 def test_set_password_rejects_bad_values(app):
@@ -61,15 +61,15 @@ def test_set_password_rejects_bad_values(app):
 def test_user_without_a_hash_never_matches(app):
     with app.app_context():
         user = User(username="nohash")
-        assert user.check_password("anything") is False
+        assert user.check_password("anything") is False, "check_password must be False when no password has been set"
         assert user.check_password("") is False, "An empty password must not match a missing hash."
 
 
 def test_non_string_input_is_false(app):
     with app.app_context():
         user = add_user("asha", "correct horse")
-        assert user.check_password(None) is False
-        assert user.check_password(123) is False
+        assert user.check_password(None) is False, "check_password(None) must return False, not raise an error"
+        assert user.check_password(123) is False, "check_password(123) must return False, not raise an error"
 
 
 def test_the_hash_is_not_exposed(app):
@@ -84,4 +84,4 @@ def test_changing_the_password(app):
         user = add_user("asha", "old password")
         user.set_password("new password")
         db.session.commit()
-        assert user.check_password("new password") and not user.check_password("old password")
+        assert user.check_password("new password") and not user.check_password("old password"), "After changing the password only the new one must work and the old one must fail"

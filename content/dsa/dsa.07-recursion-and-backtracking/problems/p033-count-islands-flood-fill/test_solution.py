@@ -71,7 +71,7 @@ def snake(n):
 def test_snake_island_needs_explicit_stack():
     grid = snake(49)
     cells = sum(row.count("#") for row in grid)
-    assert cells > 1200
+    assert cells > 1200, "The test grid must be big enough (more than 1200 land cells) to force a deep walk: do not change the grid builder."
     try:
         got = count_islands(grid)
     except RecursionError:

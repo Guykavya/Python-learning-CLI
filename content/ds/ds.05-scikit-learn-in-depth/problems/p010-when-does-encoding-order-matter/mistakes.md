@@ -1,0 +1,3 @@
+- Saying one-hot is "always better": with thousands of levels it is the wrong tool.
+- Explaining cross-fitting as "to avoid overfitting the model" without saying that the row's own label leaks into its feature.
+- Forgetting the second reason of the chapter (raw price against a log-price model).

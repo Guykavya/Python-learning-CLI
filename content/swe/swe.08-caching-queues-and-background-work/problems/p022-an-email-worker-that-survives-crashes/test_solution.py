@@ -16,7 +16,7 @@ def _log(path):
 def test_no_crash(crash_run):
     provider, states, path = crash_run(init_email_log, make_safe_handler)
     assert len(provider.outbox) == 1, f"One job, no crash: exactly one e-mail, got {len(provider.outbox)}."
-    assert states == ["done"]
+    assert states == ["done"], "After the worker finishes the job state must be 'done'."
     assert _log(path) == [("welcome:7", "ada@example.com", "sent", "msg-1")], \
         f"The log must hold one row: key 'welcome:<user_id>', the address, state 'sent' and the provider's message id; got {_log(path)}"
 
@@ -50,7 +50,7 @@ def test_lost_response(crash_run):
     provider, states, _ = crash_run(init_email_log, make_safe_handler, lose_response=True)
     assert len(provider.outbox) == 1, \
         "The provider sent the message but the answer was lost (ProviderTimeout). The retry must send the SAME key so nothing is sent twice."
-    assert states == ["done"]
+    assert states == ["done"], "After a crash and retry the job must end 'done'."
 
 
 def test_enqueued_twice(crash_run):
@@ -62,7 +62,7 @@ def test_enqueued_twice(crash_run):
 
 def test_enqueued_twice_and_crash(crash_run):
     provider, states, _ = crash_run(init_email_log, make_safe_handler, "after-send", duplicate_jobs=2)
-    assert len(provider.outbox) == 1 and states == ["done", "done"]
+    assert len(provider.outbox) == 1 and states == ["done", "done"], "Each email must be sent exactly once and all jobs done."
 
 
 def test_key_reaches_the_provider(crash_run):
@@ -85,4 +85,4 @@ def test_init_is_repeatable(tmp_path):
     path = str(tmp_path / "c.db")
     init_email_log(path)
     init_email_log(path)            # a second start of the worker must not fail
-    assert _log(path) == []
+    assert _log(path) == [], "Calling init_email_log twice must not fail and must leave the log empty."

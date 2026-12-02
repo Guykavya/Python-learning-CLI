@@ -1,0 +1,7 @@
+id = "ml.07.p020"
+title = "Build: the optimisation kit and report"
+tier = "challenge"
+kind = "code"
+topics = ["project", "quantisation", "pruning", "ONNX", "Pareto front", "trade-off report", "build"]
+minutes = 90
+assessment = "build"

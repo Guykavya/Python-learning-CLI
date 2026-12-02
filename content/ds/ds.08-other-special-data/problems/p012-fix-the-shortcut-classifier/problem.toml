@@ -1,0 +1,7 @@
+id = "ds.08.p012"
+title = "Fix the shortcut classifier"
+tier = "applied"
+kind = "code"
+topics = ["shortcut learning", "spurious feature", "preprocessing", "pipeline", "fix"]
+minutes = 40
+assessment = "fix"

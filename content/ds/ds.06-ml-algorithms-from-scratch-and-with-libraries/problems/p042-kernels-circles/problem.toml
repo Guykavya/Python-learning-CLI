@@ -1,0 +1,6 @@
+id = "ds.06.p042"
+title = "Kernels: circles"
+tier = "applied"
+kind = "code"
+topics = ["SVM", "RBF kernel", "kernel matrix", "pipeline"]
+minutes = 30

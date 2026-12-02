@@ -130,7 +130,7 @@ def test_gives_up_after_max_attempts():
     with pytest.raises(httpx.HTTPStatusError) as info:
         call(handler, base_delay=10.0)
     assert len(calls) == 4, f"max_attempts=4 means 4 requests in total; the server saw {len(calls)}."
-    assert info.value.response.status_code == 500
+    assert info.value.response.status_code == 500, "After the last attempt, re-raise the HTTP error so the caller sees the status code. Check you do not swallow it."
 
 
 def test_cap_values():
@@ -171,7 +171,7 @@ def test_transport_errors_are_retried():
     assert result["data"] == [{"id": 101}] and len(calls) == 3, (
         "ConnectError and ReadTimeout are httpx.TransportError: temporary, so retry them."
     )
-    assert sleep.delays == pytest.approx([1.0, 2.0])
+    assert sleep.delays == pytest.approx([1.0, 2.0]), "Transport errors are retried with backoff: the sleeps must be 1.0 then 2.0 seconds. Check the delay doubles and no sleep follows the last try."
 
 
 def test_transport_error_every_time_raises_it():

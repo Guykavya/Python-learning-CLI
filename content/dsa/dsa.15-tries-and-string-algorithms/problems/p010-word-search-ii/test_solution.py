@@ -42,7 +42,7 @@ def test_report_once():
     board = [list("aa"), list("aa")]
     got = find_words(board, ["aa", "aa", "aaa"])
     assert got == ["aa", "aaa"], f"Each word once, sorted: expected ['aa', 'aaa'], got {got}."
-    assert find_words([list("a")], ["a", "b"]) == ["a"]
+    assert find_words([list("a")], ["a", "b"]) == ["a"], "A single-cell board must find a word of one letter and must not report words that are absent."
 
 
 def test_word_longer_than_board():

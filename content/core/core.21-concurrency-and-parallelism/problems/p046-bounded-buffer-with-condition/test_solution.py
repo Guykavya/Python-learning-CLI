@@ -30,7 +30,7 @@ def test_fifo_in_one_thread():
     assert len(buf) == 3, f"len is {len(buf)} after 3 puts."
     got = [buf.get(), buf.get(), buf.get()]
     assert got == ["a", "b", "c"], f"Got {got}. First in, first out: popleft(), not pop()."
-    assert len(buf) == 0
+    assert len(buf) == 0, f"len is {len(buf)} after taking all items: get must remove the item from the buffer."
 
 
 def test_get_on_empty_times_out():
@@ -76,13 +76,13 @@ def test_put_blocks_while_full():
     time.sleep(0.1)
     assert thread.is_alive(), f"put() on a full buffer did not wait ({box}). It must block."
     assert len(buf) == 1, f"The buffer holds {len(buf)} items but its capacity is 1."
-    assert buf.get(timeout=1) == 1
+    assert buf.get(timeout=1) == 1, f"get returned a different item: items must come out in the order they were put (1 first)."
     thread.join(timeout=2)
     assert not thread.is_alive(), (
         "The blocked put() never woke up after get() made room. Call cond.notify_all() after "
         "removing an item too."
     )
-    assert buf.get(timeout=1) == 2
+    assert buf.get(timeout=1) == 2, f"get returned a different item: after 1 is taken, the blocked put of 2 must go in and come out next."
 
 
 def test_many_producers_and_consumers():

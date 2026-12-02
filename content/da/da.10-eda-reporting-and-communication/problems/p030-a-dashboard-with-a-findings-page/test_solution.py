@@ -34,7 +34,7 @@ def test_monthly_kpis():
     k = monthly_kpis(*tiny())
     assert list(k.columns) == ["opening_actives", "churned", "churn_rate_pct", "on_time_pct"], f"columns, got {list(k.columns)}"
     jan, feb = k.loc[pd.Period("2024-01")], k.loc[pd.Period("2024-02")]
-    assert (jan["opening_actives"], jan["churned"]) == (3, 1) and jan["churn_rate_pct"] == pytest.approx(100 / 3)
+    assert (jan["opening_actives"], jan["churned"]) == (3, 1) and jan["churn_rate_pct"] == pytest.approx(100 / 3), "January: 3 customers open the month and 1 churns, so churn is 100 / 3 percent."
     assert jan["on_time_pct"] == pytest.approx(500 / 6), "1 late box in 6 January rows."
     assert (feb["opening_actives"], feb["churned"]) == (2, 1), "February: customers 2 and 3 open it, 3 leaves."
 
@@ -70,14 +70,14 @@ def churn_tile(at):
 def test_default_view_matches_the_logic(data):
     at = AppTest.from_function(app, default_timeout=60).run()
     assert not at.exception, f"the app raised: {[e.value for e in at.exception]}"
-    assert at.title[0].value == "FreshBox: churn dashboard"
+    assert at.title[0].value == "FreshBox: churn dashboard", "The page title must be exactly 'FreshBox: churn dashboard'."
     assert [m.label for m in at.sidebar.multiselect] == ["Channel", "Plan", "City"], "three filters in the sidebar."
     assert [t.label for t in at.tabs] == ["Findings", "Explore"], "two tabs: Findings and Explore."
     k = monthly_kpis(*data)
     last = k.index[-1]
     assert [m.label for m in at.metric] == [f"Opening actives, {last}", f"Monthly churn, {last}", f"Boxes on time, {last}"], f"metric labels, got {[m.label for m in at.metric]}"
     assert churn_tile(at) == f"{k['churn_rate_pct'].iloc[-1]:.1f}%", "the churn tile must equal the logic's KPI for the last month."
-    assert at.metric[0].value == f"{int(k['opening_actives'].iloc[-1]):,}"
+    assert at.metric[0].value == f"{int(k['opening_actives'].iloc[-1]):,}", "The opening actives tile must show the logic's number with a thousands separator."
     assert finding_text(k, baseline(k)) in [m.value for m in at.markdown], "the Findings tab shows finding_text(...)."
 
 
@@ -93,7 +93,7 @@ def test_empty_selection_shows_a_warning():
     at = AppTest.from_function(app, default_timeout=60).run()
     at.sidebar.multiselect[1].set_value([]).run()
     assert not at.exception, "an empty filter must not crash the app."
-    assert [w.value for w in at.warning] == ["Select at least one value in every filter."]
+    assert [w.value for w in at.warning] == ["Select at least one value in every filter."], "An empty selection must show exactly the one warning text, not crash or stay silent."
     assert len(at.metric) == 0, "no KPI tiles for an empty selection."
 
 

@@ -1,0 +1,6 @@
+id = "ds.06.p038"
+title = "The hinge loss"
+tier = "drill"
+kind = "code"
+topics = ["SVM", "hinge loss", "margin", "objective"]
+minutes = 15

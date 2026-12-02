@@ -1,0 +1,6 @@
+- Logging `request["text"]` "after redaction": the chapter shows that the street address and the card ending survive a regex redactor. Log the length.
+- `hashlib.sha256(user_id)` without a key: anyone who can guess ids can build a table and reverse every pseudonym.
+- Reading the key from `os.environ` inside the function: untestable, and it hides a dependency. Pass it in.
+- Logging the tool **arguments** "because they are useful": they contain recipients, order ids and message bodies.
+- Truncating the pseudonym to 8 characters and calling it unique: 16 hex characters (64 bits) make collisions among millions of users very unlikely.
+- Adding "just one more field" (the customer's name, the first words of the message): every field is a new place for personal data.

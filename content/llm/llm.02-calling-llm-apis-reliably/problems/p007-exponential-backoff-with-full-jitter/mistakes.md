@@ -1,0 +1,4 @@
+- No cap, so the tenth retry waits over four minutes.
+- Jitter added on top of the ceiling (`ceiling + random`), which keeps the clients synchronised at the ceiling.
+- Treating `Retry-After` as a maximum instead of a minimum.
+- Creating a new `random.Random()` inside the function, so tests cannot reproduce it.

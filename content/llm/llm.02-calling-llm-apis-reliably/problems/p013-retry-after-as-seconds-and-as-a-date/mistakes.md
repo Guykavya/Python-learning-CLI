@@ -1,0 +1,3 @@
+- Treating an unparseable header as 0 (retry immediately) instead of "no advice".
+- Forgetting the date form of the header.
+- Letting a negative value through as a negative sleep.

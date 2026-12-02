@@ -12,7 +12,7 @@ def test_chapter_tree():
     st = SegTree([5, 3, 8, 6, 2, 7, 4, 1])
     assert st.t[1:16] == [36, 22, 14, 8, 14, 9, 5, 5, 3, 8, 6, 2, 7, 4, 1], (
         f"t[1:16] should be the chapter's tree, got {st.t[1:16]}. Root at 1, children 2i and 2i + 1.")
-    assert (st.query(2, 7), st.query(0, 8), st.query(3, 4), st.query(5, 5)) == (27, 36, 6, 0)
+    assert (st.query(2, 7), st.query(0, 8), st.query(3, 4), st.query(5, 5)) == (27, 36, 6, 0), "Segment-tree range sums are wrong: ranges are half-open [l, r), so query(2, 7) covers indices 2..6; check the overlap cases."
 
 
 def test_not_power_of_two():
@@ -20,12 +20,12 @@ def test_not_power_of_two():
     assert st.t[1] == 15 and st.t[2] == 3 and st.t[3] == 12, (
         "For n = 5: root [0,5) = 15, left child [0,2) = 3, right child [2,5) = 12 (mid = (lo + hi) // 2).")
     assert len(st.t) >= 16, "The recursive layout needs room for index 15 when n = 5: use 4n."
-    assert [st.query(l, r) for l, r in [(0, 5), (1, 4), (4, 5), (2, 2)]] == [15, 9, 5, 0]
+    assert [st.query(l, r) for l, r in [(0, 5), (1, 4), (4, 5), (2, 2)]] == [15, 9, 5, 0], "Range sums on this array are wrong: check that a fully covered node returns its stored sum and a disjoint node returns 0."
 
 
 def test_single_element():
     st = SegTree([42])
-    assert st.query(0, 1) == 42 and st.query(0, 0) == 0 and st.query(1, 1) == 0
+    assert st.query(0, 1) == 42 and st.query(0, 0) == 0 and st.query(1, 1) == 0, "Edge cases: query(0, 1) is one element and an empty range (l == r) must return 0."
 
 
 def test_random_against_sum():

@@ -1,0 +1,6 @@
+id = "llm.04.p011"
+title = "Synthetic cases: cheap and dangerous"
+tier = "drill"
+kind = "explain"
+topics = ["synthetic data", "evaluation datasets", "bias", "explain"]
+minutes = 25

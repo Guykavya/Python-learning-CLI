@@ -1,0 +1,6 @@
+id = "llm.05.p023"
+title = "Compact old tool results"
+tier = "applied"
+kind = "code"
+topics = ["context window", "token cost", "transcript", "immutability"]
+minutes = 25

@@ -23,7 +23,7 @@ def run(stdin: str) -> list[str]:
 
 def test_example():
     assert run("202\n") == ["bin: 11001010", "oct: 312", "hex: ca", "prefixed: 0b11001010 0o312 0xca",
-                            "byte: 11001010", "grouped: 1100_1010"]
+                            "byte: 11001010", "grouped: 1100_1010"], "Check each base line: b, o and x formats, the prefixed forms with #, a width of 8 with zeros, and grouping with '_' every 4 digits."
 
 
 def test_zero():
@@ -38,5 +38,5 @@ def test_small_is_padded():
 def test_large_not_cut():
     out = run("1000000\n")
     assert out[4] == "byte: 11110100001001000000", "Width is a minimum; long numbers are shown in full."
-    assert out[5] == "grouped: 1111_0100_0010_0100_0000"
-    assert out[2] == "hex: f4240"
+    assert out[5] == "grouped: 1111_0100_0010_0100_0000", "The grouped line uses '_' every 4 binary digits (format spec '_b' style grouping)."
+    assert out[2] == "hex: f4240", "The hex line is plain lowercase hex without the 0x prefix."

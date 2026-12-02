@@ -24,9 +24,11 @@
    version, and check that the new one gives the same result.
 
 **Checklist: your answer should mention**
-- [ ] a Python call per group (cost grows with the number of groups)
-- [ ] built-in aggregations are vectorised
+- [ ] ★ a Python call per group (cost grows with the number of groups)
+- [ ] ★ built-in aggregations are vectorised
 - [ ] `transform` with built-in names for per-row group statistics
 - [ ] sort + head (or rank) for top-N per group
 - [ ] grouping columns are not passed in pandas 3; use `d.name`
 - [ ] measure first, then compare results
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -1,0 +1,4 @@
+- Raising the exception inside `classify_status` (the caller wants to log it first).
+- Dropping `retry_after`, so the retry loop ignores the provider's request to wait.
+- A case-sensitive check for "too long".
+- Making unknown 4xx codes retryable.

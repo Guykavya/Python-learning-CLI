@@ -2,7 +2,7 @@ from solution import build_profile
 
 
 def test_example():
-    assert build_profile("Asha", age=19, city="Pune") == {"name": "Asha", "age": 19, "city": "Pune"}
+    assert build_profile("Asha", age=19, city="Pune") == {"name": "Asha", "age": 19, "city": "Pune"}, "Case build_profile('Asha', age=19, city='Pune'): build_profile must start with name, add the keyword details, and build a fresh dict each call."
 
 
 def test_name_only():
@@ -35,4 +35,4 @@ def test_new_dict_each_time():
     a = build_profile("A", x=1)
     b = build_profile("B")
     assert b == {"name": "B"}, "Each call must build a new dict; nothing from an earlier call may leak in."
-    assert a is not b
+    assert a is not b, "Each call must return a different dict object, not one shared dict."

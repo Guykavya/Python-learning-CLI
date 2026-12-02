@@ -1,0 +1,6 @@
+id = "llm.04.p001"
+title = "Normalise, exact match, contains"
+tier = "drill"
+kind = "code"
+topics = ["answer metrics", "normalisation", "exact match", "regular expressions"]
+minutes = 25

@@ -40,7 +40,7 @@ def test_classmethod_called_on_an_instance_gets_the_class():
     assert type(t) is Temperature and t.celsius == 0, (
         "Called on an instance, a class method still receives the CLASS. Bind to owner, not to instance."
     )
-    assert Temperature(5).describe() == "Temperature"
+    assert Temperature(5).describe() == "Temperature", "describe on an instance must still pass the class (Temperature) to the function, not the instance."
 
 
 def test_classmethod_passes_the_subclass():
@@ -76,7 +76,7 @@ def test_classmethod_get_without_owner():
 def test_keyword_arguments_pass_through():
     Temperature, _ = make_classes()
     assert Temperature.from_fahrenheit(f=212).celsius == 100, "Keyword arguments must reach the function."
-    assert Temperature.c_to_f(c=0) == 32
+    assert Temperature.c_to_f(c=0) == 32, "The StaticMethod must pass keyword arguments through: c_to_f(c=0) is 32."
 
 
 def test_staticmethod_on_class_and_instance():
@@ -102,8 +102,8 @@ def test_staticmethod_object_is_callable():
 
 def test_descriptors_are_the_learners_own():
     Temperature, _ = make_classes()
-    assert type(Temperature.__dict__["describe"]) is ClassMethod
-    assert type(Temperature.__dict__["c_to_f"]) is StaticMethod
+    assert type(Temperature.__dict__["describe"]) is ClassMethod, "describe must be stored as your ClassMethod object in the class dict, not as the built-in classmethod."
+    assert type(Temperature.__dict__["c_to_f"]) is StaticMethod, "c_to_f must be stored as your StaticMethod object in the class dict, not as the built-in staticmethod."
     assert not issubclass(ClassMethod, classmethod) and not issubclass(StaticMethod, staticmethod), (
         "Write the descriptors yourself; do not subclass the built-ins."
     )

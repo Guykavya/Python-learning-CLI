@@ -47,7 +47,7 @@ def test_add_and_contains():
     s.add("a")
     s.add("b")
     assert "a" in s and "b" in s and "c" not in s, "__contains__ must find added items and nothing else."
-    assert len(s) == 2
+    assert len(s) == 2, "Two different items added: len must be 2."
 
 
 def test_no_duplicates():
@@ -74,7 +74,7 @@ def test_unhashable():
 
 def test_many_items():
     s = ToySet(range(0, 20_000, 2))
-    assert len(s) == 10_000
+    assert len(s) == 10_000, "10000 different items added: len must be 10000, also after resizes."
     assert all(i in s for i in range(0, 20_000, 2)), "Every added item must still be found after many resizes."
     assert not any(i in s for i in range(1, 20_000, 2)), "Items never added must not be found."
 
@@ -101,7 +101,7 @@ def test_remove_keeps_the_chain():
         "Removing must leave a tombstone (a 'deleted' marker), not an empty slot. An empty slot would stop "
         "the probe early and 'lose' b and c, which sit further along the chain."
     )
-    assert Collide("a") not in s and len(s) == 2
+    assert Collide("a") not in s and len(s) == 2, "After remove, 'a' must be absent and only b and c remain."
 
 
 def test_readd_after_remove_no_duplicate():
@@ -112,7 +112,7 @@ def test_readd_after_remove_no_duplicate():
         "b is already further along the chain. Before reusing the first tombstone you meet, keep probing "
         "to check that the item is not already in the set."
     )
-    assert [x.name for x in s] == ["b"]
+    assert [x.name for x in s] == ["b"], "The set must hold only b once: do not add an item that is already there."
 
 
 def test_tombstone_reused_or_cleaned():
@@ -120,7 +120,7 @@ def test_tombstone_reused_or_cleaned():
     for i in range(1_000):
         s.add(i)
         s.remove(i)
-    assert len(s) == 0
+    assert len(s) == 0, "After adding and removing every item the set must be empty."
     assert 5 not in s, "Lookups must end even when many slots hold tombstones (count them in the load)."
     assert s.capacity == 8, (
         "Resizing rebuilds the table from the LIVE items only, choosing the smallest power of two (at least 8) "
@@ -132,7 +132,7 @@ def test_compares_hash_before_eq():
     Counted.eq_calls = 0
     s = ToySet([Counted(1), Counted(9)])  # 1 and 9 land in the same slot of an 8-slot table
     Counted.eq_calls = 0
-    assert Counted(9) in s
+    assert Counted(9) in s, "The item 9 must be found: probe past the colliding item 1."
     assert Counted.eq_calls == 1, (
         "Store each item's hash next to it and call == only when the stored hash equals the hash you look "
         "for (like CPython). Comparing with Counted(1) is wasted work: different hashes mean different items."
@@ -178,7 +178,7 @@ def test_remove_and_discard():
     with pytest.raises(KeyError):
         s.remove(99)
     s.remove(1)
-    assert sorted(s) == [3] and len(s) == 1
+    assert sorted(s) == [3] and len(s) == 1, "After discard and remove only 3 must remain."
 
 
 # ------------------------------------------------------------------ set algebra
@@ -202,10 +202,10 @@ def test_operators_and_plain_iterables():
     assert sorted(a & ToySet("bcz")) == list("bc"), "& is intersection."
     assert sorted(a - ToySet("a")) == list("bc"), "- is difference."
     assert sorted(a.union(["x", "a"])) == list("abcx"), "The methods accept any iterable, like set.union."
-    assert sorted(a.intersection(["a", "q"])) == ["a"]
+    assert sorted(a.intersection(["a", "q"])) == ["a"], "The method intersection must accept any iterable and return only the shared item 'a'."
 
 
 def test_equality():
     assert ToySet([1, 2, 3]) == ToySet([3, 2, 1]), "Sets with the same items are equal, whatever the order."
-    assert ToySet([1, 2]) != ToySet([1, 2, 3])
+    assert ToySet([1, 2]) != ToySet([1, 2, 3]), "Sets with different items must not be equal: compare sizes and items."
     assert ToySet([1, 2]) == {1, 2}, "A ToySet can also be compared with a built-in set."

@@ -1,0 +1,3 @@
+- Ranking by the raw dot product, so long vectors win.
+- Filtering after taking the top `k`.
+- Returning `-inf` entries when fewer than `k` are allowed.

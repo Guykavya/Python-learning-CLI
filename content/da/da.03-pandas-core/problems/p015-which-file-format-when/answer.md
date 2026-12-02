@@ -11,8 +11,11 @@
 5. **Query the database**: `pd.read_sql_query("... WHERE ... ?", con, params=...)`. The database already has the data, indexes and types, so ask it for just those rows instead of exporting everything to a file and filtering in pandas.
 
 **Checklist: your answer should mention**
+- [ ] ★ a format and a reason for each of the five situations
 - [ ] CSV loses types (everything is text; the reader guesses)
-- [ ] Parquet keeps types and is columnar (fast to read a few columns, compressed)
+- [ ] ★ Parquet keeps types and is columnar (fast to read a few columns, compressed)
 - [ ] Excel is for people, not for scripts
 - [ ] JSON is for nested data (`json_normalize`)
 - [ ] if the data is in a database, query it and let it filter (parameters, not f-strings)
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

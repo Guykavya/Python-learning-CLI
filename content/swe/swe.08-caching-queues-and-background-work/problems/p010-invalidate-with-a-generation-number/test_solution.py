@@ -29,7 +29,7 @@ def test_hit_after_miss(r):
     db = DB()
     first = read_product(r, db.load, 1)
     second = read_product(r, db.load, 1)
-    assert first == second == {"id": 1, "price": "OLD"}
+    assert first == second == {"id": 1, "price": "OLD"}, "Both reads must return the cached value."
     assert db.loads == 1, "The second read must be a cache hit."
     assert json.loads(r.get("product:1:g0")) == first, "The value is stored as JSON under the generation-0 key."
     assert r.ttl("product:1:g0") == 300, "Store with ex=ttl (300 by default)."
@@ -41,8 +41,8 @@ def test_invalidate_bumps_and_reloads(r):
     db.price = "NEW"
     assert invalidate(r, 1) == 1, "invalidate returns the new generation (INCR's result)."
     assert read_product(r, db.load, 1)["price"] == "NEW", "After invalidate the next read must load the new data."
-    assert db.loads == 2
-    assert invalidate(r, 1) == 2
+    assert db.loads == 2, "The database must have been loaded twice, once per generation."
+    assert invalidate(r, 1) == 2, "invalidate must return the new generation number."
 
 
 def test_invalidate_does_not_delete(r, clock):

@@ -1,0 +1,6 @@
+id = "llm.01.p015"
+title = "From one call to a monthly bill and a peak"
+tier = "applied"
+kind = "code"
+topics = ["cost estimate", "latency", "Little's law", "capacity planning"]
+minutes = 40

@@ -43,7 +43,7 @@ def test_a_64_character_id_is_still_valid():
 
 def test_the_header_is_also_on_a_404():
     r = Client().get("/no-such-page/")
-    assert r.status_code == 404
+    assert r.status_code == 404, "An unknown URL must still give 404 (the middleware must not change the status)"
     assert r.get("X-Request-ID"), "The header belongs on every response, also a 404: the middleware wraps the whole chain."
 
 

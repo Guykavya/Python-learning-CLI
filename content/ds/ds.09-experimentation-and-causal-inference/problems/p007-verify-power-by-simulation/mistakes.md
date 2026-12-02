@@ -1,0 +1,4 @@
+- A Python loop over 20,000 experiments (slow) or over the users (hopeless).
+- Using the unpooled standard error in the z-statistic: the false-positive rate is then slightly off.
+- `norm.ppf(1 - alpha)` instead of `1 - alpha/2`: a one-sided criterion.
+- `np.random.seed`: results then depend on what ran before.

@@ -27,3 +27,14 @@ the server. That is what Team B was missing.
 committed for an application: what was *tested*. To upgrade on purpose you run the resolver again
 (`uv lock --upgrade`, `poetry update`, or a fresh `pip-compile`), run the tests, and commit the new
 lock file. So Rohan is right for the app's lock file, wrong for `tinytables`.
+
+**Checklist: your answer should mention**
+- [ ] A range (`>=2.28,<3`) allows any fitting version; a pin (`==2.31.0`) means exactly one
+- [ ] ★ Unpinned transitive dependencies: the resolver picked Wednesday's newest, breaking version
+- [ ] ★ Libraries use ranges: two libraries pinning different `requests` versions cannot be installed together
+- [ ] Pins in a library also block security fixes for users
+- [ ] A lock file records every package, transitive too, with exact versions (often hashes)
+- [ ] Installing from the lock file rebuilds the same tested environment everywhere
+- [ ] Ranges = what works, lock = what was tested; upgrade by re-resolving, testing, committing
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

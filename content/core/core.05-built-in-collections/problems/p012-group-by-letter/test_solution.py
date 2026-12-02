@@ -21,7 +21,7 @@ def run(stdin: str, timeout: float = 10) -> list[str]:
 
 def test_example():
     assert run("apple Banana avocado cherry bean Apricot\n") == [
-        "a: apple avocado Apricot", "b: Banana bean", "c: cherry"]
+        "a: apple avocado Apricot", "b: Banana bean", "c: cherry"], "Group by the first letter ignoring case, in the order each letter is first seen. Words keep their input order and original spelling (Apricot stays Apricot)."
 
 
 def test_empty():

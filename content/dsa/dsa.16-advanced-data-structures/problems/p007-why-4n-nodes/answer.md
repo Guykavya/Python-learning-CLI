@@ -11,9 +11,11 @@
 **5. The iterative tree.** It does not insist that node `i` covers a contiguous range split at the midpoint. It puts the leaves at `n .. 2n - 1` directly and builds parents from children, so the indices are exactly `1 .. 2n - 1`. The price is that for `n` not a power of two some internal nodes join non-neighbouring pieces; the query never uses them.
 
 **Checklist: your answer should mention**
-- [ ] `2n - 1` nodes but **indices with gaps** (heap numbering of a lopsided tree)
+- [ ] ★ `2n - 1` nodes but **indices with gaps** (heap numbering of a lopsided tree)
 - [ ] the **height** is `ceil(log2 n)`
-- [ ] level `h` uses indices up to `2**(h + 1) - 1`, and `2**h < 2n`, so the maximum is below `4n`
+- [ ] ★ level `h` uses indices up to `2**(h + 1) - 1`, and `2**h < 2n`, so the maximum is below `4n`
 - [ ] a **power of two** gives a perfect tree that fits in `2n`
 - [ ] the bad cases are just above a power of two (`n = 9`, `n = 1025`)
 - [ ] the iterative tree puts leaves at `n .. 2n - 1` and needs exactly `2n`
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

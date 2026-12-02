@@ -39,9 +39,9 @@ def test_index_is_ignored():
 def test_provenance_dict():
     prov = provenance({"panel": panel(), "customers": customers()}, "2025-01-06")
     assert prov["rows"] == {"panel": 4, "customers": 3}, f"row counts, got {prov['rows']}"
-    assert prov["fingerprints"] == {"panel": fingerprint(panel()), "customers": fingerprint(customers())}
+    assert prov["fingerprints"] == {"panel": fingerprint(panel()), "customers": fingerprint(customers())}, "Each fingerprint must be the fingerprint of that table's data."
     assert (prov["date_from"], prov["date_to"]) == ("2024-01-01", "2024-03-04"), "date range of the 'week' column, as YYYY-MM-DD."
-    assert prov["analysis_date"] == "2025-01-06"
+    assert prov["analysis_date"] == "2025-01-06", "analysis_date must be the date passed in, as given."
     json.dumps(prov)
 
 

@@ -1,0 +1,3 @@
+- Treating `takes` as `take` (the stemmer removes `es` first).
+- Forgetting the stop words in the question (`how`, `does`, `a`).
+- Counting the title's words in the bigram feature (only the passage's adjacent pairs count).

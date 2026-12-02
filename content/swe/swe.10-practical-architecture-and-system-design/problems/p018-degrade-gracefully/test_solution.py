@@ -39,7 +39,7 @@ def breaker(clock):
 def test_success_is_cached_and_not_stale(breaker):
     cache = {}
     result = recommendations("ana", Primary(["a", "b"]), cache, breaker)
-    assert result == {"items": ["a", "b"], "stale": False, "source": "primary"}
+    assert result == {"items": ["a", "b"], "stale": False, "source": "primary"}, "When the primary source works, the result must say stale False and source 'primary'."
     assert cache == {"ana": ["a", "b"]}, "Remember the last good answer per user."
 
 
@@ -63,7 +63,7 @@ def test_failure_without_a_cache_serves_the_popular_list(breaker):
 
 def test_a_custom_popular_list(breaker):
     result = recommendations("ben", Primary(ConnectionError("down")), {}, breaker, popular=("x", "y"))
-    assert result["items"] == ["x", "y"] and result["source"] == "popular"
+    assert result["items"] == ["x", "y"] and result["source"] == "popular", "When the primary fails, the items must come from the 'popular' fallback and say so in source."
 
 
 @pytest.mark.parametrize("error", [TimeoutError("t"), ConnectionError("c"), KeyError("k"), ValueError("v"), RuntimeError("r")])
@@ -108,7 +108,7 @@ def test_after_the_pause_one_probe_is_tried_and_recovery_works(breaker, clock):
     back = Primary(["fresh"])
     result = recommendations("ana", back, cache, breaker)
     assert result == {"items": ["fresh"], "stale": False, "source": "primary"}, "The probe succeeds: the circuit closes and fresh data is served again."
-    assert back.calls == 1 and breaker.state == "closed"
+    assert back.calls == 1 and breaker.state == "closed", "After recovery the breaker must close and the primary must be called exactly once."
 
 
 def test_results_are_copies(breaker):
@@ -118,4 +118,4 @@ def test_results_are_copies(breaker):
     assert cache["ana"] == ["a", "b"], "A caller changing the result must not change the cache."
     fallback = recommendations("zoe", Primary(TimeoutError()), {}, breaker)
     fallback["items"].append("hacked")
-    assert list(POPULAR) == ["Python tips", "Testing basics", "Docker intro"] and recommendations("kim", Primary(TimeoutError()), {}, breaker)["items"] == list(POPULAR)
+    assert list(POPULAR) == ["Python tips", "Testing basics", "Docker intro"] and recommendations("kim", Primary(TimeoutError()), {}, breaker)["items"] == list(POPULAR), "The popular list must stay unchanged and recommendations must still answer when the primary times out."

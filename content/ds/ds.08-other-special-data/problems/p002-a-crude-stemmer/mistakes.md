@@ -1,0 +1,3 @@
+- Applying every matching suffix, not only the first: `studies` would lose both `es` and then more.
+- Forgetting the length guard: `is` and `bus` would become `i` and `bu`.
+- Writing `runn` as `run`: only one suffix is cut, and the rule leaves the doubled `n`.

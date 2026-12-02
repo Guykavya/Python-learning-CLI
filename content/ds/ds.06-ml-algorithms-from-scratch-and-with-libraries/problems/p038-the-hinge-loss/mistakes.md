@@ -1,0 +1,3 @@
+- Forgetting `max(0, ·)`: confident correct points then *reduce* the loss and the solution runs away.
+- Using 0/1 labels: a class-0 point contributes `max(0, 1)` = 1 whatever the score.
+- Putting `C` on the `½‖w‖²` term.

@@ -50,8 +50,8 @@ def test_the_model_is_rebuilt_from_the_files(tmp_path):
 
 def test_the_measures_equal_pandas(tmp_path):
     m, _ = model_from_project(write_project(tmp_path / "p"), Model)
-    assert m.evaluate("Revenue") == pytest.approx(F["Revenue"].sum())
-    assert m.evaluate("Revenue", {"Date[Year]": [2024], "Store[Region]": ["North"]}) == pytest.approx(F[(F["Year"] == 2024) & (F["StoreRegion"] == "North")]["Revenue"].sum())
+    assert m.evaluate("Revenue") == pytest.approx(F["Revenue"].sum()), "The Revenue measure must equal the pandas sum of the fact table."
+    assert m.evaluate("Revenue", {"Date[Year]": [2024], "Store[Region]": ["North"]}) == pytest.approx(F[(F["Year"] == 2024) & (F["StoreRegion"] == "North")]["Revenue"].sum()), "Revenue filtered to Year 2024 and Region North must equal the same filter in pandas."
     assert m.evaluate("Revenue per unit", {"Product[Category]": ["Kitchen"]}) == pytest.approx(F[F["Category"] == "Kitchen"]["Revenue"].sum() / F[F["Category"] == "Kitchen"]["Quantity"].sum()), "a measure may use an earlier one."
 
 
@@ -66,7 +66,7 @@ def test_both_direction_is_honoured(tmp_path):
     spec = json.loads(json.dumps(SPEC))
     spec["relationships"][3]["direction"] = "both"
     m, _ = model_from_project(write_project(tmp_path / "b", spec), Model)
-    assert [r.both for r in m.rels] == [False, False, False, True]
+    assert [r.both for r in m.rels] == [False, False, False, True], "Only the relationship with direction 'both' in the specification must have both set to True."
 
 
 def test_a_good_report_spec_has_no_problems(tmp_path):

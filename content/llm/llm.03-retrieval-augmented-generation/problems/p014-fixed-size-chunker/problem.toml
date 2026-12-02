@@ -1,0 +1,6 @@
+id = "llm.03.p014"
+title = "Fixed-size chunker"
+tier = "drill"
+kind = "code"
+topics = ["chunking", "overlap", "text processing"]
+minutes = 25

@@ -1,0 +1,6 @@
+- **Dividing by 256 instead of 255**: eight bits have 256 codes but 255 steps between the smallest and the largest.
+- **Forgetting the zero point when going back**: `back = (q - zero_point) * scale`, not `q * scale`.
+- **Computing the zero point as `round(min / scale)`**: it is `-min / scale`, so for a negative minimum it is a positive integer.
+- **Rounding 25.40 to 26 or 50.80 to 50**: nearest integer: 25 and 51.
+- **Believing the symmetric version uses 256 codes on `a`**: it only reaches 0 to 127, so its step is twice as big.
+- **Printing the scale with 4 decimals**: this program uses `:.6f` for scales.

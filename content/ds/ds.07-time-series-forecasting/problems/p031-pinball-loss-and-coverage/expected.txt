@@ -1,0 +1,5 @@
+pinball at tau 0.1: 0.75
+pinball at tau 0.9: 0.825
+coverage of [q10, q90]: 0.5
+nominal coverage of that interval: 0.8
+forecast 100, truth 120, tau 0.9: 18.0

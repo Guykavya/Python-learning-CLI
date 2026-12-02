@@ -1,0 +1,6 @@
+id = "ml.03.p021"
+title = "Grad-CAM by hand"
+tier = "deep"
+kind = "trace"
+topics = ["Grad-CAM", "channel weights", "weighted sum", "ReLU", "argmax", "trace"]
+minutes = 20

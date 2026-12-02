@@ -1,0 +1,5 @@
+- Counting inside `transform`: the rare/frequent decision then changes with every table you pass in (a leak, and not reproducible).
+- Using `>` instead of `>=`.
+- Editing the table that was passed in instead of a copy.
+- Storing the learned set in an attribute without a trailing underscore: `clone` and `check_is_fitted` cannot tell it was learned.
+- Forgetting that a missing value is not "frequent".

@@ -1,0 +1,6 @@
+id = "llm.07.p012"
+title = "Silent change: same name, different model"
+tier = "drill"
+kind = "explain"
+topics = ["silent change", "golden set", "pinning", "explain"]
+minutes = 25

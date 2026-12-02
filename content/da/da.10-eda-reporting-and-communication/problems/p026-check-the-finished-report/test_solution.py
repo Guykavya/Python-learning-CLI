@@ -30,7 +30,7 @@ def test_good_report(figs):
 
 def test_wrong_number(figs):
     bad = GOOD.replace("5.7%", "5.1%")
-    assert check_report(bad, NUMBERS, figs, "2024-12-30") == ["churn_after = 5.7% does not appear in the text"]
+    assert check_report(bad, NUMBERS, figs, "2024-12-30") == ["churn_after = 5.7% does not appear in the text"], "A changed number must be reported as 'name = value does not appear in the text' and nothing else."
 
 
 def test_placeholder_and_todo_reported_once(figs):
@@ -49,9 +49,9 @@ def test_missing_and_unused_figures(figs):
 
 
 def test_dates(figs):
-    assert check_report(GOOD, NUMBERS, figs, "2025-01-06") == ["stale date: text says 2024-12-30, data run to 2025-01-06"]
+    assert check_report(GOOD, NUMBERS, figs, "2025-01-06") == ["stale date: text says 2024-12-30, data run to 2025-01-06"], "A date in the text older than the data must give exactly the stale date message."
     no_line = GOOD.replace("Data to: 2024-12-30\n", "")
-    assert check_report(no_line, NUMBERS, figs, "2024-12-30") == ["no 'Data to:' line"]
+    assert check_report(no_line, NUMBERS, figs, "2024-12-30") == ["no 'Data to:' line"], "A missing 'Data to:' line must give exactly that one message."
 
 
 def test_order_of_problems(figs):

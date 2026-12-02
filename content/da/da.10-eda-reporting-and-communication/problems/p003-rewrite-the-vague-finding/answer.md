@@ -13,9 +13,11 @@
 **What was wrong with the original.** It had no number, no comparison and no cause, so the reader could not judge the size of the problem. "Monitor the situation" and "further analysis" name no action, owner or date, so nobody would do anything.
 
 **Checklist: your answer should mention**
-- [ ] a headline with a number and a comparison (from 182,000 to 161,000)
+- [ ] ★ a headline with a number and a comparison (from 182,000 to 161,000)
 - [ ] the cause in the headline
-- [ ] an action with an owner and a date
+- [ ] ★ an action with an owner and a date
 - [ ] the impact as a range in users
-- [ ] the uncertainty (interval or a limitation)
-- [ ] a limitation (observational data, other changes in the update)
+- [ ] the uncertainty (interval) and a limitation (observational data, other changes)
+- [ ] what was wrong: no number, comparison or cause, and no action, owner or date
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

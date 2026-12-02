@@ -1,0 +1,6 @@
+id = "ds.06.p033"
+title = "Gradient boosting for regression"
+tier = "applied"
+kind = "code"
+topics = ["gradient boosting", "residuals", "learning rate", "exact match"]
+minutes = 40

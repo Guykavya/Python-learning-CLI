@@ -1,0 +1,3 @@
+- Starting rule B from 42 only: it gives `[42.4, 42.88, ...]`, but the first printed list is the path from 40.
+- Printing the gap as `4.1472`: it is rounded to three decimals.
+- Using `0.5 * y + 10` for both rules.

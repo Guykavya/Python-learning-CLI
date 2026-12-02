@@ -1,0 +1,5 @@
+- **New positions starting at 0**: every cached token gets position embedding 0; the incremental logits differ from the full forward.
+- **Appending after the past instead of before** (`cat([k, cache["k"]])`): the keys are out of order and the mask is wrong.
+- **Not storing the concatenated keys back**: the cache never grows; the test of its shape fails.
+- **Feeding the whole sequence at every step with a cache**: the cache fills with duplicates and the length check fails.
+- **Drawing the random token with a different generator or order** than `sample`: seeded sampling no longer matches.

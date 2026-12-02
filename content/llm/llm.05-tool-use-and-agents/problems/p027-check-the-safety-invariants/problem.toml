@@ -1,0 +1,6 @@
+id = "llm.05.p027"
+title = "Check the safety invariants"
+tier = "deep"
+kind = "code"
+topics = ["evaluation", "safety invariants", "audit", "snapshots"]
+minutes = 60

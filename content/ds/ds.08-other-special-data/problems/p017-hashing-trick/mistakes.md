@@ -1,0 +1,3 @@
+- Taking `ord` of the first letter only.
+- Listing the collision groups in bucket order of first use instead of sorted order (here they happen to agree).
+- Counting buckets 0 to 7 as used when only four are.

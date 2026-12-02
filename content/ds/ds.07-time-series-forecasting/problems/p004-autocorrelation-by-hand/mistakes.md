@@ -1,0 +1,3 @@
+- Dividing each lag by the number of products (`n − k`): a different, noisier estimate that can exceed 1.
+- Centring each slice on its own mean (that is `pd.Series.autocorr`, not this definition).
+- `d[k:] * d[k:]` or `d[:n-k] * d[:n-k]`: the product must pair `t` with `t − k`.

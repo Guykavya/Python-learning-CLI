@@ -21,7 +21,7 @@ def run(stdin: str, timeout: float = 10) -> list[str]:
 
 def test_example():
     assert run("red green blue yellow\n") == [
-        "First: red", "Last: yellow", "Middle: blue", "Reversed: yellow blue green red"]
+        "First: red", "Last: yellow", "Middle: blue", "Reversed: yellow blue green red"], "Compare with the example in problem.md: check first, last, middle (items between them) and the reversed order, each on its own line."
 
 
 def test_odd_count():

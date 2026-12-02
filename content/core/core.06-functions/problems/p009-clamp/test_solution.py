@@ -18,8 +18,8 @@ def test_keyword_low():
 
 
 def test_floats():
-    assert clamp(0.25, low=0.5, high=1.0) == 0.5
-    assert clamp(0.75, low=0.5, high=1.0) == 0.75
+    assert clamp(0.25, low=0.5, high=1.0) == 0.5, 'Case clamp(0.25, low=0.5, high=1.0): clamp must return low when value is below it, high when above, and value otherwise: check the comparison with low and high.'
+    assert clamp(0.75, low=0.5, high=1.0) == 0.75, 'Case clamp(0.75, low=0.5, high=1.0): clamp must return low when value is below it, high when above, and value otherwise: check the comparison with low and high.'
 
 
 def test_reversed_range_swapped():
@@ -29,4 +29,4 @@ def test_reversed_range_swapped():
 
 
 def test_negative_range():
-    assert clamp(-50, -10, -1) == -10
+    assert clamp(-50, -10, -1) == -10, 'Case clamp(-50, -10, -1): clamp must return low when value is below it, high when above, and value otherwise: check the comparison with low and high.'

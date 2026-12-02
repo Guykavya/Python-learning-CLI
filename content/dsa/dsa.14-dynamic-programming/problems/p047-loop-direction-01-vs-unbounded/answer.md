@@ -12,9 +12,11 @@
 
 **Checklist: your answer should mention**
 - [ ] the "take" option of the 2-D table reads the **previous row** (items before `i` only)
-- [ ] the 1-D array is that row **overwritten in place**, so the question is old value vs new value
-- [ ] **backwards** (high to low): `g[w - wt]` is smaller, visited later, so still the **old** value
-- [ ] forwards (low to high): `g[w - wt]` already includes the current item, so it allows **reuse**
-- [ ] the trace `g[2] = 10, g[4] = 20, g[6] = 30`: the **same item twice** (and three times)
+- [ ] the 1-D array is that row **overwritten in place**: old value or new value?
+- [ ] ★ **backwards** (high to low): `g[w - wt]` is smaller, visited later, still the **old** value
+- [ ] ★ forwards (low to high): `g[w - wt]` already includes item `i`, so it allows **reuse**
+- [ ] the trace `g[2] = 10, g[4] = 20, g[6] = 30`: the **same item** used again and again
 - [ ] 0/1 = backwards, unbounded = forwards, and reuse is *wanted* in the unbounded case
 - [ ] subset sum and counting subsets are 0/1 problems, so they also loop backwards
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

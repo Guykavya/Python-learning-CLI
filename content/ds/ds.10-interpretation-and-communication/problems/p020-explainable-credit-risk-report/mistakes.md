@@ -1,0 +1,4 @@
+- Explaining the **probability** with background values chosen differently for every applicant: the base value then changes and efficiency still holds, but the numbers cannot be compared.
+- Letting a forbidden feature appear because it was the largest contribution.
+- A counterfactual that "crosses" the cutoff in your own bookkeeping but not in the model (always recompute the probability).
+- Using `>` instead of `>=` for "declined" in one place and `<` for "approved" in another.

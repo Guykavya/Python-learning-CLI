@@ -42,7 +42,7 @@ def engine():
 
 def test_report_works(engine):
     with Session(engine) as s:
-        assert report(s) == [(1, "Asha", 2), (2, "Asha", 0), (3, "Ravi", 1)]
+        assert report(s) == [(1, "Asha", 2), (2, "Asha", 0), (3, "Ravi", 1)], "The report must give (order id, customer name, number of lines) for every order."
 
 
 def test_report_uses_at_most_two_statements(engine):
@@ -77,5 +77,5 @@ def test_report_with_many_orders_still_two_statements(engine):
         s.commit()
     with Session(engine) as s:
         log = QueryLog(engine)
-        assert len(report(s)) == 43
-        assert log.count <= 2
+        assert len(report(s)) == 43, "The report must list all 43 orders."
+        assert log.count <= 2, "The number of statements must stay at 2 however many orders exist."

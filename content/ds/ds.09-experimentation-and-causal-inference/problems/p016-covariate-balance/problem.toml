@@ -1,0 +1,6 @@
+id = "ds.09.p016"
+title = "Covariate balance"
+tier = "applied"
+kind = "explain"
+topics = ["covariate balance", "SMD", "randomisation", "regression adjustment", "explain"]
+minutes = 30

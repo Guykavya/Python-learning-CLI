@@ -11,11 +11,12 @@
 **5. The fix.** First, **claim** the key with a single atomic statement, an `INSERT` into a table with `PRIMARY KEY (user_id, key)`. The database's **unique constraint** lets exactly one request win; the loser gets an integrity error and answers from the stored record (replay, `409` or `422`). This turns "check then act" into "act on the claim". Second, the effect and the "completed" mark must go in **one transaction**: either both happen or neither, so a crash leaves nothing behind and a retry is safe. When the effect is outside our database (a card network), a transaction cannot cover it, so we pass our key on as *their* idempotency key. Scope keys to the user, so one customer cannot collide with another.
 
 **Checklist: your answer should mention**
-- [ ] the client cannot distinguish "failed" from "succeeded but the reply was lost", so it must retry
-- [ ] retrying without a key can charge twice
+- [ ] the client cannot tell "failed" from "reply lost", so it retries; without a key that can charge twice
 - [ ] the key is sent by the client on every retry; the server stores it with a fingerprint and the response, and replays the same response
-- [ ] the race: two requests both pass the check before either inserts (the gap between `SELECT` and `INSERT`)
+- [ ] ★ the race: two requests both pass the check before either inserts (the gap between `SELECT` and `INSERT`)
 - [ ] the crash gap: died after the charge and before the insert, so a retry charges again
-- [ ] the fix: claim the key atomically with a **unique constraint** before doing the work
+- [ ] ★ the fix: claim the key atomically with a **unique constraint** before doing the work
 - [ ] the work and the "completed" mark in one **transaction** (or pass the key to the outside system)
 - [ ] keys are scoped per user; same key with a different body is refused
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -1,0 +1,4 @@
+- Counting only the new message of each turn: the history is re-sent and re-billed.
+- Forgetting the 4 framing tokens per message.
+- Off-by-one in the replies: call `n` carries `n − 1` earlier replies, not `n`.
+- Using `/` and getting a float.

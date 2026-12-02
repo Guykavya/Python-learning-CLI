@@ -1,0 +1,6 @@
+id = "llm.03.p001"
+title = "Clean extracted text"
+tier = "drill"
+kind = "code"
+topics = ["PDF text", "cleaning", "regular expressions", "ingestion"]
+minutes = 25

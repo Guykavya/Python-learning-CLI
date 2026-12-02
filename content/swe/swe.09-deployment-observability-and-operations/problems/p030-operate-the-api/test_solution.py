@@ -52,7 +52,7 @@ def finished(recs):
 def test_defaults_and_secret_hiding():
     assert Settings.from_env({}).env == "development" and Settings.from_env().log_level == "INFO", "No variables: the development defaults."
     assert "s" * 40 not in repr(Settings.from_env({"APP_SECRET_KEY": "s" * 40})), "The secret must never be printed."
-    assert "secret_key='***'" in repr(Settings.from_env({"APP_SECRET_KEY": "s" * 40}))
+    assert "secret_key='***'" in repr(Settings.from_env({"APP_SECRET_KEY": "s" * 40})), "repr(Settings) must hide the secret key as '***': set repr=False or mask it so logs never leak it."
 
 
 def test_configuration_fails_fast_with_every_problem():
@@ -61,7 +61,7 @@ def test_configuration_fails_fast_with_every_problem():
     with pytest.raises(ConfigError) as info:
         Settings.from_env({"APP_ENV": "prod", "LOG_LEVEL": "LOUD"})
     assert "APP_ENV" in str(info.value) and "LOG_LEVEL" in str(info.value), f"Report all problems in ONE error; got {info.value}"
-    assert Settings.from_env({"APP_ENV": "production", "APP_SECRET_KEY": "k" * 32, "APP_VERSION": "1.4.2", "LOG_LEVEL": "warning"}).log_level == "WARNING"
+    assert Settings.from_env({"APP_ENV": "production", "APP_SECRET_KEY": "k" * 32, "APP_VERSION": "1.4.2", "LOG_LEVEL": "warning"}).log_level == "WARNING", "Settings.from_env must read APP_ENV, APP_SECRET_KEY, APP_VERSION and LOG_LEVEL from the given mapping."
 
 
 # ----------------------------------------------------------------------------- the service itself
@@ -69,11 +69,11 @@ def test_orders_round_trip_and_validation(make_client):
     client = make_client()
     created = client.post("/orders", json={"item": "pen", "quantity": 3})
     assert created.status_code == 201 and created.json() == {"id": 1, "item": "pen", "quantity": 3}, f"Got {created.status_code} {created.text}"
-    assert client.get("/orders/1").json() == {"id": 1, "item": "pen", "quantity": 3}
+    assert client.get("/orders/1").json() == {"id": 1, "item": "pen", "quantity": 3}, "GET /orders/<id> must return the stored order as id, item, quantity."
     assert client.get("/orders/999").status_code == 404, "A missing order is a 404."
-    assert client.post("/orders", json={"item": "pen", "quantity": 0}).status_code == 422
-    assert client.post("/orders", json={"item": "", "quantity": 1}).status_code == 422
-    assert client.get("/").json() == {"service": "pagebound", "version": "dev", "env": "development"}
+    assert client.post("/orders", json={"item": "pen", "quantity": 0}).status_code == 422, "A quantity of 0 must be rejected with 422: validate quantity > 0."
+    assert client.post("/orders", json={"item": "", "quantity": 1}).status_code == 422, "An empty item name must be rejected with 422: validate item has at least one character."
+    assert client.get("/").json() == {"service": "pagebound", "version": "dev", "env": "development"}, "GET / must return the service name, the version and the env from settings."
 
 
 def test_request_ids(make_client):
@@ -98,7 +98,7 @@ def test_a_failing_request_is_traceable_by_its_id_end_to_end(make_client, capsys
     client = make_client()
     capsys.readouterr()                                           # forget the start-up line
     response = client.get("/boom", headers={"X-Request-ID": "trace-me-0002"})
-    assert response.status_code == 500
+    assert response.status_code == 500, "An unhandled error inside a route must become a 500 response, not crash the test client."
     assert response.json() == {"error": "internal error", "request_id": "trace-me-0002"}, f"The client gets only the id; got {response.text}"
     assert "simulated bug" not in response.text, "Internal details must not reach the client."
     client.get("/orders/1", headers={"X-Request-ID": "someone-else-1"})
@@ -106,7 +106,7 @@ def test_a_failing_request_is_traceable_by_its_id_end_to_end(make_client, capsys
     assert [r["level"] for r in mine] == ["ERROR", "INFO"], f"Two lines carry the id: the ERROR with the traceback, then the access line; got {[(r['level'], r['msg']) for r in mine]}"
     assert mine[0]["msg"] == "unhandled error" and "RuntimeError: simulated bug while building the invoice" in mine[0]["exception"], \
         "The traceback is in ONE 'exception' field of the ERROR record."
-    assert (mine[1]["msg"], mine[1]["status"], mine[1]["path"], mine[1]["method"]) == ("request finished", 500, "/boom", "GET")
+    assert (mine[1]["msg"], mine[1]["status"], mine[1]["path"], mine[1]["method"]) == ("request finished", 500, "/boom", "GET"), "The 'request finished' log line must carry the real status, path and method even for a failing request."
 
 
 def test_every_log_line_is_json_with_the_fixed_keys(make_client, capsys):
@@ -133,8 +133,8 @@ def test_probes_and_scrapes_are_not_logged(make_client, capsys):
 # ----------------------------------------------------------------------------- health, drain
 def test_liveness_and_readiness_with_a_failing_database(settings, make_client):
     client = make_client()
-    assert client.get("/healthz").json() == {"status": "alive"}
-    assert client.get("/readyz").json() == {"status": "ready"}
+    assert client.get("/healthz").json() == {"status": "alive"}, "/healthz must answer {'status': 'alive'} without checking anything else."
+    assert client.get("/readyz").json() == {"status": "ready"}, "/readyz must answer {'status': 'ready'} when the app is healthy and not draining."
     shutil.rmtree(os.path.dirname(settings.database_path))        # the database becomes unreachable
     not_ready = client.get("/readyz")
     assert not_ready.status_code == 503 and "database" in not_ready.json()["problems"], f"A database outage makes readiness red; got {not_ready.text}"
@@ -145,7 +145,7 @@ def test_liveness_and_readiness_with_a_failing_database(settings, make_client):
 
 def test_readiness_flips_while_draining(make_client):
     client = make_client()
-    assert client.get("/readyz").status_code == 200
+    assert client.get("/readyz").status_code == 200, "/readyz must return 200 while the app is running normally."
     client.app.state.draining = True
     r = client.get("/readyz")
     assert (r.status_code, r.json()["problems"]) == (503, {"draining": "shutting down"}), f"Got {r.status_code} {r.text}"
@@ -156,10 +156,10 @@ def test_readiness_flips_while_draining(make_client):
 def test_shutdown_starts_draining_and_says_so(settings, capsys):
     app = create_app(settings)
     with TestClient(app) as c:
-        assert c.get("/readyz").status_code == 200
-        assert app.state.draining is False
+        assert c.get("/readyz").status_code == 200, "/readyz must be 200 before shutdown starts."
+        assert app.state.draining is False, "app.state.draining must be False until shutdown begins."
     assert app.state.draining is True, "Leaving the lifespan (SIGTERM) must set app.state.draining: readiness goes red before the process exits."
-    assert [r["msg"] for r in records(capsys) if r["msg"] == "shutting down"] == ["shutting down"]
+    assert [r["msg"] for r in records(capsys) if r["msg"] == "shutting down"] == ["shutting down"], "The app must log exactly one 'shutting down' record when it stops."
 
 
 # ----------------------------------------------------------------------------- metrics
@@ -176,7 +176,7 @@ def test_metrics_use_route_templates_and_count_the_500(make_client):
     assert 'http_requests_total{method="GET",route="unmatched",status="404"} 1' in text, "Scanner traffic shares the label 'unmatched'."
     for line in ("# TYPE http_requests_total counter", "# TYPE http_request_duration_seconds histogram", "# TYPE http_requests_in_flight gauge"):
         assert line in text.splitlines(), f"Missing {line!r}"
-    assert 'http_request_duration_seconds_count{method="GET",route="/boom"} 1' in text
+    assert 'http_request_duration_seconds_count{method="GET",route="/boom"} 1' in text, "The metrics text must count the request under its route template, here /boom, with the method label."
 
 
 # ----------------------------------------------------------------------------- the deployment texts

@@ -1,0 +1,4 @@
+- Not subtracting the maximum: `math.exp(1000)` raises `OverflowError`.
+- Dividing by `temperature` when it is 0.
+- Applying the temperature **after** the softmax instead of dividing the scores.
+- Returning probabilities that do not sum to 1 for tied maxima at temperature 0.

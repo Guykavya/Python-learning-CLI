@@ -1,0 +1,4 @@
+- Using `log((n − df + 0.5) / (df + 0.5))` without the `1 +`: negative scores for common terms.
+- Counting a repeated query term twice.
+- Returning documents with a score of 0.
+- Tokenising the query differently from the documents.

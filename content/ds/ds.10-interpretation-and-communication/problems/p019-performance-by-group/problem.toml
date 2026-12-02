@@ -1,0 +1,6 @@
+id = "ds.10.p019"
+title = "Performance by group"
+tier = "applied"
+kind = "trace"
+topics = ["fairness", "group metrics", "approval rate", "error rates", "trace"]
+minutes = 25

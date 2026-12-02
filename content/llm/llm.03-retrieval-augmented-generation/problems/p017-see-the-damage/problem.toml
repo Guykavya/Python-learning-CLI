@@ -1,0 +1,6 @@
+id = "llm.03.p017"
+title = "See the damage"
+tier = "deep"
+kind = "explain"
+topics = ["chunking", "retrieval quality", "contextual chunks", "explain"]
+minutes = 30

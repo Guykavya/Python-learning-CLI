@@ -1,0 +1,6 @@
+id = "ml.05.p020"
+title = "Adapters are small files"
+tier = "applied"
+kind = "code"
+topics = ["LoRA", "adapters", "state dict", "torch.save", "serialisation", "parameter-efficient fine-tuning"]
+minutes = 30

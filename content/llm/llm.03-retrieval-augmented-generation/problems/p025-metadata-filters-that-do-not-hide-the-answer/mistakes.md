@@ -1,0 +1,3 @@
+- Taking the top `k` first and filtering afterwards.
+- Returning the unfiltered results when the filter leaves nothing.
+- Treating a missing year as 0 (excluded even without a year filter) or as "recent" (included by a year filter).

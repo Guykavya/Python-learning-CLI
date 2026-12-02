@@ -1,0 +1,6 @@
+id = "ds.05.p011"
+title = "A two-step pipeline"
+tier = "drill"
+kind = "code"
+topics = ["Pipeline", "make_pipeline", "Ridge", "StandardScaler"]
+minutes = 15

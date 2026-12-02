@@ -1,0 +1,6 @@
+id = "ml.01.p009"
+title = "Cross-entropy from logits"
+tier = "drill"
+kind = "code"
+topics = ["cross-entropy", "log-sum-exp", "logits", "numerical stability"]
+minutes = 20

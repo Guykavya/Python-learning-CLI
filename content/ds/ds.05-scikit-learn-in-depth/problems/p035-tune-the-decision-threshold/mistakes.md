@@ -1,0 +1,3 @@
+- Tuning the threshold on the same rows that the final score is computed on, without cross-validation.
+- Forgetting to pass `scoring`: the default is accuracy, which wants a threshold near 0.5 for a rare class.
+- Comparing the F1 of the tuned model with a plain model on **different** rows.

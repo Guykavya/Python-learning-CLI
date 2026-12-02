@@ -1,0 +1,4 @@
+- Averaging `None` as 0 (an unanswerable case has no retrieval score).
+- Saving only the summary and losing the per-case rows.
+- Forgetting the dataset fingerprint and the configuration in the run.
+- Slicing by a tag that is not in the row's list.

@@ -1,0 +1,7 @@
+id = "ds.08.p014"
+title = "Explain the classifier's mistakes"
+tier = "deep"
+kind = "explain"
+topics = ["error analysis", "confusion matrix", "slices", "negation", "explain"]
+minutes = 40
+assessment = "explain"

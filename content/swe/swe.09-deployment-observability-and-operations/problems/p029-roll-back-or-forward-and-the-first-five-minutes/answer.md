@@ -18,11 +18,12 @@
 **Preparations that made it fast.** A deployment script that records the previous version and rolls back by itself with immutable, versioned images; health checks and configuration validated at start-up; JSON logs with request ids; an alert with a **runbook** whose first steps are "was there a deployment in the last 30 minutes? roll back first"; and a backup that had been restored in a drill.
 
 **Checklist: your answer should mention**
-- [ ] a recent deployment is the first suspect; mitigate (roll back) before diagnosing
+- [ ] ★ mitigate first (roll back the recent deploy), verify on dashboards, then investigate with a request id
 - [ ] communicate to the team and users, with updates at regular intervals
-- [ ] verify with dashboards after the rollback, then investigate with a request id and the logs
-- [ ] roll back only if the migration was additive; destructive or in-place migrations mean roll forward (or restore), and expand and contract is the pattern
+- [ ] ★ roll back only if the migration was additive; destructive or in-place migrations mean roll forward (or restore), and expand and contract is the pattern
 - [ ] if errors continue after the rollback, the deployment was not the cause: widen the search, escalate on time
 - [ ] one leader, a written timeline, one change at a time
 - [ ] blameless postmortem sections, with owned, dated actions as the most important part
 - [ ] preparations: versioned images, rollback script, health checks, JSON logs and request ids, runbook, tested backups
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

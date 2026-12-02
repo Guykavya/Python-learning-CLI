@@ -1,0 +1,3 @@
+- Summing the differences and then squaring (`np.sum(a - b) ** 2`): that is not a distance.
+- Forgetting to clip: `np.sqrt` of `-1e-12` is NaN, and a NaN distance silently breaks a nearest-neighbour search.
+- Writing `A @ B` instead of `A @ B.T`.

@@ -1,0 +1,3 @@
+- Blaming the features: they are the same in all three rows of the table.
+- Saying random CV is "fine if you shuffle enough": more shuffling does not remove the neighbours.
+- Forgetting that a rolling origin also needs refitting at each origin, with training data ending at the origin.

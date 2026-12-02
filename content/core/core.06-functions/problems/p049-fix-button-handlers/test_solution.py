@@ -7,8 +7,8 @@ def test_handlers_each_remember_their_name():
     assert h["Save"]() == "Clicked Save", (
         "Every handler returns the LAST name: the lambdas share one loop variable (late binding). "
         "Give each handler its own scope with a factory function.")
-    assert h["Open"]() == "Clicked Open"
-    assert h["Quit"]() == "Clicked Quit"
+    assert h["Open"]() == "Clicked Open", "Case h['Open'](): Each handler must remember its own value: bind the loop variable when the function is created, not when it is called."
+    assert h["Quit"]() == "Clicked Quit", "Case h['Quit'](): Each handler must remember its own value: bind the loop variable when the function is created, not when it is called."
 
 
 def test_handlers_take_no_arguments():
@@ -29,5 +29,5 @@ def test_adders_one_argument():
 
 
 def test_empty():
-    assert make_handlers([]) == {}
-    assert make_adders(0) == []
+    assert make_handlers([]) == {}, "With no names make_handlers must return an empty dict."
+    assert make_adders(0) == [], "make_adders(0) must return an empty list."

@@ -1,0 +1,6 @@
+id = "ds.07.p002"
+title = "Additive decomposition by moving averages"
+tier = "applied"
+kind = "code"
+topics = ["decomposition", "moving average", "trend", "seasonality", "remainder"]
+minutes = 40

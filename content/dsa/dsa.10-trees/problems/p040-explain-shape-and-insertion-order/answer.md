@@ -12,12 +12,13 @@ The smallest height for the keys `1` to `7` is 3 and comes from inserting the mi
 
 A balanced tree (an AVL or a red-black tree) repairs the shape after every insert or delete with rotations, so the height stays near `log n` whatever the order of the keys.
 
-Checklist: your answer should mention
-- [ ] the sorted order gives a right chain `1 -> 2 -> 3 -> 4 -> 5` of height 5, and the other order gives `[3, 1, 5, None, 2, 4]` of height 3
-- [ ] why a sorted order always gives a chain: each key is larger than everything before it
-- [ ] the height of a chain of `n` keys is `n`
-- [ ] the cost of each operation is the height, so a chain gives `O(n)`; a balanced shape gives `O(log n)`
+**Checklist: your answer should mention**
+- [ ] sorted order: a right chain of height 5; `3, 1, 5, 2, 4`: `[3, 1, 5, None, 2, 4]`, height 3
+- [ ] ★ a sorted order always gives a chain (each key is larger than all before): height `n`
+- [ ] ★ each operation costs the height: a chain gives `O(n)`, a balanced shape `O(log n)`
 - [ ] the inorder traversal is the sorted list of the keys for every insertion order
-- [ ] the best order inserts the middle key first (`4, 2, 6, 1, 3, 5, 7`) and gives height 3
-- [ ] random order gives a height of a small multiple of `log n` (the chapter: 19 for 500 keys)
+- [ ] the best order inserts the middle key first (`4, 2, 6, 1, 3, 5, 7`), height 3
+- [ ] random order gives a small multiple of `log n` (the chapter: 19 for 500 keys)
 - [ ] balanced trees keep the height near `log n` with rotations
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

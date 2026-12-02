@@ -1,0 +1,6 @@
+id = "ml.05.p006"
+title = "Leaks between train and test"
+tier = "applied"
+kind = "code"
+topics = ["data leakage", "duplicates", "normalisation", "sets", "honest evaluation"]
+minutes = 20

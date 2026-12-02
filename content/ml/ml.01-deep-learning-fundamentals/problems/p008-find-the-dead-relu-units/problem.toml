@@ -1,0 +1,6 @@
+id = "ml.01.p008"
+title = "Find the dead ReLU units"
+tier = "applied"
+kind = "code"
+topics = ["ReLU", "dead units", "boolean masks", "axis"]
+minutes = 15

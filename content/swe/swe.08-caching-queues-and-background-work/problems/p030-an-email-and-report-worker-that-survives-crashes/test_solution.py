@@ -48,7 +48,7 @@ def test_post_twice_makes_one_job(make_world):
     world = make_world()
     request(world)
     second = request(world)
-    assert second.status_code == 202
+    assert second.status_code == 202, "Requesting the same report twice must still answer 202, not an error."
     assert len(world.jobs()) == 1, "Asking for the same month twice must create ONE job (the dedupe key is the month)."
 
 
@@ -56,7 +56,7 @@ def test_invalid_month_refused_at_the_door(make_world):
     world = make_world()
     for bad in ("2026-13", "2026-1", "october", ""):
         assert request(world, bad).status_code == 422, f"{bad!r} is not a month: 422, and no job."
-    assert world.jobs() == []
+    assert world.jobs() == [], "Invalid months must be refused and must queue no jobs."
 
 
 def test_get_status(make_world):
@@ -65,7 +65,7 @@ def test_get_status(make_world):
     assert client.get("/reports/2026-10").status_code == 404, "An unknown report: 404."
     assert client.get("/reports/26-10").status_code == 422, "A malformed month in the URL: 422."
     request(world)
-    assert client.get("/reports/2026-10").json() == {"month": "2026-10", "status": "queued", "digest": None}
+    assert client.get("/reports/2026-10").json() == {"month": "2026-10", "status": "queued", "digest": None}, "A queued report must show status 'queued' and digest None."
 
 
 # ---------------------------------------------------------------- the worker
@@ -74,8 +74,8 @@ def test_clean_run(make_world):
     request(world)
     world.run()
     assert_final_state(world, "no crash")
-    assert world.provider.outbox[0]["to"] == "finance@example.com"
-    assert world.provider.outbox[0]["subject"] == "Your report for 2026-10 is ready"
+    assert world.provider.outbox[0]["to"] == "finance@example.com", "The email must go to the finance address."
+    assert world.provider.outbox[0]["subject"] == "Your report for 2026-10 is ready", "The email subject must name the month."
     jobs = world.jobs()
     assert [(j["kind"], j["dedupe_key"]) for j in jobs] == [("report", "report:2026-10"), ("report_email", "report-email:2026-10")], \
         "The report handler enqueues one 'report_email' job with dedupe_key 'report-email:<month>'."
@@ -111,7 +111,7 @@ def test_duplicate_deliveries(make_world):
     world.run()
     assert len(world.provider.outbox) == 1, "Duplicate report and e-mail jobs must not send a second e-mail."
     assert report_file(world) == EXPECTED, "Rebuilding the report gives identical bytes."
-    assert {s for _, s in world.job_states()} == {"done"}
+    assert {s for _, s in world.job_states()} == {"done"}, "Every job must end 'done'."
 
 
 def test_outage_dead_letters_then_redrive(make_world):
@@ -123,7 +123,7 @@ def test_outage_dead_letters_then_redrive(make_world):
     assert len(email_jobs) == 1 and email_jobs[0]["state"] == "dead", \
         f"With the provider down, the e-mail job must retry and end dead after 5 attempts; got {[(j['state'], j['attempts']) for j in email_jobs]}"
     assert "ProviderTimeout" in (email_jobs[0]["last_error"] or ""), "The dead job keeps the last error (ProviderTimeout ...)."
-    assert world.provider.outbox == []
+    assert world.provider.outbox == [], "No email must be sent in this case."
     world.provider.down = False
     assert world.queue.requeue_dead(email_jobs[0]["id"]), "The operator redrives the dead job."
     world.run()

@@ -1,0 +1,3 @@
+- Expecting B to fail the support check too (2 of 3 distinct answer words are in the source: 67% ≥ 60%).
+- Thinking `100%` is not a number (the regex finds `100`).
+- Concluding that validation stops injection: D shows it does not.

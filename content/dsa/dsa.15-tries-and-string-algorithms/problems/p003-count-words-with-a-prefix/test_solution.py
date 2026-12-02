@@ -35,7 +35,7 @@ def test_empty_prefix_counts_everything():
 def test_empty_word():
     ct = build(["", "", "x"])
     assert ct.count_equal("") == 2, "The empty word was logged twice: count_equal('') is 2."
-    assert ct.count_prefix("x") == 1
+    assert ct.count_prefix("x") == 1, "count_prefix('x') must count words that start with x: increase the counts along the whole path when inserting."
 
 
 def test_random_against_counting():

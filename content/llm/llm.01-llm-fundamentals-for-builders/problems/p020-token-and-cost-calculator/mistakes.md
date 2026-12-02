@@ -1,0 +1,5 @@
+- Treating the placeholder prices as real and dropping the warning.
+- Returning exit status 0 when no model meets the limits.
+- Sorting by cost per call instead of per month (the same order here, but not when traffic differs between specs).
+- Raising a bare `KeyError` for a missing field instead of a `ValueError` that names the model and the field.
+- Reading the files relative to the current directory instead of using the paths given.

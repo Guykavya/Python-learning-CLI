@@ -65,8 +65,8 @@ def test_upgrade_creates_the_table(tmp_path):
     cols = columns(db, "products")
     assert set(cols) == {"id", "name", "price_paise"}, f"Columns of products: {sorted(cols)}"
     assert cols["name"]["notnull"] and cols["price_paise"]["notnull"], "name and price_paise must be NOT NULL."
-    assert cols["price_paise"]["type"] == "INTEGER" and cols["name"]["type"].startswith("VARCHAR")
-    assert rows(db, "SELECT version_num FROM alembic_version") == [("0001",)]
+    assert cols["price_paise"]["type"] == "INTEGER" and cols["name"]["type"].startswith("VARCHAR"), f"price_paise must be INTEGER and name a VARCHAR; got {cols['price_paise']['type']} and {cols['name']['type']}."
+    assert rows(db, "SELECT version_num FROM alembic_version") == [("0001",)], "After upgrade the alembic_version table must hold revision 0001."
 
 
 def test_not_null_is_enforced(tmp_path):
@@ -83,7 +83,7 @@ def test_downgrade_removes_the_table(tmp_path):
     command.downgrade(cfg, "base")
     tables = {r[0] for r in rows(db, "SELECT name FROM sqlite_master WHERE type='table'")}
     assert "products" not in tables, "downgrade base must drop the products table."
-    assert rows(db, "SELECT COUNT(*) FROM alembic_version") == [(0,)]
+    assert rows(db, "SELECT COUNT(*) FROM alembic_version") == [(0,)], "After downgrade to base the alembic_version table must be empty."
 
 
 def test_upgrade_again_after_a_downgrade(tmp_path):

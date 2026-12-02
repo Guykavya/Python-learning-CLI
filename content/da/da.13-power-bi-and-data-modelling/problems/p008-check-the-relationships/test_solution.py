@@ -26,7 +26,7 @@ def test_orphan_blank_and_bidirectional_are_reported():
     p = chk.loc["Sales[ProductKey] -> Product[ProductKey]"]
     assert p["orphan rows"] == 1 and p["blank keys"] == 1 and p["direction"] == "both", f"one orphan (99), one blank (None), bidirectional; got {p.to_dict()}"
     s = chk.loc["Sales[StoreKey] -> Store[StoreKey]"]
-    assert s["orphan rows"] == 1 and s["blank keys"] == 0 and s["direction"] == "single"
+    assert s["orphan rows"] == 1 and s["blank keys"] == 0 and s["direction"] == "single", "The Store relationship has one orphan row, no blank keys and a single direction."
     assert type(p["orphan rows"]).__name__.startswith("int"), "counts are ints."
 
 

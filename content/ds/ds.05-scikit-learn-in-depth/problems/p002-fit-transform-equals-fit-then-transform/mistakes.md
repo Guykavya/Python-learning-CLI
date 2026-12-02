@@ -1,0 +1,3 @@
+- Printing `1.0` for the new row: `MinMaxScaler` does not clip unless `clip=True` is set.
+- Re-computing the min and max from the new row.
+- Forgetting that `data_min_` is an array (printed in brackets).

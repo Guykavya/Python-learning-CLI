@@ -1,0 +1,7 @@
+id = "ds.10.p007"
+title = "Trace a partial-dependence point"
+tier = "drill"
+kind = "trace"
+topics = ["partial dependence", "ICE", "trace"]
+minutes = 20
+assessment = "trace"

@@ -1,0 +1,7 @@
+id = "ds.06.p016"
+title = "Fix the unscaled KNN"
+tier = "applied"
+kind = "code"
+topics = ["k-NN", "scaling", "leakage", "pipeline", "fix"]
+minutes = 35
+assessment = "fix"

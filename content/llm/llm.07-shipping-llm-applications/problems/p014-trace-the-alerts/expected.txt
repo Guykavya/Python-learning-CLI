@@ -1,0 +1,6 @@
+n=8 p50=0.70s p95=3.00s
+error rate 12.5% | cost per request $0.00225 | citation rate 83.3% | refusal rate 14.3%
+slow       FIRES  p95_latency_s 3.000 vs 2.0
+errors     ok     error_rate 0.125 vs 0.125
+citations  skipped (8 requests, needs 10)
+alerts: ['slow']

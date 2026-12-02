@@ -22,8 +22,10 @@
    instead of slipping through.
 
 **Checklist: your answer should mention**
-- [ ] never edit or overwrite the raw data (keep the original)
+- [ ] ★ never edit or overwrite the raw data (keep the original)
 - [ ] every change must be countable (a change log with numbers)
 - [ ] flag before you delete (a deletion cannot be undone)
-- [ ] cleaning is a script, never fixes by hand in the file (reproducible)
+- [ ] ★ cleaning is a script, never fixes by hand in the file (reproducible)
 - [ ] check the result against something known (a total, a trusted column, a truth)
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

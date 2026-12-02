@@ -1,0 +1,5 @@
+- **Assuming every convolution keeps the size.** Only "same" padding (`p = (k − 1) / 2` with stride 1) does; `conv2` has none.
+- **Pooling the channels.** `MaxPool2d` works on height and width only; the channels stay 8 and 16.
+- **`flatten()` without the 1.** It would flatten the batch too: shape `(80,)` instead of `(5, 16)`.
+- **Forgetting the input channels in the parameter count.** `conv2`'s filters are `8 × 3 × 3`, not `3 × 3`.
+- **Rounding up in the stride formula.** `floor((8 + 2 − 3) / 2) + 1 = 3 + 1 = 4`.

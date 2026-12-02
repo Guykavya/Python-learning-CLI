@@ -31,3 +31,13 @@ On import the condition is false, so only the function is defined. Run directly,
 at the top level runs on every import: a demo prints junk, a script that asks for `input()` freezes the
 tests, and a slow job (reading a big file, a network call, deleting files) runs when nobody asked. The
 guard lets one file be both a reusable module and a runnable script.
+
+**Checklist: your answer should mention**
+- [ ] First import: check `sys.modules`, then search `sys.path` (script folder first) for `temps.py`
+- [ ] ★ Python creates a module object, stores it in `sys.modules`, runs the whole file, binds `temps`
+- [ ] ★ Second import finds `temps` in `sys.modules` and only binds the name, so the demo prints once
+- [ ] `__name__` is `"temps"` when imported and `"__main__"` when run directly
+- [ ] The `if __name__ == "__main__":` guard around the demo code
+- [ ] Why it matters: tests import the module, and top-level `input()` or slow jobs would run
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

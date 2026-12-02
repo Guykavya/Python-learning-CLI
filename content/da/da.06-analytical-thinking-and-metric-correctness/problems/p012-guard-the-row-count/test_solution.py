@@ -48,4 +48,4 @@ def test_real_left_join_fan_out_is_caught():
 def test_frames_are_not_changed():
     a, b = frame(3), frame(3)
     assert_rows_unchanged(a, b, "x")
-    assert len(a) == 3 and len(b) == 3
+    assert len(a) == 3 and len(b) == 3, "The guard must not change the inputs: do not drop, add or reorder rows of a or b."

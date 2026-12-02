@@ -27,3 +27,13 @@ you stored only the UTC value computed with today's rules, and the rules change,
 would show as 08:00 or 10:00. Store the **wall time and the zone name** (`"2026-05-14 09:00"`,
 `"Europe/London"`) and compute the UTC instant when needed, with the tz database current at that
 time. Past events (logs, entries, payments) are facts: UTC is right for them.
+
+**Checklist: your answer should mention**
+- [ ] ★ On 27 Oct 01:00-02:00 happens twice, so a naive `01:30` could be two instants an hour apart
+- [ ] On 31 Mar 01:00-02:00 does not exist, so such a row is impossible
+- [ ] A concrete wrong result: wrong `ORDER BY`, mixed hours, or a shift duration off by an hour
+- [ ] Naive `.astimezone()` assumes the machine's zone; naive vs aware comparison raises `TypeError`
+- [ ] ★ Edges: convert to aware UTC on input, store ISO with offset or a timestamp, convert out at display
+- [ ] Future local events: store the wall time plus zone name, because DST rules may change
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

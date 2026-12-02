@@ -24,3 +24,14 @@ differentiation. A range query on `a` is two points on `P`; a range update on `a
 
 **Common traps.** Putting `-v` at `r`. Forgetting to add the running total to the **original** array (the totals are the
 amounts added, not the new values). Reading the array between updates without doing the prefix pass first.
+
+**Checklist: your answer should mention**
+- [ ] ★ `d[i]` is the change in added amount from `i - 1` to `i`; its prefix sums give it back
+- [ ] one update: `d = [0, 5, 0, 0, -5, 0, 0]`, running totals `0, 5, 5, 5, 0, 0`
+- [ ] ★ `-v` goes at `r + 1` because the range is inclusive (at `r` it would lose `r`)
+- [ ] the prefix sum is linear, so all updates share one `d` and one pass
+- [ ] `n + 1` slots so that `r = n - 1` can write `d[n]` without an `IndexError`
+- [ ] plain loop O(q * n) against O(n + q); the loop is fine for few or short updates
+- [ ] prefix sums and differences undo each other, like integration and differentiation
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

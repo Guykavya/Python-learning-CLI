@@ -21,7 +21,7 @@ def test_valid_form():
 def test_values_are_stripped():
     clean, errors = validate_signup({**GOOD, "username": "  asha_k ", "email": " asha@example.com\n"})
     assert errors == {}, "Strip the username and the email BEFORE validating them."
-    assert clean["username"] == "asha_k" and clean["email"] == "asha@example.com"
+    assert clean["username"] == "asha_k" and clean["email"] == "asha@example.com", "The cleaned values must be stripped: username 'asha_k' and email 'asha@example.com'"
 
 
 @pytest.mark.parametrize("name", ["ab", "x" * 21, "Asha", "asha k", "asha-k", "", "ashá"])
@@ -51,7 +51,7 @@ def test_good_emails(email):
 
 def test_password_length():
     assert "password" in errors_of(password="123456789", confirm="123456789"), "9 characters are not enough; 10 are needed."
-    assert "password" not in errors_of(password="1234567890", confirm="1234567890")
+    assert "password" not in errors_of(password="1234567890", confirm="1234567890"), "A 10-character all-digits password must have no 'password' error: check the length rule only"
 
 
 def test_spaces_count_in_the_password():
@@ -68,7 +68,7 @@ def test_confirm_is_independent():
 def test_missing_keys_are_empty():
     clean, errors = validate_signup({})
     assert set(errors) == {"username", "email", "password"}, f"An empty form fails username, email and password (confirm '' == password ''); got {sorted(errors)}"
-    assert clean == {"username": "", "email": ""}
+    assert clean == {"username": "", "email": ""}, "With missing keys the cleaned username and email must be empty strings"
 
 
 def test_works_with_a_multidict():

@@ -56,7 +56,7 @@ def test_keeps_all_columns_and_input_unchanged():
     df = frame()
     before = df.copy()
     out = call(df, "Pune", 400)
-    assert out.columns.tolist() == ["city", "amount", "status", "rush"]
+    assert out.columns.tolist() == ["city", "amount", "status", "rush"], f"all four columns must be kept in the original order, got {out.columns.tolist()!r}"
     pd.testing.assert_frame_equal(df, before, obj="the input frame")
 
 

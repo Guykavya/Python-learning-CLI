@@ -6,9 +6,11 @@
 
 **4. Raising the limit.** It hides the real problem. A very deep Python stack can overflow the C stack and crash the whole interpreter (segmentation fault), it uses a lot of memory, and the algorithm still needs a million calls. Changing the algorithm (halving) or using a loop is the real fix.
 
-Checklist: your answer should mention
-- [ ] **recursion limit** / `RecursionError`
+**Checklist: your answer should mention**
+- [ ] ★ **recursion limit** / `RecursionError`
 - [ ] the **depth** of the stack equals `n` for `power`
-- [ ] **log** (log2 n) depth for `fast_power`, about 20 levels for a million
+- [ ] ★ **log** (log2 n) depth for `fast_power`, about 20 levels for a million
 - [ ] computing `half` **once** (two calls would make `O(n)` calls)
 - [ ] why `setrecursionlimit` is not a real fix
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

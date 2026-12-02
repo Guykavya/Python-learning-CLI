@@ -24,3 +24,13 @@
    one hash lookup, O(1). Then the run should drop to roughly the cost of `load`, `parse` and the
    loop, about 0.15 to 0.2 s under the profiler, around three to four times faster. Measure again
    afterwards to confirm; the next hot spot will then be `build` and `parse`.
+
+**Checklist: your answer should mention**
+- [ ] ★ `tottime` = own lines only; `cumtime` = including everything it calls
+- [ ] `build`: 0.075 own + `parse`, `find_user`, `get` ≈ 0.548
+- [ ] `main` has tiny tottime: time is below it; follow cumtime down to a large tottime
+- [ ] `find_user` calls nothing listed, so tottime = cumtime; about 3.9 microseconds per call
+- [ ] The colleague is wrong: `parse` is ~11%; 10× faster saves only ~0.057 s
+- [ ] ★ Change `find_user` (~68%): use a set or `name in totals` for O(1) checks; about 3-4× faster
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

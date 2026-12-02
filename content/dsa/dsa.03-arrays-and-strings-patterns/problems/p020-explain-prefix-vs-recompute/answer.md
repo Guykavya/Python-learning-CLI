@@ -16,3 +16,12 @@ when there are only a few questions, or when the ranges are always short: then `
 **5. Updates.** Changing `a[i]` changes every `p[j]` with `j >= i`: up to `n` cells. If you rebuild after each change,
 updates cost O(n) each and you are back to `n * q`. Prefix sums are for arrays that do not change between questions.
 (Structures such as a Fenwick tree or segment tree handle both updates and sums in O(log n); they come later.)
+
+**Checklist: your answer should mention**
+- [ ] ★ A does up to `q * n = 4 * 10^10` additions; whole-array questions are the worst
+- [ ] ★ B: `n` additions once, then O(1) per question: about `n + q = 400000` steps
+- [ ] `p[r] - p[l - 1]` cancels everything before `l`; `p[0] = 0` makes `l = 1` work
+- [ ] B uses `n + 1` extra integers; A is fine for few questions or short ranges
+- [ ] an update changes up to `n` prefix values, so B loses its speed with updates
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

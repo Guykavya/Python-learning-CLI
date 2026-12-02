@@ -1,0 +1,3 @@
+- Averaging the two old distances without the sizes: that is WPGMA ("weighted" linkage), a different method.
+- Numbering the new cluster with a recycled id: the pairs no longer match SciPy's.
+- Cutting by undoing the last `k` merges instead of `k − 1`.

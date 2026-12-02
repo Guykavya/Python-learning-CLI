@@ -16,9 +16,11 @@
 **When to skip it.** The `notes` app has no rules for a service to hold (no P1), three one-line SQL statements (no P4) and tests through the route with a temporary database are easy (no P3). The repository would be a mapping layer with nothing to protect. Add it when a **rule** appears ("a user may have at most 100 notes") or when the same query is copied into several routes. No pain, no layer.
 
 **Checklist: your answer should mention**
-- [ ] at least two concrete pains with evidence (tests needing HTTP and a database; rules and SQL mixed, with numbers)
-- [ ] switching databases is only partly true and rarely real; the work is localised but not free
+- [ ] ★ at least two concrete pains with evidence (tests needing HTTP and a database; rules and SQL mixed, with numbers)
+- [ ] ★ switching databases is only partly true and rarely real; the work is localised but not free
 - [ ] "faster tests" depends on the database: small for in-memory SQLite, large for a slow or remote database
 - [ ] costs: more files, extra jump when reading, mapping code, fakes that can lie
 - [ ] contract tests keep fakes honest, running the same tests against both implementations
 - [ ] skip it for a one-table app with no rules; add it when a rule or a copied query appears
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

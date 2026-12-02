@@ -16,3 +16,13 @@ sets, bytes, or your own types, while `pickle` can keep almost any Python object
 **4. Safe ways.** Use json (or csv, TOML) for data that comes from outside. Use pickle only for files that your
 own program wrote and that nobody else can change, and if it has to travel, sign it with a secret key
 (`hmac`) and check the signature **before** you call `load`.
+
+**Checklist: your answer should mention**
+- [ ] ★ A pickle is a program of instructions; `pickle.load` runs them to rebuild the object
+- [ ] Instructions can import any name and call it with chosen arguments
+- [ ] A harmless example call, such as `print("hello")`
+- [ ] ★ An attacker's file can call harmful functions with your program's rights; checking first is impossible
+- [ ] `json` only describes plain data and never calls anything; pickle keeps tuples, sets, custom types
+- [ ] Safe options: json/csv/TOML for uploads; pickle only for own files, signed with `hmac` and checked
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

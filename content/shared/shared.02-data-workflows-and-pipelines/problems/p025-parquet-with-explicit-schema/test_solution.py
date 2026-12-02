@@ -119,7 +119,7 @@ def test_empty_batch_writes_an_empty_file_with_the_schema(tmp_path):
     path = tmp_path / "empty.parquet"
     assert write_orders([], path) == 0, "An empty batch writes 0 rows."
     table = pq.read_table(path)
-    assert table.num_rows == 0
+    assert table.num_rows == 0, "An empty batch must write a file with 0 rows and the full schema. Check you build the table from the schema, not from the rows."
     assert table.schema.field("amount").type == pa.decimal128(10, 2), (
         "Even an empty file must carry the full schema; pa.Table.from_pylist([], schema=...) does that."
     )
@@ -149,6 +149,6 @@ def test_read_returns_plain_python_types(tmp_path):
     write_orders([order(5, amount="0.50", created=datetime(2023, 12, 31, 23, 59, tzinfo=UTC))], path)
     row = read_orders(path)[0]
     assert type(row) is dict, "read_orders must return plain dicts (table.to_pylist())."
-    assert type(row["id"]) is int and type(row["status"]) is str
-    assert type(row["created_at"]) is datetime
-    assert row == order(5, amount="0.50", created=datetime(2023, 12, 31, 23, 59, tzinfo=UTC))
+    assert type(row["id"]) is int and type(row["status"]) is str, "Read must return plain Python types: int for id and str for status. Check the schema types you declared."
+    assert type(row["created_at"]) is datetime, "created_at must come back as a datetime, not a string or int."
+    assert row == order(5, amount="0.50", created=datetime(2023, 12, 31, 23, 59, tzinfo=UTC)), "The full row must round-trip exactly: Decimal amount and timezone-aware datetime. Compare each field with what you wrote."

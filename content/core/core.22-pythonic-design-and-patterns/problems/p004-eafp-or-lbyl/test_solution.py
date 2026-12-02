@@ -98,7 +98,7 @@ def test_add_word_behavior():
 def test_add_word_touches_dict_once_on_hit():
     index = CountingDict(a=[1])
     add_word(index, "a", 2)
-    assert index["a"] == [1, 2]
+    assert index["a"] == [1, 2], "Each word must map to the list of its line numbers in order: did the list get created on a new word and extended on a repeat?"
     index.accesses = 0
     add_word(index, "a", 3)
     assert index.accesses == 1, (

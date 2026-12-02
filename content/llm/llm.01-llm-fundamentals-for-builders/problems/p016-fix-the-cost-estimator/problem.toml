@@ -1,0 +1,7 @@
+id = "llm.01.p016"
+title = "Fix the cost estimator"
+tier = "deep"
+kind = "code"
+topics = ["cost estimate", "debugging", "units", "latency", "cached tokens"]
+minutes = 40
+assessment = "fix"

@@ -1,0 +1,5 @@
+- **No `model.eval()`.** With dropout in the model two calls give different probabilities; the test checks that they do not.
+- **Averaging logits, then softmax.** The rows still sum to 1, but the values differ from the average of the two probability rows.
+- **Flipping the wrong axis** (`flip(2)` is up-down, `flip(1)` the channels). Left-right is the width, dimension 3.
+- **Forgetting `no_grad`**: the result carries `requires_grad=True` and keeps a graph alive.
+- **Softmax over dimension 0** (over the batch) instead of the classes.

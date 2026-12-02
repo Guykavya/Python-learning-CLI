@@ -74,12 +74,12 @@ def test_exclusions_really_matter():
 
 def test_registry_has_the_two_named_metrics():
     assert set(METRICS) == {"jobs_completed", "completion_rate"}, "register exactly two metrics under their names."
-    assert METRICS["jobs_completed"].name == "jobs_completed" and METRICS["completion_rate"].name == "completion_rate"
+    assert METRICS["jobs_completed"].name == "jobs_completed" and METRICS["completion_rate"].name == "completion_rate", "Each Metric object must carry the same name as its key in METRICS."
     assert METRICS["completion_rate"].denominator == ("completed", "cancelled", "failed"), "the denominator lists the decided statuses."
 
 
 def test_accepts_date_strings_and_leaves_jobs_alone():
     j = jobs()
     before = j.copy()
-    assert compute(METRICS["jobs_completed"], j, "2025-02-01", "2025-03-01") == 3
+    assert compute(METRICS["jobs_completed"], j, "2025-02-01", "2025-03-01") == 3, "jobs_completed for February must be 3: check the date window includes the start and excludes the end, and that date strings are converted."
     pd.testing.assert_frame_equal(j, before)

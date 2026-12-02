@@ -61,7 +61,7 @@ def test_read_only_refuses_assignment():
         "Without a setter, assignment must raise and store NOTHING. Prop must always define __set__ "
         "(a data descriptor); otherwise c.area = 1 quietly lands in the instance dict and hides the property."
     )
-    assert c.area == 12
+    assert c.area == 12, "area must be computed again from the radius after the first read: the property must call the function each time."
 
 
 def test_deleter():

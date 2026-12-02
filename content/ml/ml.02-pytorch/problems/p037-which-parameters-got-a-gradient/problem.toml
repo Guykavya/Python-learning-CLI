@@ -1,0 +1,7 @@
+id = "ml.02.p037"
+title = "Which parameters got a gradient?"
+tier = "deep"
+kind = "trace"
+topics = ["detach", "requires_grad", "frozen parameters", ".grad is None", "zero_grad", "trace"]
+minutes = 20
+assessment = "trace"

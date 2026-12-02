@@ -1,0 +1,6 @@
+id = "ml.06.p021"
+title = "Review a Dockerfile"
+tier = "deep"
+kind = "code"
+topics = ["Docker", "Dockerfile", "reproducible builds", "layer cache", "non-root", "linting"]
+minutes = 45

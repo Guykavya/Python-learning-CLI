@@ -17,7 +17,7 @@ def test_worked_example():
     assert list(out.columns) == ["edu", "rows", "missing", "rate"], (
         "columns must be the key, rows, missing, rate. Got %s." % list(out.columns))
     assert out["edu"].tolist() == [8, 12, 16], "sorted by rate, largest first: 2/3, then 1/2, then 0. Got %s." % out["edu"].tolist()
-    assert out["rows"].tolist() == [3, 2, 4]
+    assert out["rows"].tolist() == [3, 2, 4], f"rows per group must be [3, 2, 4] in the same order as the groups, got {out['rows'].tolist()!r}"
     assert out["missing"].tolist() == [2, 1, 0], "a group with no missing value stays in the table with missing = 0."
     assert np.allclose(out["rate"], [2 / 3, 0.5, 0.0]), "rate = missing / rows (a share from 0 to 1, not a percentage)."
 
@@ -39,7 +39,7 @@ def test_text_keys_and_missing_keys():
     df = pd.DataFrame({"g": ["x", "x", None, "y"], "v": [np.nan, 1.0, np.nan, 2.0]})
     out = missing_profile(df, "g", "v")
     assert out["g"].tolist() == ["x", "y"], "rows whose group key is missing are ignored (groupby drops them)."
-    assert out["rows"].tolist() == [2, 1]
+    assert out["rows"].tolist() == [2, 1], f"rows must be [2, 1] for groups x and y, got {out['rows'].tolist()!r}"
 
 
 def test_all_missing_and_none_missing():

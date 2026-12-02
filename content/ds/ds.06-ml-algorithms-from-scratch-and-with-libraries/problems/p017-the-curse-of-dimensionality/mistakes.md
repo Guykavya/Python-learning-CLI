@@ -1,0 +1,3 @@
+- Including the point itself: the minimum distance is 0 and the contrast is infinite.
+- Using `np.random.rand` (global state): results change with what ran before.
+- Reading the falling contrast as "points get closer": they get **farther** apart (distances grow like `√d`), but all by the same amount.

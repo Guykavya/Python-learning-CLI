@@ -1,0 +1,5 @@
+- Relying on `os.replace` to fail when the destination exists: it overwrites silently (that is its job).
+- Using the bare file name in the trash: the second `todo.txt` overwrites the first.
+- Deleting the manifest row on restore and then reusing numbers: names stop being unique.
+- Restoring over a newer file with the same name.
+- Forgetting to hide `.trash` in `list_dir`: the model learns the safety net exists and may try to reach it.

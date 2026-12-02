@@ -16,11 +16,12 @@
 **Full justification, task 6 (greedy).** The rule is: sort the items by value per kilogram, take them in that order, and when the next item does not fit, take the fraction that fills the bag. It is safe by an exchange argument: if an optimal bag holds some weight of a worse-ratio item while a better-ratio item is not fully taken, swapping that weight for the better item never lowers the value. Fractions make that swap always possible, which is exactly what breaks for task 5 (whole items cannot be swapped by weight). DP would be wrong-shaped here: the capacity is not split into whole units, and the greedy answer is already optimal in `O(n log n)`.
 
 **Checklist: your answer should mention**
-- [ ] task 1: greedy works for these coins (a canonical system), and you did not just say "greedy is faster"
+- [ ] task 1: greedy works for these coins (a canonical system), not just "greedy is faster"
 - [ ] task 2: a **counterexample** to greedy (6 = 3 + 3) and the DP state "amount left"
-- [ ] task 3 and task 8 (print every subset): **backtracking**, because every solution must be **listed**
+- [ ] tasks 3 and 8: **backtracking** to list every solution; the twin count uses DP (loop down)
 - [ ] task 4: greedy by **earliest end time**, with an exchange-argument reason
-- [ ] task 5 vs task 6: whole items need **DP**; fractions make **greedy** by value per weight safe
+- [ ] ★ task 5 vs 6: whole items need **DP**; fractions make **greedy** by value per weight safe
 - [ ] task 7: DP, because there is no safe local choice and sub-problems (prefix pairs) **repeat**
-- [ ] task 8, twin: **counting** with DP, not listing; and each number used once (downward loop)
-- [ ] the two full justifications name the state (DP), the rule and why it is safe (greedy), or why the whole history is needed (backtracking)
+- [ ] ★ two full justifications: the DP state, the greedy rule and why it is safe, or the history
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

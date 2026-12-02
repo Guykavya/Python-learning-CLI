@@ -1,0 +1,5 @@
+- **Saving `model.state_dict()`**: that is the whole model, base included; nothing is saved by using LoRA.
+- **Saving only `A` and `B`**: the classifier is new and trained too; without it the fresh model has a random head.
+- **`strict=True`**: fails on every missing base key.
+- **Ignoring `unexpected_keys`**: an adapter for other targets loads "successfully" and changes nothing.
+- **Loading before `add_lora`**: the model has no `.A`/`.B` parameters yet, so every LoRA key is unexpected.

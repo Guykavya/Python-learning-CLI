@@ -1,0 +1,4 @@
+- Not centring: the first component points from the origin to the mean.
+- Dividing by `n`: every variance is off by `n/(n − 1)`.
+- Ratio over the first `k` only: the ratios then always sum to 1, whatever `k`.
+- Comparing components without fixing the sign: a correct answer looks wrong half the time.

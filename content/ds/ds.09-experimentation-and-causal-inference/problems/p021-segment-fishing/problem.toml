@@ -1,0 +1,6 @@
+id = "ds.09.p021"
+title = "Segment fishing"
+tier = "deep"
+kind = "trace"
+topics = ["multiple testing", "segments", "Holm", "Benjamini-Hochberg", "trace"]
+minutes = 25

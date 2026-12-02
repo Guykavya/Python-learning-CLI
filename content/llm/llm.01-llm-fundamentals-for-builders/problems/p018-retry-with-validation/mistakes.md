@@ -1,0 +1,4 @@
+- Re-sending the **original** messages on each retry (the model never learns what was wrong).
+- Forgetting to count the input tokens of a failed attempt: you were billed for it.
+- Trusting the validator on a truncated reply.
+- Modifying the caller's list with `append`.

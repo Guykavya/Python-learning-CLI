@@ -1,0 +1,6 @@
+id = "llm.06.p015"
+title = "Mask and redact personal data"
+tier = "drill"
+kind = "code"
+topics = ["PII", "redaction", "regex", "Luhn", "logging"]
+minutes = 40

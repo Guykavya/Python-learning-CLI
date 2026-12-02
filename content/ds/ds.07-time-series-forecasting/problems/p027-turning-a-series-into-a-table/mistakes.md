@@ -1,0 +1,4 @@
+- `y.rolling(7).mean()` without `shift(1)`: the window includes today.
+- `y.rolling(7).mean().shift(1)` is fine; `y.shift(7).rolling(...)` is a different feature.
+- Keeping the rows with `NaN` and letting the model "handle" them: after `dropna` the table is smaller but unambiguous.
+- Allowing lag 0 (the target as its own feature).

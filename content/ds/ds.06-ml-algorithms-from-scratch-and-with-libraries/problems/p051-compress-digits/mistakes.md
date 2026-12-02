@@ -1,0 +1,3 @@
+- Off by one: returning the index instead of the count.
+- Computing the RMS per image and then averaging the RMS values (a different number).
+- Fitting a separate PCA for each `k` with `svd_solver="randomized"` and getting slightly different components each time.

@@ -1,0 +1,6 @@
+id = "llm.03.p033"
+title = "Retrieved text is untrusted"
+tier = "deep"
+kind = "trace"
+topics = ["prompt injection", "validation", "grounding", "trace"]
+minutes = 30

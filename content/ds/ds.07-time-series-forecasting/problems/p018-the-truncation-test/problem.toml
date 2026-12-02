@@ -1,0 +1,6 @@
+id = "ds.07.p018"
+title = "The truncation test"
+tier = "applied"
+kind = "code"
+topics = ["leakage", "truncation test", "look-ahead", "features"]
+minutes = 35

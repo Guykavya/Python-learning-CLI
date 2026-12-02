@@ -1,0 +1,4 @@
+- `fit_transform([query])`: a new vocabulary made of the query only; every similarity is nonsense.
+- Fitting on `docs + [query]`: the query changes the idf of the collection.
+- `np.argsort(sims)[-k:]`: ascending order, reversed ties, and zero-similarity documents included.
+- Returning NumPy integers instead of Python ints: harmless, but the contract says ints.

@@ -28,7 +28,7 @@ def test_top_level_values():
 def test_nested_dicts_are_wrapped():
     cfg = fresh()
     assert isinstance(cfg.db, Config), "A dict value must come back wrapped in a Config, so dotted access continues."
-    assert cfg.db.host == "localhost" and cfg.db.port == 5432
+    assert cfg.db.host == "localhost" and cfg.db.port == 5432, "Nested dicts must be wrapped so cfg.db.host and cfg.db.port both work."
     assert cfg.db.pool.max == 10, "Wrapping must work at any depth: cfg.db.pool.max."
 
 
@@ -50,7 +50,7 @@ def test_missing_key_is_attribute_error_not_key_error():
 def test_hasattr_and_getattr_default_work():
     cfg = fresh()
     assert hasattr(cfg, "cache") is False, "hasattr needs AttributeError for missing keys."
-    assert hasattr(cfg, "debug") is True
+    assert hasattr(cfg, "debug") is True, "hasattr must be True for a key that exists: return the value instead of raising."
     assert getattr(cfg.db, "user", "root") == "root", "getattr(obj, name, default) needs AttributeError too."
 
 
@@ -116,5 +116,5 @@ def test_method_wins_over_a_key_with_the_same_name():
 
 def test_empty_config():
     cfg = Config({})
-    assert cfg.to_dict() == {}
-    assert not hasattr(cfg, "anything")
+    assert cfg.to_dict() == {}, "An empty Config must have to_dict() == {}: do not add keys of your own."
+    assert not hasattr(cfg, "anything"), "A missing key must raise AttributeError even on an empty Config, so hasattr gives False."

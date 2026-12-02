@@ -47,7 +47,7 @@ def test_slow_successes_survive_a_fast_failure():
     assert ok == {"slow": "done"}, (
         f"ok was {ok}. The slow fetch must still finish after the fast one failed."
     )
-    assert failed == {"fast-bad": "ValueError"}
+    assert failed == {"fast-bad": "ValueError"}, f"failed was {failed}: a failed fetch must be reported by key with its exception class name."
     assert "slow" in finished, "The slow fetch did not run to its end."
 
 
@@ -74,7 +74,7 @@ def test_runs_concurrently():
     start = time.perf_counter()
     ok, failed = asyncio.run(fetch_report(list(range(6)), fetch))
     elapsed = time.perf_counter() - start
-    assert len(ok) == 5 and failed == {5: "RuntimeError"}
+    assert len(ok) == 5 and failed == {5: "RuntimeError"}, f"ok has {len(ok)} entries, failed is {failed}: five fetches succeed and the sixth must be reported as RuntimeError."
     assert elapsed < 0.7, (
         f"6 fetches of 0.2 s took {elapsed:.2f} s; they must run concurrently (one gather call), "
         "not one by one."

@@ -1,0 +1,6 @@
+id = "ml.04.p026"
+title = "Multi-head attention"
+tier = "applied"
+kind = "code"
+topics = ["multi-head attention", "split heads", "view and transpose", "contiguous", "nn.MultiheadAttention", "shapes"]
+minutes = 40

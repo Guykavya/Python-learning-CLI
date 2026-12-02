@@ -1,0 +1,6 @@
+id = "ds.06.p053"
+title = "Neighbours, not distances"
+tier = "challenge"
+kind = "code"
+topics = ["t-SNE", "neighbourhood preservation", "embedding", "geometry"]
+minutes = 45

@@ -1,0 +1,4 @@
+- Using `np.random.shuffle` or `np.random.permutation`: the global state makes results depend on what ran before.
+- Dividing by `batch` instead of `len(idx)`: the last, smaller group takes a too-small step.
+- Dropping the last partial group: some rows are never used in that epoch.
+- Forgetting the decay: the noise keeps the answer jumping around the optimum.

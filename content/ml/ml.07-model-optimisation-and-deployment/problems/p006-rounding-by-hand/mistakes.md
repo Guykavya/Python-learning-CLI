@@ -1,0 +1,6 @@
+- **Dividing by 128 or 255** instead of `qmax = 2**(bits-1) - 1` (127 and 7).
+- **Printing `back` as the integers times 1**: the line `back` shows `q * scale`, not `q`.
+- **Rounding `0.827` to 0 or `1.378` to 2**: nearest integer: 0.827 -> 1, 1.378 -> 1.
+- **Using the wrong sign**: `-1.0 / 0.3629 = -2.756` rounds to **-3**, not -2.
+- **Expecting an error for 8 bits**: the values are exact multiples of 0.02; the error prints as `0.0000`.
+- **Printing the list `back` with Python's `[...]` brackets**: the program joins the strings with spaces, so no brackets and no quotes.

@@ -32,7 +32,7 @@ def test_signup_answers_201(outbox):
     with TestClient(app) as client:
         r = client.post("/signup", json={"email": "asha@example.com"})
     assert r.status_code == 201, f"Signup must still answer 201, got {r.status_code}"
-    assert r.json() == {"email": "asha@example.com", "welcome": "queued"}
+    assert r.json() == {"email": "asha@example.com", "welcome": "queued"}, f"The response must be the email and welcome 'queued'; got {r.json()}"
 
 
 def test_one_welcome_message_is_sent(outbox):
@@ -44,7 +44,7 @@ def test_one_welcome_message_is_sent(outbox):
     message = outbox.messages[0]
     assert message["to"] == "asha@example.com" and message["subject"] == "Welcome to TaskFlow", (
         f"Wrong message: {message}. Use to=email and subject='Welcome to TaskFlow'.")
-    assert message["body"] == "Hi asha@example.com, thanks for signing up."
+    assert message["body"] == "Hi asha@example.com, thanks for signing up.", f"The body must be 'Hi <email>, thanks for signing up.'; got {message['body']!r}"
 
 
 def test_the_email_is_scheduled_as_a_background_task(outbox, monkeypatch):

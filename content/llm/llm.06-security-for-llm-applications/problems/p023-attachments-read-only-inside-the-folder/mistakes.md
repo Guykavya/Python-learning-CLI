@@ -1,0 +1,7 @@
+- `".." in name`: it refuses the harmless `notes/../notes/a.txt` and still lets `/etc/passwd`, `C:\...` and a symbolic link through.
+- `name.startswith(str(root))` or `str(target).startswith(str(root))`: `/data/attachments-evil/x.txt` starts with `/data/attachments`. Use `relative_to` (or `is_relative_to`) on resolved paths.
+- Resolving the **name** but not the **root**: on some systems the temp folder itself is behind a link, and every legitimate file looks "outside".
+- Checking `is_file()` before `outside`: the answer then tells the model which files outside the folder exist.
+- Forgetting that `\` is a separator on Windows: `..\..\x.txt` must be refused on every system.
+- Reading the file to find out its size: stat it first, so a 2 GB file never reaches memory.
+- Raising `FileNotFoundError` or `ValueError` instead of the one error type: the caller (the tool layer) needs one exception with a reason it can show.

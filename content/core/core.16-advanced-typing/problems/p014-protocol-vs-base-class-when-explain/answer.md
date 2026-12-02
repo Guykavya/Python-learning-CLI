@@ -23,3 +23,13 @@ without help. `@runtime_checkable` makes `isinstance(x, Exporter)` work, but it 
 the *names exist*: not the argument types, not the return type, not the type of an attribute.
 `isinstance` is therefore a shallow check; use it as a guard, and let the type checker do the
 real verification. (Also, `issubclass` does not work with protocols that have data members.)
+
+**Checklist: your answer should mention**
+- [ ] ★ Nominal = must inherit to count (base class/ABC); structural = right members count (`Protocol`)
+- [ ] ★ Part 1 Protocol (third-party and other teams cannot inherit); Part 2 ABC (shared `save`, own classes)
+- [ ] `@abstractmethod` on `_write` makes creating an incomplete backend fail
+- [ ] Protocol for Part 2 loses shared code and the fail-at-creation check
+- [ ] ABC for Part 1 forces inheritance or registration and wrapper classes
+- [ ] `@runtime_checkable` lets `isinstance` work but only checks names exist, not signatures or types
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -26,7 +26,7 @@ def test_example():
 
 
 def test_empty():
-    assert run("end\n") == ["No marks."]
+    assert run("end\n") == ["No marks."], "With no marks print only 'No marks.'. Check the empty case before computing min, max or average."
 
 
 def test_highest_first():

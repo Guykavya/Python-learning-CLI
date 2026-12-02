@@ -19,7 +19,7 @@ def test_regions_are_sorted_and_stripped():
 def test_bad_row_leaves_no_trace():
     totals, bad = summarize("region,amount\nnorth,10\neast,abc\n")
     assert totals == {"north": 10.0}, "A bad row must not create an 'east' entry: convert the amount before adding."
-    assert bad == [3]
+    assert bad == [3], "The list of bad rows must hold the number of the row with the invalid data."
 
 
 def test_short_row_is_bad_not_a_crash():
@@ -34,9 +34,9 @@ def test_empty_export():
 def test_email_headers_and_body():
     totals, bad = summarize(EXPORT)
     msg = build_email(totals, bad, "reports@example.com", "boss@example.com")
-    assert isinstance(msg, EmailMessage)
+    assert isinstance(msg, EmailMessage), "The function must build an EmailMessage object."
     assert msg["Subject"] == "Weekly sales: 2,540.25", f"Subject uses the grand total with :,.2f; got {msg['Subject']!r}"
-    assert msg["From"] == "reports@example.com" and msg["To"] == "boss@example.com"
+    assert msg["From"] == "reports@example.com" and msg["To"] == "boss@example.com", "The From and To headers must be set to the sender and recipient."
     body = msg.get_content().splitlines()
     assert body[:4] == ["north        1,300.00", "south          830.00", "west           410.25", "TOTAL        2,540.25"], \
         f"One line per region with f'{{region:10}} {{amount:10,.2f}}', then TOTAL. Got {body[:4]}"
@@ -47,7 +47,7 @@ def test_email_headers_and_body():
 def test_no_warning_when_all_rows_are_good():
     msg = build_email({"north": 10.0}, [], "a@example.com", "b@example.com")
     assert "Warning" not in msg.get_content(), "Only add the warning when there are bad lines."
-    assert msg["Subject"] == "Weekly sales: 10.00"
+    assert msg["Subject"] == "Weekly sales: 10.00", "The subject must be 'Weekly sales: <total>' with the total formatted with 2 decimals."
 
 
 def test_send_uses_the_transport():
@@ -62,4 +62,4 @@ def test_end_to_end_with_a_fake():
     totals, bad = summarize(EXPORT)
     send(build_email(totals, bad, "reports@example.com", "boss@example.com"), transport)
     sent = transport.sent[0]
-    assert sent["To"] == "boss@example.com" and "TOTAL" in sent.get_content()
+    assert sent["To"] == "boss@example.com" and "TOTAL" in sent.get_content(), "The message must be sent to the recipient and its body must contain the TOTAL line."

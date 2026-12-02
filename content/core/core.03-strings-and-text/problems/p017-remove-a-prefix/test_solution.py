@@ -32,7 +32,7 @@ def test_no_hash():
 
 
 def test_only_hash():
-    assert run("#\n") == ["Once:", "All:"]
+    assert run("#\n") == ["Once:", "All:"], "If the whole text is the prefix, nothing is left: both lines must be empty, not an error."
 
 
 def test_hash_at_end_stays():
@@ -40,4 +40,4 @@ def test_hash_at_end_stays():
 
 
 def test_unicode():
-    assert run("###café🙂\n") == ["Once: ##café🙂", "All: café🙂"]
+    assert run("###café🙂\n") == ["Once: ##café🙂", "All: café🙂"], "Once removes only one '#', All removes every leading '#'; accents and emoji after them must stay untouched."

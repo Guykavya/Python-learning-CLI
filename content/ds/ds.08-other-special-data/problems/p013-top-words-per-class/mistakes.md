@@ -1,0 +1,3 @@
+- `np.argsort(coef)[:k]`: ascending order gives the most negative weights.
+- For a binary model, reading `coef_[1]` (it does not exist): there is one row.
+- Returning the weights instead of the words, or the column numbers.

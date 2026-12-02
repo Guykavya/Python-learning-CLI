@@ -9,9 +9,11 @@
 **4. Keeping debug off.** The setting must come from the **environment/config**, with the safe value (`False`) as the default, and the production start command must not use `app.run`. The snippet also has a **hard-coded, known `SECRET_KEY`** (`"dev"`: anyone can forge sessions) and binds to `0.0.0.0` with `debug=True`; the secret must come from an environment variable, and a factory should refuse to start production with a default key.
 
 **Checklist: your answer should mention**
-- [ ] the debugger console runs code: **remote code execution** (PIN is not real security)
+- [ ] ★ the debugger console runs code: **remote code execution** (PIN is not real security)
 - [ ] debug pages leak source, paths, variables and config
 - [ ] the dev server is single-purpose: little concurrency, not hardened, no TLS, no restarts
-- [ ] **Gunicorn** with workers and timeouts, started with the factory (`"app:create_app()"`)
+- [ ] ★ **Gunicorn** with workers and timeouts, started with the factory (`"app:create_app()"`)
 - [ ] a **reverse proxy** for TLS, static files and slow clients
 - [ ] debug/secret settings from the environment; no `app.run` in production; the weak `SECRET_KEY`
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

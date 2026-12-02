@@ -1,0 +1,6 @@
+id = "llm.05.p018"
+title = "Spot an identical call"
+tier = "drill"
+kind = "code"
+topics = ["stopping conditions", "loop detection", "canonical JSON"]
+minutes = 20

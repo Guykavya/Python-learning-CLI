@@ -1,0 +1,3 @@
+- Filtering out empty pages.
+- Crashing when the PDF has no metadata.
+- Using the full file name (`returns.pdf`) as the title instead of the stem.

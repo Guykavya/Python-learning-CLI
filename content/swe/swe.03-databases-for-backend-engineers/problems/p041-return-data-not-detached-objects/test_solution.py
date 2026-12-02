@@ -44,15 +44,15 @@ def test_plain_data_comes_back(engine):
 def test_it_can_be_used_after_the_session_is_closed(engine):
     got = customer_summary(engine, 1)
     assert json.dumps(got), "The result must be plain data: json.dumps must work."
-    assert got["orders"][1]["total_paise"] == 700
+    assert got["orders"][1]["total_paise"] == 700, "The data must survive after the session is closed: read the orders into plain dicts inside the session."
 
 
 def test_a_customer_without_orders(engine):
-    assert customer_summary(engine, 2) == {"id": 2, "name": "Ravi", "orders": []}
+    assert customer_summary(engine, 2) == {"id": 2, "name": "Ravi", "orders": []}, "A customer without orders must give an empty orders list."
 
 
 def test_unknown_customer(engine):
-    assert customer_summary(engine, 99) is None
+    assert customer_summary(engine, 99) is None, "An unknown customer id must return None."
 
 
 def test_no_orm_objects_in_the_result(engine):

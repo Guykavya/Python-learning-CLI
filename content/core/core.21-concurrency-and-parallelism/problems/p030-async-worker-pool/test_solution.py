@@ -112,7 +112,7 @@ def test_faster_than_sequential():
     start = time.perf_counter()
     results, _ = run(process(list(range(8)), slow, 4))
     elapsed = time.perf_counter() - start
-    assert results == list(range(8))
+    assert results == list(range(8)), f"Got {results}: results must come back in the order of the input, not the order of finishing."
     assert elapsed < 0.45, (
         f"8 items of 0.1 s with 4 workers took {elapsed:.2f} s (sequential is 0.8 s)."
     )

@@ -23,7 +23,7 @@ def test_list_files_skips_hidden_and_folders(docs):
 
 def test_list_files_filters_by_extension_ignoring_case(docs):
     assert list_files(docs, ".pdf") == ["b.PDF"], "Compare suffixes in lower case: '.PDF' matches '.pdf'."
-    assert list_files(docs, ".TXT") == ["a.txt", "c.txt"]
+    assert list_files(docs, ".TXT") == ["a.txt", "c.txt"], "list_files must match the extension without regard to case and return sorted names."
 
 
 def test_data_goes_to_stdout_and_the_summary_to_stderr(docs, capsys):
@@ -35,14 +35,14 @@ def test_data_goes_to_stdout_and_the_summary_to_stderr(docs, capsys):
 
 
 def test_ext_option(docs, capsys):
-    assert main([str(docs), "--ext", ".pdf"]) == 0
-    assert capsys.readouterr().out.splitlines() == ["b.PDF"]
+    assert main([str(docs), "--ext", ".pdf"]) == 0, "main must return exit code 0 when it ran correctly, even with the file list."
+    assert capsys.readouterr().out.splitlines() == ["b.PDF"], "The names of matching files must be printed to stdout, one per line."
 
 
 def test_empty_folder_is_still_success(tmp_path, capsys):
     assert main([str(tmp_path)]) == 0, "An empty folder is not an error: exit 0."
     out, err = capsys.readouterr()
-    assert out == "" and "0 file(s)" in err
+    assert out == "" and "0 file(s)" in err, "The summary '0 file(s)' belongs on stderr, and stdout must stay empty."
 
 
 def test_missing_folder_is_exit_code_1(tmp_path, capsys):

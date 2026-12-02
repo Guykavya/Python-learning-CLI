@@ -1,0 +1,6 @@
+- **Using `torch.round` directly** in `fake_quant_weight`: the forward pass is right, but the weight gets a zero gradient and QAT trains nothing.
+- **Returning `grad_out * 0` or a tensor of ones** in `backward`: return `grad_out` itself, so an upstream gradient of 2.0 stays 2.0.
+- **One scale for the whole matrix** instead of per row: the test compares with the per-row result.
+- **Forgetting the multiplication by the scale** after rounding: the output would be integers, not weights.
+- **Overwriting `self.linear.weight`** with the quantised values: the float weights must stay, because the optimiser updates them.
+- **Skipping the clamp**: with a different scale rule values could exceed `qmax`; keep the clamp (the test checks the integer range).

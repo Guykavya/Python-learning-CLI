@@ -1,0 +1,6 @@
+id = "llm.07.p019"
+title = "Should the new model ship?"
+tier = "deep"
+kind = "trace"
+topics = ["release gate", "sign test", "golden set", "trace"]
+minutes = 35

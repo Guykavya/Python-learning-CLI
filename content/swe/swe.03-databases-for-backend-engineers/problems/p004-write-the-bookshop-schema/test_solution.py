@@ -30,11 +30,11 @@ def columns(db, table):
 def test_tables_and_columns_exist():
     db = fresh()
     names = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-    assert {"customers", "books", "orders", "order_lines"} <= names
-    assert set(columns(db, "customers")) == {"id", "email", "name"}
-    assert set(columns(db, "books")) == {"id", "title", "price_paise"}
-    assert set(columns(db, "orders")) == {"id", "customer_id", "placed_at"}
-    assert set(columns(db, "order_lines")) == {"order_id", "book_id", "qty", "price_paise"}
+    assert {"customers", "books", "orders", "order_lines"} <= names, f"Missing a table. Need customers, books, orders and order_lines; found {sorted(names)}"
+    assert set(columns(db, "customers")) == {"id", "email", "name"}, "customers must have exactly the columns id, email, name."
+    assert set(columns(db, "books")) == {"id", "title", "price_paise"}, "books must have exactly the columns id, title, price_paise."
+    assert set(columns(db, "orders")) == {"id", "customer_id", "placed_at"}, "orders must have exactly the columns id, customer_id, placed_at."
+    assert set(columns(db, "order_lines")) == {"order_id", "book_id", "qty", "price_paise"}, "order_lines must have exactly the columns order_id, book_id, qty, price_paise."
 
 
 def test_money_and_quantities_are_integers_and_not_null():
@@ -57,9 +57,9 @@ def test_composite_primary_key_of_the_lines():
 def test_foreign_keys_are_declared():
     db = fresh()
     fks = {(t, r[3], r[2], r[4]) for t in ("orders", "order_lines") for r in db.execute(f"PRAGMA foreign_key_list({t})")}
-    assert ("orders", "customer_id", "customers", "id") in fks
-    assert ("order_lines", "order_id", "orders", "id") in fks
-    assert ("order_lines", "book_id", "books", "id") in fks
+    assert ("orders", "customer_id", "customers", "id") in fks, "orders.customer_id must REFERENCES customers(id)."
+    assert ("order_lines", "order_id", "orders", "id") in fks, "order_lines.order_id must REFERENCES orders(id)."
+    assert ("order_lines", "book_id", "books", "id") in fks, "order_lines.book_id must REFERENCES books(id)."
 
 
 GOOD = [

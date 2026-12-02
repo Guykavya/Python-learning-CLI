@@ -1,0 +1,3 @@
+- Saying single linkage "uses the nearest centre": that is k-means thinking; linkage is about pairs of points.
+- Claiming average linkage is always better: on the moons it is clearly worse.
+- Forgetting that the second cluster of a chained single-linkage cut is often tiny (an outlier).

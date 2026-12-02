@@ -95,7 +95,7 @@ def test_book_repr():
 def test_member_basics():
     m = Member("M1", "Asha")
     assert (m.member_id, m.name, m.limit, m.loans) == ("M1", "Asha", 3, []), "limit defaults to 3; loans starts empty."
-    assert m.can_borrow() is True
+    assert m.can_borrow() is True, "A new member with no loans can borrow: compare len(loans) with limit."
 
 
 def test_members_have_their_own_lists():
@@ -150,13 +150,13 @@ def test_add_and_find(lib):
     assert lib.add_book(book) is book and lib.find_book("111") is book, "add_book returns the book; find_book finds the same object."
     m = Member("M3", "Cy")
     assert lib.add_member(m) is m and lib.find_member("M3") is m, "add_member returns the member; find_member finds it."
-    assert lib.name == "City Library"
+    assert lib.name == "City Library", "The library must keep the name it was given."
 
 
 def test_duplicates(lib):
     with pytest.raises(DuplicateError, match="book 978-81 already exists") as info:
         lib.add_book(Book("978-81", "Other"))
-    assert (info.value.kind, info.value.key) == ("book", "978-81")
+    assert (info.value.kind, info.value.key) == ("book", "978-81"), "The DuplicateError must carry kind 'book' and the duplicate key as attributes."
     assert lib.find_book("978-81").title == "Dune", "A duplicate must not replace the existing book."
     with pytest.raises(DuplicateError, match="member M1 already exists"):
         lib.add_member(Member("M1", "Someone"))
@@ -211,7 +211,7 @@ def test_loan_limit(lib):
     lib.checkout("M1", "978-93", day=1)
     with pytest.raises(LoanLimitReached, match="member M1 already has 2 loan\\(s\\)") as info:
         lib.checkout("M1", "978-81", day=2)
-    assert (info.value.member_id, info.value.limit) == ("M1", 2)
+    assert (info.value.member_id, info.value.limit) == ("M1", 2), "LoanLimitReached must carry member_id and limit as attributes."
     assert lib.find_book("978-81").on_loan == 1, (
         "Check everything first, change state last: a refused checkout must not lend a copy."
     )
@@ -256,7 +256,7 @@ def test_return_errors(lib):
         lib.return_book("M9", "978-81", day=1)
     with pytest.raises(LoanNotFound, match="member M1 has not borrowed book 978-81") as info:
         lib.return_book("M1", "978-81", day=1)
-    assert (info.value.member_id, info.value.isbn) == ("M1", "978-81")
+    assert (info.value.member_id, info.value.isbn) == ("M1", "978-81"), "LoanNotFound must carry member_id and isbn as attributes."
     lib.checkout("M2", "978-81", day=1)
     with pytest.raises(LoanNotFound):
         lib.return_book("M1", "978-81", day=2)  # Ravi has it, not Asha
@@ -327,7 +327,7 @@ def test_checkout_many_limit(lib):
     with pytest.raises(ExceptionGroup) as info:
         lib.checkout_many("M1", ["978-81", "978-81", "978-93"], day=1)
     assert [type(e).__name__ for e in info.value.exceptions] == ["LoanLimitReached"], "Asha (limit 2) gets two loans; the third ISBN fails."
-    assert len(lib.loans_of("M1")) == 2
+    assert len(lib.loans_of("M1")) == 2, "A member limited to 2 loans must end with exactly 2 loans, the failed third one is not recorded."
 
 
 def test_checkout_many_unknown_member(lib):
@@ -350,8 +350,8 @@ def test_full_story(lib):
     lib.checkout("M2", "978-81", day=3)
     with pytest.raises(BookUnavailable):
         lib.checkout("M2", "978-81", day=4)
-    assert lib.return_book("M1", "978-81", day=20) == 10
+    assert lib.return_book("M1", "978-81", day=20) == 10, "The fine is days overdue times FINE_PER_DAY: check the due day and that you return the fine, not the days."
     with pytest.raises(ExceptionGroup) as info:
         lib.checkout_many("M1", ["978-93", "000", "978-93"], day=21)
-    assert [str(e) for e in info.value.exceptions] == ["no book with ISBN 000", "no free copy of book 978-93"]
+    assert [str(e) for e in info.value.exceptions] == ["no book with ISBN 000", "no free copy of book 978-93"], "The group must hold one error per failed ISBN, in order, with the exact error messages."
     assert [repr(loan) for loan in lib.loans_of("M1")] == ["Loan('978-93', 'M1', due=35)"], "The example from problem.md."

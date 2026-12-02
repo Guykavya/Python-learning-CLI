@@ -11,9 +11,11 @@
 **5. When line by line is needed.** Interactive problems (the judge answers only after your output) and inputs too big to hold in memory. Then use `sys.stdin.readline` (and `flush=True` when writing).
 
 **Checklist: your answer should mention**
-- [ ] a **fixed cost per call**, repeated `n` times
+- [ ] ★ a **fixed cost per call**, repeated `n` times
 - [ ] **flush** and/or terminal checks inside `input()`
 - [ ] the OS and Python **buffer** the data, so the disk is not the problem
-- [ ] `readline` is lighter than `input`; `read().split()` is one call, work done in C
+- [ ] ★ `readline` is lighter than `input`; `read().split()` is one call, work done in C
 - [ ] it matters only for **large** `n`
 - [ ] interactive problems still need line-by-line reading
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

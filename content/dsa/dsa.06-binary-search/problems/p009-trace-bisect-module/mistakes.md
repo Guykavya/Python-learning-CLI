@@ -1,3 +1,5 @@
-- Rounding `mid` the wrong way: `(lo + hi) // 2` rounds down, so with two candidates `mid` is `lo`.
-- Moving `lo` to `mid` instead of `mid + 1` (or `hi` to `mid - 1` instead of `mid`), which belongs to a different template.
-- Stopping the trace one step early or late: write the loop condition next to every line.
+- Using the original list for the lines after `insort`: `insort` changes `a`, so the later calls see the longer list.
+- Counting the slice answer from 0: with `lo=2` the result is an index of the whole list, never below `lo`.
+- Applying `key=len` to the searched value too: only list elements go through `key`, the value 5 or 4 is compared as it is.
+- Mixing up left and right when the value is not in the list: for a missing value both give the same number.
+- Printing the list with wrong order after `insort(a, 5)`: it goes at the front and the list stays sorted.

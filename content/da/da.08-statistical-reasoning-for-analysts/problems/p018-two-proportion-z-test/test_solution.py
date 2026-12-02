@@ -17,7 +17,7 @@ def test_identical_groups():
 
 def test_hand_example():
     z, p = two_prop_test(115, 1000, 100, 1000)
-    assert z == pytest.approx(1.083, abs=0.002) and p == pytest.approx(0.279, abs=0.002)
+    assert z == pytest.approx(1.083, abs=0.002) and p == pytest.approx(0.279, abs=0.002), "Use the pooled proportion for the standard error: z should be about 1.083 and the two-sided p about 0.279."
 
 
 def test_sign():

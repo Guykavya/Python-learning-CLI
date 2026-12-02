@@ -11,7 +11,7 @@ def test_returns_markup():
 def test_script_is_escaped():
     out = str(format_comment("<script>alert(1)</script>"))
     assert "<script>" not in out, f"The user's tag is still live: {out!r}. Escape the text first."
-    assert out == "&lt;script&gt;alert(1)&lt;/script&gt;"
+    assert out == "&lt;script&gt;alert(1)&lt;/script&gt;", f"Text must be escaped so <script> becomes &lt;script&gt;; got {out!r}"
 
 
 def test_bold():
@@ -23,7 +23,7 @@ def test_two_bold_parts_use_the_shortest_match():
 
 
 def test_newline_becomes_br():
-    assert str(format_comment("one\ntwo")) == "one<br>two"
+    assert str(format_comment("one\ntwo")) == "one<br>two", "A newline must become <br> in the result"
 
 
 def test_escape_happens_before_formatting():
@@ -48,5 +48,5 @@ def test_page_is_safe():
     assert soup.find("img") is None, "The author name must be escaped too (normal autoescape: no |safe)."
     first = soup.select(".comment")[0]
     assert first.select_one(".text strong").get_text() == "hi", "The bold formatting must still work on the page."
-    assert first.select_one(".text br") is not None
+    assert first.select_one(".text br") is not None, "The newline in a comment must become a <br> inside the .text element"
     assert "<script>alert(1)</script>" in first.select_one(".text").get_text(), "The script text should be visible, as plain characters."

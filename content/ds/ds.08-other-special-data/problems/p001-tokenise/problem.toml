@@ -1,0 +1,6 @@
+id = "ds.08.p001"
+title = "Tokenise"
+tier = "drill"
+kind = "code"
+topics = ["tokenisation", "regular expressions", "bag of words", "preprocessing"]
+minutes = 15

@@ -1,0 +1,4 @@
+- A report whose numbers were typed in from a run: it stops being true the moment the code changes.
+- Comparing only accuracy: a wrong probability model can have the same accuracy.
+- Classes without `BaseEstimator`: `clone`, `GridSearchCV` and `cross_val_score` fail.
+- Using a different seed or size than the table: the sklearn column no longer matches the test's.

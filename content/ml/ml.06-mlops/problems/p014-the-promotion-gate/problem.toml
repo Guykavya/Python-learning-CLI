@@ -1,0 +1,6 @@
+id = "ml.06.p014"
+title = "The promotion gate"
+tier = "applied"
+kind = "code"
+topics = ["promotion gate", "bootstrap interval", "calibration", "latency", "injected clock", "guardrails"]
+minutes = 40

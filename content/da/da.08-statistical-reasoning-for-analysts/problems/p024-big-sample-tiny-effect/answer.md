@@ -13,8 +13,10 @@ engineering weeks and a slightly slower page (which may cost conversions elsewhe
 unless that arithmetic is clearly positive; keep the result as a learning, and test a bolder change.
 
 **Checklist: your answer should mention**
-- [ ] effect size first (0.02 points)
+- [ ] ★ effect size first (0.02 points)
 - [ ] the confidence interval
 - [ ] the minimum effect of interest
 - [ ] the cost of the change against the value of the lift
-- [ ] significant is not the same as important
+- [ ] ★ significant is not the same as important
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

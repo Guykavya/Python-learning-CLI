@@ -23,7 +23,7 @@ def test_example():
     cmds = "2 3\nbook 0 0\nsave\nbook 1 2\nbook 0 0\nundo\nbook 0 1\ndone\n"
     assert run(cmds) == [
         "Booked 0 0", "Saved", "Booked 1 2", "Seat 0 0 is taken", "Undid 1 2", "Booked 0 1",
-        "Seats:", "XX.", "...", "Free: 4", "Snapshot:", "X..", "..."]
+        "Seats:", "XX.", "...", "Free: 4", "Snapshot:", "X..", "..."], "Replay the commands in order. 'save' must take a real copy of every row, so later bookings do not change the snapshot, and 'undo' must undo the last booking."
 
 
 def test_rows_are_separate():
@@ -47,7 +47,7 @@ def test_undo_most_recent():
 
 
 def test_nothing_to_undo():
-    assert run("1 1\nundo\ndone\n") == ["Nothing to undo", "Seats:", ".", "Free: 1", "Snapshot:", "."]
+    assert run("1 1\nundo\ndone\n") == ["Nothing to undo", "Seats:", ".", "Free: 1", "Snapshot:", "."], "Undo with nothing to undo must print 'Nothing to undo' and leave the seats unchanged. Check you do not pop from an empty list."
 
 
 def test_start_snapshot_is_not_an_alias():

@@ -27,11 +27,11 @@ def test_example():
 
 
 def test_no_vowels():
-    assert run("rhythm 123\n") == ["a: 0", "e: 0", "i: 0", "o: 0", "u: 0", "total: 0"]
+    assert run("rhythm 123\n") == ["a: 0", "e: 0", "i: 0", "o: 0", "u: 0", "total: 0"], "With no vowels every count is 0 and the total is 0; digits and consonants are not vowels."
 
 
 def test_empty():
-    assert run("\n")[-1] == "total: 0"
+    assert run("\n")[-1] == "total: 0", "Empty input must still print the total line with 0."
 
 
 def test_accents_not_counted():
@@ -40,4 +40,4 @@ def test_accents_not_counted():
 
 
 def test_long():
-    assert run("AEIOUaeiou" * 1000 + "\n")[-1] == "total: 10000"
+    assert run("AEIOUaeiou" * 1000 + "\n")[-1] == "total: 10000", "Count both upper and lower case vowels: 10 vowels repeated 1000 times gives 10000."

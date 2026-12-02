@@ -104,7 +104,7 @@ def test_bad_attempts():
 def test_on_retry_called_between_attempts():
     seen = []
     f = Flaky(TransientError("t1"), Timeout("t2"))
-    assert retry(f, attempts=5, on_retry=lambda n, e: seen.append((n, str(e)))) == "ok"
+    assert retry(f, attempts=5, on_retry=lambda n, e: seen.append((n, str(e)))) == "ok", "A function that fails twice then works must return 'ok' even when on_retry is given."
     assert seen == [(1, "t1"), (2, "t2")], "on_retry(number, err) runs after each failed attempt that will be retried."
 
 

@@ -1,0 +1,6 @@
+id = "ds.09.p001"
+title = "Stable assignment by hashing"
+tier = "drill"
+kind = "code"
+topics = ["A/B testing", "hashing", "random assignment", "salt", "reproducibility"]
+minutes = 25

@@ -21,3 +21,13 @@ legacy module you are only starting to annotate, a decorator that really can wra
 a third party library with no stubs). It is also the right escape hatch while migrating a big
 untyped codebase step by step, as long as the `Any` stays at the border and is converted to real
 types quickly.
+
+**Checklist: your answer should mention**
+- [ ] ★ `object` is a real type: only universal operations are allowed until you narrow it
+- [ ] ★ `Any` turns checking off: anything goes, and results are `Any` again
+- [ ] `log` should take `object`: it only prints, and misuse inside would be caught
+- [ ] `read_config` returning `Any` hides bugs: `"port": "8080"` makes `+ 1` crash; `retries` may be a str
+- [ ] Return `object`/`dict[str, object]`/`TypedDict` and validate or narrow in one place
+- [ ] A fair use of `Any`: dynamic boundaries, untyped third-party code, gradual migration
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

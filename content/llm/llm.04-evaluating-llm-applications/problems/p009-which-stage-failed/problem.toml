@@ -1,0 +1,6 @@
+id = "llm.04.p009"
+title = "Which stage failed?"
+tier = "applied"
+kind = "code"
+topics = ["diagnosis", "retrieval", "generation", "refusal"]
+minutes = 35

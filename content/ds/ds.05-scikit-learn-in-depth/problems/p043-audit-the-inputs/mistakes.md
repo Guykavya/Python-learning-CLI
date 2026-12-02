@@ -1,0 +1,4 @@
+- Treating a different column order as an error: with named columns the pipeline does not care.
+- Checking the kind of a missing column (a `KeyError`).
+- Calling `bool` a number: `True + True` works, but a yes/no flag is not a quantity.
+- Reporting unexpected columns in training order instead of the table's order.

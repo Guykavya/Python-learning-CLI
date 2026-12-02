@@ -7,3 +7,13 @@
 **D. Strategy for `len`.** It claims to let you swap the algorithm without changing the caller. But the "strategy" has no state and one line, and functions are first-class objects: `def run(items, measure=len): return measure(items)`, and `run(words, measure=lambda w: sum(map(len, w)))` swaps it. A strategy *class* becomes worth it when the algorithm has its own configuration and state (for example a retry policy with limits, a counter and logging) that must travel together.
 
 **Rule of thumb:** add the pattern when you can name the pain it removes today; do not add it because it might help later.
+
+**Checklist: your answer should mention**
+- [ ] A: factory of factories; a class or function already creates objects; dict + `greet()`
+- [ ] B: four ABCs for one implementer protect nothing; one class or a small `Protocol`
+- [ ] C: a module is already a single cached object; use a module or pass one `Config` in
+- [ ] D: a stateless strategy class; pass a function, e.g. `measure=len`
+- [ ] ★ For each: claimed problem, why Python does not need it, and the simple version
+- [ ] ★ For each: one case where the heavy design pays off (object families, plugins, stateful policy)
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -20,7 +20,7 @@ def run(stdin: str, timeout: float = 10) -> list[str]:
 
 
 def test_example():
-    assert run("1 5 7 -1 5 3 3 9\n6\n") == ["-1 + 7", "1 + 5", "3 + 3", "Pairs: 3"]
+    assert run("1 5 7 -1 5 3 3 9\n6\n") == ["-1 + 7", "1 + 5", "3 + 3", "Pairs: 3"], "Print each distinct pair of values once as 'a + b' with a <= b, sorted by a, then the count. Two 5s in the input must not print 1 + 5 twice."
 
 
 def test_single_half_value():
@@ -32,7 +32,7 @@ def test_no_reverse_duplicates():
 
 
 def test_empty():
-    assert run("\n5\n") == ["Pairs: 0"]
+    assert run("\n5\n") == ["Pairs: 0"], "An empty list has no pairs: print only 'Pairs: 0'."
 
 
 def test_large_is_fast():

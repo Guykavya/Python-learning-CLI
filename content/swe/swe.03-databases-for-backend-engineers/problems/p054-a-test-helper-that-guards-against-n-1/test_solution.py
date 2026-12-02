@@ -65,7 +65,7 @@ def engine():
 def test_a_good_function_passes(engine):
     with Session(engine) as s:
         with assert_max_queries(engine, 2):
-            assert len(page_good(s)) == 6
+            assert len(page_good(s)) == 6, "The helper must let a function with two statements pass: do not fail when the count is within the limit."
 
 
 def test_a_bad_function_fails_with_the_statements_listed(engine):
@@ -110,7 +110,7 @@ def test_the_listener_is_always_removed(engine):
             raise RuntimeError("x")
     with assert_max_queries(engine, 5):
         pass
-    assert len(engine.dispatch.before_cursor_execute) == before
+    assert len(engine.dispatch.before_cursor_execute) == before, "The listener must be removed after a failure, after an exception in the block and after a normal exit."
 
 
 def test_statements_before_the_block_do_not_count(engine):

@@ -1,0 +1,4 @@
+- Treating the warning as an error to silence. It is expected at the start of fine-tuning.
+- Saying the body is "untrained". It is pretrained, just not for this task.
+- Saying the probe is "worse fine-tuning". It answers a different question: how much the frozen features already contain.
+- Forgetting that 0.50 is chance **because** the classes are balanced; on 90/10 data a constant head could score 0.90.

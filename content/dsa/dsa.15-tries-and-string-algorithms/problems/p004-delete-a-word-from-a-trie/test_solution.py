@@ -32,7 +32,7 @@ def test_not_stored():
 
 def test_delete_all():
     t = build(["car"])
-    assert t.delete("car") is True
+    assert t.delete("car") is True, "delete must return True when the word existed and is removed."
     assert t.node_count() == 1, f"Deleting the only word leaves just the root, got {t.node_count()} nodes."
     assert t.delete("car") is False, "Deleting the same word twice: the second time it is not there."
 

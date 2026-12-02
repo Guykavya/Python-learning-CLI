@@ -6,9 +6,11 @@
 
 **4. Better than a set.** A set removes duplicates only **after** they were built. For `[1] * 10` the plain version builds `10! = 3,628,800` lists to keep one. With the rule, at every level only the first free 1 is allowed, so the tree is a single chain of 11 calls.
 
-Checklist: your answer should mention
+**Checklist: your answer should mention**
 - [ ] the 1s are at different positions, so 6 orderings but 3 distinct
 - [ ] **sorted** so that equal values are neighbours
-- [ ] `not used[i - 1]`: the **previous** equal copy must already be **used** (copies stay in order)
-- [ ] the rule cuts branches **before** they are built (pruning), unlike a `set` afterwards
+- [ ] ★ `not used[i - 1]`: the **previous** equal copy must already be **used** (order kept)
+- [ ] ★ the rule cuts branches **before** they are built (pruning), unlike a `set` afterwards
 - [ ] the numbers for `[1] * 10`: 3,628,800 against one result
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

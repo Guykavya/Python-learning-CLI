@@ -20,7 +20,7 @@ def test_a_word_ends():
     assert got == "ab", (
         f"Expected 'ab', got {got!r}. The word 'ab' ends there, so the prefix cannot grow: stop when a word "
         "ends, not only at a branch.")
-    assert longest_common_prefix(["abc", "abd", "ab"]) == "ab"
+    assert longest_common_prefix(["abc", "abd", "ab"]) == "ab", "The common prefix must stop at the shortest word: do not run past the end of 'ab'."
 
 
 def test_edges():

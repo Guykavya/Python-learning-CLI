@@ -25,9 +25,9 @@ def test_pyproject_is_valid_and_complete(tmp_path):
     p = make_project(tmp_path, "tinytool")
     data = tomllib.loads((p / "pyproject.toml").read_text(encoding="utf-8"))
     proj = data["project"]
-    assert proj["name"] == "tinytool" and proj["version"] == "0.1.0" and proj["requires-python"] == ">=3.11"
-    assert data["tool"]["pytest"]["ini_options"]["pythonpath"] == ["src"]
-    assert data["tool"]["pytest"]["ini_options"]["testpaths"] == ["tests"]
+    assert proj["name"] == "tinytool" and proj["version"] == "0.1.0" and proj["requires-python"] == ">=3.11", "pyproject.toml must have the right name, version and requires-python."
+    assert data["tool"]["pytest"]["ini_options"]["pythonpath"] == ["src"], "The pytest setting pythonpath must be ['src']."
+    assert data["tool"]["pytest"]["ini_options"]["testpaths"] == ["tests"], "The pytest setting testpaths must be ['tests']."
     assert data["tool"]["setuptools"]["package-data"] == {"tinytool": ["py.typed"]}, "package-data must name the package."
     deps = list(proj.get("dependencies", [])) + [d for g in proj["optional-dependencies"].values() for d in g]
     assert deps, "The dev extras must list pytest, mypy and ruff."
@@ -41,11 +41,11 @@ def test_readme_changelog_gitignore_license(tmp_path):
     assert readme.startswith("# my_tool\n"), "The README starts with the project name as a title."
     for section in ("## Install", "## Use", "## Develop"):
         assert section in readme.splitlines(), f"README is missing the section {section!r}."
-    assert "## [Unreleased]" in (p / "CHANGELOG.md").read_text(encoding="utf-8").splitlines()
+    assert "## [Unreleased]" in (p / "CHANGELOG.md").read_text(encoding="utf-8").splitlines(), "CHANGELOG.md must have a '## [Unreleased]' line."
     ignore = (p / ".gitignore").read_text(encoding="utf-8").splitlines()
     for line in ("__pycache__/", ".venv/", ".env", ".pytest_cache/"):
         assert line in ignore, f".gitignore must contain {line!r}."
-    assert (p / "LICENSE").read_text(encoding="utf-8").startswith("MIT License")
+    assert (p / "LICENSE").read_text(encoding="utf-8").startswith("MIT License"), "The LICENSE file must start with 'MIT License'."
 
 
 def test_no_placeholder_is_left_and_name_is_used(tmp_path):
@@ -55,8 +55,8 @@ def test_no_placeholder_is_left_and_name_is_used(tmp_path):
             text = f.read_bytes().decode("utf-8")
             assert "{name}" not in text and "{n}" not in text, f"A placeholder is left in {f.name}."
             assert "\r" not in text, f"{f.name} must use \\n line endings."
-    assert "from pricekit import" in (p / "tests/test_pricekit.py").read_text(encoding="utf-8")
-    assert "__version__" in (p / "src/pricekit/__init__.py").read_text(encoding="utf-8")
+    assert "from pricekit import" in (p / "tests/test_pricekit.py").read_text(encoding="utf-8"), "The test file must import the package name."
+    assert "__version__" in (p / "src/pricekit/__init__.py").read_text(encoding="utf-8"), "The package __init__.py must define __version__."
 
 
 @pytest.mark.parametrize("bad", ["my-proj", "1abc", "Abc", "", "a b", "a.b", "-x"])
@@ -72,7 +72,7 @@ def test_existing_folder_is_not_overwritten(tmp_path):
     with pytest.raises(FileExistsError):
         make_project(tmp_path, "pricekit")
     assert (tmp_path / "pricekit" / "keep.txt").read_text(encoding="utf-8") == "mine", "Do not touch an existing folder."
-    assert [f.name for f in (tmp_path / "pricekit").iterdir()] == ["keep.txt"]
+    assert [f.name for f in (tmp_path / "pricekit").iterdir()] == ["keep.txt"], "An existing folder with other files must not be touched: only keep.txt may be there."
 
 
 def test_the_fresh_clone_test_runs_the_projects_own_tests(tmp_path):
@@ -90,7 +90,7 @@ def test_task_runner_prints_usage_and_exits_2(tmp_path):
     r = subprocess.run([sys.executable, "tasks.py"], cwd=p, capture_output=True, text=True, timeout=30)
     assert r.returncode == 2, "tasks.py without an argument must exit with code 2."
     lines = r.stdout.splitlines()
-    assert lines[0] == "usage: python tasks.py <task>"
+    assert lines[0] == "usage: python tasks.py <task>", "The usage line must be printed first."
     for name in ("test", "lint", "types", "check"):
         assert any(line.strip().startswith(name) for line in lines[1:]), f"tasks.py must list the task {name}."
     r = subprocess.run([sys.executable, "-m", "py_compile", "tasks.py"], cwd=p, capture_output=True, text=True, timeout=30)

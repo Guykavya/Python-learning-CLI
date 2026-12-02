@@ -8,7 +8,9 @@
 6. **Selection bias**: customers who never bought, or left before buying, are not in the sample, so satisfaction is overestimated.
 
 **Checklist: your answer should mention**
-- [ ] six labels given, each with a one-line reason
+- [ ] ★ six labels given, each with a one-line reason
 - [ ] who is missing or over-represented (1, 2, 3, 6)
 - [ ] who chose to participate (4)
 - [ ] the instrument rather than the sample (5)
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

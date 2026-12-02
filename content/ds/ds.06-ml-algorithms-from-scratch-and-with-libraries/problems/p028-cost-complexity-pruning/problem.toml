@@ -1,0 +1,6 @@
+id = "ds.06.p028"
+title = "Cost-complexity pruning"
+tier = "applied"
+kind = "code"
+topics = ["decision trees", "pruning", "ccp_alpha", "cross-validation"]
+minutes = 30

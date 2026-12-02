@@ -1,0 +1,4 @@
+- Searching the phrase in **all** documents.
+- Case-sensitive comparison.
+- Reporting only the first problem of a case.
+- Letting an unanswerable case keep a gold phrase "for reference".

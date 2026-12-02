@@ -1,0 +1,3 @@
+- Saying the model "guesses" or "is lazy" without naming tokens.
+- Suggesting "ask it more politely" or "tell it to think step by step" as the fix for an exact task: that may help sometimes, but it is not a guarantee.
+- Forgetting the verification step.

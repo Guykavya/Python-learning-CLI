@@ -1,0 +1,3 @@
+group A: approval 0.50, defaulters declined 1.00, good applicants declined 0.25
+group B: approval 0.50, defaulters declined 0.50, good applicants declined 0.50
+approval gap: 0.0 | gap in good applicants declined: -0.25

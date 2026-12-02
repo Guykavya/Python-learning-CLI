@@ -1,0 +1,3 @@
+- Claiming RAG prevents all hallucinations.
+- Forgetting the cost and size limit of "just paste everything".
+- No word on how to measure it.

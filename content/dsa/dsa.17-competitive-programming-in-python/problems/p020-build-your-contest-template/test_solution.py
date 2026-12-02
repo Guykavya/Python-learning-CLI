@@ -70,13 +70,13 @@ def test_importing_reads_nothing():
 
 def test_reader():
     r = Reader("3\r\n10 -20 30\nabc\n..#\n#..\n")
-    assert r.int() == 3
+    assert r.int() == 3, "Reader.int() must return the next token as an int (and skip a \\r line ending)."
     assert r.ints(3) == [10, -20, 30], "ints(n) returns a list of n ints."
-    assert r.has_more()
-    assert r.word() == "abc"
+    assert r.has_more(), "has_more() must be True while tokens remain after the ints(3) call."
+    assert r.word() == "abc", "Reader.word() must return the next token as a string."
     assert r.grid(2) == ["..#", "#.."], "grid(n) returns n tokens as strings, without \\r or spaces."
     assert not r.has_more(), "has_more() is False after the last token."
-    assert Reader("").has_more() is False
+    assert Reader("").has_more() is False, "has_more() must be False on empty input."
 
 
 def test_out():
@@ -93,23 +93,23 @@ def test_solve_cases():
         n = r.int()
         return sum(r.ints(n))
 
-    assert solve_cases(solve, "2\n3\n1 2 3\n2\n10 20\n") == "6\n30\n"
-    assert solve_cases(solve, "0\n") == ""
+    assert solve_cases(solve, "2\n3\n1 2 3\n2\n10 20\n") == "6\n30\n", "solve_cases must read the case count, call solve for each case, and join answers with newlines."
+    assert solve_cases(solve, "0\n") == "", "With zero cases solve_cases must return the empty string."
     assert solve_cases(solve, "2\n\n1\n\n5\n\n2 7 8\n") == "5\n15\n", "Blank lines and line breaks inside a case are fine."
 
 
 def test_mod_div():
-    assert mod_div(6, 3, 7) == 2
+    assert mod_div(6, 3, 7) == 2, "mod_div(6, 3, 7) must be 6 * 3^(-1) mod 7 = 2: use pow(b, p - 2, p)."
     assert mod_div(10, 7, 7) is None, "b divisible by p: no inverse, return None."
     p = 10**9 + 7
     x = mod_div(10**18, 10**18 - 1, p)
-    assert x * (10**18 - 1) % p == 10**18 % p
+    assert x * (10**18 - 1) % p == 10**18 % p, "mod_div(a, b, p) must return x with x * b % p == a % p, even for numbers near 10**18: use pow(b, p - 2, p)."
 
 
 def test_make_ncr():
     p = 10**9 + 7
     ncr = make_ncr(2000, p)
-    assert ncr(5, 2) == 10 and ncr(0, 0) == 1 and ncr(7, 7) == 1
+    assert ncr(5, 2) == 10 and ncr(0, 0) == 1 and ncr(7, 7) == 1, "ncr small cases: ncr(5, 2) = 10 and ncr(0, 0) = ncr(7, 7) = 1."
     assert ncr(3, 5) == 0 and ncr(4, -1) == 0, "r > n or r < 0 gives 0."
     rng = random.Random(20)
     for _ in range(300):
@@ -185,6 +185,6 @@ def test_p011_ncr_with_the_library():
     t0 = time.perf_counter()
     ncr = make_ncr(10**6, p)
     assert time.perf_counter() - t0 < 5, "Building the tables for N = 10**6 must take a few seconds at most."
-    assert ncr(10**6, 0) == 1 and ncr(10**6, 10**6) == 1 and ncr(10**6, 1) == 10**6 % p
+    assert ncr(10**6, 0) == 1 and ncr(10**6, 10**6) == 1 and ncr(10**6, 1) == 10**6 % p, "ncr for n = 10**6 must use precomputed factorials: ncr(n, 0) = ncr(n, n) = 1 and ncr(n, 1) = n mod p."
     assert (ncr(999999, 400000) + ncr(999999, 400001)) % p == ncr(10**6, 400001), "Pascal's rule must hold."
     assert ncr(10**6, 123456) == ncr(10**6, 10**6 - 123456), "Symmetry must hold."

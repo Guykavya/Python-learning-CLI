@@ -13,7 +13,9 @@
 **Checklist: your answer should mention**
 - [ ] mean 81,900 and median 24,500, computed correctly
 - [ ] skew: the data have a long right tail
-- [ ] the outlier pulls the mean, hardly moves the median
-- [ ] the median describes the typical household
+- [ ] ★ the outlier pulls the mean, hardly moves the median
+- [ ] ★ the median describes the typical household
 - [ ] the mean is a share of the total (use it for totals, not for "typical")
 - [ ] report both when in doubt, and say why they differ
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

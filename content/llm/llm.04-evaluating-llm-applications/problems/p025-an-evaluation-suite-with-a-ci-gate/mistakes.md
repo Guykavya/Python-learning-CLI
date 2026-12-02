@@ -1,0 +1,4 @@
+- Returning 0 after printing `FAIL`.
+- Hiding accepted failures instead of printing them.
+- Comparing runs made on different datasets instead of blocking.
+- Updating the baseline from the candidate automatically.

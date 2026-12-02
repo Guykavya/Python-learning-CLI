@@ -1,0 +1,4 @@
+- Saying "skill +0.27, so it is 27% better, done": no interval, no best-baseline comparison.
+- Comparing only with seasonal naive when the seasonal average is better than it.
+- Resampling forecast days as if independent: the interval is then too narrow.
+- Concluding that a sliding window is "worse in general": it is worse **for this model** because the model already forgets.

@@ -1,0 +1,9 @@
+correct_refusal 1
+false_answer    1
+false_refusal   1
+generation      1
+ok              1
+retrieval       1
+normal        {'false_refusal': 1, 'ok': 1}
+paraphrased   {'generation': 1, 'retrieval': 1}
+unanswerable  {'correct_refusal': 1, 'false_answer': 1}

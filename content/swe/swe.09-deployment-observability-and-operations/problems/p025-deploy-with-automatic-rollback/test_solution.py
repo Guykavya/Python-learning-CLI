@@ -23,7 +23,7 @@ def test_first_deploy(tmp_path):
     assert result == {"version": "1.0.0", "status": "live", "live": "1.0.0", "error": None}, f"A healthy deploy is live; got {result}"
     assert current_version(tmp_path) == "1.0.0", "The pointer file 'current' names the live version."
     assert (tmp_path / "releases" / "1.0.0" / "app" / "main.py").read_text(encoding="utf-8") == "print(1)", "Nested files are written under the release folder."
-    assert (tmp_path / "history.txt").read_text(encoding="utf-8").split() == ["1.0.0"]
+    assert (tmp_path / "history.txt").read_text(encoding="utf-8").split() == ["1.0.0"], "history.txt must list each live version in order, one per line; after the first deploy it holds only 1.0.0."
 
 
 def test_current_version_without_pointer(tmp_path):
@@ -33,9 +33,9 @@ def test_current_version_without_pointer(tmp_path):
 def test_second_deploy_keeps_the_first_release(tmp_path):
     deploy(tmp_path, "1.0.0", {"app.txt": "v1"}, ok)
     result = deploy(tmp_path, "1.1.0", {"app.txt": "v2"}, ok)
-    assert result["live"] == "1.1.0" and current_version(tmp_path) == "1.1.0"
+    assert result["live"] == "1.1.0" and current_version(tmp_path) == "1.1.0", "After a healthy deploy the result must say live is the new version and the current pointer must match it."
     assert releases(tmp_path) == ["1.0.0", "1.1.0"], "The previous release stays, ready for a rollback (immutable images, chapter 12.1)."
-    assert (tmp_path / "releases" / "1.0.0" / "app.txt").read_text(encoding="utf-8") == "v1"
+    assert (tmp_path / "releases" / "1.0.0" / "app.txt").read_text(encoding="utf-8") == "v1", "The first release files must be kept after the second deploy so you can roll back to them."
 
 
 def test_the_pointer_is_switched_before_the_health_check(tmp_path):
@@ -69,12 +69,12 @@ def test_a_health_check_that_raises_is_a_failure(tmp_path):
     result = deploy(tmp_path, "1.1.0", {"a": "2"}, boom)
     assert result["status"] == "rolled_back" and result["live"] == "1.0.0", "An exception in the check is a failed check, not a crash of the deploy."
     assert result["error"] == "ConnectionError: service did not answer", f"error is 'ExceptionName: message'; got {result['error']!r}"
-    assert current_version(tmp_path) == "1.0.0"
+    assert current_version(tmp_path) == "1.0.0", "After a failed deploy the current pointer must still be the old version (rollback)."
 
 
 def test_first_deploy_that_fails_has_nothing_to_go_back_to(tmp_path):
     result = deploy(tmp_path, "1.0.0", {"a": "1"}, bad)
-    assert result == {"version": "1.0.0", "status": "failed", "live": None, "error": "health check failed"}
+    assert result == {"version": "1.0.0", "status": "failed", "live": None, "error": "health check failed"}, "A failed deploy must return version, status 'failed', live None, and the error 'health check failed' when nothing was live before."
     assert current_version(tmp_path) is None and not (tmp_path / "current").exists(), "No previous version: the pointer is removed, it must not name a broken release."
     assert releases(tmp_path) == ["1.0.0"], "The failed release stays for inspection."
 
@@ -85,7 +85,7 @@ def test_two_failures_in_a_row_leave_the_last_good_version_live(tmp_path):
     result = deploy(tmp_path, "1.2.0", {"a": "3"}, bad)
     assert result["live"] == "1.0.0" and current_version(tmp_path) == "1.0.0", \
         "The second failure must roll back to the last GOOD version (1.0.0), not to the failed 1.1.0."
-    assert releases(tmp_path) == ["1.0.0", "1.1.0", "1.2.0"]
+    assert releases(tmp_path) == ["1.0.0", "1.1.0", "1.2.0"], "releases(tmp_path) must list every kept version in sorted order."
 
 
 def test_recovery_after_a_failure(tmp_path):
@@ -135,7 +135,7 @@ def test_bad_file_paths_are_refused(tmp_path, path):
     with pytest.raises(ValueError):
         deploy(tmp_path, "1.0.0", {"ok.txt": "1", path: "x"}, ok)
     assert releases(tmp_path) == [], "A path that could escape the release folder is refused before any file is written."
-    assert not (tmp_path.parent / "outside.txt").exists()
+    assert not (tmp_path.parent / "outside.txt").exists(), "A file path that escapes the release folder (like ../outside.txt) must be refused, and nothing may be written outside."
 
 
 def test_a_write_error_leaves_nothing_half_written(tmp_path):
@@ -156,4 +156,4 @@ def test_pointer_is_written_atomically(tmp_path, monkeypatch):
 
 
 def test_a_release_can_have_no_files(tmp_path):
-    assert deploy(tmp_path, "1.0.0", {}, ok)["status"] == "live" and (tmp_path / "releases" / "1.0.0").is_dir()
+    assert deploy(tmp_path, "1.0.0", {}, ok)["status"] == "live" and (tmp_path / "releases" / "1.0.0").is_dir(), "An empty file set must still deploy: status 'live' and the release folder must exist."

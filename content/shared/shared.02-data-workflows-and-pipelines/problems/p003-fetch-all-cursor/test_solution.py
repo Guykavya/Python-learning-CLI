@@ -66,7 +66,7 @@ def test_first_request_has_no_cursor_parameter():
 
 def test_limit_on_every_request():
     client, seen = cursor_server([[1, 2, 3, 4], [5, 6, 7, 8], [9]], ["x", "y"])
-    assert ids(fetch_all_cursor(client, limit=4)) == list(range(1, 10))
+    assert ids(fetch_all_cursor(client, limit=4)) == list(range(1, 10)), "The limit must be sent on every request, and all items must come back in order. Check you pass limit on the cursor requests too."
     assert [p.get("limit") for p in seen] == ["4", "4", "4"], (
         f"limit values sent: {[p.get('limit') for p in seen]}. Keep sending limit with the cursor."
     )
@@ -80,7 +80,7 @@ def test_cursor_with_plus_slash_equals_survives():
         f"The server received cursors {[p.get('cursor') for p in seen[1:]]}. Pass the cursor with "
         "params={...}; gluing it into the URL turns '+' into a space and '&' into a new parameter."
     )
-    assert ids(result) == [1, 2, 3, 4]
+    assert ids(result) == [1, 2, 3, 4], "The cursor contains characters like +, / and =. Let requests encode it (use params=), do not build the URL by hand."
 
 
 def test_missing_next_cursor_key_also_stops():
@@ -89,18 +89,18 @@ def test_missing_next_cursor_key_also_stops():
         "The last answer has no next_cursor key at all. Use body.get('next_cursor') so that "
         "a missing key means the same as None (no KeyError)."
     )
-    assert len(seen) == 2
+    assert len(seen) == 2, "A missing next_cursor key must also stop the loop, like None. Use .get('next_cursor') and check the number of requests."
 
 
 def test_single_answer():
     client, seen = cursor_server([[7, 8]], [])
-    assert ids(fetch_all_cursor(client)) == [7, 8]
+    assert ids(fetch_all_cursor(client)) == [7, 8], "A single answer with no next cursor must return its items after one request. Check the stop rule."
     assert len(seen) == 1, "next_cursor None on the first answer: one request is enough."
 
 
 def test_empty_result():
     client, seen = cursor_server([[]], [])
-    assert fetch_all_cursor(client) == []
+    assert fetch_all_cursor(client) == [], "An empty result must return an empty list. Check you do not fail when the items list is empty."
     assert len(seen) == 1, (
         f"{len(seen)} requests. Even with no orders you must make the first request to find out."
     )
@@ -115,7 +115,7 @@ def test_empty_answer_with_a_cursor_continues():
 
 def test_items_are_full_dicts():
     client, _ = cursor_server([[5]], [])
-    assert fetch_all_cursor(client) == [order(5)]
+    assert fetch_all_cursor(client) == [order(5)], "Items must be returned as the full dicts from the API, not just ids or selected fields."
 
 
 def test_error_status_raises():

@@ -13,9 +13,12 @@
 **What it does not remove.** The framework does not decide *what is allowed*: input validation, authentication and authorisation, CSRF protection, and the design of your data and database remain your job (Flask gives you the places to plug them in, not the rules).
 
 **Checklist: your answer should mention**
+- [ ] ★ for each of the five points: what you wrote by hand and what Flask does instead
 - [ ] routing: patterns, converters and `url_for` instead of `if` chains
 - [ ] request parsing: `request.args`/`form`/`get_json()` instead of splitting bytes by hand
 - [ ] response building: returning a value instead of writing status line, headers and `Content-Length`
 - [ ] errors: 404/405 and 500 handled by the framework (plus error handlers)
 - [ ] testing: `test_client()` without a server
-- [ ] still your job: validation, authentication/authorisation, security rules, data design
+- [ ] ★ still your job: validation, authentication/authorisation, security rules, data design
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

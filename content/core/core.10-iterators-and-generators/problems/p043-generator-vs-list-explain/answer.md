@@ -19,3 +19,13 @@ reads a huge log stream, filters error lines and counts them. Use a **list** whe
 more than once, need its length or random access, or the data is small. Example: a menu of options
 shown to the user many times, or results you will sort. A common pattern is to keep the pipeline
 lazy and call `list()` only on the small final result.
+
+**Checklist: your answer should mention**
+- [ ] ★ The list stores a million references (~8 MB); the generator only stores paused state
+- [ ] The generator's size stays the same for `range(1_000_000_000)`
+- [ ] `getsizeof` under-counts the list: it ignores the int objects it points to
+- [ ] ★ Line 3's `sum` used the generator up, so the next `sum` gives `0`
+- [ ] Three list-only abilities: `len`, indexing/slicing, many passes, sorting, repeated `in`
+- [ ] Rule with examples: generator for big/one-pass/early-stop (log stream); list for reuse (menu)
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

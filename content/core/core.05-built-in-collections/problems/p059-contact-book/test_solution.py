@@ -43,12 +43,12 @@ EXAMPLE_OUT = [
 
 
 def test_example():
-    assert run(EXAMPLE_IN) == EXAMPLE_OUT
+    assert run(EXAMPLE_IN) == EXAMPLE_OUT, "Replay the commands and compare every output line with the example in problem.md: add, find, update, list, count and phone."
 
 
 def test_empty_book():
     assert run("list\ncount\nfind x\nphone 1\nquit\n") == [
-        "Contact book is empty", "Contacts: 0", "No matches", "Unknown number 1", "Goodbye"]
+        "Contact book is empty", "Contacts: 0", "No matches", "Unknown number 1", "Goodbye"], "On an empty book, list, count, find and phone must each print the exact empty/not-found message from problem.md. Check each command separately."
 
 
 def test_duplicate_name():
@@ -75,7 +75,7 @@ def test_update_to_own_number():
 
 
 def test_update_unknown():
-    assert run("update zed 5\nquit\n") == ["No contact named zed", "Goodbye"]
+    assert run("update zed 5\nquit\n") == ["No contact named zed", "Goodbye"], "Updating a name that does not exist must print 'No contact named zed' and add nothing."
 
 
 def test_sorting_ignores_case():

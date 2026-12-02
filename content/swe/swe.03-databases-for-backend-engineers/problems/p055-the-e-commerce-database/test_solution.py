@@ -44,9 +44,9 @@ def stock(engine, sku):
 
 def test_seed_data(engine):
     with Session(engine) as s:
-        assert s.scalars(select(Customer.name).order_by(Customer.id)).all() == ["Asha", "Ravi", "Meena"]
+        assert s.scalars(select(Customer.name).order_by(Customer.id)).all() == ["Asha", "Ravi", "Meena"], "seed must create the customers Asha, Ravi and Meena in this order."
         assert {p.sku: (p.price_paise, p.stock) for p in s.scalars(select(Product))} == {
-            "TEA": (25000, 10), "COF": (30000, 5), "MUG": (45000, 3), "BOOK": (15000, 20), "PEN": (500, 100)}
+            "TEA": (25000, 10), "COF": (30000, 5), "MUG": (45000, 3), "BOOK": (15000, 20), "PEN": (500, 100)}, "seed must create the five products with their price_paise and stock."
 
 
 # ---- constraints --------------------------------------------------------------------------------------------
@@ -73,9 +73,9 @@ def test_place_order_stores_prices_and_total(engine):
     with Session(engine) as s:
         oid = place_order(s, 1, [("TEA", 2), ("MUG", 1)])
         order = s.get(Order, oid)
-        assert order.total_paise == 95000 and order.customer_id == 1
-        assert sorted((l.qty, l.unit_price_paise) for l in order.lines) == [(1, 45000), (2, 25000)]
-    assert stock(engine, "TEA") == 8 and stock(engine, "MUG") == 2
+        assert order.total_paise == 95000 and order.customer_id == 1, "The order total must be the sum of qty * price for its lines, and it must belong to customer 1."
+        assert sorted((l.qty, l.unit_price_paise) for l in order.lines) == [(1, 45000), (2, 25000)], "Each line must store the quantity and the unit price at the time of the order."
+    assert stock(engine, "TEA") == 8 and stock(engine, "MUG") == 2, "Stock must go down by the quantities ordered."
 
 
 def test_old_orders_keep_their_price(engine):
@@ -91,8 +91,8 @@ def test_not_enough_stock_is_refused(engine):
     with Session(engine) as s:
         with pytest.raises(OutOfStock):
             place_order(s, 1, [("MUG", 4)])
-        assert issubclass(OutOfStock, ValueError)
-    assert stock(engine, "MUG") == 3
+        assert issubclass(OutOfStock, ValueError), "OutOfStock must be a subclass of ValueError."
+    assert stock(engine, "MUG") == 3, "A refused order must not change the stock."
 
 
 def test_selling_the_last_unit_works_and_then_refuses(engine):
@@ -100,7 +100,7 @@ def test_selling_the_last_unit_works_and_then_refuses(engine):
         place_order(s, 1, [("MUG", 3)])
         with pytest.raises(OutOfStock):
             place_order(s, 2, [("MUG", 1)])
-    assert stock(engine, "MUG") == 0
+    assert stock(engine, "MUG") == 0, "After selling the last 3 units the stock must be exactly 0."
 
 
 def test_an_order_is_all_or_nothing_and_the_session_survives(engine):
@@ -108,11 +108,11 @@ def test_an_order_is_all_or_nothing_and_the_session_survives(engine):
         with pytest.raises(OutOfStock):
             place_order(s, 1, [("TEA", 3), ("COF", 1), ("MUG", 99)])
         assert s.scalar(select(func.count()).select_from(Order)) == 0, "No order may stay."
-        assert s.scalar(select(func.count()).select_from(OrderLine)) == 0
+        assert s.scalar(select(func.count()).select_from(OrderLine)) == 0, "A failed order must leave no order lines behind."
         oid = place_order(s, 1, [("PEN", 5)])
         assert oid == 1 or oid > 0, "The session must still work after the failure."
     assert stock(engine, "TEA") == 10 and stock(engine, "COF") == 5, "The first items' stock must not stay decremented."
-    assert stock(engine, "PEN") == 95
+    assert stock(engine, "PEN") == 95, "The later successful order of 5 pens must reduce the stock to 95."
 
 
 def test_other_errors(engine):
@@ -127,21 +127,21 @@ def test_other_errors(engine):
             place_order(s, 99, [("TEA", 1)])
         with pytest.raises(LookupError):
             place_order(s, 1, [("NOPE", 1)])
-    assert stock(engine, "TEA") == 10
+    assert stock(engine, "TEA") == 10, "Orders refused for bad input must not change the stock."
 
 
 def test_a_stale_session_cannot_oversell(engine):
     a, b = Session(engine), Session(engine)
     try:
         stale = a.scalar(select(Product).where(Product.sku == "MUG"))
-        assert stale.stock == 3                       # session a believes there are 3 mugs
+        assert stale.stock == 3, "Setup problem: session a must see 3 mugs at first."                       # session a believes there are 3 mugs
         place_order(b, 2, [("MUG", 3)])               # session b takes all of them
         with pytest.raises(OutOfStock):
             place_order(a, 1, [("MUG", 1)])           # a's loaded object is stale; the database must refuse
     finally:
         a.close()
         b.close()
-    assert stock(engine, "MUG") == 0
+    assert stock(engine, "MUG") == 0, "Stock must end at 0 and never go negative, even with a stale object in another session."
 
 
 # ---- queries ------------------------------------------------------------------------------------------------
@@ -154,9 +154,9 @@ def test_orders_with_totals_in_one_statement(engine):
         log = QueryLog(engine)
         rows = orders_with_totals(s)
         assert log.count == 1, f"One statement, not {log.count}: join and group by in the database."
-        assert len(rows) == 12
-        assert rows[0] == (1, "Asha", 500 * 1 + 15000, 2)
-        assert rows[1] == (2, "Ravi", 500 * 2 + 15000, 2)
+        assert len(rows) == 12, "The page must list all 12 orders."
+        assert rows[0] == (1, "Asha", 500 * 1 + 15000, 2), "Row 1 must be (order id, customer name, total, number of lines) for the first order."
+        assert rows[1] == (2, "Ravi", 500 * 2 + 15000, 2), "Row 2 must be the second order, with its customer and total."
         stored = {o.id: o.total_paise for o in s.scalars(select(Order))}
         assert all(total == stored[oid] for oid, _, total, _ in rows), "The totals computed from the lines must equal the stored ones."
 
@@ -174,8 +174,8 @@ def test_backup_and_restore_drill(engine, tmp_path):
     bak = str(tmp_path / "shop.bak")
     backup(src, bak)
     got = restore_and_verify(bak, expected, str(tmp_path / "restored.db"))
-    assert got == expected
-    assert expected["orders"]["rows"] == 2 and expected["order_lines"]["rows"] == 3
+    assert got == expected, "Restoring a good backup must return the same fingerprint as the live database."
+    assert expected["orders"]["rows"] == 2 and expected["order_lines"]["rows"] == 3, "The fingerprint must count 2 orders and 3 order lines."
 
 
 def test_restore_detects_a_stale_expectation_and_a_bad_file(engine, tmp_path):
@@ -189,7 +189,7 @@ def test_restore_detects_a_stale_expectation_and_a_bad_file(engine, tmp_path):
     live.close()
     with pytest.raises(RestoreFailed) as e:
         restore_and_verify(bak, newer, str(tmp_path / "r.db"))
-    assert "orders" in str(e.value)
+    assert "orders" in str(e.value), "The failure message must name the table that differs: orders."
     open(str(tmp_path / "bad.bak"), "wb").write(b"junk" * 100)
     with pytest.raises(RestoreFailed):
         restore_and_verify(str(tmp_path / "bad.bak"), newer, str(tmp_path / "r2.db"))

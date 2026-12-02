@@ -1,0 +1,7 @@
+id = "ml.07.p015"
+title = "Fix the fixed-batch export"
+tier = "applied"
+kind = "code"
+topics = ["ONNX", "dynamic_axes", "fixed batch trap", "debugging", "fix"]
+minutes = 25
+assessment = "fix"

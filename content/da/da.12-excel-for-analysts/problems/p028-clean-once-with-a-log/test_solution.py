@@ -26,7 +26,7 @@ def run():
 def test_good_rows_are_cleaned_and_reindexed():
     clean, _, _ = run()
     assert clean["order_id"].tolist() == ["O1", "O2", "O5"], f"O3 (units n/a), O4 (region West) and O6 (code P09) cannot be repaired; got {clean['order_id'].tolist()}"
-    assert clean["region"].tolist() == ["North", "South", "East"] and clean["units"].tolist() == [7.0, 3.0, 5.0]
+    assert clean["region"].tolist() == ["North", "South", "East"] and clean["units"].tolist() == [7.0, 3.0, 5.0], "The kept rows must have clean region names and numeric units: North, South, East and 7.0, 3.0, 5.0."
     assert clean["product_code"].tolist() == ["P07", "P01", "P05"], "p7 -> P07 and PO5 -> P05."
     assert list(clean.index) == [0, 1, 2], "reset the index of the clean frame."
 
@@ -39,13 +39,13 @@ def test_quarantine_keeps_the_bad_rows_as_they_were():
 
 def test_log_has_one_entry_per_changed_cell_of_a_good_row():
     _, _, log = run()
-    assert list(log.columns) == ["row", "field", "old", "new", "rule"]
+    assert list(log.columns) == ["row", "field", "old", "new", "rule"], "The log must have exactly the columns row, field, old, new, rule in that order."
     got = list(zip(log["row"], log["field"]))
     assert got == [(10, "region"), (10, "units"), (10, "product_code"), (14, "product_code")], f"row 11 (O2) needed no change; got {got}"
     first = log.iloc[0]
-    assert first["old"] == "north " and first["new"] == "North" and first["rule"] == "region: strip and proper case"
-    assert log.iloc[1]["old"] == "7" and log.iloc[1]["new"] == 7.0 and log.iloc[1]["rule"] == "units: text to number"
-    assert log.iloc[3]["old"] == "PO5" and log.iloc[3]["new"] == "P05"
+    assert first["old"] == "north " and first["new"] == "North" and first["rule"] == "region: strip and proper case", "The first log entry must be region of the first bad row: old 'north ', new 'North', rule 'region: strip and proper case'."
+    assert log.iloc[1]["old"] == "7" and log.iloc[1]["new"] == 7.0 and log.iloc[1]["rule"] == "units: text to number", "The second log entry must be the units cell: old '7', new 7.0, rule 'units: text to number'."
+    assert log.iloc[3]["old"] == "PO5" and log.iloc[3]["new"] == "P05", "The fourth log entry must be the product code fix: old 'PO5' (letter O), new 'P05' (zero)."
 
 
 def test_input_is_untouched_and_the_excel_total_matches_pandas():

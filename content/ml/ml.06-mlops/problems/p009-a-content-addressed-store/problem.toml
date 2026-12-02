@@ -1,0 +1,6 @@
+id = "ml.06.p009"
+title = "A content-addressed store"
+tier = "applied"
+kind = "code"
+topics = ["content addressing", "hashing", "data versioning", "deduplication", "DVC idea"]
+minutes = 30

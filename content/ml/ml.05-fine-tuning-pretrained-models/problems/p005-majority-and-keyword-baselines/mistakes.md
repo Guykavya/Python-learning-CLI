@@ -1,0 +1,4 @@
+- **Majority taken from the test labels**: the baseline sees the answers; on a shifted test set it looks better than it is.
+- **Not stripping punctuation**: `"fun!"` is not `"fun"` and the rule misses it.
+- **Counting each keyword once** with a set of words: `"dull, dull, but great"` would be a tie instead of negative.
+- **`max(counts, key=counts.get)`** on a tie: returns whichever label was seen first, not the smallest.

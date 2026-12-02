@@ -1,0 +1,5 @@
+- **No bias correction**: `m_hat = 0.05`, and the printed step becomes `0.31623`.
+- **Starting step 2 from zero moments** (forgetting step 1): step 2 then prints `m=0.02500` and a step of `0.07441`.
+- **Correcting with `1 − β^1` at step 2**: `t` is 2, so the factors are `1 − 0.81` and `1 − 0.998001`.
+- **Squaring the step instead of the gradient** for `v`: `v` averages `g²`, so step 2 adds `0.001 · 0.0625`.
+- **Rounding too early** (using `0.00031` for `v`): `v_hat` becomes `0.15508` and every later digit drifts.

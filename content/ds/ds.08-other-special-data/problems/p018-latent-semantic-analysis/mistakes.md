@@ -1,0 +1,3 @@
+- Using `PCA` on the sparse matrix: it needs a dense array (and centres it, which destroys the sparsity).
+- Not normalising the rows: documents of different length then have different cosines.
+- Forgetting `random_state`: the embedding changes from run to run.

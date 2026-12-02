@@ -1,0 +1,7 @@
+id = "ml.05.p022"
+title = "Why LoRA works"
+tier = "deep"
+kind = "explain"
+topics = ["LoRA", "low rank", "frozen base", "initialisation", "rank", "target modules", "explain"]
+minutes = 30
+assessment = "explain"

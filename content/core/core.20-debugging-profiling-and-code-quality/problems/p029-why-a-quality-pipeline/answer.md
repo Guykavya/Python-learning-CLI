@@ -50,3 +50,14 @@ only on changed files, and keeping slow tests out of pre-commit.
 milliseconds, catching whole classes of bugs (like line 3) before a test ever runs, and they
 cost almost nothing per commit. Each tool sees different problems, so together they miss far
 less than any one of them.
+
+**Checklist: your answer should mention**
+- [ ] Line 1: ruff F401 unused import
+- [ ] ★ Line 2: no static tool; only a test with an empty list finds `ZeroDivisionError`
+- [ ] Line 3: mypy (`Optional[int]` assigned to `int`)
+- [ ] Line 4: ruff E722 bare except; line 5: ruff format fixes spacing, money-as-float found by no tool
+- [ ] ★ What each tool catches and misses: ruff patterns, format layout, mypy types, pytest behaviour
+- [ ] Order: fixers change files first, then read-only mypy; slow tests on CI
+- [ ] Costs (wait time, false alarms, setup) and how teams keep them low; reply to the teammate
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

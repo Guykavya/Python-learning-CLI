@@ -1,0 +1,6 @@
+id = "ds.06.p012"
+title = "Softmax regression"
+tier = "deep"
+kind = "code"
+topics = ["softmax", "multinomial logistic regression", "gradient descent", "iris"]
+minutes = 40

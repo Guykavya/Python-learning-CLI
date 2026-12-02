@@ -1,0 +1,5 @@
+- **`h_n` with the batch first** because of `batch_first=True`: the flag affects the input and `out` only.
+- **Adding the directions to `out`'s last axis but forgetting them in `h_n`**: `h_n` has `layers × directions` entries.
+- **`weight_ih_l1` with `D` columns**: the second layer reads the first layer's output, `2H` wide when bidirectional.
+- **Expecting an error for `batch_first=False`**: the shapes are compatible, so PyTorch just reinterprets them.
+- **Counting one bias per gate block**: PyTorch keeps `bias_ih` and `bias_hh`, two vectors of `4H` each.

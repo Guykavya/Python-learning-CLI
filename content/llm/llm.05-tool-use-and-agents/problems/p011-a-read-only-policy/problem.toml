@@ -1,0 +1,6 @@
+id = "llm.05.p011"
+title = "A read-only policy"
+tier = "drill"
+kind = "code"
+topics = ["least privilege", "policy", "deny by default", "tool calling"]
+minutes = 25

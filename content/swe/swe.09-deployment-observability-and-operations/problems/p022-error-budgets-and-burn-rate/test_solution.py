@@ -6,17 +6,17 @@ from solution import budget, burn_alerts, burn_rate
 def test_budget_numbers():
     got = budget(0.999, total=1_000_000, failed=400)
     assert got["allowed_failures"] == pytest.approx(1000.0), "0.1% of a million requests may fail: 1000."
-    assert got["remaining_failures"] == pytest.approx(600.0)
-    assert got["remaining_share"] == pytest.approx(0.6)
-    assert got["exhausted"] is False
+    assert got["remaining_failures"] == pytest.approx(600.0), "remaining_failures is allowed failures minus actual failures."
+    assert got["remaining_share"] == pytest.approx(0.6), "remaining_share is remaining failures divided by allowed failures."
+    assert got["exhausted"] is False, "The budget is not exhausted while failures are below the allowed number."
 
 
 def test_budget_overspent():
     got = budget(0.99, total=10_000, failed=250)
-    assert got["allowed_failures"] == pytest.approx(100.0)
+    assert got["allowed_failures"] == pytest.approx(100.0), "allowed_failures is total requests times (1 - slo)."
     assert got["remaining_failures"] == pytest.approx(-150.0), "Overspent: negative remaining failures."
     assert got["remaining_share"] == pytest.approx(-1.5), "Remaining share is below 0 when the budget is overspent."
-    assert got["exhausted"] is True
+    assert got["exhausted"] is True, "The budget is exhausted when failures reach or pass the allowed number."
 
 
 def test_budget_exactly_spent_is_not_exhausted():
@@ -39,7 +39,7 @@ def test_the_chapters_budget_in_minutes():
 def test_burn_rate_values():
     assert burn_rate(0.999, 10_000, 150) == pytest.approx(15.0), "1.5% failing against a 0.1% budget: 15 times too fast."
     assert burn_rate(0.999, 10_000, 10) == pytest.approx(1.0), "Failing at exactly the budget rate: burn rate 1."
-    assert burn_rate(0.999, 10_000, 0) == 0.0
+    assert burn_rate(0.999, 10_000, 0) == 0.0, "With zero failures the burn rate must be 0.0."
 
 
 def test_burn_rate_with_no_traffic():
@@ -74,7 +74,7 @@ def test_quiet_system_does_not_page():
 
 
 def test_windows_without_traffic():
-    assert burn_alerts(0.999, {"1h": (0, 0), "6h": (0, 0)}) == []
+    assert burn_alerts(0.999, {"1h": (0, 0), "6h": (0, 0)}) == [], "No traffic in any window must give no alerts: guard the division by zero."
 
 
 def test_missing_window_key():

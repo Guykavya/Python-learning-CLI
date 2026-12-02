@@ -42,7 +42,7 @@ def test_class_access_returns_the_descriptor():
     assert Person.shout is Person.__dict__["shout"], (
         "Person.shout calls __get__(None, Person). When instance is None, return the descriptor itself (self)."
     )
-    assert isinstance(Person.shout, Upper)
+    assert isinstance(Person.shout, Upper), "Person.shout must be an Upper object: return self (not a value) when the instance is None."
 
 
 def test_upper_is_non_data_so_instance_can_shadow_it():

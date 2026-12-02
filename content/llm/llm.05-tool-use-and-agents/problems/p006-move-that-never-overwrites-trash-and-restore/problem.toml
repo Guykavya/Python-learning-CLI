@@ -1,0 +1,6 @@
+id = "llm.05.p006"
+title = "Move that never overwrites; trash and restore"
+tier = "applied"
+kind = "code"
+topics = ["sandbox", "soft delete", "undo", "os.replace"]
+minutes = 45

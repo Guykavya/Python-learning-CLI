@@ -1,0 +1,5 @@
+C is a separate group: supported (holds in every run)
+B is about 1.6 times as wide as A: do not read this from t-SNE
+A is about four times closer to B than to C: do not read this from t-SNE
+gap ratio across runs: 0.24 to 0.67, true value 0.1
+runs that agree on the ratio within 0.05: 3 of 4

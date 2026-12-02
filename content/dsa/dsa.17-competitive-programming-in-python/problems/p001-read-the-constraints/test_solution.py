@@ -70,7 +70,7 @@ CASES = [
 
 
 def test_example():
-    assert run("3\n100000 1\n1000000 1\n20 1\n") == ["n log n", "n", "2^n"]
+    assert run("3\n100000 1\n1000000 1\n20 1\n") == ["n log n", "n", "2^n"], "Pick the complexity class from the constraints: 1e5 -> 'n log n', 1e6 -> 'n', 20 -> '2^n'. Check the thresholds."
 
 
 def test_all_cases_together():

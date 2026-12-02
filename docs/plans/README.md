@@ -22,7 +22,7 @@ Companion guides: [problem-writing-library-tracks.md](../guides/problem-writing-
 5. Tick the plan: add `✅` after the title of every validated problem, so the next session knows where to start.
 6. When a module is finished, change its row in the status table below.
 
-## Status (2026-11-25)
+## Status (2026-11-30)
 
 Written = problem folders on disk. Plan = file in this folder.
 
@@ -63,28 +63,28 @@ Written = problem folders on disk. Plan = file in this folder.
 | ds.02 | Statistical modelling | 35 | 35 | done 2026-11-25, all validated |
 | ds.03 | Machine learning fundamentals | 40 | 40 | done 2026-11-25, all validated |
 | ds.04 | Evaluation done right | 45 | 45 | done 2026-11-25, all validated |
-| ds.05 | scikit-learn in depth | 45 | 0 | yes |
-| ds.06 | ML algorithms (from scratch and with libraries) | 60 | 0 | yes |
-| ds.07 | Time-series forecasting | 35 | 0 | yes |
-| ds.08 | Other special data | 30 | 0 | yes |
-| ds.09 | Experimentation and causal inference | 30 | 0 | yes |
-| ds.10 | Interpretation and communication | 20 | 0 | yes |
-| ml.01 | Deep learning fundamentals | 40 | 0 | yes |
-| ml.02 | PyTorch | 40 | 0 | yes |
-| ml.03 | Computer vision | 25 | 0 | yes |
-| ml.04 | Sequence models and transformers | 35 | 0 | yes |
-| ml.05 | Fine-tuning pretrained models | 30 | 0 | yes |
-| ml.06 | MLOps | 30 | 0 | yes |
+| ds.05 | scikit-learn in depth | 45 | 45 | done 2026-11-27, all validated |
+| ds.06 | ML algorithms (from scratch and with libraries) | 60 | 60 | done 2026-11-27, all validated |
+| ds.07 | Time-series forecasting | 35 | 35 | done 2026-11-27, all validated |
+| ds.08 | Other special data | 30 | 30 | done 2026-11-27, all validated |
+| ds.09 | Experimentation and causal inference | 30 | 30 | done 2026-11-27, all validated |
+| ds.10 | Interpretation and communication | 20 | 20 | done 2026-11-27, all validated |
+| ml.01 | Deep learning fundamentals | 40 | 40 | done 2026-11-29, all validated |
+| ml.02 | PyTorch | 40 | 40 | done 2026-11-30, all validated |
+| ml.03 | Computer vision | 25 | 25 | done 2026-11-30, all validated |
+| ml.04 | Sequence models and transformers | 35 | 35 | done 2026-11-30, all validated |
+| ml.05 | Fine-tuning pretrained models | 30 | 30 | done 2026-11-30, all validated |
+| ml.06 | MLOps | 30 | 30 | done 2026-12-01, all validated |
 | ml.07 | Model optimisation and deployment | 20 | 0 | yes |
-| llm.01 | LLM fundamentals for builders | 20 | 0 | yes |
-| llm.02 | Calling LLM APIs reliably | 30 | 0 | yes |
-| llm.03 | Retrieval-augmented generation | 35 | 0 | yes |
-| llm.04 | Evaluating LLM applications | 25 | 0 | yes |
-| llm.05 | Tool use and agents | 30 | 0 | yes |
-| llm.06 | Security for LLM applications | 25 | 0 | yes |
-| llm.07 | Shipping LLM applications | 20 | 0 | yes |
+| llm.01 | LLM fundamentals for builders | 20 | 20 | done 2026-11-27, all validated |
+| llm.02 | Calling LLM APIs reliably | 30 | 30 | done 2026-11-27, all validated |
+| llm.03 | Retrieval-augmented generation | 35 | 35 | done 2026-11-27, all validated |
+| llm.04 | Evaluating LLM applications | 25 | 25 | done 2026-11-27, all validated |
+| llm.05 | Tool use and agents | 30 | 30 | done 2026-11-29, all validated |
+| llm.06 | Security for LLM applications | 25 | 25 | done 2026-11-29, all validated |
+| llm.07 | Shipping LLM applications | 20 | 20 | done 2026-11-29, all validated |
 
-Still to write: about 625 problems. **You do not have to write them all.** A module is usable as soon as
+Still to write: about 20 problems (only ml.07 remains). **You do not have to write them all.** A module is usable as soon as
 some problems validate. If time runs short, write the problems marked **★ core set** in each plan first
 (about 40% of the module: the problems that cover every learning outcome once), then lower `problems:` in
 `syllabus.yaml` to the number actually written. 20 good problems beat 50 shaky ones.
@@ -95,7 +95,7 @@ da.01–08 → ds.01–05 → ml.01–02 → everything else. Every plan has a �
 Model per module: Sonnet/medium for most; Opus/high for ml.01–ml.05, ds.04, ds.06, dsa.14's rest and any module whose plan
 has many ⚠ HAND-TRACE rows or tight memory (ml.05). Haiku/low for tutoring and chores.
 
-Open decision for Kavya (engine change, not made): a per-problem memory setting in `problem.toml` (ml.05 sits ~50 MB under the cap).
+Open decision for Kavya (engine change, not made): a per-problem memory setting in `problem.toml` (ml.05 peaks at 956 MB, ~70 MB under the cap; see its plan for the two thread-related env settings).
 
 ## Rules for every plan (all tracks)
 
@@ -116,7 +116,8 @@ From CLAUDE.md, repeated here so a plan can be used alone:
 - **⚠ HAND-TRACE** in a plan marks a test with step-by-step expected output. Work it out on paper, then run
   the code and compare (core.04.p058 shipped wrong because nobody did).
 - **Explain** problems are self-rated by the learner against `answer.md`. "Graded by terms" in a plan means
-  `answer.md` ends with a checklist of those terms/points; nothing is auto-graded.
+  `answer.md` ends with a checklist of those terms/points, 1-2 of them marked ★, and the "Rate yourself" line
+  (format in [authoring.md](../guides/authoring.md)); nothing is auto-graded.
 - Infinite or huge inputs: a `starter.py` stub never loops over or `list()`s what a test makes infinite or huge.
 
 ## Rules for the library tracks (swe, da, ds, ml, llm)
@@ -163,6 +164,8 @@ the libraries under the runner's limits on 2026-11-18. Breaking one of them give
   GitHub Actions, a real LLM provider) is **never run by a test**. Problems about them work on the text
   (a Dockerfile, a compose YAML, a DAX formula, an Nginx block, a crontab line), on a Python model of the
   behaviour, or are trace/explain problems. Never state what the real tool prints unless the chapter captured it.
+  For the real hands-on step, use a **lab problem** (an `explain`-kind problem with the source material, the task, the expected
+  solution and a self-check list; layout in [authoring.md](../guides/authoring.md), "Lab problems"). Plans mark them `LAB`.
 
 ### R3. Answers that do not change between machines and versions
 
@@ -204,7 +207,7 @@ the libraries under the runner's limits on 2026-11-18. Breaking one of them give
 - **Installed versions are new:** Python 3.14 locally, pandas 3.1, NumPy 2.5, Polars 2.1, DuckDB 2.0, plotly 7, scikit-learn 1.9,
   MLflow 3. Tutorials and free chatbots describe older behaviour. Run every trace line and every reference before shipping.
 - **Memory is virtual address space.** torch + an optimiser ≈ 720 MB; adding sklearn, scipy, mlflow, `datasets` or pandas fails.
-  A torch test imports no other heavy library (ml.01 plan, rules M1–M5). ml.05 peaks near 994 MB: a library update can break it.
+  A torch test imports no other heavy library (ml.01 plan, rules M1–M5). ml.05 peaks at 956 MB (measured 2026-11-30): a library update can break it.
   Set `OMP_NUM_THREADS=2 MALLOC_ARENA_MAX=2` (and `OPENBLAS_NUM_THREADS=1` in conftest when sklearn and torch meet).
 - **DuckDB 2.0:** at most one or two connections open at once (three segfault under the cap); take the connection from a fixture
   that closes it; use `.df()` or `.fetchall()`, never `fetchone()` on a reused connection; `1/0` is `inf`, not NULL.

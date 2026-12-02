@@ -1,0 +1,3 @@
+- Storing the state in a variable and forgetting to switch it to half-open when the time has passed.
+- Starting the new cool-down from the first opening instead of from the failed trial.
+- Counting all failures ever instead of failures in a row.

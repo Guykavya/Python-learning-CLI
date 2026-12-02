@@ -27,9 +27,10 @@ MAR from MNAR, because the difference is whether the cause is a visible column o
 question for the people who ran the survey: who skips this question, and why?
 
 **Checklist: your answer should mention**
-- [ ] missing completely at random (a coin flip, no pattern)
-- [ ] depends on an observed column (MAR)
-- [ ] depends on the missing value itself (MNAR)
-- [ ] bias of the complete-case mean (none, repairable, not repairable)
-- [ ] cannot be proven from the data alone (MAR vs MNAR needs knowledge of how the data was collected)
+- [ ] ★ MCAR depends on nothing, MAR on an observed column, MNAR on the missing value itself
+- [ ] one survey example of each
+- [ ] ★ bias of the complete-case mean (none, repairable, not repairable)
+- [ ] cannot be proven from the data alone (MAR vs MNAR needs knowledge of the collection)
 - [ ] the direction of the bias depends on who is missing
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -1,0 +1,7 @@
+id = "ml.02.p040"
+title = "Build: image classifier end to end"
+tier = "challenge"
+kind = "code"
+topics = ["project", "stratified split", "normalisation", "CNN", "training loop", "early stopping", "evaluation", "artefact", "Predictor"]
+minutes = 150
+assessment = "build"

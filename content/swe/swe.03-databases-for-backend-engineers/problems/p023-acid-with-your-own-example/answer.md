@@ -11,8 +11,11 @@
 **What the application must still do:** consistency rules that are not written as constraints (for example "no transfer above the daily limit") are the application's job; and it must wrap related changes in one transaction, because the database cannot guess which statements belong together.
 
 **Checklist: your answer should mention**
+- [ ] ★ each of the four letters explained with the Rs. 300 transfer, not in the abstract
 - [ ] **atomicity**: crash between debit and credit; all or nothing
 - [ ] **consistency**: constraints/invariants (`CHECK balance >= 0`, total unchanged)
 - [ ] **isolation**: others do not see half-done work (e.g. lost update / inconsistent read)
 - [ ] **durability**: survives crash after `COMMIT`; **write-ahead log** flushed before success
 - [ ] the application chooses the transaction boundary and some rules
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

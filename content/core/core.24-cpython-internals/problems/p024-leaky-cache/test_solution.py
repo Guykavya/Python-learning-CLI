@@ -73,7 +73,7 @@ def test_functions_and_lambdas_stay_subscribed():
         "Plain functions and lambdas must be kept STRONGLY: a lambda has no other reference, so a weak "
         "reference to it would die at once. Use WeakMethod only for bound methods (inspect.ismethod)."
     )
-    assert bus.subscriber_count() == 2
+    assert bus.subscriber_count() == 2, "Both the function and the lambda must still be subscribed."
 
 
 def test_builtin_method_subscriber():
@@ -107,7 +107,7 @@ def test_unsubscribe_function_and_missing():
 
     bus.subscribe(handler)
     bus.unsubscribe(handler)
-    assert bus.subscriber_count() == 0
+    assert bus.subscriber_count() == 0, "After unsubscribe no subscriber must be left."
     with pytest.raises(ValueError):
         bus.unsubscribe(handler)
 
@@ -137,7 +137,7 @@ def test_page_document_works_while_alive():
     doc = Document("live")
     page = doc.add_page()
     assert page.document is doc, "page.document must still return the document (a property over the weakref)."
-    assert doc.pages == [page]
+    assert doc.pages == [page], "doc.pages must list the page that was added."
 
 
 def test_page_outliving_document_sees_none():
@@ -157,7 +157,7 @@ def test_describe_caches():
     before = stats["computed"]
     first = describe(t)
     second = describe(t)
-    assert first == "Thing with 2 attributes" and second == first
+    assert first == "Thing with 2 attributes" and second == first, "describe must give the same text both times: 'Thing with 2 attributes'."
     assert stats["computed"] == before + 1, "The summary must be computed once per object, then cached."
 
 

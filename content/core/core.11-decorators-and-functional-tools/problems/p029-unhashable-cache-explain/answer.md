@@ -26,3 +26,13 @@ The cache only looks at the argument, so after `stock` changes it still returns 
 Caching is safe only for **pure** functions: same arguments, same result, and no side effects.
 Do not cache functions that read changing global data, the clock, random numbers, files or the
 network, or that print or write something, because a hit skips the body.
+
+**Checklist: your answer should mention**
+- [ ] ★ `lru_cache` keeps a dict keyed by the arguments, so every argument must be hashable
+- [ ] Tuples of hashables work; lists, dicts and sets do not
+- [ ] A list changed after the call would no longer match its stored hash: stale or lost entries
+- [ ] Fix: convert with `tuple(prices)`, at the call or in a small wrapper around a private cached function
+- [ ] ★ `stock_of` depends on the global `stock`, so the cache returns the stale `5`
+- [ ] Cache only pure functions: no global data, clock, randomness, I/O or side effects
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -1,0 +1,6 @@
+id = "ml.05.p002"
+title = "A local tokeniser"
+tier = "drill"
+kind = "code"
+topics = ["tokeniser", "BertTokenizer", "special tokens", "padding", "truncation", "offline"]
+minutes = 20

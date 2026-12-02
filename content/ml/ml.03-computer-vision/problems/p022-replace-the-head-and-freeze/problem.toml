@@ -1,0 +1,6 @@
+id = "ml.03.p022"
+title = "Replace the head and freeze"
+tier = "drill"
+kind = "code"
+topics = ["transfer learning", "replace the head", "freeze", "requires_grad", "BatchNorm in eval mode", "train_mode"]
+minutes = 30

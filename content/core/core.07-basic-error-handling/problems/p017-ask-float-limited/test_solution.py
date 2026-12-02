@@ -39,7 +39,7 @@ def test_first_answer_good():
 
 def test_example():
     (ask, prompts), told = script("lots", "12", "4.5"), []
-    assert ask_float("Hours slept? ", 0, 10, ask=ask, tell=told.append) == 4.5
+    assert ask_float("Hours slept? ", 0, 10, ask=ask, tell=told.append) == 4.5, "After a bad text and an out-of-range number, the function must return the first valid number, 4.5."
     assert told == ["'lots' is not a number. Type something like 0.",
                     "Please choose from 0 to 10, got 12.0."], f"Got messages {told}. Use the exact formats given."
 
@@ -51,7 +51,7 @@ def test_bounds_inclusive():
 
 def test_nan_is_out_of_range():
     told = []
-    assert ask_float("? ", 0, 10, ask=script("nan", "3")[0], tell=told.append) == 3.0
+    assert ask_float("? ", 0, 10, ask=script("nan", "3")[0], tell=told.append) == 3.0, "After 'nan' is rejected the next valid answer, 3, must be returned as the float 3.0."
     assert told == ["Please choose from 0 to 10, got nan."], (
         f"Got {told}. float('nan') succeeds; a range check with <= is False for nan, so it is out of range.")
 
@@ -81,4 +81,4 @@ def test_uses_ask_and_tell_not_input_print(monkeypatch):
         raise AssertionError("Do not call input() or print() directly: use the ask and tell parameters.")
     monkeypatch.setattr("builtins.input", forbidden)
     monkeypatch.setattr("builtins.print", forbidden)
-    assert ask_float("? ", 0, 1, ask=script("x", "1")[0], tell=[].append) == 1.0
+    assert ask_float("? ", 0, 1, ask=script("x", "1")[0], tell=[].append) == 1.0, "Use the ask and tell parameters and return the valid number 1 as a float."

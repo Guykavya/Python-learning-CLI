@@ -1,0 +1,4 @@
+- Counting `indptr` as one entry per non-zero (it has one per row).
+- Forgetting the 4 bytes of each column index: the CSR size is then 48 MB, not 72.
+- Thinking sparse matrices only save disk space: they decide what fits in memory at all.
+- Using `StandardScaler()` on a TF-IDF matrix and "fixing" the error with `.toarray()`.

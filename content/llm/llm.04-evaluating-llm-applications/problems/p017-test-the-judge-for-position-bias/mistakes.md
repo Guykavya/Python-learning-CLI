@@ -1,0 +1,3 @@
+- Calling `pairwise(y, x)` but not swapping the interpretation of the answer.
+- Counting a pair as consistent when both verdicts are the same letter.
+- Testing for position bias with pairs of different quality (accuracy then dominates).

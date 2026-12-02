@@ -1,0 +1,4 @@
+- **Rounding up** (`ceil`): 14 instead of 13 for the stride-2 conv, and `5 4` instead of `4 4` on the last line.
+- **Forgetting the `- 1`** in the numerator for the stride-2 layer: `(28 - 2) // 2 + 1 = 14`.
+- **Treating dilation as stride** for the `d2` layer: it widens the kernel to 5 pixels, it does not skip outputs.
+- **Starting every layer from 28** instead of the previous layer's output.

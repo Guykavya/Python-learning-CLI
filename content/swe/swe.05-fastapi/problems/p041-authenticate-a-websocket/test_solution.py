@@ -17,7 +17,7 @@ def test_a_good_token_can_chat(client):
         assert ws.receive_text() == "asha: hi", "Answer with '<user>: <text>' where user comes from the token."
     with client.websocket_connect("/ws/chat?token=t-ben") as ws:
         ws.send_text("hello")
-        assert ws.receive_text() == "ben: hello"
+        assert ws.receive_text() == "ben: hello", "The user name must come from the token: t-ben gives ben."
 
 
 @pytest.mark.parametrize("url", ["/ws/chat?token=nope", "/ws/chat?token=", "/ws/chat", "/ws/chat?token=T-ASHA"])
@@ -69,6 +69,6 @@ def test_the_limit_counts_bytes_not_characters(client):
 def test_the_limit_applies_to_every_message(client):
     with client.websocket_connect("/ws/chat?token=t-asha") as ws:
         ws.send_text("small")
-        assert ws.receive_text() == "asha: small"
+        assert ws.receive_text() == "asha: small", "A message within the size limit must be echoed."
         ws.send_text("y" * 5000)
         assert ws.receive()["type"] == "websocket.close", "The size check must run inside the loop, for every message."

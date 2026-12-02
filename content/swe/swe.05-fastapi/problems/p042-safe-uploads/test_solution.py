@@ -41,13 +41,13 @@ def test_quoted_newlines_and_blank_lines(client):
 def test_wrong_type_is_415(client, ctype):
     r = send(client, "tasks.csv", b"id\n1\n", ctype)
     assert r.status_code == 415, f"content_type {ctype!r} must be refused with 415 Unsupported Media Type, got {r.status_code}"
-    assert r.json() == {"detail": "Only text/csv files are accepted"}
+    assert r.json() == {"detail": "Only text/csv files are accepted"}, "The 415 response must have the detail 'Only text/csv files are accepted'."
 
 
 def test_exactly_the_limit_is_allowed(client):
     lines, rest = divmod(MAX - 3, 8)
     body = b"id\n" + b"abcdefg\n" * lines + b"x" * rest       # many short rows, exactly MAX bytes
-    assert len(body) == MAX
+    assert len(body) == MAX, "Test setup: the body must be exactly MAX bytes."
     r = send(client, "edge.csv", body)
     assert r.status_code == 200, f"A file of exactly MAX_BYTES must be accepted (use >, not >=), got {r.status_code}"
     assert r.json()["rows"] == lines + 1, "Every chunk must be kept: rows were lost between chunks."
@@ -56,7 +56,7 @@ def test_exactly_the_limit_is_allowed(client):
 def test_one_byte_over_is_413(client):
     r = send(client, "big.csv", b"id\n" + b"x" * (MAX - 2))
     assert r.status_code == 413, f"MAX_BYTES + 1 bytes must be refused with 413 Payload Too Large, got {r.status_code}"
-    assert r.json() == {"detail": "File larger than 1048576 bytes"}
+    assert r.json() == {"detail": "File larger than 1048576 bytes"}, "The 413 response must say how large the limit is in its detail."
 
 
 def test_reads_in_chunks_and_stops_early(client, monkeypatch):
@@ -69,7 +69,7 @@ def test_reads_in_chunks_and_stops_early(client, monkeypatch):
 
     monkeypatch.setattr(UploadFile, "read", spy)
     r = send(client, "huge.csv", b"x" * (3 * MAX))
-    assert r.status_code == 413
+    assert r.status_code == 413, f"A file much larger than the limit must answer 413, got {r.status_code}"
     assert sizes, "The endpoint must read the file with await file.read(CHUNK)."
     assert all(s is not None and 0 < s <= 64 * 1024 for s in sizes), (
         f"file.read was called with sizes {sorted(set(sizes))}: a call without a size (-1) loads the whole upload "
@@ -81,7 +81,7 @@ def test_reads_in_chunks_and_stops_early(client, monkeypatch):
 def test_not_utf8_is_400(client):
     r = send(client, "bad.csv", b"\xff\xfe\x00i\x00d\n")
     assert r.status_code == 400, f"Bytes that are not UTF-8 must give 400, got {r.status_code}"
-    assert r.json() == {"detail": "File is not UTF-8 text"}
+    assert r.json() == {"detail": "File is not UTF-8 text"}, "The 400 response must have the detail 'File is not UTF-8 text'."
 
 
 def test_the_type_is_checked_before_reading(client, monkeypatch):

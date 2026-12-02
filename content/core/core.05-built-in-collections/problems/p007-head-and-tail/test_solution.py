@@ -21,7 +21,7 @@ def run(stdin: str, timeout: float = 10) -> list[str]:
 
 def test_example():
     assert run("4 8 15 16 23 42\n") == [
-        "First: 4", "Last: 42", "Middle: 8 15 16 23", "Middle sum: 62"]
+        "First: 4", "Last: 42", "Middle: 8 15 16 23", "Middle sum: 62"], "Check First, Last, Middle (everything between them) and Middle sum against the example in problem.md."
 
 
 def test_two_numbers():
@@ -30,7 +30,7 @@ def test_two_numbers():
 
 
 def test_three_numbers():
-    assert run("-5 10 -5\n") == ["First: -5", "Last: -5", "Middle: 10", "Middle sum: 10"]
+    assert run("-5 10 -5\n") == ["First: -5", "Last: -5", "Middle: 10", "Middle sum: 10"], "With three numbers the middle is only one number. Check the slice [1:-1] and that the first and last may be equal values."
 
 
 def test_numbers_not_strings():

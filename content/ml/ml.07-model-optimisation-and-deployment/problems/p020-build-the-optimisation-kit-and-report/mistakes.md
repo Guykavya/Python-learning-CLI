@@ -1,0 +1,8 @@
+- **Quantising or pruning the original model** instead of a copy: the fp32 row (and the caller's model) is then no longer the baseline.
+- **Measuring the pruned model's size by counting non-zero weights**: the shipped file is dense; its size equals the fp32 file.
+- **Measuring the ONNX size on the wrong file**: with `external_data=False` there is one file; the size is `os.path.getsize(path)`.
+- **Timing the accuracy computation too**: `bench` times only `predict(batch)`, and the clock must be the injected `clock`.
+- **Pruning the biases** or using a per-layer fraction other than 50%: prune only the weight matrices, each by 50%.
+- **Passing `float64` data to ONNX Runtime**: convert `X` to `float32` first.
+- **Computing the front by hand in the table code**: call `pareto_front(rows)`, so the table and the decision cannot disagree.
+- **The deprecation message** for `torch.ao.quantization` is only a warning: the call works (section 3.6).

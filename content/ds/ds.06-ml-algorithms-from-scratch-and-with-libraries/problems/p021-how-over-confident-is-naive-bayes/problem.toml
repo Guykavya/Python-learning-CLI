@@ -1,0 +1,6 @@
+id = "ds.06.p021"
+title = "How over-confident is Naive Bayes?"
+tier = "deep"
+kind = "explain"
+topics = ["naive Bayes", "calibration", "correlated features", "explain"]
+minutes = 25

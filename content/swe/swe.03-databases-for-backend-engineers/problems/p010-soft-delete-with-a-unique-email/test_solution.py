@@ -45,7 +45,7 @@ def test_many_deleted_rows_may_share_an_email(db):
     for i in range(3):
         db.execute("INSERT INTO customers(email, name) VALUES ('a@x.com', ?)", (f"n{i}",))
         db.execute("UPDATE customers SET deleted_at = '2026-01-0' || ? WHERE deleted_at IS NULL", (i + 1,))
-    assert db.execute("SELECT COUNT(*) FROM customers WHERE email='a@x.com'").fetchone()[0] == 3
+    assert db.execute("SELECT COUNT(*) FROM customers WHERE email='a@x.com'").fetchone()[0] == 3, "Deleted rows stay in the table: all three rows with this e-mail must still exist."
 
 
 def test_undeleting_into_a_conflict_fails(db):
@@ -62,7 +62,7 @@ def test_the_view_shows_only_live_customers(db):
     db.execute("UPDATE customers SET deleted_at = 'x' WHERE email = 'a@x.com'")
     rows = db.execute("SELECT id, email, name FROM active_customers").fetchall()
     assert rows == [(2, "b@x.com", "Ravi")], f"active_customers must list live customers only, with the columns id, email, name; got {rows}."
-    assert [r[1] for r in db.execute("PRAGMA table_info(active_customers)")] == ["id", "email", "name"]
+    assert [r[1] for r in db.execute("PRAGMA table_info(active_customers)")] == ["id", "email", "name"], "The view must expose exactly the columns id, email, name, in that order."
 
 
 def test_email_column_has_no_plain_unique_constraint(db):

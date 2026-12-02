@@ -1,0 +1,6 @@
+id = "ds.09.p004"
+title = "Welch test for means"
+tier = "drill"
+kind = "code"
+topics = ["Welch t-test", "means", "Welch-Satterthwaite", "confidence interval", "scipy"]
+minutes = 30

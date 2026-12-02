@@ -1,0 +1,6 @@
+id = "ds.06.p056"
+title = "Logistic regression estimator class"
+tier = "applied"
+kind = "code"
+topics = ["logistic regression", "Newton's method", "estimator class", "ClassifierMixin"]
+minutes = 35

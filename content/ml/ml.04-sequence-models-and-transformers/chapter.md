@@ -527,7 +527,7 @@ PyTorch stores the weights as `weight_ih_l0` `(H, D)`, `weight_hh_l0` `(H, H)` a
 def rnn_forward(x, w_ih, w_hh, b_ih, b_hh, h0=None):
     """x: (B, T, D). Returns outputs (B, T, H) and the last hidden state (B, H)."""
     B, T, _ = x.shape
-    h = torch.zeros(B, w_hh.shape[0]) if h0 is None else h0
+    h = x.new_zeros(B, w_hh.shape[0]) if h0 is None else h0      # new_zeros: same dtype/device as x
     outs = []
     for t in range(T):                                                  # the loop IS the recurrence
         h = torch.tanh(x[:, t] @ w_ih.T + b_ih + h @ w_hh.T + b_hh)
@@ -686,7 +686,7 @@ If `f ≈ 1` and `i ≈ 0` the cell is copied unchanged, and the gradient flows 
 def lstm_forward(x, w_ih, w_hh, b_ih, b_hh):
     B, T, _ = x.shape
     H = w_hh.shape[1]
-    h = torch.zeros(B, H); c = torch.zeros(B, H); outs = []
+    h = x.new_zeros(B, H); c = x.new_zeros(B, H); outs = []         # same dtype as x (works in float64 too)
     for t in range(T):
         gates = x[:, t] @ w_ih.T + b_ih + h @ w_hh.T + b_hh              # (B, 4H): all four gates in one matmul
         i, f, g, o = gates.chunk(4, dim=1)
@@ -699,7 +699,7 @@ def lstm_forward(x, w_ih, w_hh, b_ih, b_hh):
 def gru_forward(x, w_ih, w_hh, b_ih, b_hh):
     B, T, _ = x.shape
     H = w_hh.shape[1]
-    h = torch.zeros(B, H); outs = []
+    h = x.new_zeros(B, H); outs = []
     for t in range(T):
         gi = x[:, t] @ w_ih.T + b_ih; gh = h @ w_hh.T + b_hh
         i_r, i_z, i_n = gi.chunk(3, dim=1); h_r, h_z, h_n = gh.chunk(3, dim=1)
@@ -1237,7 +1237,7 @@ batch norm's output for sample 0 DOES depend on the batch: True
 
 Putting the pieces together: token embedding plus position embedding, `N` blocks, a final layer norm, and a linear layer to vocabulary logits. The output layer **shares its weights with the token embedding** ("weight tying"): the embedding maps a token to a vector, and the output layer maps a vector to token scores, which are the same relationship in two directions; tying saves `V×C` parameters and usually helps small models.
 
-The attention class also supports a **cache** for fast generation (section 8.5). During training the cache is `None` and the code is exactly the multi-head attention of 6.8.
+The attention class also supports a **cache** for fast generation (section 8.3). During training the cache is `None` and the code is exactly the multi-head attention of 6.8.
 
 ```python run
 class CausalSelfAttention(nn.Module):
@@ -1647,6 +1647,8 @@ def mean_longest_match(s, step=10, cap=80):
         n = 5
         while n < cap and s[i:i + n + 1] in train_text: n += 1
         best.append(n if s[i:i + n] in train_text else 0)
+    if not best:                                                        # text shorter than cap: no start position
+        return 0.0
     return float(np.mean(best))
 
 val_text = text[len(train_data):]

@@ -35,3 +35,14 @@ of; inputs nobody tried can still be wrong, and edge cases may be missing. (b) T
 can be wrong: an expected value that was copied from the code's output, or a test that passes for
 the wrong reason (like the two above). Green means "no known case failed", and it is only as good
 as the tests.
+
+**Checklist: your answer should mention**
+- [ ] ★ `test_total` compares a call with itself and `test_discount` has no `assert`: neither can fail
+- [ ] A test must compare with an expected value worked out independently (e.g. `== 60`, `== 90`)
+- [ ] ★ `test_add_two` depends on shared `cart` and on `test_add_one` running first; alone it fails
+- [ ] Fix: tests are independent; build a fresh cart inside each test
+- [ ] Many asserts in one test: the first failure hides the rest, and the name hides which case broke
+- [ ] Restructure into small named tests or a `parametrize` table
+- [ ] Break-it-on-purpose check; "all green" misses untried cases and wrong tests
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

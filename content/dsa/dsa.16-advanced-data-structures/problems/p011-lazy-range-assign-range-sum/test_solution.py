@@ -11,11 +11,11 @@ HERE = pathlib.Path(__file__).parent
 def test_example():
     s = AssignSum([5, 3, 8, 6, 2, 7, 4, 1])
     s.assign(2, 6, 9)
-    assert (s.query(0, 8), s.query(2, 6), s.query(1, 3)) == (49, 36, 12)
+    assert (s.query(0, 8), s.query(2, 6), s.query(1, 3)) == (49, 36, 12), "Before assignments the range sums must be the plain sums."
     s.assign(0, 8, 0)
-    assert s.query(0, 8) == 0
+    assert s.query(0, 8) == 0, "After assigning 0 to the whole range every sum must be 0: assignment must overwrite old values, not add to them."
     s.assign(3, 5, 4)
-    assert (s.query(0, 8), s.query(4, 5)) == (8, 4)
+    assert (s.query(0, 8), s.query(4, 5)) == (8, 4), "After a partial assign, queries must see the assigned value times the overlapped length: push assign tags down first."
 
 
 def test_assign_zero_is_real():

@@ -1,0 +1,5 @@
+C = 2: loss 0.693, ln C = 0.693
+C = 10: loss 2.303, ln C = 2.303
+C = 100: loss 4.605, ln C = 4.605
+confident and wrong: 5.059
+confident and right: 0.059

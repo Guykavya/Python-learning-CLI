@@ -18,3 +18,13 @@ Use an allow-list: `if column not in {"title", "price", "published"}: raise Valu
 |---|---|---|
 | f-string, `ada' --` | `... name = 'ada' --' AND ...` | 1 (attack works) |
 | `?`, `ada' --` | `... name = ? AND password = ?` + values | 0 |
+
+**Checklist: your answer should mention**
+- [ ] ★ the quote in `ada' --` ends the string and `--` comments out the password check
+- [ ] user text pasted into the SQL becomes code; `' OR '1'='1` matches every row
+- [ ] ★ with `?` the SQL is parsed first and the values are bound separately, never parsed
+- [ ] placeholders stand for values only: `SELECT ?` / `ORDER BY ?` use a constant
+- [ ] use an allow-list of column names; keep `n` as a parameter
+- [ ] other defences: least privilege, type validation, an ORM or query builder, hidden DB errors
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -42,4 +42,4 @@ def test_capitalize_first_character_only():
 
 
 def test_unicode():
-    assert run("école ÉTÉ\n") == ["title: École Été", "capwords: École Été", "capitalize: École été"]
+    assert run("école ÉTÉ\n") == ["title: École Été", "capwords: École Été", "capitalize: École été"], "Accented letters count as letters: title() and capwords() give 'École Été', and capitalize() lowers everything after the first letter."

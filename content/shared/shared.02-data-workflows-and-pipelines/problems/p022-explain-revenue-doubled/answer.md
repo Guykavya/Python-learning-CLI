@@ -35,3 +35,14 @@ copy the rows into the new keyed table and compare the day's total with the paym
 The test that would have caught it: run the job twice for the same day against a
 `MockTransport` fake API and assert the table (and `SUM(amount)`) is identical after both runs;
 plus a crash test where page 2 raises, then a re-run, asserting each id appears exactly once.
+
+**Checklist: your answer should mention**
+- [ ] ★ no key + append: partial run 1 and two full runs give about 2.6 copies; Saturday ran once
+- [ ] a pipeline can only promise at-least-once; exactly-once is impossible across crashes
+- [ ] ordinary repeats: scheduler retries, request retries after a timeout, replays, backfills
+- [ ] ★ make the write idempotent (twice = once): key on `id` + upsert, or replace the whole day
+- [ ] no commit per page: the day is replaced in one transaction; checkpoint only after commit
+- [ ] repair: re-run the fixed job or deduplicate, then compare with the payment provider
+- [ ] test: run the job twice for the same day and assert the table is identical
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

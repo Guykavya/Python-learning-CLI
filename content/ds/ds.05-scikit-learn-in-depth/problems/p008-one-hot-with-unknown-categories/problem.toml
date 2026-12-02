@@ -1,0 +1,6 @@
+id = "ds.05.p008"
+title = "One-hot with unknown categories"
+tier = "drill"
+kind = "code"
+topics = ["OneHotEncoder", "handle_unknown", "unseen categories"]
+minutes = 20

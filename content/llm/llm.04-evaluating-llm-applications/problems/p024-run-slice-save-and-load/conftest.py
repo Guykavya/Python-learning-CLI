@@ -1,0 +1,306 @@
+"""conftest: the chapter's code, copied verbatim: the test bench. You never import this file in solution.py."""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import random
+import re
+import statistics
+import time
+from collections import Counter, defaultdict
+from dataclasses import asdict, dataclass, field, replace
+from pathlib import Path
+
+import numpy as np
+
+
+DOCS = [
+    {"id": "returns-policy", "title": "Returns and Refunds Policy", "type": "policy", "year": 2025, "sections": [
+        ("Return window", "You may return unused items in their original packaging within 30 days of delivery. Items that show signs of use cannot be accepted."),
+        ("Refunds", "Approved returns are reimbursed to the original payment method within 7 business days of arrival at our warehouse. Refunds are never paid in cash."),
+        ("Exceptions", "Items marked Final Sale cannot be returned. Return shipping is free for defective items; for any other return the customer pays a $6.95 shipping label.")]},
+    {"id": "warranty", "title": "Warranty Terms", "type": "policy", "year": 2024, "sections": [
+        ("Coverage", "Kestrel tents carry a 5-year limited warranty on frames and fabric. Sleeping bag zips are covered for 2 years. The warranty covers manufacturing defects, not normal wear or damage from misuse."),
+        ("Making a claim", "To make a warranty claim, open a case in the support portal and include your order number and photos of the problem. We decide between repair and replacement within 10 days.")]},
+    {"id": "shipping", "title": "Shipping and Delivery", "type": "policy", "year": 2025, "sections": [
+        ("Domestic", "Standard shipping takes 3-5 business days. Express shipping takes 1-2 business days and is not available to PO boxes. Orders over $75 ship free with standard shipping."),
+        ("International", "International orders take 8-14 business days. Customs duties and import taxes are the buyer's responsibility.")]},
+    {"id": "tent-aurora-3", "title": "Aurora 3 Tent", "type": "product", "year": 2025, "sections": [
+        ("Overview", "The Aurora 3 is a 3-person, 3-season tent weighing 2.9 kg. Its aluminium poles let one person pitch it in about 6 minutes."),
+        ("Specifications", "Packed size is 48 x 16 cm. The fly has a waterproof rating of 3000 mm. A footprint groundsheet is sold separately.")]},
+    {"id": "tent-summit-4", "title": "Summit 4 Tent", "type": "product", "year": 2024, "sections": [
+        ("Overview", "The Summit 4 is a 4-person, 4-season expedition tent built for snow and high wind. It weighs 4.6 kg and uses a reinforced pole frame."),
+        ("Specifications", "The fly has a waterproof rating of 5000 mm. The tent is rated for a snow load of 40 cm.")]},
+    {"id": "sleeping-bag-ember", "title": "Ember Sleeping Bag", "type": "product", "year": 2025, "sections": [
+        ("Warmth", "The Ember has a comfort rating of -5 C and is filled with 800 fill power goose down. It weighs 1.2 kg and has a hood and a draft tube along the zip."),
+        ("Washing", "Wash the Ember in a front-loading machine with a down-specific detergent and dry it on low heat with clean tennis balls.")]},
+    {"id": "care-guide", "title": "Gear Care Guide", "type": "guide", "year": 2023, "sections": [
+        ("Tents", "Never machine wash a tent. Clean it with mild soap and lukewarm water, and let it dry completely before storage to prevent mildew."),
+        ("Waterproofing", "Re-apply a waterproofing spray to the tent fly every season, or whenever water stops beading on the fabric.")]},
+    {"id": "sizing-guide", "title": "Jacket Sizing Guide", "type": "guide", "year": 2024, "sections": [
+        ("Choosing a size", "Measure your chest in centimetres and compare it with the chart. If you are between two sizes, size up so there is room for layers underneath.")]},
+    {"id": "rain-jacket-nimbus", "title": "Nimbus Rain Jacket", "type": "product", "year": 2025, "sections": [
+        ("Details", "The Nimbus is a 2.5 layer rain jacket weighing only 310 g. It has pit zips for ventilation, is made from recycled fabric and fits true to size.")]},
+    {"id": "privacy-policy", "title": "Privacy Policy", "type": "policy", "year": 2025, "sections": [
+        ("Data we keep", "We keep order records for 7 years to meet tax law. We never sell personal data. You can opt out of marketing emails at any time using the link in each email."),
+        ("Contact", "Questions about your data can be sent to the privacy team at privacy@kestrel.example.")]},
+    {"id": "loyalty-program", "title": "Trail Points Loyalty Programme", "type": "policy", "year": 2025, "sections": [
+        ("Earning", "Members earn 1 point per $1 spent. Every 500 points can be exchanged for a $5 reward. Members get early access to seasonal sales."),
+        ("Expiry", "Points expire after 18 months without any purchase.")]},
+    {"id": "faq-general", "title": "Frequently Asked Questions", "type": "faq", "year": 2025, "sections": [
+        ("Contact", "Support chat is open 8 am to 8 pm, Monday to Saturday. Gift cards never expire."),
+        ("Prices and repairs", "We will match a competitor's advertised price within 14 days of purchase. A broken zip can be repaired by our workshop for a flat fee of $12.")]},
+]
+
+
+# Look-alike products make retrieval harder: the same sentence shapes with different names and numbers.
+_TENTS = [("Aurora 2", "aurora-2", 2, "3-season", 2.1, 2000), ("Summit 2", "summit-2", 2, "4-season", 3.4, 4000), ("Summit 3", "summit-3", 3, "4-season", 4.0, 4500),
+          ("Dune 4", "dune-4", 4, "3-season", 3.8, 3000)]
+_BAGS = [("Cinder", "sleeping-bag-cinder", 0, 1.0, 650), ("Spark", "sleeping-bag-spark", 5, 0.9, 600), ("Frost", "sleeping-bag-frost", -15, 1.9, 850)]
+_JACKETS = [("Squall", "rain-jacket-squall", 2.5, 340), ("Drizzle", "rain-jacket-drizzle", 2.0, 280), ("Gale", "rain-jacket-gale", 3.0, 520)]
+for _name, _id, _p, _season, _kg, _mm in _TENTS:
+    DOCS.append({"id": f"tent-{_id}", "title": f"{_name} Tent", "type": "product", "year": 2024, "sections": [
+        ("Overview", f"The {_name} is a {_p}-person, {_season} tent weighing {_kg} kg."),
+        ("Specifications", f"The fly has a waterproof rating of {_mm} mm.")]})
+for _name, _id, _c, _kg, _fp in _BAGS:
+    DOCS.append({"id": _id, "title": f"{_name} Sleeping Bag", "type": "product", "year": 2024, "sections": [
+        ("Warmth", f"The {_name} has a comfort rating of {_c} C and is filled with {_fp} fill power down. It weighs {_kg} kg.")]})
+for _name, _id, _layers, _g in _JACKETS:
+    DOCS.append({"id": _id, "title": f"{_name} Rain Jacket", "type": "product", "year": 2024, "sections": [
+        ("Details", f"The {_name} is a {_layers} layer rain jacket weighing {_g} g. It fits true to size.")]})
+
+QUESTIONS = [
+    ("How long do I have to return an unused item?", "returns-policy", "30 days"),
+    ("Can I get my money back for a sale item?", "returns-policy", "Final Sale"),
+    ("How long does a refund take to arrive?", "returns-policy", "7 business days"),
+    ("Who pays for return postage when the item is faulty?", "returns-policy", "free for defective"),
+    ("How long is the warranty on tents?", "warranty", "5-year"),
+    ("What do I need to make a warranty claim?", "warranty", "order number"),
+    ("Does free delivery apply to my $80 order?", "shipping", "over $75"),
+    ("How many days does express shipping take?", "shipping", "1-2 business days"),
+    ("Who pays customs duties on international orders?", "shipping", "Customs duties"),
+    ("How much does the Aurora 3 tent weigh?", "tent-aurora-3", "2.9 kg"),
+    ("What is the waterproof rating of the Summit 4?", "tent-summit-4", "5000 mm"),
+    ("Which tent can handle snow and high wind?", "tent-summit-4", "snow"),
+    ("How warm is the Ember sleeping bag?", "sleeping-bag-ember", "-5 C"),
+    ("Can I put my tent in the washing machine?", "care-guide", "Never machine wash"),
+    ("How often should I re-waterproof a tent?", "care-guide", "every season"),
+    ("What size should I buy if I am between two sizes?", "sizing-guide", "size up"),
+    ("How heavy is the Nimbus rain jacket?", "rain-jacket-nimbus", "310 g"),
+    ("How long do you keep my order data?", "privacy-policy", "7 years"),
+    ("How many Trail Points do I earn per dollar?", "loyalty-program", "1 point per $1"),
+    ("When do my loyalty points expire?", "loyalty-program", "18 months"),
+    ("What hours is the customer support chat open?", "faq-general", "8 am"),
+    ("Do gift cards expire?", "faq-general", "never expire"),
+    ("Will you match a competitor's price?", "faq-general", "match a competitor"),
+    ("How much does a zip repair cost?", "faq-general", "$12"),
+    # not answerable from this library
+    ("Do you sell climbing ropes?", None, None),
+    ("Who is the chief executive of Kestrel?", None, None),
+    ("Does the Aurora 3 come in red?", None, None),
+    ("How long does shipping to Antarctica take?", None, None),
+    ("How much does the Summit 4 cost?", None, None),
+    ("Is the Ember sleeping bag vegan?", None, None),
+    ("Do you have a shop in Berlin?", None, None),
+    ("What is a good recipe for chocolate cake?", None, None),
+]
+
+
+# Paraphrased questions: they share (almost) no content words with the passage that answers them.
+HARD_QUESTIONS = [
+    ("Is there a fee to send back a broken product?", "returns-policy", "free for defective"),
+    ("Do I pay anything for delivery if I spend more than eighty dollars?", "shipping", "over $75"),
+    ("How do I stop my shelter from going mouldy?", "care-guide", "mildew"),
+    ("How do I get compensated when I send gear back?", "returns-policy", "reimbursed"),
+    ("At what temperature will I stay comfortable in the Ember?", "sleeping-bag-ember", "-5 C"),
+    ("Can I earn rewards for shopping with you?", "loyalty-program", "Members earn"),
+    ("Is anyone available to chat at the weekend?", "faq-general", "Monday to Saturday"),
+    ("Will you fix a snapped pole for free?", "warranty", "frames and fabric"),
+    ("Can I throw my down bag in the dryer?", "sleeping-bag-ember", "dry it on low heat"),
+    ("Which of your shelters suits a blizzard?", "tent-summit-4", "snow"),
+    ("Who do I write to about my personal information?", "privacy-policy", "privacy@kestrel"),
+    ("What does a mended zipper set me back?", "faq-general", "$12"),
+]
+
+import math
+import re
+import time
+from collections import Counter, defaultdict
+from dataclasses import dataclass, field, replace
+
+import numpy as np
+
+STOP = frozenset("a an the and or but if of to in on at by for with from as is are was were be been it its this that these those i you we they my your our me do does did can could will would should may might have has had not no what which who how any there here".split())
+
+
+def stem(w):
+    for suf in ("ing", "ed", "es", "s"):
+        if w.endswith(suf) and len(w) - len(suf) >= 3:
+            return w[: -len(suf)]
+    return w
+
+
+def tokenize(text):
+    return [stem(w) for w in re.findall(r"-?\d+(?:\.\d+)?|[a-z]+", text.lower()) if w not in STOP]
+
+
+QUESTION_WORDS = frozenset({"much", "many", "long", "often", "old", "big", "come", "get", "make", "need", "take", "buy", "hour", "day", "pay", "size", "match"})
+
+
+def sentences(text):
+    return [s.strip() for s in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9$-])", text.strip()) if s.strip()]
+
+
+@dataclass(frozen=True)
+class Config:
+    chunking: str = "section"          # "section" (one chunk per section) or "fixed" (blind cuts of `size` characters)
+    size: int = 400
+    with_title: bool = True            # add document title and heading to the INDEXED text
+    retriever: str = "bm25+lsa"        # "bm25" or "bm25+lsa"
+    rerank: bool = True
+    top_k: int = 3                     # sources handed to the answerer
+    min_coverage: float = 0.4          # refuse if the best sentence covers less of the question than this
+    unknown_word_check: bool = False   # refuse if the question asks about a word that appears nowhere in the library
+
+
+@dataclass
+class Chunk:
+    id: str
+    doc_id: str
+    text: str
+    index_text: str
+    title: str
+
+
+@dataclass
+class Result:
+    answer: str
+    refused: bool
+    retrieved: list[str]                     # chunk ids of the sources, in order
+    cited: list[str]                         # chunk ids the answer cites
+    prompt_tokens: int
+    latency_ms: float
+    coverage: float = 0.0
+
+
+def make_chunks(docs, cfg: Config) -> list[Chunk]:
+    out = []
+    for d in docs:
+        pieces = []
+        if cfg.chunking == "fixed":
+            whole = " ".join(t for _, t in d["sections"])
+            step = max(1, cfg.size - cfg.size // 4)
+            pieces = [("", whole[i:i + cfg.size].strip()) for i in range(0, len(whole), step) if whole[i:i + cfg.size].strip()]
+        else:
+            pieces = list(d["sections"])
+        for i, (heading, text) in enumerate(pieces):
+            out.append(Chunk(f"{d['id']}:{i}", d["id"], text, f"{d['title']}. {heading}. {text}" if cfg.with_title else text, d["title"]))
+    return out
+
+
+class BM25:
+    def __init__(self, texts, k1=1.5, b=0.75):
+        self.k1, self.b, self.docs = k1, b, [tokenize(t) for t in texts]
+        self.avg = sum(len(d) for d in self.docs) / max(1, len(self.docs))
+        self.post = defaultdict(list)
+        for i, d in enumerate(self.docs):
+            for w, c in Counter(d).items():
+                self.post[w].append((i, c))
+        n = len(self.docs)
+        self.idf = {w: math.log(1 + (n - len(p) + 0.5) / (len(p) + 0.5)) for w, p in self.post.items()}
+
+    def rank(self, q, k):
+        s = [0.0] * len(self.docs)
+        for w in set(tokenize(q)):
+            for i, tf in self.post.get(w, ()):
+                s[i] += self.idf[w] * tf * (self.k1 + 1) / (tf + self.k1 * (1 - self.b + self.b * len(self.docs[i]) / self.avg))
+        return [i for i in sorted(range(len(s)), key=lambda i: -s[i])[:k] if s[i] > 0]
+
+
+class LSA:
+    def __init__(self, texts, dim=32):
+        docs = [Counter(tokenize(t)) for t in texts]
+        words = sorted(set().union(*[set(d) for d in docs]))
+        self.vocab = {w: i for i, w in enumerate(words)}
+        df = np.array([sum(w in d for d in docs) for w in words])
+        self.idf = np.log((1 + len(texts)) / (1 + df)) + 1
+        self.matrix = self._tfidf(docs)
+        _, _, vt = np.linalg.svd(self.matrix, full_matrices=False)
+        self.comp = vt[:dim]
+        self.vecs = self._norm(self.matrix @ self.comp.T)
+
+    def _tfidf(self, counters):
+        m = np.zeros((len(counters), len(self.vocab)))
+        for r, c in enumerate(counters):
+            for w, n in c.items():
+                if w in self.vocab:
+                    m[r, self.vocab[w]] = (1 + math.log(n)) * self.idf[self.vocab[w]]
+        return m
+
+    @staticmethod
+    def _norm(m):
+        n = np.linalg.norm(m, axis=-1, keepdims=True)
+        return m / np.where(n == 0, 1, n)
+
+    def rank(self, q, k):
+        qv = self._norm(self._tfidf([Counter(tokenize(q))]) @ self.comp.T)[0]
+        return [int(i) for i in np.argsort(-(self.vecs @ qv))[:k]]
+
+
+def rrf(rankings, k=60):
+    s = {}
+    for r in rankings:
+        for pos, item in enumerate(r, start=1):
+            s[item] = s.get(item, 0.0) + 1 / (k + pos)
+    return [i for i, _ in sorted(s.items(), key=lambda p: -p[1])]
+
+
+def rerank_score(q, text, title):
+    qt, tt = tokenize(q), set(tokenize(text)) | set(tokenize(title))
+    if not qt:
+        return 0.0
+    qs = set(qt)
+    cov = sum(w in tt for w in qs) / len(qs)
+    nums = {w for w in qs if w.lstrip("-")[:1].isdigit()}
+    num = len(nums & tt) / len(nums) if nums else 0.0
+    ttl = len(qs & set(tokenize(title))) / len(qs)
+    return cov + 0.4 * ttl + 0.3 * num
+
+
+class RagSystem:
+    def __init__(self, docs, cfg: Config = Config()):
+        self.cfg = cfg
+        self.chunks = make_chunks(docs, cfg)
+        texts = [c.index_text for c in self.chunks]
+        self.vocab = {w for t in texts for w in tokenize(t)}
+        self.bm25 = BM25(texts)
+        self.lsa = LSA(texts) if cfg.retriever == "bm25+lsa" else None
+
+    def retrieve(self, question, pool=20):
+        lists = [self.bm25.rank(question, pool)]
+        if self.lsa is not None:
+            lists.append(self.lsa.rank(question, pool))
+        order = rrf(lists)[:pool] if len(lists) > 1 else lists[0]
+        if self.cfg.rerank:
+            order = sorted(order[:10], key=lambda i: -rerank_score(question, self.chunks[i].text, self.chunks[i].title))
+        return order[: self.cfg.top_k]
+
+    def answer(self, question) -> Result:
+        t0 = time.perf_counter()
+        order = self.retrieve(question)
+        src = [self.chunks[i] for i in order]
+        q = set(tokenize(question))
+        best = (0.0, None, "")
+        for c in src:
+            for s in sentences(c.text):
+                cov = len(q & set(tokenize(s))) / len(q) if q else 0.0
+                if cov > best[0]:
+                    best = (cov, c.id, s)
+        refused = best[1] is None or best[0] < self.cfg.min_coverage
+        if self.cfg.unknown_word_check and not refused:
+            unknown = [w for w in q if w not in self.vocab and w not in QUESTION_WORDS]
+            refused = bool(unknown)                                   # "colour", "red", "vegan": the library never uses these words
+        prompt_tokens = math.ceil((sum(len(c.text) for c in src) + len(question) + 400) / 4)        # sources + question + instructions
+        return Result("" if refused else best[2], refused, [c.id for c in src], [] if refused else [best[1]], prompt_tokens,
+                      (time.perf_counter() - t0) * 1e3, best[0])

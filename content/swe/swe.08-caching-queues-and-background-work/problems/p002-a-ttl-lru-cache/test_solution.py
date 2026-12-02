@@ -55,12 +55,12 @@ def test_evicts_least_recently_used(clock):
     cache = TTLCache(maxsize=3, ttl=100, now=clock)
     for key in "abc":
         cache.set(key, key.upper())
-    assert cache.get("a") == "A"
+    assert cache.get("a") == "A", "A value just stored must be returned."
     cache.set("d", "D")
     assert len(cache) == 3, f"maxsize=3: after adding a 4th key the size must stay 3, got {len(cache)}"
     assert cache.get("b") is None, "b was the least RECENTLY USED (a was just read), so b must be evicted."
     assert cache.get("a") == "A", "a was read just before d was added: it must survive. Did you evict the oldest INSERTED key (FIFO)?"
-    assert cache.get("c") == "C" and cache.get("d") == "D"
+    assert cache.get("c") == "C" and cache.get("d") == "D", "The most recently used keys must survive eviction."
 
 
 def test_set_counts_as_use(clock):
@@ -70,7 +70,7 @@ def test_set_counts_as_use(clock):
     cache.set("a", 10)          # a is used again
     cache.set("c", 3)
     assert cache.get("b") is None, "Updating a with set() makes it the most recently used, so b is evicted."
-    assert cache.get("a") == 10
+    assert cache.get("a") == 10, "Setting an existing key again must replace its value."
 
 
 def test_hits_misses_ratio(clock):
@@ -106,8 +106,8 @@ def test_falsy_values_are_hits(clock):
     cache.set("zero", 0)
     cache.set("empty", "")
     assert cache.get("zero", "MISS") == 0, "0 is a real cached value: test 'is None' on the stored entry, not truthiness."
-    assert cache.get("empty", "MISS") == ""
-    assert cache.hits == 2
+    assert cache.get("empty", "MISS") == "", "A stored empty value must be returned, not the default: check for None, not truthiness."
+    assert cache.hits == 2, "Hits must count each successful get."
 
 
 def test_skewed_traffic_hit_ratio():

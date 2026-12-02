@@ -1,0 +1,6 @@
+id = "llm.06.p023"
+title = "Attachments: read only inside the folder"
+tier = "applied"
+kind = "code"
+topics = ["path traversal", "sandbox", "attachments", "pathlib"]
+minutes = 45

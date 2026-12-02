@@ -1,0 +1,6 @@
+id = "ml.04.p031"
+title = "Top-p by hand"
+tier = "drill"
+kind = "trace"
+topics = ["top-p", "nucleus sampling", "top-k", "renormalisation", "sampling", "trace"]
+minutes = 20

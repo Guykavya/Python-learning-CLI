@@ -23,3 +23,13 @@ points and `python -m notes_app` work like for a user. For a final check, build 
 normally in a fresh venv.
 
 **5. Rule.** "Code in `src/`, install it, then test. If the tests can import it, so can users."
+
+**Checklist: your answer should mention**
+- [ ] ★ `python -m pytest` puts the project folder first on `sys.path`, so tests import the source copy
+- [ ] The broken installed wheel in `site-packages` was never tested
+- [ ] ★ With `src/`, the only importable `notes_app` is the installed one, so the tests fail too
+- [ ] Flat layout shadowing: a local `json.py` or `logging.py` hides the real module
+- [ ] `pip install -e .` makes `site-packages` point at `src/`: live edits via the normal import route
+- [ ] Rule: code in `src/`, install it, then test
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

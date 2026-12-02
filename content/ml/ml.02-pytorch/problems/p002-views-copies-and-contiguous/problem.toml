@@ -1,0 +1,6 @@
+id = "ml.02.p002"
+title = "Views, copies and contiguous"
+tier = "drill"
+kind = "trace"
+topics = ["view", "reshape", "clone", "transpose", "contiguous", "in-place", "trace"]
+minutes = 15

@@ -1,0 +1,3 @@
+- `ddof=0` variances: slightly too small standard errors.
+- Pooling the variances (Student's t-test): wrong when the arms differ in noise or size.
+- `stats.t.ppf(1 - alpha / 2, n_c + n_t - 2)`: the Student degrees of freedom instead of Welch's.

@@ -1,0 +1,6 @@
+id = "ml.07.p013"
+title = "A distillation loss"
+tier = "applied"
+kind = "code"
+topics = ["distillation", "temperature", "KL divergence", "cross-entropy", "gradcheck"]
+minutes = 35

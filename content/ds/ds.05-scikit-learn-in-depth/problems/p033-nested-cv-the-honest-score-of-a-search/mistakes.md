@@ -1,0 +1,4 @@
+- Reporting `search.best_score_` as the performance of the model.
+- Running the search once on all rows and then cross-validating only the final model: the choice was still made with the outer rows.
+- Using the same folds for the inner and the outer loop.
+- Fitting the search you were given instead of a clone.

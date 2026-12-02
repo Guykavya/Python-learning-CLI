@@ -26,32 +26,32 @@ def make(client, title="Write docs", assignee=None, project=1):
 def test_create_unassigned_task(client):
     r = make(client)
     assert r.status_code == 201, r.text
-    assert r.json()["status"] == "todo"
+    assert r.json()["status"] == "todo", "A new task must start with status 'todo'."
 
 
 def test_title_is_trimmed_and_validated(client):
-    assert make(client, title="   x  ").json()["title"] == "x"
+    assert make(client, title="   x  ").json()["title"] == "x", "The title must be stripped of surrounding spaces."
     assert make(client, title="   ").status_code == 422, "blank titles must be rejected"
     assert make(client, title="a" * 121).status_code == 422, "121 characters is too long"
 
 
 def test_unknown_project_is_404(client):
-    assert make(client, project=99).status_code == 404
+    assert make(client, project=99).status_code == 404, "An unknown project must give 404."
 
 
 def test_only_members_can_be_assigned(client):
     assert make(client, assignee=3).status_code == 409, "user 3 is not in project 1"
-    assert make(client, assignee=1).status_code == 201
+    assert make(client, assignee=1).status_code == 201, "A task with a valid assignee must be created (201)."
 
 
 def test_assigning_sends_one_email(client, mailer):
     make(client, title="Ship it", assignee=1)
-    assert mailer.sent == [("ana@example.com", "New task: Ship it")]
+    assert mailer.sent == [("ana@example.com", "New task: Ship it")], "The assignee must receive exactly one 'New task: Ship it' email."
 
 
 def test_wip_limit_on_create(client):
     for i in range(3):
-        assert make(client, title=f"t{i}", assignee=1).status_code == 201
+        assert make(client, title=f"t{i}", assignee=1).status_code == 201, "The first tasks for this assignee must be accepted (201): the open-task limit must not trigger too early."
     assert make(client, title="t3", assignee=1).status_code == 409, "a 4th open task must be refused"
     assert make(client, title="t3", assignee=2).status_code == 201, "other users are unaffected"
 
@@ -60,9 +60,9 @@ def test_status_flow(client):
     tid = make(client).json()["id"]
     move = lambda s: client.patch(f"/tasks/{tid}", json={"status": s})
     assert move("done").status_code == 409, "todo -> done is not allowed"
-    assert move("doing").status_code == 200
+    assert move("doing").status_code == 200, "Moving a task to 'doing' must return 200."
     r = move("done")
-    assert r.status_code == 200 and r.json()["completed_at"] is not None
+    assert r.status_code == 200 and r.json()["completed_at"] is not None, "Finishing a task must return 200 and set completed_at."
     assert move("doing").status_code == 409, "done -> doing is not allowed"
     r = move("todo")
     assert r.status_code == 200 and r.json()["completed_at"] is None, "reopening clears completed_at"
@@ -72,20 +72,20 @@ def test_list_filters_by_status(client):
     a = make(client, title="a").json()["id"]
     make(client, title="b")
     client.patch(f"/tasks/{a}", json={"status": "doing"})
-    assert [t["title"] for t in client.get("/projects/1/tasks").json()] == ["a", "b"]
-    assert [t["title"] for t in client.get("/projects/1/tasks?status=doing").json()] == ["a"]
+    assert [t["title"] for t in client.get("/projects/1/tasks").json()] == ["a", "b"], "The project task list must return the titles in creation order."
+    assert [t["title"] for t in client.get("/projects/1/tasks?status=doing").json()] == ["a"], "The status filter must return only the tasks with that status."
 
 
 def test_get_one_task(client):
     tid = make(client, title="one").json()["id"]
-    assert client.get(f"/tasks/{tid}").json()["title"] == "one"
-    assert client.get("/tasks/999").status_code == 404
+    assert client.get(f"/tasks/{tid}").json()["title"] == "one", "GET /tasks/<id> must return the task with its title."
+    assert client.get("/tasks/999").status_code == 404, "An unknown task id must give 404."
 
 
 # ================================================================== the three pains of chapter 3 (they fail on the monolith)
 def fill_ana(client):
     for i in range(3):
-        assert make(client, title=f"busy{i}", assignee=1).status_code == 201
+        assert make(client, title=f"busy{i}", assignee=1).status_code == 201, "The first tasks for this assignee must be accepted (201) before the limit is reached."
 
 
 def test_assign_by_patch_respects_wip_limit(client):
@@ -106,7 +106,7 @@ def test_reopen_respects_wip_limit(client):
 
 def test_failed_email_leaves_no_half_saved_task(client):
     r = make(client, title="for bounce", assignee=4)          # the mail provider rejects this address
-    assert r.status_code == 500
+    assert r.status_code == 500, "An unexpected error must be turned into a 500 response."
     make(client, title="next")                                 # an unrelated, perfectly valid request
     titles = [t["title"] for t in client.get("/projects/1/tasks").json()]
     assert titles == ["next"], f"the failed request left traces behind: {titles}"
@@ -152,7 +152,7 @@ def test_reassigning_to_the_same_person_is_not_a_new_load(fake_world, mailer):
 
 
 def test_title_rules_and_missing_project(fake_world, mailer):
-    assert create_task(fake_world.uow(), mailer, 1, "  padded  ").title == "padded"
+    assert create_task(fake_world.uow(), mailer, 1, "  padded  ").title == "padded", "create_task must strip the title."
     with pytest.raises(InvalidInput):
         create_task(fake_world.uow(), mailer, 1, "   ")
     with pytest.raises(NotFound):
@@ -165,7 +165,7 @@ def test_audit_trail_has_one_line_per_change(fake_world, mailer):
     t = create_task(fake_world.uow(), mailer, 1, "x", 2)
     update_task(fake_world.uow(), mailer, t.id, status="doing")
     with fake_world.uow() as check:
-        assert check.tasks.audit_for(t.id) == ["created", "status:doing"]
+        assert check.tasks.audit_for(t.id) == ["created", "status:doing"], "The audit trail must be ['created', 'status:doing'] after creating the task and moving it to 'doing'."
 
 
 def test_a_failed_use_case_saves_nothing(fake_world, mailer):
@@ -192,7 +192,7 @@ def test_the_injected_mailer_is_used(fake_world, mailer):
     create_task(fake_world.uow(), mailer, 1, "Ship it", 1)
     t = create_task(fake_world.uow(), mailer, 1, "Fix it")
     update_task(fake_world.uow(), mailer, t.id, assignee_id=2)
-    assert mailer.sent == [("ana@example.com", "New task: Ship it"), ("ben@example.com", "Task assigned: Fix it")]
+    assert mailer.sent == [("ana@example.com", "New task: Ship it"), ("ben@example.com", "Task assigned: Fix it")], "The emails must be sent in order: 'New task' first, then 'Task assigned'."
 
 
 def test_a_failing_mailer_leaves_no_task_behind(fake_world, mailer):
@@ -206,9 +206,9 @@ def test_get_and_list(fake_world, mailer):
     a = create_task(fake_world.uow(), mailer, 1, "a")
     create_task(fake_world.uow(), mailer, 2, "elsewhere")
     update_task(fake_world.uow(), mailer, a.id, status="doing")
-    assert get_task(fake_world.uow(), a.id).status == "doing"
-    assert [t.title for t in list_tasks(fake_world.uow(), 1)] == ["a"]
-    assert [t.title for t in list_tasks(fake_world.uow(), 1, "doing")] == ["a"] and list_tasks(fake_world.uow(), 1, "done") == []
+    assert get_task(fake_world.uow(), a.id).status == "doing", "The task status must be 'doing' after the move."
+    assert [t.title for t in list_tasks(fake_world.uow(), 1)] == ["a"], "list_tasks must return the titles of the tasks of the project."
+    assert [t.title for t in list_tasks(fake_world.uow(), 1, "doing")] == ["a"] and list_tasks(fake_world.uow(), 1, "done") == [], "list_tasks with a status must return only the matching tasks, and none for a status nobody has."
 
 
 def test_service_tests_run_in_well_under_half_a_second(fake_world, mailer):
@@ -255,7 +255,7 @@ def test_task_and_audit_line_are_one_transaction(db_path):
             uow.tasks.add_audit(t.id, "created", "now")
             raise RuntimeError("crash before commit")
     with SqliteUnitOfWork(db_path) as check:
-        assert check.tasks.list_for_project(1) == [] and check.tasks.audit_for(1) == []
+        assert check.tasks.list_for_project(1) == [] and check.tasks.audit_for(1) == [], "A failed action must leave no task and no audit row behind: the unit of work must roll back."
 
 
 def test_each_use_opens_its_own_connection(db_path):
@@ -264,7 +264,7 @@ def test_each_use_opens_its_own_connection(db_path):
         first = uow.conn
     with uow:
         second = uow.conn
-    assert first is not second
+    assert first is not second, "Each call must give a new unit of work: do not reuse one shared object."
     with pytest.raises(sqlite3.ProgrammingError):
         first.execute("SELECT 1")
 

@@ -28,7 +28,7 @@ def test_accepts_a_str_path_and_creates_folders(tmp_path):
         "The checkpoint was not created. Convert str to Path and create missing parent folders "
         "(path.parent.mkdir(parents=True, exist_ok=True))."
     )
-    assert load_checkpoint(str(path)) == {"cursor": None}
+    assert load_checkpoint(str(path)) == {"cursor": None}, "A str path must work and parent folders must be created. With no file yet, the checkpoint is {'cursor': None}."
 
 
 def test_overwrite_leaves_no_temp_file(tmp_path):
@@ -72,7 +72,7 @@ def test_crash_before_the_rename_keeps_the_old_checkpoint(tmp_path, monkeypatch)
     )
 
     save_checkpoint(path, {"cursor": "tok006x", "loaded": 6})   # the next run works normally
-    assert load_checkpoint(path) == {"cursor": "tok006x", "loaded": 6}
+    assert load_checkpoint(path) == {"cursor": "tok006x", "loaded": 6}, "A crash before the rename must keep the old checkpoint. Write a temp file first, then os.replace it."
     assert files_in(tmp_path) == ["cp.json"], (
         f"Folder contains {files_in(tmp_path)}. A later successful save must reuse/replace the "
         "leftover temp file."
@@ -152,5 +152,5 @@ def test_leftover_temp_file_is_ignored(tmp_path):
         "A .tmp file left by a crash is not the checkpoint. Read only the real path."
     )
     save_checkpoint(path, {"cursor": "newer"})
-    assert load_checkpoint(path) == {"cursor": "newer"}
-    assert files_in(tmp_path) == ["cp.json"]
+    assert load_checkpoint(path) == {"cursor": "newer"}, "A leftover temp file must be ignored: load the real checkpoint file only."
+    assert files_in(tmp_path) == ["cp.json"], "Only cp.json may remain in the folder after saving. Check the temp file is removed or replaced, not left behind."

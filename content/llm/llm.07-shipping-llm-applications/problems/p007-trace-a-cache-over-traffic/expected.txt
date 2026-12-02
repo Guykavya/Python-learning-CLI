@@ -1,0 +1,11 @@
+t= 0 A MISS -> A
+t= 5 B MISS -> AB
+t=10 A HIT -> BA
+t=12 C MISS evict B -> AC
+t=20 B MISS evict A -> CB
+t=25 C HIT -> BC
+t=30 A MISS evict B -> CA
+t=42 C HIT -> AC
+t=43 C MISS expired -> AC
+t=55 A HIT -> CA
+hits=4 misses=6 evictions=3 hit rate 40.0%

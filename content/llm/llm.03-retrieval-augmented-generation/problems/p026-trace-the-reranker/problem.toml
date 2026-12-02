@@ -1,0 +1,6 @@
+id = "llm.03.p026"
+title = "Trace the reranker"
+tier = "applied"
+kind = "trace"
+topics = ["reranking", "features", "tokenization", "trace"]
+minutes = 35

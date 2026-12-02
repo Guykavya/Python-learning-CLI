@@ -1,0 +1,3 @@
+- Starting at the last training date: the first forecast would be for a day that is already in the history.
+- Adding `h` to the day of the month by hand: breaks at month ends and on leap days.
+- Returning a list of strings: forecasts are then not aligned with a real date index.

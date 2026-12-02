@@ -9,9 +9,11 @@
 4. **Order of things to try.** (1) A vectorised expression, a `.str` or `.dt` method, `where` / `np.select` / `cut`. (2) `map` with a dictionary for look-ups. (3) `apply` for the rest. (4) A plain loop only when nothing else fits. And **measure** with a real size before and after changing anything.
 
 **Checklist: your answer should mention**
-- [ ] `apply` is a row-wise Python call; the loop is hidden, not removed
+- [ ] ★ `apply` is a row-wise Python call; the loop is hidden, not removed
 - [ ] slow on big data (per-row cost, especially `axis=1`)
 - [ ] vectorised first
 - [ ] `map` for look-ups; missing keys give NaN
-- [ ] `apply` for complex per-row logic that cannot be vectorised
+- [ ] ★ `apply` for complex per-row logic that cannot be vectorised
 - [ ] measure, do not guess
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

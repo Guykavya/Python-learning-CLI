@@ -1,0 +1,6 @@
+id = "ml.02.p003"
+title = "Broadcasting without loops"
+tier = "drill"
+kind = "code"
+topics = ["broadcasting", "keepdim", "reductions", "pairwise distances", "vectorise"]
+minutes = 20

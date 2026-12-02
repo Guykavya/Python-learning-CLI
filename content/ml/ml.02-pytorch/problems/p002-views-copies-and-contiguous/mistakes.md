@@ -1,0 +1,5 @@
+- **Thinking `view` copies.** Then the first line would be `[[0, 1, 2], [3, 4, 5]]`. A view is another window on the same cells.
+- **Transposing as rows.** `t.t()` turns column `j` of `t` into row `j`: `[[0, 3], [10, 4], [2, 5]]`, not `[[0, 10], [2, 3], [4, 5]]`.
+- **Assuming `reshape` always shares memory.** On the transposed tensor it must copy, so `r[0] = -1` does not reach `t` (prints `0`).
+- **Assuming `reshape` always copies.** On the contiguous `t` it is a view, so `s.add_(1)` changes `t`.
+- **Forgetting the earlier write of 10.** The value 10 stays in `t` for the rest of the program and becomes 11 after `add_(1)`.

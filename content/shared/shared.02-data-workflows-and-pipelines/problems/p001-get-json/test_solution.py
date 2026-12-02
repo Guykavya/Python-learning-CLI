@@ -38,7 +38,7 @@ def test_returns_parsed_dict_and_sends_params():
 
 def test_no_params_means_no_query_string():
     client, seen = make_client(body={"ok": True})
-    assert get_json(client, "/v1/health") == {"ok": True}
+    assert get_json(client, "/v1/health") == {"ok": True}, "With no params, the URL must have no query string, and the parsed JSON body must be returned unchanged. Check you do not append '?' when params is None or empty."
     assert seen[0].url.query == b"", (
         f"Query was {seen[0].url.query!r}. With params=None the URL must have no query string."
     )
@@ -80,7 +80,7 @@ def test_not_json_error_is_a_value_error_and_keeps_the_cause():
     client, _ = make_client(text="not json at all", content_type="text/plain")
     with pytest.raises(NotJSONError) as info:
         get_json(client, "/v1/orders")
-    assert isinstance(info.value, ValueError)
+    assert isinstance(info.value, ValueError), "A reply that is not JSON must raise a ValueError (or a subclass). Check you catch the JSON decode error and raise ValueError from it."
     assert isinstance(info.value.__cause__, json.JSONDecodeError), (
         "Use 'raise NotJSONError(...) from error' inside the except block, so the original "
         "JSONDecodeError (with its line and column) is kept as __cause__."
@@ -111,4 +111,4 @@ def test_204_returns_none():
     assert get_json(client, "/v1/orders/101/cancel") is None, (
         "204 No Content has no body. Return None instead of trying to parse it."
     )
-    assert len(seen) == 1
+    assert len(seen) == 1, "A 204 reply must be handled after exactly one request. Check you do not call the API again or try to parse an empty body."

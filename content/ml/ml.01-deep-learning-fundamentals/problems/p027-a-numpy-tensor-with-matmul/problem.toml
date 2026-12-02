@@ -1,0 +1,6 @@
+id = "ml.01.p027"
+title = "A NumPy Tensor with matmul"
+tier = "deep"
+kind = "code"
+topics = ["autograd", "Tensor", "matmul backward", "fused cross-entropy", "ReLU", "backpropagation"]
+minutes = 45

@@ -1,0 +1,6 @@
+id = "llm.07.p015"
+title = "Percentiles, not averages"
+tier = "drill"
+kind = "explain"
+topics = ["percentiles", "tail latency", "averages", "explain"]
+minutes = 20

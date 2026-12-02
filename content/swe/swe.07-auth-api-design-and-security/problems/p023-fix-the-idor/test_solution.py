@@ -24,9 +24,9 @@ def test_owner_can_read_update_and_delete_own_note(client, asha_note):
     assert client.get(f"/notes/{asha_note}", headers=ASHA).json()["text"] == "asha private plan", "The owner must still be able to read their note."
     r = client.patch(f"/notes/{asha_note}", json={"text": "changed"}, headers=ASHA)
     assert r.status_code == 200 and r.json()["text"] == "changed", "The owner must still be able to update their note."
-    assert client.get(f"/notes/{asha_note}", headers=ASHA).json()["text"] == "changed"
+    assert client.get(f"/notes/{asha_note}", headers=ASHA).json()["text"] == "changed", "Asha must see her edited note text."
     assert client.delete(f"/notes/{asha_note}", headers=ASHA).status_code == 200, "The owner must still be able to delete their note."
-    assert client.get(f"/notes/{asha_note}", headers=ASHA).status_code == 404
+    assert client.get(f"/notes/{asha_note}", headers=ASHA).status_code == 404, "After the owner deletes a note it must be gone: get must give 404."
 
 
 def test_another_user_cannot_read(client, asha_note):
@@ -61,10 +61,10 @@ def test_not_yours_looks_exactly_like_missing(client, asha_note):
 
 def test_ravis_own_notes_are_unaffected(client, asha_note):
     mine = client.post("/notes", json={"text": "ravi note"}, headers=RAVI).json()["id"]
-    assert client.patch(f"/notes/{mine}", json={"text": "ravi edited"}, headers=RAVI).status_code == 200
-    assert client.get(f"/notes/{mine}", headers=RAVI).json()["text"] == "ravi edited"
-    assert client.delete(f"/notes/{mine}", headers=RAVI).status_code == 200
-    assert client.get(f"/notes/{asha_note}", headers=ASHA).status_code == 200
+    assert client.patch(f"/notes/{mine}", json={"text": "ravi edited"}, headers=RAVI).status_code == 200, "A user must still be able to edit their own note."
+    assert client.get(f"/notes/{mine}", headers=RAVI).json()["text"] == "ravi edited", "The own-note edit must be saved."
+    assert client.delete(f"/notes/{mine}", headers=RAVI).status_code == 200, "A user must still be able to delete their own note."
+    assert client.get(f"/notes/{asha_note}", headers=ASHA).status_code == 200, "Ravi editing and deleting his own note must not touch Asha's note."
 
 
 def test_listing_shows_only_own_notes(client, asha_note):

@@ -35,7 +35,7 @@ def test_a_refused_assignment_sends_no_email_and_writes_no_audit(conn):
     with pytest.raises(RuleViolation):
         update_task(conn, loose, assignee_id=1)
     assert solution.SENT == [], "The rule must be checked BEFORE the e-mail and the audit line."
-    assert [r["action"] for r in conn.execute("SELECT action FROM audit WHERE task_id = ?", (loose,))] == ["created"]
+    assert [r["action"] for r in conn.execute("SELECT action FROM audit WHERE task_id = ?", (loose,))] == ["created"], "Creating a task with no assignee must write exactly one 'created' audit row."
 
 
 def test_reopen_respects_the_limit(conn):
@@ -107,11 +107,11 @@ def test_the_status_flow_is_unchanged(conn):
     t = create_task(conn, 1, "x")["id"]
     with pytest.raises(RuleViolation, match="cannot move from todo to done"):
         update_task(conn, t, status="done")
-    assert update_task(conn, t, status="doing")["status"] == "doing"
-    assert update_task(conn, t, status="todo")["status"] == "todo"
+    assert update_task(conn, t, status="doing")["status"] == "doing", "Moving a task to 'doing' must work and return the new status."
+    assert update_task(conn, t, status="todo")["status"] == "todo", "Moving a task back to 'todo' must be allowed and return the new status."
     update_task(conn, t, status="doing")
     done = update_task(conn, t, status="done")
-    assert done["completed_at"] is not None
+    assert done["completed_at"] is not None, "Finishing a task must set completed_at: is the rule applied on this code path too?"
     with pytest.raises(RuleViolation, match="cannot move from done to doing"):
         update_task(conn, t, status="doing")
 
@@ -120,8 +120,8 @@ def test_emails_and_audit_are_unchanged(conn):
     t = create_task(conn, 1, "Ship it", 1)["id"]
     update_task(conn, t, assignee_id=2)
     update_task(conn, t, status="doing")
-    assert solution.SENT == [("ana@example.com", "New task: Ship it"), ("ben@example.com", "Task assigned: Ship it")]
-    assert [r["action"] for r in conn.execute("SELECT action FROM audit WHERE task_id = ? ORDER BY id", (t,))] == ["created", "assigned", "status:doing"]
+    assert solution.SENT == [("ana@example.com", "New task: Ship it"), ("ben@example.com", "Task assigned: Ship it")], "The same rules (emails sent) must apply on this path: expected one 'New task' and one 'Task assigned' email, in that order."
+    assert [r["action"] for r in conn.execute("SELECT action FROM audit WHERE task_id = ? ORDER BY id", (t,))] == ["created", "assigned", "status:doing"], "The audit trail must list the actions in order, starting with 'created': is the audit rule applied on this path as well?"
 
 
 def test_the_rule_is_written_once():

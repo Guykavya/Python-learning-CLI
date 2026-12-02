@@ -1,0 +1,6 @@
+id = "ml.02.p021"
+title = "The loop from memory"
+tier = "applied"
+kind = "code"
+topics = ["training loop", "zero_grad", "backward", "step", "eval mode", "no_grad", "weighted mean"]
+minutes = 30

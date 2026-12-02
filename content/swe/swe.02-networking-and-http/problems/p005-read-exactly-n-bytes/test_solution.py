@@ -36,7 +36,7 @@ def test_does_not_read_more_than_n():
     a, b = pair()
     try:
         a.sendall(b"hello world")
-        assert recv_exactly(b, 5) == b"hello"
+        assert recv_exactly(b, 5) == b"hello", "recv_exactly(b, 5) must return exactly the 5 bytes sent: keep calling recv until you have n bytes."
         assert recv_exactly(b, 6) == b" world", "The rest of the stream must stay in the socket for the next call."
     finally:
         a.close()
@@ -82,7 +82,7 @@ def test_big_message_in_pieces():
     t = threading.Thread(target=lambda: a.sendall(data), daemon=True)
     t.start()
     try:
-        assert recv_exactly(b, len(data)) == data
+        assert recv_exactly(b, len(data)) == data, "A large message arrives in many pieces: keep reading until all bytes are collected, in order."
     finally:
         t.join()
         a.close()

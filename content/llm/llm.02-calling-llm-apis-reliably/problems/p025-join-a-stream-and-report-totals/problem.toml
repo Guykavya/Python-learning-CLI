@@ -1,0 +1,6 @@
+id = "llm.02.p025"
+title = "Join a stream and report totals"
+tier = "deep"
+kind = "code"
+topics = ["streaming", "partial results", "error handling", "usage"]
+minutes = 40

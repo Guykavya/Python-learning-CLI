@@ -44,7 +44,7 @@ def test_infinity():
 def test_one_bad_item_does_not_stop_the_rest():
     numbers, errors = parse_numbers(["x", "y", "4"])
     assert numbers == [4.0], "Put the try INSIDE the loop so later items are still processed."
-    assert len(errors) == 2
+    assert len(errors) == 2, "Every bad item must add exactly one entry to the errors list: two items were bad."
 
 
 def test_type_error_propagates():

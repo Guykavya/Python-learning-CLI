@@ -1,0 +1,3 @@
+- Tuning the number of clusters of k-means up to "fix" the moons: more straight cuts, still wrong groups.
+- One `eps` for the unequal data: small enough for the tight group turns the loose group to noise.
+- Returning a fitted model or the labels instead of the estimator.

@@ -1,0 +1,3 @@
+- Regressing `y[1:]` on `y[1:]` or `y[:-1]` on `y[1:]`: the regression direction matters.
+- Forgetting the column of ones: the model is then forced through 0 and `phi` is biased for a series with a non-zero mean.
+- Forecasting `c + phi * last` for every step: the first step is right, the rest are not (feed the decay, not a constant).

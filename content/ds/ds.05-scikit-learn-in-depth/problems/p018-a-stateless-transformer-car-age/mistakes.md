@@ -1,0 +1,4 @@
+- Computing something in `__init__` (for example `self.ref = 2024 - reference_year`): the stored name no longer matches the argument and `clone` breaks.
+- Putting `BaseEstimator` before `TransformerMixin` in the class line (newer versions need `TransformerMixin` first).
+- Dividing by `age` instead of `age.clip(lower=1)`: infinity for new cars.
+- Dropping the index: the output no longer lines up with the input rows.

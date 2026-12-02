@@ -1,0 +1,6 @@
+id = "llm.03.p019"
+title = "Hashing embedder"
+tier = "drill"
+kind = "code"
+topics = ["embeddings", "feature hashing", "stable hashing", "reproducibility"]
+minutes = 30

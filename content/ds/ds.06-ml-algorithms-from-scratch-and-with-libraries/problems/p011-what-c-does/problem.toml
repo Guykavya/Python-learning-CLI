@@ -1,0 +1,6 @@
+id = "ds.06.p011"
+title = "What C does"
+tier = "drill"
+kind = "trace"
+topics = ["logistic regression", "regularisation", "C", "separable data", "trace"]
+minutes = 15

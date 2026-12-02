@@ -55,14 +55,14 @@ def test_bad_amount_or_same_account(db, args):
     path, con = db
     with pytest.raises(ValueError):
         transfer(con, *args)
-    assert balances(path) == {1: 100, 2: 50, 3: 0}
+    assert balances(path) == {1: 100, 2: 50, 3: 0}, "A transfer with a bad amount or the same account must leave all balances unchanged"
 
 
 def test_missing_source(db):
     path, con = db
     with pytest.raises(KeyError):
         transfer(con, 99, 2, 10)
-    assert balances(path) == {1: 100, 2: 50, 3: 0}
+    assert balances(path) == {1: 100, 2: 50, 3: 0}, "A transfer from a missing account must leave all balances unchanged"
 
 
 def test_missing_target_undoes_the_debit(db):

@@ -1,0 +1,9 @@
+- Rate limiting **before** validation (doing the checks by hand inside the route): an invalid request then uses up a token, and a client can lock itself out with typos.
+- Letting the request id pass through unchecked: a header with a newline or 10,000 characters ends up in the response and in the log (header injection, log forging). Keep it only if it matches `[\w-]{1,64}`.
+- Returning the pipeline's `trace` object in the JSON: it is not serialisable (a 500), and span objects are not part of the contract; turn them into `spans_ms`.
+- Writing `str(exc)` for **unknown** exceptions into the body (or catching every `Exception` and returning 503): a bug in your code would look like a provider outage and the real traceback would be lost. Catch only errors that carry `.status` and `.code`.
+- Putting `X-Request-ID` only on success responses: the 422, 429 and 503 responses are the ones a user reports.
+- Making `/health/ready` depend on a model call: a readiness probe runs every few seconds and would cost money (and fail when the provider is slow). Look at the breaker states instead.
+- Treating a half-open breaker as not ready: nobody can then send the trial request that would close it.
+- Building the dashboard with f-strings and no `html.escape`, because "it is only configuration": the next feature shows a question or a model name on it, and the escape is forgotten.
+- `if x_admin_token != admin_token` without first checking that a token is configured: with no token configured, the empty header `""` matches `""`. Also compare with `secrets.compare_digest` in production.

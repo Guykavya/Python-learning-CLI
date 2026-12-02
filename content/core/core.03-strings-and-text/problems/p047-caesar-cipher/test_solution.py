@@ -38,8 +38,8 @@ def test_negative_shift_undoes():
 
 
 def test_zero_and_26():
-    assert run("26\nSame text.\n") == ["Same text."]
-    assert run("0\nSame text.\n") == ["Same text."]
+    assert run("26\nSame text.\n") == ["Same text."], "A shift of 26 returns to the start: use the shift modulo 26 and leave non-letters unchanged."
+    assert run("0\nSame text.\n") == ["Same text."], "A shift of 0 must leave the text unchanged, including capital letters and punctuation."
 
 
 def test_non_english_unchanged():

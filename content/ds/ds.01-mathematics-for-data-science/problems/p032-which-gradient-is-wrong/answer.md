@@ -7,8 +7,10 @@
 **Fix.** Replace the first component of B by `2 w1 exp(w1^2)` and run the check again, at several random points.
 
 **Checklist: your answer should mention**
-- [ ] B is wrong
-- [ ] the missing factor `2 w1`, the derivative of the inner function
+- [ ] ★ B is wrong: the factor `2 w1` (derivative of the inner function) is missing
 - [ ] the chain rule
-- [ ] numerical gradient with central differences and a relative error
+- [ ] ★ numerical gradient with central differences and a relative error
 - [ ] small error (about 1e-6 or less) means correct, large error means wrong
+- [ ] the fix: `2 w1 exp(w1^2)`, then check again at several points
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

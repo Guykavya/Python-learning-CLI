@@ -14,8 +14,10 @@ The payload `eyJyb2xlIjoibWVtYmVyIiwidXNlcl9pZCI6N30` is Base64-URL for the JSON
 **Checklist: your answer should mention**
 - [ ] payload decoded: `{"role": "member", "user_id": 7}`
 - [ ] second part = timestamp, third = signature (HMAC with the secret key)
-- [ ] signed means **readable but not changeable** (no secrets inside)
+- [ ] ★ signed means **readable but not changeable** (no secrets inside)
 - [ ] the user can still copy/replay the cookie
-- [ ] leaked or weak key lets an attacker **forge** any session
+- [ ] ★ leaked or weak key lets an attacker **forge** any session
 - [ ] store only the user id and look the user up each request (roles change, data goes stale)
 - [ ] `session.clear()` at login prevents **session fixation**
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

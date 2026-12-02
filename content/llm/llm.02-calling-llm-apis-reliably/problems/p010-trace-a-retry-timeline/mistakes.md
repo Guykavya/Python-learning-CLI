@@ -1,0 +1,4 @@
+- Adding the 0.25 s after the print instead of before.
+- Using 2.0 for the second wait because of the first Retry-After (each error carries its own).
+- Printing a wait after the last attempt of run 3.
+- `{outcome!r}` prints the quotes: `'hi'`.

@@ -26,4 +26,4 @@ def test_ci_contains_the_truth_and_naive_does_not(world_factory):
 
 def test_returns_three_floats(world_factory):
     r = adjusted_effect(world_factory(n=500, seed=1))
-    assert len(r) == 3 and all(isinstance(v, float) for v in r) and r[1] < r[0] < r[2]
+    assert len(r) == 3 and all(isinstance(v, float) for v in r) and r[1] < r[0] < r[2], "Return three floats (estimate, low, high) with low < estimate < high."

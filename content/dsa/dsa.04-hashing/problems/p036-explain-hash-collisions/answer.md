@@ -17,3 +17,13 @@ trivial reasons. Letters must map to 1 or more.
 **6. Attacks.** If `B` and `M` are public, someone can compute in advance two different strings with equal hash (for example by a birthday search or a lattice
 trick) and feed them as input. Defend by picking `B` randomly when the program starts, and, if a wrong answer is not acceptable, compare the actual strings
 after a hash match (which costs O(length) only for real matches or rare collisions).
+
+**Checklist: your answer should mention**
+- [ ] the modulus keeps numbers below `M`, so each operation is O(1), not O(k)
+- [ ] ★ pigeonhole: infinitely many strings, `M` values; `abc` and `ga` both hash to 16
+- [ ] ★ `2 * 10^10` pairs with `M` about 10^9 give about 20 expected collisions
+- [ ] fixes: a modulus like `2^61 - 1`, or double hashing (about `1 / (M1 * M2)`)
+- [ ] `v('a') = 0` would make `a`, `aa`, `aaa` all hash to 0
+- [ ] attacks: choose `B` at random; compare the real strings after a hash match
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

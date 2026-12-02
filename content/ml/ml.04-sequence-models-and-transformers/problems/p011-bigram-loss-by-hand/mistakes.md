@@ -1,0 +1,5 @@
+- **Counting the last `b` as a context**: `ctx['b']` becomes 2 and every `p(.|b)` is wrong.
+- **Dividing by 4 (the text length) instead of 3 (the number of pairs)** for the train loss.
+- **Using `log10`**: all losses are natural logs.
+- **Printing `0.0` for the k=0 held-out loss**: an unseen pair has probability 0 and the code returns infinity.
+- **Writing `k=1:`** instead of `k=1.0:`: an f-string prints the float as Python does.

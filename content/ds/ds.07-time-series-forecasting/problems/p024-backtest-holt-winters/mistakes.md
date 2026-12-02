@@ -1,0 +1,3 @@
+- Returning the log-scale forecast: the numbers are then around 5-6 instead of 200-300.
+- Fitting on `y_train` without the log: much worse on a multiplicative series (and slower to optimise).
+- Forgetting `seasonal_periods=7`: statsmodels cannot infer it from a daily index without a frequency.

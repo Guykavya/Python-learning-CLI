@@ -59,7 +59,7 @@ def test_create_builds_an_instance():
     exporter = Plugin.create("csv", sep=";")
     assert isinstance(exporter, CsvExporter), "create(key) must look the class up and call it."
     assert exporter.sep == ";", "create must pass the remaining arguments on to the class."
-    assert isinstance(Plugin.create("json"), JsonExporter)
+    assert isinstance(Plugin.create("json"), JsonExporter), "create(key) must work for every registered key: look the class up in the registry and call it."
 
 
 def test_create_unknown_key():

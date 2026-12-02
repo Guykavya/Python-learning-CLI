@@ -1,0 +1,4 @@
+- Pooling all horizons: step 1 and step 14 get the same width (the chapter shows the model-based intervals are already wrong by horizon).
+- Calibrating and evaluating on the same origins: the coverage is then optimistic.
+- Using differences `actual − forecast` on a multiplicative series: the width then does not scale with the level.
+- `level` mistaken for the quantile: an 80% interval uses the 10% and 90% quantiles.

@@ -1,0 +1,5 @@
+A copy                 exact=True  has_30_days=True  f1=1.00
+B paraphrase           exact=False has_30_days=True  f1=0.36
+C wrong number         exact=False has_30_days=False f1=0.93
+D plus invented claim  exact=False has_30_days=True  f1=0.35
+E refusal              exact=False has_30_days=False f1=0.09

@@ -1,0 +1,4 @@
+- Returning the flags in sorted order instead of the original order.
+- Making BH stop at the first failure (it does not).
+- Using `alpha / m` for every test (that is Bonferroni, which is more conservative).
+- `<` instead of `<=` at the thresholds.

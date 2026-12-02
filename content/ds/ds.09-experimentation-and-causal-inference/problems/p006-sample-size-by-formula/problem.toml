@@ -1,0 +1,6 @@
+id = "ds.09.p006"
+title = "Sample size by formula"
+tier = "drill"
+kind = "code"
+topics = ["power", "sample size", "minimum detectable effect", "type I and II errors"]
+minutes = 30

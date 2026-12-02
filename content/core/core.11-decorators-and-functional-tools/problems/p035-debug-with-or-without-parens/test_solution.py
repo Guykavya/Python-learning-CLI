@@ -18,7 +18,7 @@ def test_empty_parentheses(capsys):
         return -x
 
     assert neg(4) == -4, "@debug() with no arguments must return a decorator."
-    assert capsys.readouterr().out == "DEBUG: neg(4) -> -4\n"
+    assert capsys.readouterr().out == "DEBUG: neg(4) -> -4\n", "The line printed must be exactly 'DEBUG: neg(4) -> -4' followed by a newline."
 
 
 def test_with_options():
@@ -28,8 +28,8 @@ def test_with_options():
     def greet(name, punct="!"):
         return "hi " + name + punct
 
-    assert greet("ann", punct="?") == "hi ann?"
-    assert greet("bo") == "hi bo!"
+    assert greet("ann", punct="?") == "hi ann?", "The decorated function must return its normal result with keyword arguments: 'hi ann?'."
+    assert greet("bo") == "hi bo!", "The decorated function must return its normal result with the default argument: 'hi bo!'."
     assert lines == [
         "TRACE: greet('ann', punct='?') -> 'hi ann?'",
         "TRACE: greet('bo') -> 'hi bo!'",
@@ -46,8 +46,8 @@ def test_returns_a_decorator_not_a_wrapper():
 
     wrapped = deco(square)
     assert lines == [], "Applying the decorator must not call the function or log anything."
-    assert wrapped(3) == 9
-    assert lines == ["DEBUG: square(3) -> 9"]
+    assert wrapped(3) == 9, "The wrapper must return the function's result: square(3) is 9."
+    assert lines == ["DEBUG: square(3) -> 9"], "After the call exactly one line must be logged, in the form 'DEBUG: square(3) -> 9'."
 
 
 def test_same_options_reused():
@@ -97,4 +97,4 @@ def test_metadata():
     def g():
         """Gee."""
 
-    assert g.__name__ == "g" and g.__doc__ == "Gee."
+    assert g.__name__ == "g" and g.__doc__ == "Gee.", "Use functools.wraps on the decorator version with parentheses too, so name and docstring stay."

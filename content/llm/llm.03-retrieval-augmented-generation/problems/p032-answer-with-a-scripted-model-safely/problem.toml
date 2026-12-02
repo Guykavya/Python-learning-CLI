@@ -1,0 +1,6 @@
+id = "llm.03.p032"
+title = "Answer with a scripted model, safely"
+tier = "challenge"
+kind = "code"
+topics = ["grounded generation", "validation", "repair loop", "refusal"]
+minutes = 45

@@ -1,0 +1,3 @@
+- Restarting the chunk numbering in every section (duplicate ids).
+- Putting the title into `text`, so the reader sees it repeated in every quote.
+- Page numbers starting at 0.

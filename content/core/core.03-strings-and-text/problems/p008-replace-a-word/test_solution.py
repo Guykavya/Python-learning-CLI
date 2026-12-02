@@ -22,7 +22,7 @@ def run(stdin: str) -> list[str]:
 
 
 def test_example():
-    assert run("one fish two fish\nfish\ncat\n") == ["one cat two cat", "Replacements: 2"]
+    assert run("one fish two fish\nfish\ncat\n") == ["one cat two cat", "Replacements: 2"], "The example sentence must become 'one cat two cat' with 2 replacements: use replace() and count in the original sentence."
 
 
 def test_not_found():
@@ -49,4 +49,4 @@ def test_overlap():
 
 
 def test_unicode():
-    assert run("café café\né\ne\n") == ["cafe cafe", "Replacements: 2"]
+    assert run("café café\né\ne\n") == ["cafe cafe", "Replacements: 2"], "Accented letters are ordinary characters: replace 'é' by 'e' in every place and count 2."

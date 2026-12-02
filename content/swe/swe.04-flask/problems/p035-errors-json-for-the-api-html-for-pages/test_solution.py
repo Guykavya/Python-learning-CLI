@@ -31,8 +31,8 @@ def test_405_keeps_allow_in_both_shapes(client):
     check_json_error(r, 405, "method_not_allowed", "Method Not Allowed")
     assert {m.strip() for m in r.headers["Allow"].split(",")} == {"GET", "HEAD", "OPTIONS"}, "A 405 must keep its Allow header."
     r = client.post("/")
-    assert r.status_code == 405 and r.mimetype == "text/html" and "Allow" in r.headers
-    assert "<h1>405 Method Not Allowed</h1>" in r.get_data(as_text=True)
+    assert r.status_code == 405 and r.mimetype == "text/html" and "Allow" in r.headers, "A 405 on a page must be HTML and keep the Allow header"
+    assert "<h1>405 Method Not Allowed</h1>" in r.get_data(as_text=True), "The 405 page must contain <h1>405 Method Not Allowed</h1>"
 
 
 def test_abort_inside_a_view_uses_the_same_handler(client):
@@ -51,7 +51,7 @@ def test_unexpected_exception_is_a_clean_500(client, path):
 def test_unexpected_exception_shapes(client):
     check_json_error(client.get("/api/boom"), 500, "internal_server_error", "Internal Server Error")
     r = client.get("/boom")
-    assert r.mimetype == "text/html" and "<h1>500 Internal Server Error</h1>" in r.get_data(as_text=True)
+    assert r.mimetype == "text/html" and "<h1>500 Internal Server Error</h1>" in r.get_data(as_text=True), "An unexpected error on a page must give an HTML 500 page with <h1>500 Internal Server Error</h1>"
 
 
 def test_the_details_are_logged(client, caplog):
@@ -63,5 +63,5 @@ def test_the_details_are_logged(client, caplog):
 
 
 def test_normal_pages_are_untouched(client):
-    assert client.get("/").get_data(as_text=True) == "home"
-    assert client.get("/api/items").get_json() == {"items": []}
+    assert client.get("/").get_data(as_text=True) == "home", "Normal pages must stay unchanged by the error handlers"
+    assert client.get("/api/items").get_json() == {"items": []}, "Normal API replies must stay unchanged by the error handlers"

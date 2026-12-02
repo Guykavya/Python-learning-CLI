@@ -1,0 +1,10 @@
+How long do refunds take?
+  answerable=False cite=[] coverage=0.33 'I could not find that in the library.'
+Is return shipping free for defective items?
+  answerable=True cite=[2] coverage=1.00 'Return shipping is free for defective items.'
+How much does the Aurora 3 weigh?
+  answerable=True cite=[3] coverage=0.75 'The Aurora 3 tent weighs 2.9 kg.'
+What does the Summit 4 weigh?
+  answerable=False cite=[] coverage=0.33 'I could not find that in the library.'
+Does the Aurora 3 come in red?
+  answerable=True cite=[3] coverage=0.50 'The Aurora 3 tent weighs 2.9 kg.'

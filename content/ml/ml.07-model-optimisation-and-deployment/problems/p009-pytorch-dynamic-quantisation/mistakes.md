@@ -1,0 +1,6 @@
+- **Passing `nn.Linear` instead of `{nn.Linear}`**: the second argument is a set (or a dict) of layer types.
+- **Forgetting `dtype=torch.qint8`**: the default dtype is also `qint8` in current PyTorch, but write it, because `torch.float16` gives a different kind of model.
+- **Quantising a model in training mode with `inplace=True`**: the float model is destroyed; keep the original for the parity check.
+- **Expecting exactly 4x**: small models carry a fixed overhead (names, scales), so the test asks for at least 3x.
+- **Expecting a big speed-up**: the chapter measured about the same latency on this CPU; size is guaranteed by arithmetic, speed is a property of the machine.
+- **A deprecation message** (`torch.ao.quantization ... migrate to torchao`) appears in recent PyTorch versions. It is only a warning: the function works. Newer projects may need `torchao` instead.

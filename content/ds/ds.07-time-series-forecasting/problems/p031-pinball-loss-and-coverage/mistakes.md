@@ -1,0 +1,3 @@
+- Taking `y − q` with the opposite sign: the two cases of the loss then swap.
+- Printing `0.8` as `0.80000000000000004` (without the `round`).
+- Counting the boundary values as outside: the coverage test uses `>=` and `<=`.

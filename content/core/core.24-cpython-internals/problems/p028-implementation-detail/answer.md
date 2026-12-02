@@ -51,3 +51,13 @@ since 3.7).
 rule ("dicts preserve insertion order"). Details are marked as **"CPython implementation detail"**
 in the docs, or are not documented at all (refcount values, `id()` reuse, interning, sizes,
 set order). If behaviour is only something you *observed*, assume it can change.
+
+**Checklist: your answer should mention**
+- [ ] ★ For each snippet: the CPython detail, when it breaks, and a guaranteed fix
+- [ ] A: string interning; runtime strings (JSON) are new objects; fix `role == "admin"`
+- [ ] B: refcounting closes the file at once; PyPy may not flush in time; fix with `with` blocks
+- [ ] C: `getsizeof` measures only the dict table; fix by limiting entry count or `lru_cache(maxsize=...)`
+- [ ] D: set order depends on hash randomisation; fix `sorted(set(tags))[0]`
+- [ ] ★ Guarantees are rules in the docs; "CPython implementation detail" notes and observations are not
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

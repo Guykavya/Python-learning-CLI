@@ -1,0 +1,8 @@
+running -> runn
+studies -> studi
+cats -> cat
+is -> is
+happily -> happi
+glitches -> glitch
+news -> new
+bus -> bus

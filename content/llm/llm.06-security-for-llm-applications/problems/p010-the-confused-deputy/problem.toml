@@ -1,0 +1,6 @@
+id = "llm.06.p010"
+title = "The confused deputy"
+tier = "drill"
+kind = "code"
+topics = ["authorization", "confused deputy", "data minimisation", "enumeration"]
+minutes = 30

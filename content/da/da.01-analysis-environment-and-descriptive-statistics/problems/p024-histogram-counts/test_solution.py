@@ -21,7 +21,7 @@ def test_counts_sum_to_n_without_a_range():
     data = [rng.randint(0, 100) for _ in range(200)]
     rows, outside = histogram_counts(data, bins=10)
     assert sum(r[2] for r in rows) == 200, "Every value must be counted when the range is the data range."
-    assert outside == 0
+    assert outside == 0, "Without an explicit range nothing can fall outside it: outside must be 0."
 
 
 def test_values_outside_a_given_range():

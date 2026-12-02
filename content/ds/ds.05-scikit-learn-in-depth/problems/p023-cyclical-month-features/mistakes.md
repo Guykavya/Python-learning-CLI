@@ -1,0 +1,3 @@
+- Using `month / 12` as the angle instead of `2 * pi * month / 12`.
+- Writing `cos(12 months) = 0` (it is 1).
+- Printing the plain distance 11 as 1 (the *circular* distance is small, the plain one is not).

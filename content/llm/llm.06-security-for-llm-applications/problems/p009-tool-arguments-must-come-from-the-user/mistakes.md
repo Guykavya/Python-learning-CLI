@@ -1,0 +1,6 @@
+- `to in text`: `ob@example.org` is "in" `bob@example.org`, and a look-alike domain starts with the real address. Extract addresses and compare whole values.
+- Counting the system prompt as a source of permission: the customer did not type it.
+- Forgetting to normalise the recipient: `ANA@Example.com.` is Ana's address with a capital letter and a full stop.
+- Letting an address from a document through because the customer also "asked about" the document: the address must appear in the customer's own text.
+- Crashing on `to=None`, a list, or a missing key: the model can send any arguments; refuse with a reason.
+- A reason that does not name the address: the person reading the log cannot tell what was refused.

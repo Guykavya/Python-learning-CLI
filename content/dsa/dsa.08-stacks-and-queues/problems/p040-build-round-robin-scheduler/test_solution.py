@@ -40,7 +40,7 @@ def test_example_from_the_statement():
         f"Finish order with quantum 2 should be [('C', 5), ('B', 8), ('A', 9)], got {order}. "
         "An unfinished job goes to the BACK; the clock moves by min(quantum, work left).")
     assert s.clock == 9, f"The clock ends at 9 (the total work), got {s.clock}."
-    assert len(s) == 0
+    assert len(s) == 0, "After all jobs finish, the scheduler must hold no jobs: did you forget to remove finished ones?"
 
 
 def test_mixed_session():
@@ -63,7 +63,7 @@ def test_mixed_session():
 def test_five_jobs_quantum_4():
     s = Scheduler(quantum=4, capacity=5)
     for name, work in [("P1", 10), ("P2", 4), ("P3", 7), ("P4", 1), ("P5", 6)]:
-        assert s.submit(name, work) is True
+        assert s.submit(name, work) is True, "submit must return True for each job while the scheduler is under capacity."
     order = run_all(s)
     assert order == [("P2", 8), ("P4", 13), ("P3", 24), ("P5", 26), ("P1", 28)], (
         f"Expected [('P2', 8), ('P4', 13), ('P3', 24), ('P5', 26), ('P1', 28)], got {order}. "
@@ -91,7 +91,7 @@ def test_quantum_1_interleaves():
 
 def test_requeued_job_is_never_rejected():
     s = Scheduler(quantum=1, capacity=1)
-    assert s.submit("solo", 3) is True
+    assert s.submit("solo", 3) is True, "submit must return True when there is room (capacity is not full)."
     assert s.submit("other", 1) is False, "Capacity 1: the second job is rejected."
     assert run_all(s) == [("solo", 3)], "The only job goes back to the queue twice; it must not be rejected or lost."
 

@@ -1,0 +1,6 @@
+id = "ds.06.p032"
+title = "Why averaging helps: a measurement"
+tier = "deep"
+kind = "code"
+topics = ["random forest", "variance", "correlation", "simulation"]
+minutes = 30

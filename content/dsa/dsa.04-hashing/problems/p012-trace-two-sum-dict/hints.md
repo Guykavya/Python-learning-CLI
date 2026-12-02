@@ -1,11 +1,11 @@
 ## Hint 1
 
-First call: target 8. At `i = 0`, `x = 4`, `need = 4`, and `seen` is empty, so no pair; then `seen = {4: 0}`.
+First call: what are `x`, `need` and `seen` at `i = 0`, before the test? Is `need` already in `seen`? What does `seen` hold after that step?
 
 ## Hint 2
 
-The line prints `need` and `seen` **before** testing. Walk to `i = 5`, `x = 3`, `need = 5`: `5` was stored at index 4.
+The line prints `need` and `seen` **before** testing. Which value of `need` finally appears as a key in `seen`, and at which index was that key stored? How does that give the two numbers on the `pair` line?
 
 ## Hint 3
 
-Second call: `[3, 3]`, target 6. At `i = 1`: `need = 3`, `seen = {3: 0}`, so the pair is `0 1`.
+Second call has a repeated number. At the second `i`, is the value you need already stored? Why does the order "test first, store after" matter when both numbers are equal? What does the third call print if no pair ever exists?

@@ -27,7 +27,7 @@ def test_lookup_family():
     assert error_family(lambda: {}["x"]) == "lookup", "KeyError is a LookupError."
     assert error_family(lambda: [1][3]) == "lookup", (
         "IndexError is a LookupError too. Catch the parent class LookupError, not just KeyError.")
-    assert error_family(lambda: "abc"[10]) == "lookup"
+    assert error_family(lambda: "abc"[10]) == "lookup", "An IndexError from a string is also a LookupError: catch the parent class."
 
 
 def test_arithmetic_family():
@@ -45,7 +45,7 @@ def test_value_family():
 
 def test_type_family():
     assert error_family(len, 5) == "type", "len(5) raises TypeError."
-    assert error_family(lambda: "a" + 1) == "type"
+    assert error_family(lambda: "a" + 1) == "type", "'a' + 1 raises TypeError: it must be reported as 'type'."
 
 
 def test_passes_arguments_through():

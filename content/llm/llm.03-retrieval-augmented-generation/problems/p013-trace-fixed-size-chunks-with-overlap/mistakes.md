@@ -1,0 +1,3 @@
+- Advancing by `size` instead of `size − overlap`.
+- Adding a fifth chunk `"vwxyz"[...]` or an empty one at the end.
+- Expecting `"1 chunk:"` (the program prints `chunks` whatever the number).

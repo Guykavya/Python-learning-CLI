@@ -20,7 +20,7 @@ def run(stdin: str, timeout: float = 10) -> list[str]:
 
 
 def test_example():
-    assert run("3 4\n2\n0 0\n2 3\n") == ["#...", "....", "...#"]
+    assert run("3 4\n2\n0 0\n2 3\n") == ["#...", "....", "...#"], "Compare the grid with the example: mark only the given (row, col) cells with '#' and keep every other cell '.'. Check row and column are not swapped."
 
 
 def test_rows_are_independent():
@@ -35,7 +35,7 @@ def test_no_marks():
 
 
 def test_one_by_one():
-    assert run("1 1\n1\n0 0\n") == ["#"]
+    assert run("1 1\n1\n0 0\n") == ["#"], "A 1x1 grid with one mine must print a single '#'. Check your grid size is rows by columns and the cell is marked."
 
 
 def test_mark_twice():

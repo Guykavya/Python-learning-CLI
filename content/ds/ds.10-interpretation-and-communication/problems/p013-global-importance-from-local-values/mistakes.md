@@ -1,0 +1,3 @@
+- Averaging the signed values: a feature that matters in both directions looks irrelevant.
+- Forgetting to sort, or sorting ascending.
+- Returning a NumPy array and losing the feature names.

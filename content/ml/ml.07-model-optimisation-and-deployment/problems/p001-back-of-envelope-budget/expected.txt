@@ -1,0 +1,7 @@
+weights 75,776 biases 1,034
+parameters 76,810
+float32 bytes 307,240
+int8 bytes 76,810
+macs per example 75,776
+bytes read per mac, batch 1: 4.05
+bytes read per mac, batch 64: 0.063

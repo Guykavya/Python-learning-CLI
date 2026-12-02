@@ -10,7 +10,7 @@ def test_simpsons_paradox():
     adj, skipped = adjusted_diff(DF, "t", "y", "g")
     assert naive == -5.0, "Sanity check: the naive difference is negative."
     assert adj == pytest.approx(10.0), "Inside each group the treatment helps by 10; the adjusted difference is +10, the naive one -5."
-    assert skipped == []
+    assert skipped == [], "No stratum is skipped in this data: skipped must be an empty list."
 
 
 def test_unequal_weights():
@@ -28,7 +28,7 @@ def test_strata_without_both_groups_are_skipped_and_reported():
 
 def test_boolean_treatment_column():
     df = DF.assign(t=DF["t"].astype(bool))
-    assert adjusted_diff(df, "t", "y", "g")[0] == pytest.approx(10.0)
+    assert adjusted_diff(df, "t", "y", "g")[0] == pytest.approx(10.0), "A boolean treatment column must work like 0 and 1: the adjusted difference is still 10."
 
 
 def test_no_usable_stratum():

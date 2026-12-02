@@ -1,0 +1,4 @@
+- Forgetting the ones column: the line is forced through the origin and every weight is wrong.
+- Putting the ones column last and then returning `theta[0]` as the intercept.
+- Using `np.linalg.inv(Xt.T @ Xt)`: works on easy data, loses accuracy on badly scaled columns.
+- Returning `w` with the intercept still inside (shape `d + 1`).

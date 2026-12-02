@@ -1,0 +1,4 @@
+- Counting only the cost of the model that gave the final answer.
+- Calling the large model first "to be safe" and the small one only afterwards.
+- Treating a `max_tokens` cut-off as a pass because the visible text looks fine.
+- Returning `valid = True` for an escalated reply that was never validated.

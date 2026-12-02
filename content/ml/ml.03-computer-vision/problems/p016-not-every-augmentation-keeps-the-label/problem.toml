@@ -1,0 +1,6 @@
+id = "ml.03.p016"
+title = "Not every augmentation keeps the label"
+tier = "deep"
+kind = "explain"
+topics = ["data augmentation", "label-preserving transforms", "invariance", "domain knowledge", "evaluation conditions", "explain"]
+minutes = 25

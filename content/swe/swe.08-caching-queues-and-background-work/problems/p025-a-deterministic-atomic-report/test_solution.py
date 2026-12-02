@@ -32,7 +32,7 @@ def test_empty_report():
 def test_atomic_write(tmp_path):
     path = str(tmp_path / "report.csv")
     write_atomic(path, EXPECTED)
-    assert open(path, "rb").read() == EXPECTED
+    assert open(path, "rb").read() == EXPECTED, "The file on disk must contain exactly the bytes passed to write_atomic."
     assert [f for f in os.listdir(tmp_path) if f.endswith(".tmp")] == [], "After a successful write no .tmp file may remain (os.replace moves it)."
 
 

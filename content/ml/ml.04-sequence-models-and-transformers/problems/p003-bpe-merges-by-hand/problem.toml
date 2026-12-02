@@ -1,0 +1,6 @@
+id = "ml.04.p003"
+title = "BPE merges by hand"
+tier = "drill"
+kind = "trace"
+topics = ["byte-pair encoding", "BPE", "pair counts", "tie-breaking", "subword tokenisation", "trace"]
+minutes = 25

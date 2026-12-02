@@ -1,3 +1,5 @@
-- Rounding `mid` the wrong way: `(lo + hi) // 2` rounds down, so with two candidates `mid` is `lo`.
-- Moving `lo` to `mid` instead of `mid + 1` (or `hi` to `mid - 1` instead of `mid`), which belongs to a different template.
-- Stopping the trace one step early or late: write the loop condition next to every line.
+- Starting `half_open` with `hi = 6` (the closed value): its first `mid` would be wrong. It starts with `hi = len(a)`, which is 7.
+- Letting `half_open` stop when it sees the value: it keeps going until `lo == hi`, so it often has more probes than `closed`.
+- Using `mid - 1` in `half_open`: its `else` sets `hi = mid`, not `mid - 1`.
+- Writing the missing-target result of `half_open` as `-1`: it returns the index where the value would be inserted.
+- Wrong tuple format: a list of probes, then the result, as `([..], n)`, with the text `closed` and `half-open` between them as printed.

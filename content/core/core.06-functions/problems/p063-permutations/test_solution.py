@@ -34,7 +34,7 @@ def test_three_in_order():
 
 def test_small():
     assert permutations([]) == [[]], "The empty list has exactly one ordering: [[]]."
-    assert permutations(["x"]) == [["x"]]
+    assert permutations(["x"]) == [["x"]], "Case permutations(['x']): permutations must give every ordering once (n! of them): pick one item, then permute the rest."
 
 
 def test_repeated_items_by_position():
@@ -43,7 +43,7 @@ def test_repeated_items_by_position():
 
 def test_count():
     for n in range(7):
-        assert len(permutations(list(range(n)))) == math.factorial(n)
+        assert len(permutations(list(range(n)))) == math.factorial(n), f"permutations of {n} items must give n! results (factorial of {n})."
 
 
 def test_input_unchanged():
@@ -53,10 +53,10 @@ def test_input_unchanged():
 
 
 def test_anagrams():
-    assert anagrams("abc") == ["abc", "acb", "bac", "bca", "cab", "cba"]
+    assert anagrams("abc") == ["abc", "acb", "bac", "bca", "cab", "cba"], "Case anagrams('abc'): permutations must give every ordering once (n! of them): pick one item, then permute the rest."
     assert anagrams("aab") == ["aab", "aba", "baa"], "Remove duplicates and sort."
-    assert anagrams("") == [""]
-    assert anagrams("zz") == ["zz"]
+    assert anagrams("") == [""], "Case anagrams(''): permutations must give every ordering once (n! of them): pick one item, then permute the rest."
+    assert anagrams("zz") == ["zz"], "Case anagrams('zz'): permutations must give every ordering once (n! of them): pick one item, then permute the rest."
 
 
 def test_rules():

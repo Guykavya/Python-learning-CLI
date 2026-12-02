@@ -1,0 +1,6 @@
+id = "ml.01.p011"
+title = "The initial loss tells you something"
+tier = "drill"
+kind = "trace"
+topics = ["cross-entropy", "initial loss", "log-sum-exp", "sanity check", "trace"]
+minutes = 15

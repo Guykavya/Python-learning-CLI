@@ -1,0 +1,6 @@
+id = "llm.01.p004"
+title = "Train byte-pair encoding"
+tier = "applied"
+kind = "code"
+topics = ["tokens", "byte-pair encoding", "tokenizer", "merges"]
+minutes = 45

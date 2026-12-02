@@ -23,7 +23,7 @@ def test_registered_uri_still_works(client):
     assert r.status_code == 302, f"A registered redirect_uri must still get a redirect, got {r.status_code}."
     parts = urlsplit(r.headers["location"])
     query = parse_qs(parts.query)
-    assert f"{parts.scheme}://{parts.netloc}{parts.path}" == GOOD
+    assert f"{parts.scheme}://{parts.netloc}{parts.path}" == GOOD, "A good redirect must be kept as it is: scheme, host and path unchanged."
     assert query["state"] == ["xyz"] and len(query["code"][0]) >= 20, "The redirect must carry the code and echo the state."
 
 
@@ -61,8 +61,8 @@ def test_anything_but_an_exact_match_is_refused(client, evil):
 
 def test_a_client_cannot_use_another_clients_uri(client):
     assert authorize(client, "com.example.mobile:/oauth", client_id="printshop").status_code == 400, "A redirect_uri is registered per client."
-    assert authorize(client, GOOD, client_id="mobile").status_code == 400
+    assert authorize(client, GOOD, client_id="mobile").status_code == 400, "A redirect not registered for this client must be rejected with 400."
 
 
 def test_unknown_client_is_refused(client):
-    assert authorize(client, GOOD, client_id="nobody").status_code == 400
+    assert authorize(client, GOOD, client_id="nobody").status_code == 400, "An unknown client_id must be rejected with 400."

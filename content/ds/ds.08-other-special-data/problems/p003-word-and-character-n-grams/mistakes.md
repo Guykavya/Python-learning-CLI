@@ -1,0 +1,3 @@
+- Forgetting the padding spaces in `char_wb`: the 3-grams of `cat` would be just `['cat']`.
+- Listing the n-grams in text order instead of sorted order.
+- Counting only bigrams for the last line.

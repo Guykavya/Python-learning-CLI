@@ -1,0 +1,6 @@
+id = "ds.08.p025"
+title = "Item-kNN with shrinkage"
+tier = "applied"
+kind = "code"
+topics = ["item-based collaborative filtering", "cosine similarity", "shrinkage", "neighbourhood", "recommender"]
+minutes = 55

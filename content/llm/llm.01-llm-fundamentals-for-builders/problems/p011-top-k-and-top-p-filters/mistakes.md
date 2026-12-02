@@ -1,0 +1,4 @@
+- Forgetting to renormalise: the kept probabilities no longer sum to 1.
+- Using `>` instead of `>=`: the token that reaches `p` exactly would be dropped.
+- Comparing the running total with `p` without a tolerance.
+- Letting dictionary order, not probability order, decide the ties.

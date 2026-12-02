@@ -1,0 +1,6 @@
+id = "llm.03.p005"
+title = "Why retrieve at all?"
+tier = "drill"
+kind = "explain"
+topics = ["RAG", "retrieval", "citations", "context window", "explain"]
+minutes = 25

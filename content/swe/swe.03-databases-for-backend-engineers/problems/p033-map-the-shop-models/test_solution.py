@@ -18,11 +18,11 @@ def count(session, model):
 
 def test_tables_and_columns(engine):
     insp = inspect(engine)
-    assert set(insp.get_table_names()) == {"customers", "orders", "order_lines"}
-    assert {c["name"] for c in insp.get_columns("orders")} == {"id", "customer_id", "total_paise"}
-    assert {c["name"] for c in insp.get_columns("order_lines")} == {"id", "order_id", "sku", "qty", "price_paise"}
+    assert set(insp.get_table_names()) == {"customers", "orders", "order_lines"}, f"Expected the tables customers, orders and order_lines; got {sorted(insp.get_table_names())}."
+    assert {c["name"] for c in insp.get_columns("orders")} == {"id", "customer_id", "total_paise"}, "orders must have exactly the columns id, customer_id, total_paise."
+    assert {c["name"] for c in insp.get_columns("order_lines")} == {"id", "order_id", "sku", "qty", "price_paise"}, "order_lines must have exactly the columns id, order_id, sku, qty, price_paise."
     fks = {(t, tuple(f["constrained_columns"]), f["referred_table"]) for t in ("orders", "order_lines") for f in insp.get_foreign_keys(t)}
-    assert fks == {("orders", ("customer_id",), "customers"), ("order_lines", ("order_id",), "orders")}
+    assert fks == {("orders", ("customer_id",), "customers"), ("order_lines", ("order_id",), "orders")}, "Declare ForeignKey on orders.customer_id and order_lines.order_id."
 
 
 def test_one_add_saves_the_whole_graph(engine):
@@ -31,7 +31,7 @@ def test_one_add_saves_the_whole_graph(engine):
                                                        OrderLine(sku="COF", qty=1, price_paise=30000)])])
         s.add(c)
         s.commit()
-        assert (count(s, Customer), count(s, Order), count(s, OrderLine)) == (1, 1, 2)
+        assert (count(s, Customer), count(s, Order), count(s, OrderLine)) == (1, 1, 2), "Adding the customer once must save the orders and lines too: set cascade on the relationships."
         assert c.orders[0].customer is c and c.orders[0].lines[0].order is c.orders[0], "back_populates keeps both sides in step."
         assert c.orders[0].total_paise == 0, "total_paise defaults to 0."
 
@@ -62,5 +62,5 @@ def test_customer_orders_are_not_deleted_by_cascade_on_removal(engine):
         c = Customer(name="X", orders=[Order(), Order()])
         s.add(c)
         s.commit()
-        assert [o.customer_id for o in c.orders] == [c.id, c.id]
+        assert [o.customer_id for o in c.orders] == [c.id, c.id], "Each order must point to its customer through customer_id after the commit."
         assert Customer.orders.property.cascade.delete_orphan is False, "Only Order.lines has delete-orphan."

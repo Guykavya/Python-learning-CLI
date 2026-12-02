@@ -1,0 +1,6 @@
+id = "llm.05.p008"
+title = "Truncate a tool result, keeping both ends"
+tier = "drill"
+kind = "code"
+topics = ["tool results", "context budget", "strings"]
+minutes = 30

@@ -1,0 +1,3 @@
+- `SelectKBest(...).fit_transform(X, y)` on the whole table before `cross_val_score`: the score is too optimistic, most of all with many noise columns.
+- Putting the selector after the model, or leaving out the scaler.
+- Ignoring the `score_func` argument and hard-coding `f_regression`: the tests can then not see which rows it was shown.

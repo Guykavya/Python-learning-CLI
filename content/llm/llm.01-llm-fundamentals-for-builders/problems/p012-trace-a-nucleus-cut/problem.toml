@@ -1,0 +1,6 @@
+id = "llm.01.p012"
+title = "Trace a nucleus cut"
+tier = "drill"
+kind = "trace"
+topics = ["top-p", "nucleus sampling", "renormalisation", "trace"]
+minutes = 20

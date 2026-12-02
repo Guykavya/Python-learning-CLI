@@ -25,7 +25,7 @@ def expected(price, qty, rate):
 
 
 def test_example():
-    assert run("19.99\n2\n18\n") == ["Subtotal: 39.98", "Tax: 7.20", "Total: 47.18"]
+    assert run("19.99\n2\n18\n") == ["Subtotal: 39.98", "Tax: 7.20", "Total: 47.18"], "Case run('19.99\\n2\\n18\\n'): Check the bill lines: subtotal is price times count, tax is a percentage of the subtotal, and each amount has 2 decimals."
 
 
 def test_half_cent_rounds_up():

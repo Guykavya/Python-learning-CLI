@@ -42,7 +42,7 @@ def test_counts_are_correct_for_every_item():
 def test_the_naive_double_count_would_be_wrong():
     # a guard that the data really contains the trap
     naive = Item.objects.get(name="Cable")
-    assert (naive.suppliers.count(), naive.movements.count()) == (2, 3)
+    assert (naive.suppliers.count(), naive.movements.count()) == (2, 3), "Test data guard: the item must have 2 suppliers and 3 movements (the test data was changed?)"
 
 
 def test_items_without_suppliers_or_movements_count_zero():

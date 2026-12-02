@@ -26,7 +26,7 @@ def test_example():
 
 
 def test_empty_lists():
-    assert run("a:\nb:\n") == ["Mutual: none", "Suggest to a: none", "Suggest to b: none", "Network size: 2"]
+    assert run("a:\nb:\n") == ["Mutual: none", "Suggest to a: none", "Suggest to b: none", "Network size: 2"], "Two people with empty friend lists have no mutual friends and no suggestions. Print 'none' for each and network size 2."
 
 
 def test_repeats():

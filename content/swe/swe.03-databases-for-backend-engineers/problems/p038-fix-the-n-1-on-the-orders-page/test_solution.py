@@ -55,7 +55,7 @@ def test_at_most_three_queries(engine):
     with Session(engine) as s:
         log = QueryLog(engine)
         page = orders_page(s)
-        assert len(page) == 50
+        assert len(page) == 50, f"The page must contain 50 orders; got {len(page)}."
         first_repeat = next((st for st in log.statements if log.statements.count(st) > 1), None)
         assert log.count <= 3, (f"{log.count} SQL statements for 50 orders (limit 3). The statement that repeated: {first_repeat!r}. "
                                 "Load customer and lines up front with selectinload.")

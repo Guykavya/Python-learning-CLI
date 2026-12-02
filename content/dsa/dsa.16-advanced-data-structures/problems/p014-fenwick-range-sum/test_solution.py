@@ -21,7 +21,7 @@ def test_example():
 
 def test_range_from_zero():
     fw = Fenwick(3, [4, 5, 6])
-    assert fw.range_sum(0, 2) == 9 and fw.range_sum(0, 0) == 0 and fw.range_sum(2, 3) == 6
+    assert fw.range_sum(0, 2) == 9 and fw.range_sum(0, 0) == 0 and fw.range_sum(2, 3) == 6, "range_sum(l, r) must be prefix(r) - prefix(l): check the half-open range and that an empty range gives 0."
 
 
 def test_build_matches_adds():

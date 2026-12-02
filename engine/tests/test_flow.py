@@ -106,12 +106,14 @@ def test_syllabus_is_honest_about_unwritten_modules(home, capsys):
     assert with_problems >= 2, "dsa has at least its first two modules written"
 
 
-def test_goto_warns_when_module_has_no_content(home, capsys):
+def test_goto_warns_when_module_has_no_content(home, capsys, monkeypatch):
     run("init")
     capsys.readouterr()
-    unwritten = [m.id for t in load().tracks for m in t.modules if not content.problems_for_module(m.id)]
-    assert unwritten, "every module of the course is written: this test needs one without problems to jump to"
-    run("goto", unwritten[0])
+    # Pretend one module has no problems yet, so the test does not depend on what is written.
+    target = load().tracks[0].modules[0].id
+    real = content.problems_for_module
+    monkeypatch.setattr(content, "problems_for_module", lambda mid: [] if mid == target else real(mid))
+    run("goto", target)
     out = capsys.readouterr().out
     assert "no problems written yet" in out, "jumping to an unwritten module should warn that the plan will skip it"
 
@@ -179,3 +181,17 @@ def test_every_syllabus_module_finds_its_chapter_folder():
     """A folder renamed by hand ('files-and-io') or cut short must still be found by its id."""
     missing = [m.id for m in load().modules() if not m.chapter_path.exists()]
     assert missing == [], f"modules whose chapter.md cannot be found from the syllabus: {missing}"
+
+
+def test_unfilled_template_files_are_found(tmp_path):
+    from learn import templates
+
+    files = templates.problem_files("x.01.p001", "T", "drill", "code")
+    for name, text in files.items():
+        (tmp_path / name).write_text(text, encoding="utf-8")
+    read = lambda n: (tmp_path / n).read_text(encoding="utf-8") if (tmp_path / n).exists() else ""
+    left = templates.unfilled_files("x.01.p001", "T", "drill", "code", ["TODO"], read)
+    assert {"problem.md", "hints.md", "solution.md", "mistakes.md", "starter.py", "reference.py", "test_solution.py"} <= set(left)
+    assert any(x.startswith("problem.toml") for x in left)
+    (tmp_path / "problem.md").write_text("# T\n\nReal text.\n", encoding="utf-8")
+    assert "problem.md" not in templates.unfilled_files("x.01.p001", "T", "drill", "code", ["lists"], read)

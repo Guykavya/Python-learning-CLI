@@ -1,0 +1,6 @@
+id = "ds.06.p002"
+title = "Normal equations with an intercept"
+tier = "drill"
+kind = "code"
+topics = ["linear regression", "normal equations", "lstsq", "intercept"]
+minutes = 20

@@ -48,7 +48,7 @@ def run_threads(path, threads, each):
 def test_single_buyer(tmp_path):
     path = str(tmp_path / "s.db")
     setup(path, 2)
-    assert [buy(path, 1) for _ in range(3)] == [True, True, False]
+    assert [buy(path, 1) for _ in range(3)] == [True, True, False], "With stock 2 the three buys must give True, True, False: a buy only succeeds while stock is left."
 
 
 def test_eight_threads_never_lose_a_sale(tmp_path):
@@ -71,12 +71,12 @@ def test_never_below_zero_and_counts_agree(tmp_path):
     results = run_threads(path, 6, 10)             # 60 attempts for 30 items
     db = connect(path)
     stock = db.execute("SELECT stock FROM products WHERE id = 1").fetchone()[0]
-    assert stock >= 0 and results.count(True) == 30 - stock == db.execute("SELECT COUNT(*) FROM sales").fetchone()[0]
+    assert stock >= 0 and results.count(True) == 30 - stock == db.execute("SELECT COUNT(*) FROM sales").fetchone()[0], "Stock must never go below 0, and successful buys must equal 30 - stock and the number of sales rows."
 
 
 def test_fewer_attempts_than_stock(tmp_path):
     path = str(tmp_path / "s.db")
     setup(path, 100)
     results = run_threads(path, 4, 10)
-    assert results.count(True) == 40 and all(results)
-    assert connect(path).execute("SELECT stock FROM products").fetchone()[0] == 60
+    assert results.count(True) == 40 and all(results), "Only 40 buys for 100 items: every one must succeed (True)."
+    assert connect(path).execute("SELECT stock FROM products").fetchone()[0] == 60, "After 40 successful buys the stock must be 60."

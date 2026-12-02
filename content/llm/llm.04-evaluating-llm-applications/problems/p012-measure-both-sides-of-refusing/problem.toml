@@ -1,0 +1,6 @@
+id = "llm.04.p012"
+title = "Measure both sides of refusing"
+tier = "applied"
+kind = "code"
+topics = ["refusal", "evaluation metrics", "false answers", "denominators"]
+minutes = 30

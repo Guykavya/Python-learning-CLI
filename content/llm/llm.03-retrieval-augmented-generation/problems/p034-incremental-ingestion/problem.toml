@@ -1,0 +1,6 @@
+id = "llm.03.p034"
+title = "Incremental ingestion"
+tier = "challenge"
+kind = "code"
+topics = ["ingestion", "SQLite", "hashing", "idempotency", "PDF"]
+minutes = 60

@@ -1,0 +1,3 @@
+- Reading a negative signal as "forecast too low": with `actual − forecast` it is too high.
+- Forgetting the division by the MAE: the number would depend on the units of the series.
+- Retraining after one value beyond ±4 without checking whether it persists.

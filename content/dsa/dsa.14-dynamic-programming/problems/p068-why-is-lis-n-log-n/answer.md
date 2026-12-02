@@ -15,11 +15,12 @@
 **7. Non-decreasing.** Use `bisect_right`. An equal number may now **extend** a subsequence that ends in the same value, so `x` should go after the entries equal to it, not replace the first of them. With `bisect_left`, `[2, 2, 2]` gives 1; with `bisect_right` it gives 3.
 
 **Checklist: your answer should mention**
-- [ ] `tails[k]` = the **smallest last value** of an increasing subsequence of length `k + 1` so far
+- [ ] ★ `tails[k]` = the **smallest last value** of an increasing subsequence of length `k + 1`
 - [ ] why smallest: a smaller ending can be extended by more numbers
 - [ ] `tails` is strictly increasing, with the "drop the last element" argument
-- [ ] `bisect_left` finds the first entry `>= x`; `tails[k - 1] < x` so `x` extends length `k`
-- [ ] replacing keeps the meaning (and the sorted order); append when `x` beats every entry
-- [ ] `len(tails)` is the LIS length, but `tails` itself is **not** a subsequence (`[3, 4, 1]` gives `[1, 4]`)
-- [ ] `n` numbers times `O(log n)` binary search = `O(n log n)`; the `O(n^2)` DP scans every earlier `j`
+- [ ] `bisect_left` finds the first entry `>= x`; `x` extends length `k`: replace (or append)
+- [ ] `len(tails)` is the LIS length; `tails` is **not** a subsequence (`[3, 4, 1]` gives `[1, 4]`)
+- [ ] ★ `n` numbers times an `O(log n)` binary search = `O(n log n)`; the DP scans every earlier `j`
 - [ ] `bisect_right` for non-decreasing
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

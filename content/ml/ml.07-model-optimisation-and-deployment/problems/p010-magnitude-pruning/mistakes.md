@@ -1,0 +1,6 @@
+- **Ranking by the signed value** (`np.argsort(w)`): large negative weights would be pruned first. Use `np.abs`.
+- **Rounding `k` up or with `round`**: the rule here is `int(size * fraction)`, so 7.5 becomes 7.
+- **Modifying the input**: `w[order] = 0` on the argument changes the caller's array; copy first.
+- **An unstable sort with ties**: the default quicksort does not promise to keep ties in index order; pass `kind="stable"`.
+- **A threshold with `<=`** instead of exact positions: with ties it zeroes more than `k` entries.
+- **Forgetting that a matrix is ranked globally**: flatten (`axis=None`), do not prune row by row.

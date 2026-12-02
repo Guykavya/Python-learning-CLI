@@ -1,0 +1,6 @@
+id = "ml.03.p006"
+title = "Parameter counts by hand"
+tier = "drill"
+kind = "trace"
+topics = ["Conv2d parameters", "1x1 convolution", "depthwise convolution", "groups", "bias=False", "trace"]
+minutes = 15

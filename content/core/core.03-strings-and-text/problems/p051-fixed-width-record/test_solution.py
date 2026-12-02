@@ -27,7 +27,7 @@ def record(acc, name, city, paise):
 
 def test_example():
     assert run("000042Asha Kumar          Pune      0000123456\n") == [
-        "ID: 42", "Name: Asha Kumar", "City: Pune", "Amount: Rs 1,234.56"]
+        "ID: 42", "Name: Asha Kumar", "City: Pune", "Amount: Rs 1,234.56"], "Cut the record by fixed columns, strip the padding, turn the ID into a number and show the amount in rupees with 2 decimals and a separator."
 
 
 def test_full_width_name():
@@ -48,8 +48,8 @@ def test_large_amount():
 
 def test_unicode_name():
     assert run(record(12, "Zoë Ångström", "Malmö", 50000) + "\n") == [
-        "ID: 12", "Name: Zoë Ångström", "City: Malmö", "Amount: Rs 500.00"]
+        "ID: 12", "Name: Zoë Ångström", "City: Malmö", "Amount: Rs 500.00"], "Accented names fit the columns by characters, not bytes: slice the text, then strip it."
 
 
 def test_zero_amount():
-    assert run(record(5, "X", "Y", 0) + "\n")[3] == "Amount: Rs 0.00"
+    assert run(record(5, "X", "Y", 0) + "\n")[3] == "Amount: Rs 0.00", "A zero amount must be shown as Rs 0.00."

@@ -38,6 +38,12 @@ take O(n) time (copying a million items). For a batch job that only cares about 
 irrelevant. For something that must respond within a fixed time on every single step, such as a game frame or a
 real-time controller, one slow append could cause a visible pause.
 
-Key ideas to check: the occasional append copies everything, O(n); doubling copies 1 + 2 + 4 + ... < 2n; total
-O(n), amortised O(1) per append; fixed +10 growth gives about n^2/20 copies, O(n^2); insert(0) shifts all items, total
-n(n-1)/2, timings grow ~100x for 10x n; amortised bounds the total, not each step.
+**Checklist: your answer should mention**
+- [ ] ★ an append into a full block copies every item: O(n) for that one append
+- [ ] ★ doubling copies `1 + 2 + 4 + ... < 2n`, so `n` appends cost O(n) in total
+- [ ] amortised O(1): the average over any sequence of appends is a constant
+- [ ] growing by 10 slots costs about `n^2 / 20` copies: O(n^2)
+- [ ] `insert(0, x)` shifts all items: `n(n - 1)/2`; time grows ~100x for 10x `n`
+- [ ] amortised bounds the total, not each step (one slow append can still pause)
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -99,7 +99,7 @@ def test_each_instance_has_its_own_value():
 def test_del_forgets_the_value_and_the_next_read_recomputes():
     Circle = make_circle_class()
     c = Circle(2)
-    assert c.area == 12
+    assert c.area == 12, "The first read of area for radius 2 must compute and return 12."
     c.r = 3
     assert c.area == 12, "The cached value stays until it is deleted, even if r changes."
     del c.area

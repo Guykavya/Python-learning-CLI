@@ -45,4 +45,4 @@ def test_digits_kept():
 
 
 def test_empty():
-    assert run("\n") == ["Words: 0"]
+    assert run("\n") == ["Words: 0"], "An empty line has no words: print 'Words: 0' and nothing else."

@@ -1,0 +1,6 @@
+id = "ml.02.p004"
+title = "The NumPy bridge shares memory"
+tier = "applied"
+kind = "trace"
+topics = ["from_numpy", "numpy()", "copy", "dtype", "shared memory", "trace"]
+minutes = 15

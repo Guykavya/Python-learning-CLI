@@ -70,7 +70,7 @@ def test_check_kind_and_answers():
 # ---------------------------------------------------------------- interpret / is_correct
 
 def test_interpret_int():
-    assert interpret(INT_Q, " 56 ") == 56
+    assert interpret(INT_Q, " 56 ") == 56, "interpret must strip spaces and turn ' 56 ' into the integer 56."
     expect_raise(ValueError, interpret, INT_Q, "fifty", match="Please type a whole number, like 42.")
     expect_raise(ValueError, interpret, INT_Q, "", match="Please type a whole number")
 
@@ -88,9 +88,9 @@ def test_interpret_choice():
 
 
 def test_is_correct():
-    assert is_correct(INT_Q, 56) and not is_correct(INT_Q, 55)
+    assert is_correct(INT_Q, 56) and not is_correct(INT_Q, 55), "A number question is correct only for the exact number: 56 yes, 55 no."
     assert is_correct(TEXT_Q, "thiruvananthapuram"), "Compare with the answer stripped and lower-cased."
-    assert is_correct(CHOICE_Q, "[1, 2]") and not is_correct(CHOICE_Q, "(1, 2)")
+    assert is_correct(CHOICE_Q, "[1, 2]") and not is_correct(CHOICE_Q, "(1, 2)"), "For a choice question compare with the text of the chosen option: '[1, 2]' is right and '(1, 2)' is wrong."
 
 
 # ---------------------------------------------------------------- run_quiz
@@ -98,7 +98,7 @@ def test_is_correct():
 def test_example_run():
     ask, prompts = script("fifty-six", "56", "3", "1")
     told = []
-    assert run_quiz([INT_Q, CHOICE_Q], ask=ask, tell=told.append) == 1
+    assert run_quiz([INT_Q, CHOICE_Q], ask=ask, tell=told.append) == 1, "run_quiz returns the score: one question was right in this run."
     assert told == ["Q1. 7 x 8?", "Please type a whole number, like 42.", "Correct!",
                     "Q2. Which is a list?", "  1) (1, 2)", "  2) [1, 2]",
                     "Please type a number from 1 to 2.", "Not quite. The answer is [1, 2].",
@@ -109,8 +109,8 @@ def test_example_run():
 def test_all_correct():
     ask, _ = script("56", "thiruvananthapuram", "2")
     told = []
-    assert run_quiz([INT_Q, TEXT_Q, CHOICE_Q], ask=ask, tell=told.append) == 3
-    assert told[-1] == "Score: 3/3"
+    assert run_quiz([INT_Q, TEXT_Q, CHOICE_Q], ask=ask, tell=told.append) == 3, "When every answer is right the score must be 3."
+    assert told[-1] == "Score: 3/3", "The last message must be the final score line 'Score: 3/3'."
 
 
 def test_eof_stops_politely():
@@ -125,7 +125,7 @@ def test_eof_stops_politely():
 def test_ctrl_c_stops_politely():
     ask, _ = script(stop_with=KeyboardInterrupt)
     told = []
-    assert run_quiz([INT_Q], ask=ask, tell=told.append) == 0
+    assert run_quiz([INT_Q], ask=ask, tell=told.append) == 0, "A stopped quiz with no correct answers must return a score of 0."
     assert told == ["Q1. 7 x 8?", "Quiz stopped.", "Score: 0/1"], f"Got {told}. Handle KeyboardInterrupt like EOFError."
 
 
@@ -145,7 +145,7 @@ def test_score_reported_even_on_a_bug():
     expect_raise(RuntimeError, run_quiz, [INT_Q], broken_ask, told.append,
                  why="Only EOFError and KeyboardInterrupt mean 'stop'. Other exceptions are bugs: let them propagate.")
     assert told[-1] == "Score: 0/1", "Use finally, so the score is shown on every way out."
-    assert "Quiz stopped." not in told
+    assert "Quiz stopped." not in told, "Quiz stopped must only appear for EOFError and KeyboardInterrupt, not for a bug."
 
 
 def test_no_broad_except_and_uses_finally():

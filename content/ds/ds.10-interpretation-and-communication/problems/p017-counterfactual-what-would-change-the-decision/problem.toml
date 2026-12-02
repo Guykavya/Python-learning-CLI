@@ -1,0 +1,6 @@
+id = "ds.10.p017"
+title = "Counterfactual: what would change the decision?"
+tier = "challenge"
+kind = "code"
+topics = ["counterfactual explanations", "recourse", "actionable features", "search"]
+minutes = 60

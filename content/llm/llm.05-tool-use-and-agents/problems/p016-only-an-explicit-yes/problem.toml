@@ -1,0 +1,6 @@
+id = "llm.05.p016"
+title = "Only an explicit yes"
+tier = "drill"
+kind = "code"
+topics = ["approval", "human in the loop", "input handling", "safe defaults"]
+minutes = 25

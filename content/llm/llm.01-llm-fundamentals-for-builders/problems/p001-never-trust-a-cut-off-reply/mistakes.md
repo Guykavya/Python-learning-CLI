@@ -1,0 +1,4 @@
+- Checking the text (for a final full stop) instead of `stop_reason`.
+- Forgetting to pass `max_tokens` on to the call.
+- Catching every exception and hiding a `ContextTooLong`.
+- Retrying inside this function: the caller owns the retry policy.

@@ -1,0 +1,3 @@
+- Answering "write more unit tests" without saying what the test compares.
+- Removing `handle_unknown="ignore"` for case 2: the service would then crash on every new city; the better fix is to **count** the unknown values.
+- Saying "retrain" for case 3 without fixing the data.

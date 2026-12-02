@@ -1,0 +1,6 @@
+id = "ds.07.p032"
+title = "Empirical intervals from past errors"
+tier = "challenge"
+kind = "code"
+topics = ["prediction intervals", "empirical quantiles", "conformal", "coverage", "horizon"]
+minutes = 50

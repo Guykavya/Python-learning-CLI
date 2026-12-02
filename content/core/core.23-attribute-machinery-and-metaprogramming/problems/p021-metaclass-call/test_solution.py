@@ -11,7 +11,7 @@ def test_singleton_returns_the_same_object():
     a = Settings(debug=True)
     b = Settings()
     assert a is b, "Every call of a singleton class must return the same object."
-    assert isinstance(a, Settings)
+    assert isinstance(a, Settings), "The singleton must be an instance of its class: create it with the normal construction (super().__call__)."
     assert b.debug is True, (
         "__init__ must run only on the FIRST call. If debug became False, the second call ran __init__ again."
     )
@@ -43,7 +43,7 @@ def test_subclass_gets_its_own_instance():
         "TestSettings() returned a Settings object. The subclass found the parent's stored instance through "
         "inheritance (hasattr(cls, ...) or cls._instance). Key the storage by the exact class."
     )
-    assert sub is not base
+    assert sub is not base, "The subclass singleton must be a separate object from the parent's: store instances per exact class."
     assert TestSettings() is sub and Settings() is base, "Each class keeps its own single instance."
 
 
@@ -80,7 +80,7 @@ def test_metaclasses_are_metaclasses():
     class S(metaclass=SingletonMeta):
         pass
 
-    assert type(S) is SingletonMeta
+    assert type(S) is SingletonMeta, "The class must be created with SingletonMeta as its metaclass, so type(S) is SingletonMeta."
 
 
 def test_counter_starts_at_zero_and_counts():

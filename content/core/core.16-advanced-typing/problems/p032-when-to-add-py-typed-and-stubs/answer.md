@@ -20,3 +20,14 @@ then turn strictness on per module: `[[tool.mypy.overrides]]` with `strict = tru
 fully typed modules, while old modules stay lenient (`disallow_untyped_defs = false`). Annotate
 the public functions at the boundaries first, add checks in CI so the typed area never shrinks,
 and track the number of `Any`/`# type: ignore` over time.
+
+**Checklist: your answer should mention**
+- [ ] ★ Meera ships an empty `py.typed` file inside the package (`textkit/py.typed`)
+- [ ] It tells checkers the hints are meant to be used (PEP 561); it must be in the distribution
+- [ ] Karan's options: install stubs if they exist, write a local `.pyi`, or silence the import
+- [ ] `types-requests` is a separate stub package (from typeshed) describing someone else's library
+- [ ] ★ Silencing without a stub makes `oldlib` `Any`, so nothing about it is checked
+- [ ] Annotate source you own; write `.pyi` stubs for code you cannot edit
+- [ ] Isha: go gradually, strict per module via overrides, boundaries first, CI keeps it from shrinking
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

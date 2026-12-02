@@ -32,7 +32,7 @@ def test_create(client):
 
 def test_the_client_cannot_choose_the_id(client):
     r = client.post("/tasks", json={"id": 99, "title": "sneaky"})
-    assert r.status_code == 201
+    assert r.status_code == 201, f"Creating a task must answer 201, got {r.status_code}"
     assert r.json()["id"] == 1, (
         f"The client sent id 99 and got id {r.json().get('id')}. The body model must be TaskCreate (no id), "
         "so the database chooses the id.")
@@ -68,10 +68,10 @@ def test_list_and_get(client):
     assert client.get("/tasks").json() == [
         {"title": "a", "priority": 3, "id": 1},
         {"title": "b", "priority": 5, "id": 2},
-    ]
-    assert client.get("/tasks/2").json() == {"title": "b", "priority": 5, "id": 2}
+    ], "GET /tasks must list the tasks ordered by id, with the default priority 3 on the first."
+    assert client.get("/tasks/2").json() == {"title": "b", "priority": 5, "id": 2}, "GET /tasks/2 must return that one task."
     r = client.get("/tasks/3")
-    assert r.status_code == 404 and r.json() == {"detail": "Task not found"}
+    assert r.status_code == 404 and r.json() == {"detail": "Task not found"}, "An unknown id must answer 404 with detail 'Task not found'."
 
 
 def test_each_app_has_its_own_database():

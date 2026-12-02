@@ -20,7 +20,7 @@ def test_examples():
     assert ac.suggest("mou") == ["mouse", "mousepad"], (
         f"suggest('mou'): 'mouse' comes before 'mousepad', got {ac.suggest('mou')}. Record a node's own name "
         "before its children.")
-    assert ac.suggest("mouse", k=1) == ["mouse"]
+    assert ac.suggest("mouse", k=1) == ["mouse"], "suggest with k=1 must return the single matching word: check the word itself counts as a match."
     assert ac.suggest("x") == [], "No name starts with 'x': []."
 
 
@@ -34,8 +34,8 @@ def test_empty_prefix_and_k():
 def test_duplicates_and_prefix_is_a_name():
     ac = Autocomplete(["app", "app", "apple", "apply", "ape"])
     assert ac.suggest("app") == ["app", "apple", "apply"], "Each name once; the prefix itself is a name."
-    assert ac.suggest("apple") == ["apple"]
-    assert ac.suggest("apples") == []
+    assert ac.suggest("apple") == ["apple"], "A word must be suggested for itself as a prefix."
+    assert ac.suggest("apples") == [], "A prefix longer than any stored word must return an empty list."
 
 
 def test_random_against_sorting():

@@ -1,0 +1,4 @@
+- **`torch.triu` as the allowed pattern**: every position sees the future and not the past; the perturbation test fails.
+- **`diagonal=-1`** (excluding the diagonal): row 0 has no allowed key, the softmax gives `nan`.
+- **Multiplying the weights by the mask after the softmax**: rows no longer sum to 1.
+- **Building the mask with the batch size instead of `T`**, or a float mask passed to `masked_fill`: `masked_fill` needs a bool mask.

@@ -1,0 +1,7 @@
+id = "ml.05.p016"
+title = "Trainable parameters by hand"
+tier = "deep"
+kind = "trace"
+topics = ["parameter counting", "BERT architecture", "LoRA", "classification head", "trace"]
+minutes = 30
+assessment = "trace"

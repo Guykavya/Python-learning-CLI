@@ -1,0 +1,6 @@
+id = "ml.01.p006"
+title = "Stable softmax"
+tier = "drill"
+kind = "code"
+topics = ["softmax", "numerical stability", "broadcasting", "axis"]
+minutes = 15

@@ -36,7 +36,7 @@ def build(with_index):
 
 def test_one_placeholder_and_a_create_index():
     assert QUERY.count("?") == 1, "The query takes exactly one parameter: the customer id."
-    assert INDEX.strip().upper().startswith("CREATE INDEX")
+    assert INDEX.strip().upper().startswith("CREATE INDEX"), "INDEX must be a CREATE INDEX statement."
 
 
 def test_the_plan_is_covering_and_has_no_sort():
@@ -45,7 +45,7 @@ def test_the_plan_is_covering_and_has_no_sort():
     text = " | ".join(lines)
     assert "COVERING INDEX" in text, f"The query must be answered from the index alone. Plan: {text}"
     assert "TEMP B-TREE" not in text, f"The sort must come from the index order, not from a temporary b-tree. Plan: {text}"
-    assert "SEARCH" in text
+    assert "SEARCH" in text, "The plan must SEARCH the index by customer_id, not scan the whole table."
 
 
 def test_same_rows_as_the_naive_query():
@@ -54,5 +54,5 @@ def test_same_rows_as_the_naive_query():
         want = plain.execute(NAIVE, (customer,)).fetchall()
         got = indexed.execute(QUERY, (customer,)).fetchall()
         assert got == want, f"Customer {customer}: rows (and their order) must equal the naive query."
-    assert len(indexed.execute(QUERY, (99,)).fetchall()) == 5
-    assert len(indexed.execute(QUERY, (7,)).fetchall()) == 20
+    assert len(indexed.execute(QUERY, (99,)).fetchall()) == 5, "Customer 99 has 5 orders with the same created value: all 5 must come back."
+    assert len(indexed.execute(QUERY, (7,)).fetchall()) == 20, "A busy customer must get exactly 20 rows: keep the LIMIT 20."

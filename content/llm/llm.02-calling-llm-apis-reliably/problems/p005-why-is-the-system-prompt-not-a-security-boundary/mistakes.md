@@ -1,0 +1,3 @@
+- Claiming that a better system prompt solves injection.
+- Treating validation only as a defence against attacks: it also catches ordinary model mistakes.
+- Forgetting that what the output **can do** decides how bad a successful injection is.

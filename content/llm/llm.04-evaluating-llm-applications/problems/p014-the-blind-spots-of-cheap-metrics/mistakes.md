@@ -1,0 +1,3 @@
+- Declaring token F1 "the best" because it gives partial credit.
+- Forgetting that the correct paraphrase is the answer most metrics get wrong.
+- Scoring refusals the same way for answerable and unanswerable questions.

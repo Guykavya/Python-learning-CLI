@@ -19,3 +19,12 @@ If `m = 1`, everything is congruent to 0, so `x = 0` always works.
 `g = 1`. It is the same rule, with a unique answer.
 
 **Common trap.** Dividing both sides by `a` as if `m` were prime. When `gcd(a, m) > 1`, you must also divide the modulus.
+
+**Checklist: your answer should mention**
+- [ ] ★ solvable exactly when `g = gcd(a, m)` divides `b`; `4x = 3 (mod 8)` has none
+- [ ] exactly `g` solutions, spaced `m / g` apart (4 and 9 for `6x = 4 mod 10`)
+- [ ] ★ steps: divide by `g`, invert `a'` mod `m'`, `x0 = b' * inv(a') % m'`, add `m/g`
+- [ ] special cases: `g = 1` one solution; `a = 0` needs `m` to divide `b`; `m = 1` gives 0
+- [ ] the modular inverse is the case `b = 1`, which needs `g = 1`
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

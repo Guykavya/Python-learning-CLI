@@ -27,7 +27,7 @@ def test_example():
 
 
 def test_no_spaces():
-    assert run("48656c6c6f\n") == ["Text: Hello", "Bytes: 5", "Characters: 5"]
+    assert run("48656c6c6f\n") == ["Text: Hello", "Bytes: 5", "Characters: 5"], "Hex without spaces must work too: use bytes.fromhex() and decode as UTF-8."
 
 
 def test_emoji():
@@ -35,8 +35,8 @@ def test_emoji():
 
 
 def test_rupee():
-    assert run("e2 82 b9 31 30\n") == ["Text: ₹10", "Bytes: 5", "Characters: 3"]
+    assert run("e2 82 b9 31 30\n") == ["Text: ₹10", "Bytes: 5", "Characters: 3"], "₹ is 3 bytes but 1 character: count the bytes and the decoded characters separately."
 
 
 def test_empty():
-    assert run("\n") == ["Text:", "Bytes: 0", "Characters: 0"]
+    assert run("\n") == ["Text:", "Bytes: 0", "Characters: 0"], "Empty input gives empty text and 0 bytes and 0 characters: do not crash."

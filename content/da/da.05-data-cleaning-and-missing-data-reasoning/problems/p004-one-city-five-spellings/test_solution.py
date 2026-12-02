@@ -25,7 +25,7 @@ def test_chapter_example():
 def test_spaces_and_case():
     clean, unmapped = run(["  PUNE", "Pune  ", "pUnE", "\tpune\n"])
     assert listed(clean) == ["Pune"] * 4, "strip white space at both ends and ignore case. Got %s." % listed(clean)
-    assert unmapped == []
+    assert unmapped == [], f"nothing is left unmapped here, got {unmapped!r}"
 
 
 def test_trailing_dots_and_dot_with_space():
@@ -48,7 +48,7 @@ def test_typos_come_from_the_mapping_not_from_code():
 
 def test_missing_stays_missing_and_is_not_unmapped():
     clean, unmapped = run(["Pune", None, float("nan")])
-    assert listed(clean) == ["Pune", None, None]
+    assert listed(clean) == ["Pune", None, None], f"missing values must stay missing and must not appear in unmapped, got clean {listed(clean)!r} and unmapped {unmapped!r}"
     assert unmapped == [], "a missing input has nothing to map: it must not appear in unmapped. Got %s." % unmapped
 
 
@@ -60,7 +60,7 @@ def test_unmapped_is_sorted_distinct_keys():
 def test_everything_covered_gives_empty_list():
     clean, unmapped = run(["pune", "DELHI", "Mumbai."])
     assert unmapped == [] and isinstance(unmapped, list), "when all keys are in the mapping, unmapped == []."
-    assert clean.notna().all()
+    assert clean.notna().all(), f"every spelling is mapped, so no value may be missing, got {clean.tolist()!r}"
 
 
 def test_index_is_kept_and_input_unchanged():

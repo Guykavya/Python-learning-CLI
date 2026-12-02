@@ -1,0 +1,6 @@
+id = "ml.04.p006"
+title = "An embedding is a lookup"
+tier = "drill"
+kind = "code"
+topics = ["embeddings", "nn.Embedding", "one-hot", "lookup table", "sparse gradient", "indexing"]
+minutes = 20

@@ -19,7 +19,7 @@ class FakeClient:
 
 
 def test_hot():
-    assert WeatherReport(FakeClient({"Delhi": 35})).line("Delhi") == "Delhi: 35C, hot"
+    assert WeatherReport(FakeClient({"Delhi": 35})).line("Delhi") == "Delhi: 35C, hot", "line(city) must give 'City: <temp>C, <label>' from the client value: 35 is hot."
 
 
 @pytest.mark.parametrize("temp, label", [(30, "hot"), (29.9, "mild"), (6, "mild"), (5, "cold"), (-3, "cold")])

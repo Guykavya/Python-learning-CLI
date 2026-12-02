@@ -7,7 +7,9 @@
 **What would make a positive convincing.** A higher prior (test only people with symptoms or a high-risk group), a much lower false positive rate, or a **second independent test**, which uses the 9% as the new prior (see the sequential update): two positives raise the probability a lot.
 
 **Checklist: your answer should mention**
-- [ ] a count of true positives and false positives out of 100,000 people (99 against about 999)
+- [ ] ★ a count out of 100,000 people: 99 true against about 999 false positives, so about 9%
 - [ ] `P(positive | sick)` is not `P(sick | positive)`
-- [ ] the base rate (prior) is small, so false positives outnumber true positives
+- [ ] ★ the base rate (prior) is small, so false positives outnumber true positives
 - [ ] a second test or a higher prior fixes it
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -16,7 +16,7 @@ def test_three():
 
 
 def test_one():
-    assert total(10) == 10
+    assert total(10) == 10, 'Case total(10): total(*numbers) must add every argument: check the start value and that it works for one, many, negative and float arguments.'
 
 
 def test_none():
@@ -24,8 +24,8 @@ def test_none():
 
 
 def test_floats_and_negatives():
-    assert total(1.5, -0.5) == 1.0
-    assert total(-1, -2, -3) == -6
+    assert total(1.5, -0.5) == 1.0, 'Case total(1.5, -0.5): total(*numbers) must add every argument: check the start value and that it works for one, many, negative and float arguments.'
+    assert total(-1, -2, -3) == -6, 'Case total(-1, -2, -3): total(*numbers) must add every argument: check the start value and that it works for one, many, negative and float arguments.'
 
 
 def test_spread_list():
@@ -34,7 +34,7 @@ def test_spread_list():
 
 
 def test_many():
-    assert total(*range(1001)) == 500500
+    assert total(*range(1001)) == 500500, 'Case total(*range(1001)): total(*numbers) must add every argument: check the start value and that it works for one, many, negative and float arguments.'
 
 
 def test_no_sum_builtin():

@@ -1,0 +1,7 @@
+id = "ml.03.p007"
+title = "A shape table"
+tier = "drill"
+kind = "trace"
+topics = ["shape table", "forward hooks", "named_modules", "Conv2d", "MaxPool2d", "AdaptiveAvgPool2d", "trace"]
+minutes = 20
+assessment = "trace"

@@ -1,0 +1,3 @@
+- Putting the question inside the first source block (or before the sources).
+- Escaping only the text but not the title.
+- Numbering the sources by position instead of using their `n` (the citations then point at the wrong source).

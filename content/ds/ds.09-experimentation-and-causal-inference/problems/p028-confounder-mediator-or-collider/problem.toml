@@ -1,0 +1,6 @@
+id = "ds.09.p028"
+title = "Confounder, mediator or collider?"
+tier = "deep"
+kind = "trace"
+topics = ["causal graphs", "confounder", "mediator", "collider", "adjustment sets", "trace"]
+minutes = 25

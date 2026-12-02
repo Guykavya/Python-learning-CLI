@@ -1,0 +1,6 @@
+id = "llm.04.p024"
+title = "Run, slice, save and load"
+tier = "applied"
+kind = "code"
+topics = ["evaluation harness", "slicing", "JSON", "reproducibility"]
+minutes = 55

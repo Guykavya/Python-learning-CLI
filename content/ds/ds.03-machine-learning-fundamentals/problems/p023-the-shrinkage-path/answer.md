@@ -7,8 +7,10 @@
 5. Use **lasso** to **select** features (sparse model). Use **ridge** to **stabilise** a model with correlated features: it shares the weight among them, whereas lasso tends to keep one and drop the others.
 
 **Checklist: your answer should mention**
-- [ ] ridge shrinks all coefficients smoothly and never to exactly zero
-- [ ] lasso sets some coefficients to exactly zero (feature selection), e.g. the junk features at alpha 0.1
+- [ ] ★ ridge shrinks all coefficients smoothly and never to exactly zero
+- [ ] ★ lasso sets some coefficients to exactly zero (feature selection), e.g. the junk at alpha 0.1
 - [ ] squared penalty is smooth at 0, absolute-value penalty has a corner
 - [ ] scale the features first, because the penalty depends on units
 - [ ] lasso for selection, ridge for correlated features
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

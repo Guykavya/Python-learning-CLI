@@ -75,4 +75,4 @@ def test_agrees_with_the_obvious_loop_on_300_names_in_time():
 def test_input_is_not_changed():
     names = list(NAMES)
     similar_names(names)
-    assert names == NAMES
+    assert names == NAMES, f"similar_names must not change the input list, got {names!r}"

@@ -35,7 +35,7 @@ def test_verify_right_and_wrong():
     h = hash_password("correct horse", iterations=FAST)
     assert verify_password("correct horse", h) is True, "The right password must verify."
     assert verify_password("correct hors", h) is False, "A wrong password must not verify."
-    assert verify_password("", h) is False
+    assert verify_password("", h) is False, "The empty string is a wrong password: it must not verify."
 
 
 def test_same_password_gives_different_strings():

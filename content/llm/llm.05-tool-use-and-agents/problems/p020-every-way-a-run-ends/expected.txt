@@ -1,0 +1,6 @@
+good run     done             steps=4 executed=4 t=0
+looping      loop_detected    steps=2 executed=1 t=0
+endless      max_steps        steps=5 executed=5 t=0
+stubborn     too_many_errors  steps=2 executed=0 t=0
+slow         deadline         steps=3 executed=3 t=75
+user aborts  aborted_by_user  steps=4 executed=3 t=0

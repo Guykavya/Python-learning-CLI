@@ -32,7 +32,7 @@ def test_two_digit_rows():
     out = run("12\nA B\n10A 12B 1B\n")
     assert out[0] == "Row  1: A X", "Row 1, seat B is booked."
     assert out[9] == "Row 10: X B", "Row numbers use 2 characters: 'Row 10:' and 'Row  1:'."
-    assert out[11] == "Row 12: A X"
+    assert out[11] == "Row 12: A X", 'Case out[11]: Check the row label format and the seat marks for that row: the row number uses 2 characters and booked seats show X.'
     assert out[12] == "Free: 21 of 24", "24 seats, 3 booked. The aisle is not a seat."
 
 
@@ -40,4 +40,4 @@ def test_row_number_must_match_exactly():
     out = run("11\nA\n11A\n")
     assert out[0] == "Row  1: A", (
         "Seat 1A is not booked; only 11A is. Compare the whole seat name, not just part of it.")
-    assert out[10] == "Row 11: X"
+    assert out[10] == "Row 11: X", 'Case out[10]: Check the row label format and the seat marks for that row: the row number uses 2 characters and booked seats show X.'

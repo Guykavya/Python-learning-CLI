@@ -6,10 +6,12 @@
 4. **dummy, 0.18**: people with a degree earn, holding the others fixed, about **19.7% more** than the baseline group (school): `100 * (exp(0.18) - 1) = 19.7`, not 18. The gap between 18 and 19.7 shows that the shortcut `100 * b` gets worse as `b` grows, because the model is linear in the logarithm, so changes are multiplicative.
 
 **Checklist: your answer should mention**
-- [ ] "holding the other variables fixed" in the sentences
+- [ ] ★ "holding the other variables fixed" in the sentences
 - [ ] "associated with", not "causes"
 - [ ] case 1 stated in marks per hour (level-level)
 - [ ] case 2 as percent per year, with the exact value 2.5%
 - [ ] case 3 as an elasticity: 1% in area goes with 0.8% in sales
 - [ ] case 4 compared with the baseline (school) and the exact 19.7%
-- [ ] the exact percent is `100 * (exp(b) - 1)` and the shortcut `100 * b` drifts for big b
+- [ ] ★ the exact percent is `100 * (exp(b) - 1)` and the shortcut `100 * b` drifts for big b
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

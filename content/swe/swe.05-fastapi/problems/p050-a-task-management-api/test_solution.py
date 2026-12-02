@@ -74,13 +74,13 @@ def error_of(response):
 
 def test_register_and_login(client):
     r = client.post("/auth/register", json={"email": "A@Example.com", "name": "A", "password": PASSWORD})
-    assert r.status_code == 201
+    assert r.status_code == 201, f"Registering must answer 201, got {r.status_code}"
     assert set(r.json()) == {"id", "email", "name"}, f"UserOut exposes only id, email, name (never the hash), got {set(r.json())}"
     assert r.json()["email"] == "a@example.com", "Emails are stored in lower case."
     r = client.post("/auth/register", json={"email": "a@example.com", "name": "B", "password": PASSWORD})
     assert r.status_code == 409 and error_of(r)["code"] == "conflict", "A second account with the same email is 409 'conflict'."
     r = client.post("/auth/login", json={"email": "a@example.com", "password": "wrong-password"})
-    assert r.status_code == 401 and error_of(r)["code"] == "unauthorized"
+    assert r.status_code == 401 and error_of(r)["code"] == "unauthorized", "A wrong password must be 401 with the error code unauthorized."
     r = client.post("/auth/login", json={"email": "A@EXAMPLE.COM", "password": PASSWORD})
     assert r.status_code == 200 and r.json()["token_type"] == "bearer" and r.json()["access_token"].count(".") == 2, (
         "Login returns {'access_token': <a JWT>, 'token_type': 'bearer'}; the email is matched case-insensitively.")
@@ -90,7 +90,7 @@ def test_missing_or_bad_token_is_401_with_the_envelope(client):
     for headers in ({}, {"Authorization": "Bearer garbage"}):
         r = client.get("/teams", headers=headers)
         assert r.status_code == 401, f"GET /teams with {headers or 'no header'} must be 401, got {r.status_code}"
-        assert error_of(r)["code"] == "unauthorized"
+        assert error_of(r)["code"] == "unauthorized", "The error code must be unauthorized."
         assert r.headers.get("www-authenticate") == "Bearer", (
             "Keep the WWW-Authenticate: Bearer header: pass exc.headers on in your HTTPException handler.")
 
@@ -105,7 +105,7 @@ def test_full_flow(client, team):
     created = [client.post(url, json={"title": f"task {i}"}, headers=ben[0]) for i in range(5)]
     assert all(r.status_code == 201 for r in created), "Members create tasks: 201."
     first = created[0].json()
-    assert first["status"] == "todo" and first["team_id"] == team_id and first["assignee_id"] is None
+    assert first["status"] == "todo" and first["team_id"] == team_id and first["assignee_id"] is None, "A new task starts with status todo, belongs to the team and has no assignee."
     page = client.get(url, params={"limit": 2, "offset": 2}, headers=asha[0]).json()
     assert page["total"] == 5 and [t["title"] for t in page["items"]] == ["task 2", "task 3"], (
         f"limit=2&offset=2 must give tasks 2 and 3 of 5 (ordered by id), got {page}")
@@ -148,7 +148,7 @@ def test_outsider_gets_404_everywhere(client, team):
         r = client.request(method, path, json=body, headers=cara[0])
         assert r.status_code == 404, (
             f"{method} {path} by an outsider must be 404 (not 403, not 200): a team is invisible to non-members. Got {r.status_code}")
-        assert error_of(r)["code"] == "not_found"
+        assert error_of(r)["code"] == "not_found", "The outsider error code must be not_found."
     assert client.get(f"{url}/{task_id}", headers=asha[0]).json()["title"] == "secret", "The outsider changed nothing."
 
 
@@ -205,9 +205,9 @@ def test_websocket_receives_task_events(client, team):
             "After POST, the team's sockets receive {'event': 'task.created', 'task': <the same JSON as the response>}.")
         client.patch(f"/teams/{team_id}/tasks/{task['id']}", json={"status": "doing"}, headers=ben[0])
         event = receive_json(ws)
-        assert event["event"] == "task.updated" and event["task"]["status"] == "doing"
+        assert event["event"] == "task.updated" and event["task"]["status"] == "doing", "After PATCH the sockets must receive task.updated with the new status."
         client.delete(f"/teams/{team_id}/tasks/{task['id']}", headers=ben[0])
-        assert receive_json(ws) == {"event": "task.deleted", "task_id": task["id"]}
+        assert receive_json(ws) == {"event": "task.deleted", "task_id": task["id"]}, "After DELETE the sockets must receive task.deleted with the task id."
 
 
 def test_websocket_rejects_outsiders_and_bad_tokens(client, team):

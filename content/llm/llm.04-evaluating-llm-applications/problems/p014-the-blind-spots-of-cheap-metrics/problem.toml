@@ -1,0 +1,6 @@
+id = "llm.04.p014"
+title = "The blind spots of cheap metrics"
+tier = "deep"
+kind = "explain"
+topics = ["answer metrics", "blind spots", "evaluation", "explain"]
+minutes = 30

@@ -1,0 +1,6 @@
+id = "llm.02.p001"
+title = "Build the request body"
+tier = "drill"
+kind = "code"
+topics = ["HTTP API", "request body", "messages", "validation"]
+minutes = 25

@@ -1,0 +1,4 @@
+- Reporting the treated before/after change as the effect: it includes the trend.
+- Comparing treated and control only after the policy: it includes the pre-existing level gap.
+- Averaging the individual rows instead of the four cell means (matters when cells are unbalanced).
+- Forgetting that the result is only as good as parallel trends.

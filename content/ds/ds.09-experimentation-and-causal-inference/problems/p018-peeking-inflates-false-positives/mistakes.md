@@ -1,0 +1,4 @@
+- Computing the z-statistic of each batch alone instead of the running total.
+- Forgetting that the false positive is "any look crosses", not "the last look crosses".
+- A Python loop over `sims`.
+- Dividing the running sum by `sqrt(per_look)` at every look: the standard error shrinks with the total sample.

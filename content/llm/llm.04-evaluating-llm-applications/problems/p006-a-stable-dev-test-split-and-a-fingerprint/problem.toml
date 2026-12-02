@@ -1,0 +1,6 @@
+id = "llm.04.p006"
+title = "A stable dev/test split and a fingerprint"
+tier = "drill"
+kind = "code"
+topics = ["evaluation datasets", "hashing", "train/test split", "reproducibility"]
+minutes = 30

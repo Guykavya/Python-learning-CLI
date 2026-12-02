@@ -1,0 +1,6 @@
+id = "ml.05.p012"
+title = "Warm-up then decay"
+tier = "drill"
+kind = "trace"
+topics = ["learning-rate schedule", "warm-up", "linear decay", "trace"]
+minutes = 15

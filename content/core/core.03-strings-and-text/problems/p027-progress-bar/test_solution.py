@@ -35,7 +35,7 @@ def test_complete():
 
 
 def test_half():
-    assert run("50\n100\n") == ["[##########----------] 50% (50/100)"]
+    assert run("50\n100\n") == ["[##########----------] 50% (50/100)"], "At 50 of 100 exactly half of the 20 slots are '#' and half '-', then the percent and the (done/total) counts."
 
 
 def test_bar_always_20():

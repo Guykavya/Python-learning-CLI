@@ -1,0 +1,4 @@
+- Applying "±0.05 is fine" to a 300-user test: the rule of thumb is for large experiments.
+- Saying randomisation "guarantees" balance: it guarantees it on average.
+- Re-running the assignment until the table looks fine.
+- Claiming adjustment fixes any imbalance, including a broken assignment.

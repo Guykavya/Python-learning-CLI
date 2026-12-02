@@ -1,0 +1,6 @@
+id = "ml.05.p025"
+title = "Discordant pairs by hand"
+tier = "deep"
+kind = "code"
+topics = ["paired comparison", "McNemar", "discordant pairs", "accuracy difference", "numpy"]
+minutes = 25

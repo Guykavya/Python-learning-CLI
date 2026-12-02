@@ -1,0 +1,6 @@
+id = "llm.05.p007"
+title = "A tool is a contract"
+tier = "drill"
+kind = "code"
+topics = ["tool calling", "Pydantic", "validation", "error messages"]
+minutes = 30

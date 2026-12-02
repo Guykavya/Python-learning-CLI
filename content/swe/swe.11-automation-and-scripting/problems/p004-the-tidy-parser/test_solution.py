@@ -23,12 +23,12 @@ def test_organize_with_counted_verbose():
     assert ns.command == "organize", "Subcommands need dest='command' so main() knows which one was chosen."
     assert ns.verbose == 2, "-vv must count to 2: action='count'."
     assert ns.folder == Path("Downloads") and isinstance(ns.folder, Path), "Use type=Path for the folder."
-    assert ns.dry_run is False
+    assert ns.dry_run is False, "--dry-run must default to False when the flag is not given."
 
 
 def test_dry_run_short_and_long():
     assert parse("organize", "x", "-n").dry_run is True, "-n is the short form of --dry-run (store_true)."
-    assert parse("organize", "--dry-run", "x").dry_run is True
+    assert parse("organize", "--dry-run", "x").dry_run is True, "The --dry-run flag must set dry_run to True."
 
 
 def test_verbose_defaults_to_zero():
@@ -37,7 +37,7 @@ def test_verbose_defaults_to_zero():
 
 def test_undo_has_only_a_folder():
     ns = parse("undo", "photos")
-    assert ns.command == "undo" and ns.folder == Path("photos")
+    assert ns.command == "undo" and ns.folder == Path("photos"), "The 'undo' command must set command='undo' and the folder as a Path."
     assert exit_code("undo", "photos", "--dry-run") == 2, "undo has no --dry-run option in this tool."
 
 
@@ -60,7 +60,7 @@ def test_help_and_version_exit_0(capsys):
     out = capsys.readouterr().out
     for word in ("organize", "undo", "dupes"):
         assert word in out, f"The help must list the subcommand {word!r}."
-    assert exit_code("--version") == 0
+    assert exit_code("--version") == 0, "--version must exit with code 0."
     assert "tidy 1.0" in capsys.readouterr().out, "--version prints 'tidy 1.0'."
 
 

@@ -25,6 +25,12 @@ default openly instead of relying on hidden behaviour.
 first import in a process. The second `import this` finds the module already
 loaded in `sys.modules` and does nothing.
 
-Key ideas to check: TypeError instead of guessing; errors visible early;
-snake_case, one statement per line, spaces around `=`, meaningful names;
-explicit imports show origin; modules run once per process (sys.modules cache).
+**Checklist: your answer should mention**
+- [ ] ★ `"Marks: " + 87` raises `TypeError` instead of Python guessing a conversion
+- [ ] A guess could be wrong and hide a bug; a loud early error is easier to fix
+- [ ] PEP 8 rewrite: `student_name = "Asha"` and `marks = 87` on separate lines
+- [ ] Two named PEP 8 rules (snake_case, one statement per line, spaces around `=`, clear names)
+- [ ] Explicit: `import platform` then `platform.system()` shows where a name comes from
+- [ ] ★ Zen printed once: a module runs only on first import, then it is cached in `sys.modules`
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

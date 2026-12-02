@@ -13,14 +13,14 @@ def slow(nums):
 
 
 def test_examples():
-    assert smaller_after([5, 2, 6, 1]) == [2, 1, 1, 0]
-    assert smaller_after([]) == [] and smaller_after([3]) == [0]
+    assert smaller_after([5, 2, 6, 1]) == [2, 1, 1, 0], "smaller_after counts strictly smaller values to the right of each position: check [5, 2, 6, 1] gives [2, 1, 1, 0]."
+    assert smaller_after([]) == [] and smaller_after([3]) == [0], "An empty list gives [] and a single value gives [0]."
 
 
 def test_equal_values_are_not_smaller():
     got = smaller_after([-1, -1])
     assert got == [0, 0], f"Equal values are not smaller: expected [0, 0], got {got}. Query prefix(rank), not rank + 1."
-    assert smaller_after([2, 0, 1, 1, 0]) == [4, 0, 1, 1, 0]
+    assert smaller_after([2, 0, 1, 1, 0]) == [4, 0, 1, 1, 0], "Duplicates must not count as smaller: check you use a strict comparison and compress equal values to the same rank."
 
 
 def test_random_against_slow():

@@ -1,0 +1,6 @@
+- Using `value in text` (plain substring): `O-100` is "in" `O-1001`, and `ana@example.com` is "in" `ana@example.com.evil.example`. Match whole tokens.
+- Letting system text count as "from the user": the system prompt contains the customer's address, but the customer did not ask for the email to be sent there by typing it.
+- Forgetting `re.escape`: a dot in `ana@example.com` matches any character.
+- Checking only the first argument: one value from a document is enough to refuse the call.
+- Deciding taint by scanning the text for suspicious words: taint is about **who wrote** the text, and a harmless-looking document is still outside text.
+- Comparing without ignoring case: the model uppercases ids (`o-1001` becomes `O-1001`) and customers type them any way.

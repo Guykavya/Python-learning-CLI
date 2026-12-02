@@ -1,0 +1,4 @@
+A shorter prompt    8 better  1 worse  p=0.039  real
+B bigger chunks     5 better  3 worse  p=0.727  not proven
+C new reranker     12 better  4 worse  p=0.077  not proven
+D typo fix          2 better  0 worse  p=0.500  not proven

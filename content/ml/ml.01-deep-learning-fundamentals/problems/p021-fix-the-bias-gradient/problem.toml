@@ -1,0 +1,7 @@
+id = "ml.01.p021"
+title = "Fix the bias gradient"
+tier = "applied"
+kind = "code"
+topics = ["backpropagation", "bias gradient", "gradient check", "debugging"]
+minutes = 25
+assessment = "fix"

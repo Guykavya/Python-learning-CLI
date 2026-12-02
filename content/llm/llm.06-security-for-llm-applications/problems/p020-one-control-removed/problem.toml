@@ -1,0 +1,6 @@
+id = "llm.06.p020"
+title = "One control removed"
+tier = "deep"
+kind = "trace"
+topics = ["leave-one-out", "defense in depth", "essential controls", "trace"]
+minutes = 30

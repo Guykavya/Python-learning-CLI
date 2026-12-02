@@ -24,9 +24,11 @@ fees = np.select(
 **When `np.vectorize` is fine.** When the per-element work cannot be written with array operations (parsing a messy string, a lookup that may raise an exception) and the data is small, or when speed does not matter and you only want broadcasting.
 
 **Checklist: your answer should mention**
-- [ ] `np.vectorize` calls the **Python function** once per element (a loop in disguise)
+- [ ] ★ `np.vectorize` calls the **Python function** once per element (a loop in disguise)
 - [ ] it is a **convenience** (array interface, broadcasting), not a speed-up
-- [ ] real speed comes from **ufuncs** and array operations running in C
+- [ ] ★ real speed comes from **ufuncs** and array operations running in C
 - [ ] the rewrite with **`np.where` / `np.select`** (masks replace `if`/`elif`)
 - [ ] **measure** both versions and check they give the same results (band edges included)
 - [ ] a case where `np.vectorize` is acceptable (non-arithmetic logic, small data)
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -1,0 +1,6 @@
+id = "llm.03.p003"
+title = "Read a PDF into pages"
+tier = "applied"
+kind = "code"
+topics = ["PDF", "pypdf", "ingestion", "metadata"]
+minutes = 30

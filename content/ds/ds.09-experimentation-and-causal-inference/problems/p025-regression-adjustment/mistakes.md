@@ -1,0 +1,4 @@
+- Reading the effect from the naive difference of group means.
+- Adjusting for a **mediator** or a **collider** (problem p028): that biases the estimate.
+- Forgetting the intercept: the model is forced through the origin.
+- Classical standard errors with non-constant variance: use a robust estimator.

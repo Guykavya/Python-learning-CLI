@@ -38,7 +38,7 @@ def make_post(app, user_id=1, title="Hello", body="text"):
 def test_create(app):
     r = client_for(app, 1).post("/api/posts", json={"title": "  Hello  ", "body": "text"})
     assert r.status_code == 201, f"Creating answers 201, got {r.status_code}."
-    assert r.get_json() == {"id": 1, "title": "Hello", "body": "text", "author_id": 1}
+    assert r.get_json() == {"id": 1, "title": "Hello", "body": "text", "author_id": 1}, "The created post must be returned as JSON with id, title, body and author_id"
     assert r.headers["Location"] == "/api/posts/1", "Add the Location header of the new post (url_for)."
 
 
@@ -64,14 +64,14 @@ def test_list_is_newest_first(app):
     for t in ("a", "b", "c"):
         make_post(app, title=t)
     items = app.test_client().get("/api/posts").get_json()["items"]
-    assert [p["title"] for p in items] == ["c", "b", "a"]
+    assert [p["title"] for p in items] == ["c", "b", "a"], "The list must be sorted newest first: ['c', 'b', 'a']"
 
 
 def test_show_and_404(app):
     make_post(app, title="Hello")
-    assert app.test_client().get("/api/posts/1").get_json()["title"] == "Hello"
+    assert app.test_client().get("/api/posts/1").get_json()["title"] == "Hello", "A post must be readable by id with its title"
     error = assert_error(app.test_client().get("/api/posts/99"), 404, "not_found")
-    assert "99" in error["message"]
+    assert "99" in error["message"], "The 404 error message must mention the id that was not found (99)"
 
 
 def test_patch_changes_only_given_fields(app):
@@ -81,7 +81,7 @@ def test_patch_changes_only_given_fields(app):
     assert r.status_code == 200 and r.get_json() == {"id": 1, "title": "Hello", "body": "new body", "author_id": 1}, (
         f"PATCH changes only the fields that are present; got {r.get_json()}")
     r = c.patch("/api/posts/1", json={"title": "New"})
-    assert r.get_json()["title"] == "New" and r.get_json()["body"] == "new body"
+    assert r.get_json()["title"] == "New" and r.get_json()["body"] == "new body", "An update must change both the title and the body"
     assert c.patch("/api/posts/1", json={}).get_json()["title"] == "New", "An empty patch changes nothing."
 
 
@@ -97,7 +97,7 @@ def test_patch_and_delete_by_another_user_are_403(app):
     other = client_for(app, 2)
     assert_error(other.patch("/api/posts/1", json={"title": "Hacked"}), 403, "forbidden")
     assert_error(other.delete("/api/posts/1"), 403, "forbidden")
-    assert app.test_client().get("/api/posts/1").get_json()["title"] == "Asha's"
+    assert app.test_client().get("/api/posts/1").get_json()["title"] == "Asha's", "The text must be stored as given: do not escape or change it"
 
 
 def test_anonymous_patch_delete_are_401(app):
@@ -115,5 +115,5 @@ def test_missing_post_is_404_for_patch_and_delete(app):
 def test_delete(app):
     make_post(app)
     r = client_for(app, 1).delete("/api/posts/1")
-    assert r.status_code == 204 and r.get_data() == b""
+    assert r.status_code == 204 and r.get_data() == b"", "A delete must return 204 with an empty body"
     assert_error(app.test_client().get("/api/posts/1"), 404, "not_found")

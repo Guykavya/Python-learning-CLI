@@ -33,3 +33,14 @@ substitutions. Do not use it when:
 - the structure nests (brackets, tags, quoted strings inside quoted strings).
 If the regex needs a long comment to be understood and still has edge cases, it is a sign to
 switch tools.
+
+**Checklist: your answer should mention**
+- [ ] a: HTML link regex breaks on other attributes or quotes; use `html.parser`
+- [ ] b: JSON regex misses decimals, strings, nesting; use `json.loads`
+- [ ] c: `^\(.*\)$` accepts `())((()`; use a counter or a stack
+- [ ] d and e: unnecessary; use `line.split(",")` and `name.endswith(".csv")`
+- [ ] ★ For each case: a breaking or showing input and the tool to use instead
+- [ ] ★ Regex has finite memory, so it cannot count unlimited open brackets
+- [ ] Rule: regex for flat, local text patterns; not when string methods, a parser, or nesting fit
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

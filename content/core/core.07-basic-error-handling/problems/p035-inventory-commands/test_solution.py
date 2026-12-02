@@ -57,7 +57,7 @@ def test_one_reply_per_command():
 
 
 def test_empty_and_list():
-    assert run(["   "]) == ["error: empty command"]
+    assert run(["   "]) == ["error: empty command"], "A blank command must give the message 'error: empty command', not a crash."
     assert run(["list"]) == ["empty"], "An empty stock lists as 'empty'."
     assert run(["LIST"], {"b": 1, "a": 2}) == ["a: 2, b: 1"], "Verbs are case-insensitive; list sorted by name."
 
@@ -87,8 +87,8 @@ def test_missing_item():
 def test_remove_too_many_keeps_stock():
     stock = {"apple": 3}
     assert run(["remove apple 4", "remove apple 3"], stock) == [
-        "error: only 3 apple in stock, cannot remove 4", "apple: 0"]
-    assert stock == {"apple": 0}
+        "error: only 3 apple in stock, cannot remove 4", "apple: 0"], "Removing more than is in stock must give the error message and leave the stock; the next remove of exactly 3 works."
+    assert stock == {"apple": 0}, "After the failed remove and the valid one, the stock for apple must be 0."
 
 
 def test_bugs_propagate():

@@ -1,0 +1,6 @@
+id = "ml.05.p028"
+title = "Look at the most confident errors"
+tier = "drill"
+kind = "code"
+topics = ["error analysis", "confidence", "sorting", "numpy", "evaluation"]
+minutes = 20

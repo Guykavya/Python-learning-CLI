@@ -1,0 +1,3 @@
+- Counting `(g,_)` as 3 (forgetting that `pug_` also contains it).
+- Breaking the round-1 tie with the first pair found.
+- Forgetting the `_` at the end of each word when encoding.

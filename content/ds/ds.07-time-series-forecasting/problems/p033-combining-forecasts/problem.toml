@@ -1,0 +1,6 @@
+id = "ds.07.p033"
+title = "Combining forecasts"
+tier = "applied"
+kind = "explain"
+topics = ["forecast combination", "averaging", "backtest", "overfitting weights", "explain"]
+minutes = 30

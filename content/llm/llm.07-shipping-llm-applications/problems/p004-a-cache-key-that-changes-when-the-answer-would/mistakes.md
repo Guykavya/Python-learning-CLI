@@ -1,0 +1,6 @@
+- Leaving the **model id** (or the prompt or index version) out of the key: after a model change, users get the old model's answers until the TTL runs out, and a regression hides behind the cache.
+- Leaving the **scope** out: a personal answer ("your order shipped") cached for everyone is a data leak.
+- Normalising too little (case-sensitive keys split the cache) or too much (stripping digits or `$` would make "orders over $75" and "orders over $7" the same question).
+- Joining the parts with a plain separator: a part that contains the separator makes different situations collide.
+- Using Python's `hash()`: it is randomised per process for strings, so the key changes on every restart and a shared cache never hits.
+- Forgetting `.lower()` **before** the regular expression: `[a-z]` does not match `H`, so capital letters would vanish from the words.

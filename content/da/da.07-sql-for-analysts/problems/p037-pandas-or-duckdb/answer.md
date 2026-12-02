@@ -14,8 +14,11 @@ When a team uses both, keep **one source of truth** for each metric: one SQL fil
 dashboard calls, with the definition in a comment, so that a change is made once and the reports cannot disagree.
 
 **Checklist: your answer should mention**
+- [ ] ★ at least three DuckDB situations and two pandas situations
 - [ ] data fits in memory (or not): pandas for small in-memory data, DuckDB when larger or on files
 - [ ] SQL readability for joins, windows and group questions
 - [ ] Parquet scans read only the needed columns
-- [ ] measure on your own data (several runs, check the answers)
+- [ ] ★ measure on your own data (several runs, check the answers)
 - [ ] one source of truth for the logic of a metric
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

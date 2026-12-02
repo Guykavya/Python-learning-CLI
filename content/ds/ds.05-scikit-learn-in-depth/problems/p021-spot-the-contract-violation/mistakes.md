@@ -1,0 +1,3 @@
+- Reporting two problems for one class (each class here breaks exactly one rule).
+- Forgetting that `Center.fit` returns `None`, so later lines still work and the break looks invisible.
+- Missing that `Refit` changes `mean_` only inside `transform`.

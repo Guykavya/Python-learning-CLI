@@ -25,3 +25,14 @@
    and a user object that is falsy would be confused with "not found". Fix: return `None`
    (and test with `is None`), or raise `LookupError`, or make the caller pass a default:
    `next((u for u in users if u.name == name), None)`.
+
+**Checklist: your answer should mention**
+- [ ] 1: mutable default argument; fix with `tags=None` and a new list inside
+- [ ] 2: bare `except` hides `NameError`, Ctrl+C; fix `except ValueError:`
+- [ ] 3: `type(x) == list` rejects subclasses/tuples and mixes return types; use `isinstance` or none
+- [ ] 4: string `+=` in a loop copies repeatedly; use `"".join(...)`
+- [ ] 5: meaningless name `l` and a hidden comprehension; `paid_orders = [o for o in orders if o.paid]`
+- [ ] 6: mixed return `User`/`False`; return `None`, raise `LookupError`, or use `next(..., None)`
+- [ ] ★ For each snippet: the smell's name, why it hurts, and a Pythonic fix
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -45,7 +45,7 @@ def test_empty_month_is_zero(con, tmp_path):
 def test_sql_is_pruned(con, tmp_path):
     path = write(tmp_path, ["2025-06-02", "2025-06-03"], [5, 7])
     spy = Spy(con)
-    assert june_revenue(spy, path) == 12
+    assert june_revenue(spy, path) == 12, "June revenue must be 5 + 7 = 12: filter the June rows and sum the revenue in the SQL."
     text = " ".join(spy.log).lower()
     assert "read_parquet" in text, "Read the file with read_parquet(...) inside the SQL."
     assert not re.search(r"select\s+\*", text), "Do not SELECT * from the file: name the columns you need (amount, order_time)."

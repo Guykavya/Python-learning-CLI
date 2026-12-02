@@ -27,5 +27,11 @@ Matches:
 the problem shrinks by subtracting 1, so the tree has `n` levels instead of `log n`, and the level sums behave
 differently. Use a recursion tree or expand the recurrence directly instead.
 
-Key ideas to check: compare a with b^d; 1 is n log n; 2 is log n; 3 is n; 4 is n^2; 5 is n; 6 is n; 7 is n^2; 8 is 2^n;
-binary search = 2, double call on n-1 = 8, indexed recursive sum = 6, merge sort = 1; master theorem needs n/b, not n-1.
+**Checklist: your answer should mention**
+- [ ] the master theorem rule: compare `a` with `b^d`
+- [ ] ★ answers: 1 n log n, 2 log n, 3 n, 4 n^2, 5 n, 6 n, 7 n^2, 8 2^n
+- [ ] a justification for each (master theorem or a level-by-level sum)
+- [ ] ★ matches: binary search 2, double call on `n - 1` 8, indexed sum 6, merge sort 1
+- [ ] the master theorem needs `n/b`; with `n - 1` the tree has `n` levels
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

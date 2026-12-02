@@ -1,0 +1,6 @@
+id = "ml.03.p004"
+title = "Multi-channel convolution by hand"
+tier = "applied"
+kind = "code"
+topics = ["Conv2d", "cross-correlation", "padding", "stride", "multi-channel convolution", "F.conv2d referee"]
+minutes = 30

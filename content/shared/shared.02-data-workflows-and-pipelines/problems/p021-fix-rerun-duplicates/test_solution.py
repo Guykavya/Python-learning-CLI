@@ -69,8 +69,8 @@ def setup(tmp_path):
 def test_a_good_night_still_works(setup):
     api, db, cp = setup
     assert run(api.client(), db, cp) == 7, "A normal run loads all 7 orders."
-    assert pages(api.requests) == ["1", "2", "3"]
-    assert ids(db) == list(range(101, 108))
+    assert pages(api.requests) == ["1", "2", "3"], "A good night must request pages 1, 2, 3 once each and store ids 101 to 107."
+    assert ids(db) == list(range(101, 108)), "All seven ids must be stored once after a good night. Check you did not lose or duplicate rows."
     assert table(db)[0] == (101, "shipped", "1.50", 3, "2024-06-01T12:00:00Z"), (
         "The columns must keep their names and values (qty = sum of item quantities)."
     )
@@ -132,7 +132,7 @@ def test_incident_2_crash_in_page_two_resumes_at_page_two(setup):
         "1 vanished, do not 'fix' duplicates by deleting the table at the start of each run."
     )
     assert n == 4, f"The resume returned {n}; it loaded pages 2 and 3: 3 + 1 = 4 orders."
-    assert not cp.exists()
+    assert not cp.exists(), "After a successful run the checkpoint file must be deleted. Check you remove it when the last page is done."
 
 
 def test_crash_while_writing_page_two_resumes_at_page_two(setup):
@@ -148,9 +148,9 @@ def test_crash_while_writing_page_two_resumes_at_page_two(setup):
     assert ids(db) == [101, 102, 103], "The failed page must be rolled back (with conn: does that)."
     api.bad_amount = set()
     before = len(api.requests)
-    assert run(api.client(), db, cp) == 4
-    assert pages(api.requests[before:]) == ["2", "3"]
-    assert ids(db) == list(range(101, 108))
+    assert run(api.client(), db, cp) == 4, "After the crash, the rerun must load the remaining rows only (4). Check you resume from the saved page."
+    assert pages(api.requests[before:]) == ["2", "3"], "The rerun must request pages 2 and 3 only, not page 1 again. Check the checkpoint stores the next page."
+    assert ids(db) == list(range(101, 108)), "After the rerun all ids 101 to 107 must be stored once. Check the writes are upserts."
 
 
 def test_crash_on_the_last_page(setup):
@@ -163,9 +163,9 @@ def test_crash_on_the_last_page(setup):
     )
     api.broken = set()
     before = len(api.requests)
-    assert run(api.client(), db, cp) == 1
-    assert pages(api.requests[before:]) == ["3"]
-    assert ids(db) == list(range(101, 108))
+    assert run(api.client(), db, cp) == 1, "After a crash on the last page, the rerun must load only that page's rows (1)."
+    assert pages(api.requests[before:]) == ["3"], "The rerun must request only page 3. Check the checkpoint is saved after each completed page."
+    assert ids(db) == list(range(101, 108)), "After the rerun all ids 101 to 107 must be stored once. Check for duplicates."
 
 
 def test_network_crash_then_resume_then_full_rerun(setup):

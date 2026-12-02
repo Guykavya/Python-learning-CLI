@@ -30,7 +30,7 @@ def test_good_table_passes():
         "the good table has missing ages, incomes and emails (allowed) and values exactly on the bounds (inclusive): it must pass. "
         "Failing columns: %s." % failing_columns(good()))
     out = SCHEMA.validate(good())
-    assert out.shape == (4, 6)
+    assert out.shape == (4, 6), f"validate must return the table with its shape (4, 6), got {out.shape!r}"
 
 
 def test_extra_columns_are_allowed():

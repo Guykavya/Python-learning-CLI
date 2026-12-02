@@ -1,0 +1,6 @@
+id = "ds.06.p003"
+title = "Linear regression by gradient descent"
+tier = "applied"
+kind = "code"
+topics = ["gradient descent", "standardisation", "stopping rule", "linear regression"]
+minutes = 30

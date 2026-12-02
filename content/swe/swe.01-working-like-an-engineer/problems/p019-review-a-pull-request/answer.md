@@ -10,9 +10,11 @@ Thanks for the PR, and nice that `total()` reuses `discount()` instead of repeat
 Could you also expand the description: *what* problem does this solve and *how* did you test it? A reviewer should not have to guess. Happy to look again after the changes.
 
 **Checklist: your answer should mention**
-- [ ] finds the **float / money** problem and proposes rounding, cents or `Decimal`
+- [ ] ★ finds the **float / money** problem and proposes rounding, cents or `Decimal`
 - [ ] finds the **public rename** (API break) and suggests an alias or a separate PR
 - [ ] notes the **missing tests** and names cases to test
 - [ ] labels each comment (`blocking`, `suggestion`, `nit`); the **nit is marked as a nit**
-- [ ] says **why** and offers a **fix**, not only "this is wrong"
+- [ ] ★ says **why** and offers a **fix**, not only "this is wrong"
 - [ ] kind tone, comments on the code not the person, **something good** is mentioned
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

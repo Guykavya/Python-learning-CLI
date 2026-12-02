@@ -16,13 +16,13 @@ def test_index_and_name_are_kept():
     s = pd.Series([4.0, np.nan, 8.0], index=["a", "b", "c"], name="income")
     filled, _, _ = fill_with_mean(s)
     assert filled.index.tolist() == ["a", "b", "c"] and filled.name == "income", "keep the index and the name."
-    assert filled["b"] == pytest.approx(6.0)
+    assert filled["b"] == pytest.approx(6.0), f"the missing value must become the mean 6.0, got {filled['b']!r}"
 
 
 def test_nothing_missing_changes_nothing():
     s = pd.Series([3.0, 5.0, 10.0])
     filled, before, after = fill_with_mean(s)
-    assert filled.tolist() == [3.0, 5.0, 10.0]
+    assert filled.tolist() == [3.0, 5.0, 10.0], f"nothing is missing, so the values must stay [3.0, 5.0, 10.0], got {filled.tolist()!r}"
     assert before == pytest.approx(after), "with nothing to fill, the two standard deviations are equal."
 
 

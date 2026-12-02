@@ -15,9 +15,11 @@ History B is better.
 - no generated files, caches, secrets or editor files (`.gitignore`)
 
 **Checklist: your answer should mention**
-- [ ] **atomic**: one purpose per commit
-- [ ] each commit **builds and passes tests**
+- [ ] ★ **atomic**: one purpose per commit
+- [ ] ★ each commit **builds and passes tests**
 - [ ] `revert` works on one purpose; mixed commits make it unsafe
 - [ ] `bisect` needs working commits in the middle
 - [ ] messages that say **what and why** (not "wip"), helpful for review
 - [ ] no junk files (`.DS_Store`, caches) in the commits
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

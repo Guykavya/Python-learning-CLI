@@ -1,0 +1,5 @@
+- Showing the model's path spelling instead of the resolved path.
+- Computing the preview once and reusing it after the file changed (stale preview: the person approves something that is no longer true).
+- Using the model's own explanation ("just fixing a typo") as the preview.
+- `old_lines[i]` without checking the length: `IndexError` when the new text has more lines.
+- Reading the file with `open(...)` on the raw `params.path`: bypasses the sandbox.

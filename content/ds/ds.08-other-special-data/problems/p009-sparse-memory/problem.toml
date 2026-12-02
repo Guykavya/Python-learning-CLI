@@ -1,0 +1,6 @@
+id = "ds.08.p009"
+title = "Sparse memory"
+tier = "applied"
+kind = "explain"
+topics = ["sparse matrices", "memory", "CSR", "densification", "explain"]
+minutes = 25

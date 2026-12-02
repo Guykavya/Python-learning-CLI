@@ -1,0 +1,6 @@
+id = "ml.02.p022"
+title = "fit with early stopping"
+tier = "deep"
+kind = "code"
+topics = ["fit", "early stopping", "patience", "best weights", "state_dict", "AdamW"]
+minutes = 40

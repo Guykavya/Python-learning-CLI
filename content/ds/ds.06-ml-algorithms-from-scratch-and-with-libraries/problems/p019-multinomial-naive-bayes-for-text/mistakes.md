@@ -1,0 +1,3 @@
+- Adding `α` only to the numerator: probabilities no longer sum to 1 and nothing matches.
+- Using the share of **words** per class as the prior instead of the share of **documents**.
+- Computing `np.log(0)` for unseen words when `alpha=0`: `-inf` vetoes the class whatever the other words say.

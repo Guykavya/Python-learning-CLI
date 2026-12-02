@@ -1,0 +1,4 @@
+true average effect: 2.0
+mean y0 of adopters: 42.75 | of non-adopters: 11.5
+naive difference: 33.25
+part of it that is NOT the effect: 31.25

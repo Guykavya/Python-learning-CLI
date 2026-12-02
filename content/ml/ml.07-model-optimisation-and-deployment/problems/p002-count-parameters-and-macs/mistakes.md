@@ -1,0 +1,6 @@
+- **Counting biases as MACs** (or forgetting them in the parameters): MACs are the multiplications only; parameters include biases.
+- **Using the input size for a convolution** instead of the output size: the kernel slides over the output positions, so the cost is `out_h * out_w * ...`.
+- **Forgetting that padding and stride change the output size**: `(size + 2 * padding - kernel) // stride + 1`.
+- **Not updating `shape` after `MaxPool2d` and `Flatten`**: the next layer then sees the wrong sizes and the total is wrong.
+- **Counting `ReLU` or `Flatten` as work**: they have no multiply-accumulates.
+- **Running the model on a dummy input to count**: not forbidden, but slower and not what the problem asks; the arithmetic is the exercise.

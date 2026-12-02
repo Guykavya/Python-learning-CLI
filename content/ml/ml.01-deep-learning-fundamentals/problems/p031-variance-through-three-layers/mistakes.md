@@ -1,0 +1,4 @@
+- Using `std` instead of `std²` in the factor (layer 2 would give 5.000 instead of 0.250).
+- Forgetting that `q` carries over: layer 3's `q` is `0.250 · 0.5`, not `0.5`.
+- Using `fan_out` in Xavier's denominator only (`2/150`) instead of `2/(50 + 150)`.
+- Deciding the verdict from the factor instead of from `q`.

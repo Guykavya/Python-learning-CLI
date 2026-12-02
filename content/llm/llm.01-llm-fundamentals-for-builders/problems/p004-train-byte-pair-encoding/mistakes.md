@@ -1,0 +1,4 @@
+- Counting each word once instead of weighting its pairs by the word's frequency.
+- Breaking ties with `Counter.most_common` (first inserted), which gives different merges.
+- Forgetting the end-of-word marker, so `token` inside `tokenizer` and the word `token` are not told apart.
+- Applying the merges in a different order than they were learned when encoding.

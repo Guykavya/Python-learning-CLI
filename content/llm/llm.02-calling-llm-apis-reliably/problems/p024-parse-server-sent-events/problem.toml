@@ -1,0 +1,6 @@
+id = "llm.02.p024"
+title = "Parse server-sent events"
+tier = "drill"
+kind = "code"
+topics = ["streaming", "server-sent events", "generators", "parsing"]
+minutes = 35

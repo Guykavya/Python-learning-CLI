@@ -53,7 +53,18 @@ list.
 
 **5. When inheritance is right.** Use it when the subclass truly **is a** parent and keeps every
 promise of the parent: `class InsufficientFunds(BankError)` is a bank error and can be caught as one;
-`class Dog(Animal)` can be used anywhere an `Animal` is expected; a `class CaseInsensitiveDict(dict)`
-that only changes how keys are stored still behaves like a dict everywhere. The test: "Can I hand my
+`class Dog(Animal)` can be used anywhere an `Animal` is expected. (Be careful with built-ins such as
+`dict`: methods like `dict.update` do not call your overridden `__setitem__`.) The test: "Can I hand my
 object to any code written for the parent, and would that code still be correct?" If the answer is no
 (as for the stack), use composition.
+
+**Checklist: your answer should mention**
+- [ ] ★ The list methods leak: `insert`, `sort`, `s[0] = ...`, `pop(0)` break the stack rule
+- [ ] At least four list methods/operations a stack user should not have
+- [ ] ★ is-a promise is false: a stack forbids what a list allows; `isinstance(s, list)` invites misuse
+- [ ] Composition code: a private `_items` list and only `push`, `pop`, `peek`, `is_empty`, `size`
+- [ ] `pop`/`peek` on empty raise `IndexError` with a clear message
+- [ ] Cost: write small methods, lose free `len`/iteration; gain safety and freedom to change storage
+- [ ] Inheritance is right when the child keeps every promise of the parent (substitution test)
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

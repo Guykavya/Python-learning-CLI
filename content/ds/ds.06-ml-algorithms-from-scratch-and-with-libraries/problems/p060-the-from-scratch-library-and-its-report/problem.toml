@@ -1,0 +1,7 @@
+id = "ds.06.p060"
+title = "The from-scratch library and its report"
+tier = "challenge"
+kind = "code"
+topics = ["project", "from scratch", "estimator classes", "match tests", "report"]
+minutes = 120
+assessment = "build"

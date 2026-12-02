@@ -1,0 +1,6 @@
+id = "llm.01.p005"
+title = "Trace the BPE merges"
+tier = "applied"
+kind = "trace"
+topics = ["byte-pair encoding", "merges", "tie rule", "trace"]
+minutes = 30

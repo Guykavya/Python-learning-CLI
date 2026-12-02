@@ -1,0 +1,6 @@
+id = "ml.03.p019"
+title = "Capture feature maps"
+tier = "drill"
+kind = "code"
+topics = ["feature maps", "forward hooks", "named_modules", "hook removal", "try/finally", "KeyError"]
+minutes = 25

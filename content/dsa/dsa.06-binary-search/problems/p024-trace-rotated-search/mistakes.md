@@ -1,3 +1,5 @@
-- Rounding `mid` the wrong way: `(lo + hi) // 2` rounds down, so with two candidates `mid` is `lo`.
-- Moving `lo` to `mid` instead of `mid + 1` (or `hi` to `mid - 1` instead of `mid`), which belongs to a different template.
-- Stopping the trace one step early or late: write the loop condition next to every line.
+- Comparing `x` with `a[mid]` only, as in a plain search: the array is not fully sorted, so you must first find the sorted half.
+- Mixing the two range tests: the left half uses `a[lo] <= x < a[mid]`, the right half uses `a[mid] < x <= a[hi]`.
+- Using the new `lo` or `hi` in the printed `mid` line: only the arrow part shows the values after the update.
+- Forgetting that the found line has a different format and no `a[mid]` or side text.
+- Mistakes in `mid`: it uses `//` on the current `lo` and `hi`, not on 0 and 7 every time.

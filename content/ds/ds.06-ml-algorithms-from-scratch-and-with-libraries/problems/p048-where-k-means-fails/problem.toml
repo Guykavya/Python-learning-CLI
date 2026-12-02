@@ -1,0 +1,6 @@
+id = "ds.06.p048"
+title = "Where k-means fails"
+tier = "deep"
+kind = "code"
+topics = ["clustering", "k-means", "DBSCAN", "Gaussian mixture", "adjusted Rand index"]
+minutes = 40

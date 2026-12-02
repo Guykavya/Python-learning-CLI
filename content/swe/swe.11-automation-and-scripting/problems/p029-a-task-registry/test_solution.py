@@ -43,13 +43,13 @@ def test_duplicate_name_is_refused():
 
 
 def test_list(capsys):
-    assert main(["list"]) == 0
+    assert main(["list"]) == 0, "'list' must exit with code 0."
     assert capsys.readouterr().out.splitlines() == ["echo", "hello"], "list prints the task names, sorted, one per line."
 
 
 def test_run_writes_status(tmp_path, capsys):
-    assert main(["--status-dir", str(tmp_path), "run", "hello"]) == 0
-    assert "hello from a registered task" in capsys.readouterr().out
+    assert main(["--status-dir", str(tmp_path), "run", "hello"]) == 0, "Running a registered task must exit with code 0."
+    assert "hello from a registered task" in capsys.readouterr().out, "The task's output must be printed to stdout."
     s = status(tmp_path, "hello")
     assert s["ok"] is True and s["result"] == "said hello", "Run the task through run_job so a status file records it."
 
@@ -57,8 +57,8 @@ def test_run_writes_status(tmp_path, capsys):
 def test_extra_args_reach_the_task_untouched(tmp_path, capsys):
     assert main(["--status-dir", str(tmp_path), "run", "echo", "a", "-x", "b"]) == 0, \
         "Words after the task name, even '-x', belong to the task: nargs=argparse.REMAINDER."
-    assert capsys.readouterr().out.strip() == "a -x b"
-    assert status(tmp_path, "echo")["result"] == 3
+    assert capsys.readouterr().out.strip() == "a -x b", "The task must receive its arguments and print its result."
+    assert status(tmp_path, "echo")["result"] == 3, "The status file must record the task's result."
 
 
 def test_new_task_is_available_at_once(tmp_path, capsys):
@@ -66,8 +66,8 @@ def test_new_task_is_available_at_once(tmp_path, capsys):
     def count(args):
         print(len(args))
 
-    assert main(["--status-dir", str(tmp_path), "run", "count", "1", "2"]) == 0
-    assert capsys.readouterr().out.strip() == "2"
+    assert main(["--status-dir", str(tmp_path), "run", "count", "1", "2"]) == 0, "Arguments from the command line must be passed to the task."
+    assert capsys.readouterr().out.strip() == "2", "The task's printed result must be on stdout."
     main(["list"])
     assert "count" in capsys.readouterr().out.split(), "A task registered later appears in list too."
 
@@ -79,7 +79,7 @@ def test_failing_task_is_exit_1_with_failed_status(tmp_path):
 
     assert main(["--status-dir", str(tmp_path), "run", "broken"]) == 1, "A task that raises gives exit code 1 (run_job's code)."
     s = status(tmp_path, "broken")
-    assert s["ok"] is False and "disk not mounted" in s["error"]
+    assert s["ok"] is False and "disk not mounted" in s["error"], "A failing task must be recorded with ok False and the error message."
 
 
 def test_unknown_task_is_exit_2_with_the_list(tmp_path, capsys):
@@ -93,6 +93,6 @@ def test_as_a_real_program(tmp_path):
     r = subprocess.run([sys.executable, solution.__file__, "--status-dir", str(tmp_path), "run", "hello"],
                        capture_output=True, text=True, timeout=30)
     assert r.returncode == 0 and "hello from a registered task" in r.stdout, f"stderr: {r.stderr}"
-    assert (tmp_path / "hello.json").exists()
+    assert (tmp_path / "hello.json").exists(), "The status file for the task must exist after it ran."
     r = subprocess.run([sys.executable, solution.__file__, "run", "nope"], capture_output=True, text=True, timeout=30)
     assert r.returncode == 2, "Keep sys.exit(main()) so 2 reaches the shell."

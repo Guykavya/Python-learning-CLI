@@ -67,7 +67,7 @@ def test_late_ones_are_none():
 def test_failures_are_returned_not_raised():
     boom = KeyError("x")
     result, _, _ = run([returns("ok", 0.01), raises(boom, 0.02)], timeout=1.0)
-    assert result[0] == "ok"
+    assert result[0] == "ok", f"Got {result[0]!r} in slot 0: a call that finishes in time must keep its result."
     assert result[1] is boom, (
         f"Slot 1 holds {result[1]!r}. A call that failed in time gives its exception object "
         "(task.exception()), and gather_within itself must not raise."
@@ -101,7 +101,7 @@ def test_no_tasks_left_behind():
 def test_runs_concurrently():
     fns = [returns(i, 0.1) for i in range(6)]
     result, elapsed, _ = run(fns, timeout=2.0)
-    assert result == list(range(6))
+    assert result == list(range(6)), f"Got {result}: results must stay in input order."
     assert elapsed < 0.4, (
         f"Took {elapsed:.2f}s; six 0.1s calls should overlap (about 0.1s). Create all tasks "
         "first, then wait."

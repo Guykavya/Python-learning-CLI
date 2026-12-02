@@ -1,0 +1,6 @@
+id = "ds.09.p005"
+title = "Significant but not important"
+tier = "drill"
+kind = "trace"
+topics = ["practical significance", "confidence interval", "decision rule", "minimum effect", "trace"]
+minutes = 20

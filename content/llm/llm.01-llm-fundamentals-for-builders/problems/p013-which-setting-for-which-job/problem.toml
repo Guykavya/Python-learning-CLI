@@ -1,0 +1,6 @@
+id = "llm.01.p013"
+title = "Which setting for which job?"
+tier = "deep"
+kind = "explain"
+topics = ["temperature", "top-p", "sampling settings", "determinism", "explain"]
+minutes = 30

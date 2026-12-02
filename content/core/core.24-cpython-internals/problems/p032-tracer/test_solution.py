@@ -141,7 +141,7 @@ def test_library_code_is_not_traced():
 
 def test_generators_are_traced():
     result, events = trace_lines(use_gen)
-    assert result == [2, 4, 6]
+    assert result == [2, 4, 6], "The traced generator must still return its values [2, 4, 6]: the tracer must not change behaviour."
     assert line_counts(events, "use_gen")[3] == 3, "out.append(v) runs once per item."
     assert line_counts(events, "doubles")[2] >= 3, (
         "The generator's frame is traced too: each resume is a new 'call' event for its frame, so return the "
@@ -151,7 +151,7 @@ def test_generators_are_traced():
 
 def test_recursion():
     result, events = trace_lines(fact, 3)
-    assert result == 6
+    assert result == 6, "The traced recursive function must still return 6."
     counts = line_counts(events, "fact")
     assert counts[1] == 3, "Each of the 3 calls fact(3), fact(2), fact(1) tests n <= 1 once."
     assert counts[2] == 1 and counts[3] == 2, "Only fact(1) returns 1; fact(3) and fact(2) recurse."

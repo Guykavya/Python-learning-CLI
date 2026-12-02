@@ -1,0 +1,6 @@
+id = "llm.04.p022"
+title = "How many questions do you need?"
+tier = "applied"
+kind = "trace"
+topics = ["sample size", "statistical power", "evaluation", "trace"]
+minutes = 25

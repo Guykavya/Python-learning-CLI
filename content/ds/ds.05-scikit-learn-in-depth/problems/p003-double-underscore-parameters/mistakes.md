@@ -1,0 +1,3 @@
+- Writing `pipe.set_params(alpha=value)`: the pipeline itself has no parameter `alpha` (ValueError).
+- Using a single underscore: `ridge_alpha`.
+- Building a new pipeline instead of changing the one passed in.

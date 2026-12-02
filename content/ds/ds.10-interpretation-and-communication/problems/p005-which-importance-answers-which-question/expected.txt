@@ -1,0 +1,7 @@
+1. impurity importance
+2. permutation importance (held-out)
+3. grouped permutation importance
+4. drop-column importance
+5. SHAP
+6. coefficients (linear model only)
+7. impurity importance

@@ -91,7 +91,7 @@ def check(n, edges, what):
 
 
 def test_example():
-    assert run("5\n1 2\n2 3\n1 4\n4 5\n") == ["2 6"]
+    assert run("5\n1 2\n2 3\n1 4\n4 5\n") == ["2 6"], "The chain/tree answer is wrong: use an explicit stack, not recursion, and visit each node once."
 
 
 def test_single_vertex():

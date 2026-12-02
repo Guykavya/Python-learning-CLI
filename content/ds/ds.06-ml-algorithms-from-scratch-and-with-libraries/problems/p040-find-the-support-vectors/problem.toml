@@ -1,0 +1,6 @@
+id = "ds.06.p040"
+title = "Find the support vectors"
+tier = "drill"
+kind = "code"
+topics = ["SVM", "support vectors", "margin"]
+minutes = 15

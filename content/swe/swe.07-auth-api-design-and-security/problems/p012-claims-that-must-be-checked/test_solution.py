@@ -70,7 +70,7 @@ def test_nbf_boundary():
     claims = {**GOOD, "nbf": 1000, "exp": 5000}
     assert reason_of(claims, now=969) == "not_yet_valid", "nbf=1000, now=969, leeway 30: 1000 > 999 so the token is not yet valid."
     assert reason_of(claims, now=970) is None, "nbf=1000, now=970: 1000 > 1000 is False, so it is valid (the rule is nbf > now + leeway)."
-    assert reason_of(claims, now=1000) is None
+    assert reason_of(claims, now=1000) is None, "At or after nbf (within the leeway) the token must be accepted: the rule is nbf > now + leeway."
 
 
 @pytest.mark.parametrize("nbf", ["900", None, True])
@@ -115,4 +115,4 @@ def test_order_of_the_checks():
 
 def test_float_times():
     assert reason_of({**GOOD, "exp": 1000.5}, now=1030.4) is None, "Floats work as times."
-    assert reason_of({**GOOD, "exp": 1000.5}, now=1030.5) == "expired"
+    assert reason_of({**GOOD, "exp": 1000.5}, now=1030.5) == "expired", "A token whose exp has passed must give 'expired': check the comparison with fractional times."

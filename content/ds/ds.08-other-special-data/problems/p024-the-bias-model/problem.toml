@@ -1,0 +1,6 @@
+id = "ds.08.p024"
+title = "The bias model"
+tier = "applied"
+kind = "code"
+topics = ["bias model", "shrinkage", "regularised least squares", "rating prediction", "RMSE"]
+minutes = 40

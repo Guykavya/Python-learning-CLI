@@ -1,0 +1,7 @@
+id = "ml.07.p011"
+title = "Why zeros do not shrink the file"
+tier = "deep"
+kind = "explain"
+topics = ["pruning", "sparsity", "dense storage", "structured pruning", "file size", "latency"]
+minutes = 30
+assessment = "explain"

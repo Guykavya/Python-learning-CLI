@@ -1,0 +1,6 @@
+id = "ml.04.p028"
+title = "Count GPT's parameters"
+tier = "drill"
+kind = "trace"
+topics = ["parameter count", "transformer", "weight tying", "embeddings", "LayerNorm", "trace"]
+minutes = 25

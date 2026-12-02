@@ -1,0 +1,5 @@
+feature 0: threshold 2.5, gain 0.250
+feature 1: threshold 2.5, gain 0.250
+chosen feature: 0
+rows left, feature 0: [0, 1]
+rows left, feature 1: [0, 3]

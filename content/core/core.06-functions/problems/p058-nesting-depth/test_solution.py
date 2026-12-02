@@ -41,8 +41,8 @@ def test_deep_chain():
     data = []
     for _ in range(200):
         data = [data]
-    assert depth(data) == 201
+    assert depth(data) == 201, "A chain 201 levels deep must give depth 201: each level adds exactly 1."
 
 
 def test_is_recursive():
-    assert calls_itself("depth")
+    assert calls_itself("depth"), "depth must call itself (recursion) for this exercise."

@@ -1,0 +1,3 @@
+word bigrams: ['at all', 'good at', 'not good']
+char 3-grams of cat: [' ca', 'at ', 'cat']
+unigrams and bigrams together: 7

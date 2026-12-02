@@ -1,0 +1,3 @@
+- Replacing every newline with a space, which glues paragraphs and list items together.
+- Doing the hyphen repair after the wrap repair: the newline is gone and `wa- terproof` stays broken.
+- Collapsing `\n` together with spaces in the last step (`\s+`).

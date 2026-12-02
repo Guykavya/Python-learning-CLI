@@ -1,0 +1,7 @@
+id = "ds.07.p015"
+title = "Explain a backtest result"
+tier = "deep"
+kind = "explain"
+topics = ["backtest", "skill score", "bootstrap interval", "window", "explain"]
+minutes = 35
+assessment = "explain"

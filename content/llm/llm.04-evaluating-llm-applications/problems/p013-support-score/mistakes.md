@@ -1,0 +1,3 @@
+- Counting stop words as content.
+- Treating a changed number as a small difference.
+- Using the set of answer words: repeated unsupported words must count each time.

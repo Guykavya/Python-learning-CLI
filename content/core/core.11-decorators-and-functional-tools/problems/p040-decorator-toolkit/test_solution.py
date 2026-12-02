@@ -41,7 +41,7 @@ def test_timer_records_elapsed():
         return seconds * 2
 
     assert work(3) == 6, "timer must return the function's result."
-    assert work(0.5) == 1
+    assert work(0.5) == 1, "timer must return the function's result on every call: 0.5 doubled is 1."
     assert log == [("work", 3.0), ("work", 0.5)], "Append (name, clock() after - clock() before) for each call."
 
 
@@ -66,7 +66,7 @@ def test_retry_backoff():
     fetch, state = flaky(3)
     fetch = retry(attempts=4, exceptions=(ConnectionError,), delay=1, backoff=2, sleep=waits.append)(fetch)
     assert fetch("a") == "ok a", "The fourth attempt works: return its result."
-    assert state["calls"] == 4
+    assert state["calls"] == 4, "The function must be called exactly four times: three failures then one success."
     assert waits == [1, 2, 4], "Wait delay, then delay*backoff, then delay*backoff**2 ... between attempts."
 
 
@@ -109,13 +109,13 @@ def test_cache_hits_and_info():
         calls.append(n)
         return n * n
 
-    assert square(3) == 9 and square(3) == 9 and square(4) == 16
+    assert square(3) == 9 and square(3) == 9 and square(4) == 16, "cache must return the right results for repeated and new arguments: 3 gives 9 twice and 4 gives 16."
     assert calls == [3, 4], "A repeated call must be answered from the cache."
     assert square.cache_info() == {"hits": 1, "misses": 2, "size": 2}, "cache_info() returns hits, misses and size as a dict."
     square.cache_clear()
     assert square.cache_info() == {"hits": 0, "misses": 0, "size": 0}, "cache_clear() empties the cache and resets the counters."
     square(3)
-    assert calls == [3, 4, 3]
+    assert calls == [3, 4, 3], "After cache_clear() the function must run again for 3, so the body is called a third time."
 
 
 def test_cache_keywords_and_none():
@@ -126,8 +126,8 @@ def test_cache_keywords_and_none():
         calls.append((a, b))
         return None
 
-    assert find(1, b=2) is None
-    assert find(1, b=2) is None
+    assert find(1, b=2) is None, "The first call with a keyword argument must return None, the real result."
+    assert find(1, b=2) is None, "The second call must return None from the cache and not run the body again."
     assert calls == [(1, 2)], "None is a real result: it must be cached too (check `key in store`)."
 
 
@@ -159,7 +159,7 @@ def test_cache_ttl_with_fake_clock():
         calls.append(item)
         return len(calls)
 
-    assert price("pen") == 1
+    assert price("pen") == 1, "The first call computes and returns 1."
     advance(9.9)
     assert price("pen") == 1, "9.9 seconds after storing, the entry is still fresh (ttl=10)."
     advance(0.1)
@@ -243,7 +243,7 @@ def test_rate_limit_window_slides():
     with pytest.raises(RuntimeError):
         ping()         # t = 10: calls at 4 and 10 count
     advance(4)         # t = 14: the call at 4 stops counting
-    assert ping() == "pong"
+    assert ping() == "pong", "A call inside the limit must work and return 'pong'."
 
 
 def test_rate_limit_rejected_calls_do_not_count():
@@ -293,7 +293,7 @@ def test_logger_records_calls_and_results():
     def add(a, b=0):
         return a + b
 
-    assert add(2, b=3) == 5
+    assert add(2, b=3) == 5, "The wrapper must return the function's result: add(2, b=3) is 5."
     assert log == [("call", "add", (2,), {"b": 3}), ("return", "add", 5)], (
         "Record ('call', name, args, kwargs) before and ('return', name, result) after."
     )
@@ -335,7 +335,7 @@ def test_all_use_wraps():
             "Every decorator in the toolkit must use functools.wraps."
         )
         assert wrapped.__wrapped__ is target, "functools.wraps also sets __wrapped__ to the original function."
-        assert wrapped(7) == 7
+        assert wrapped(7) == 7, "The wrapper must still call the original function and return its result."
 
 
 # ---------------------------------------------------------------- stacking
@@ -349,11 +349,11 @@ def test_logger_outside_retry_sees_one_call():
     def get(x):
         return fetch(x)
 
-    assert get("p") == "ok p"
+    assert get("p") == "ok p", "The retried call must return the result of the successful attempt."
     assert log == [("call", "get", ("p",), {}), ("return", "get", "ok p")], (
         "With logger OUTSIDE retry, the logger sees one call: the retries happen inside it."
     )
-    assert waits == [1, 2]
+    assert waits == [1, 2], "The waits between attempts must be 1 and then 2 seconds, each recorded once."
 
 
 def test_retry_outside_logger_sees_every_attempt():
@@ -365,11 +365,11 @@ def test_retry_outside_logger_sees_every_attempt():
     def get(x):
         return fetch(x)
 
-    assert get("p") == "ok p"
+    assert get("p") == "ok p", "The call must return the result of the successful third attempt."
     assert [entry[0] for entry in log] == ["call", "raise", "call", "raise", "call", "return"], (
         "With retry OUTSIDE logger, every attempt goes through the logger."
     )
-    assert log[1] == ("raise", "get", "ConnectionError")
+    assert log[1] == ("raise", "get", "ConnectionError"), "A failed attempt is logged as ('raise', name, exception class name)."
 
 
 def test_cache_outside_rate_limit_saves_quota():
@@ -388,7 +388,7 @@ def test_cache_outside_rate_limit_saves_quota():
     with pytest.raises(RuntimeError):
         lookup("c")
     assert lookup("a") == "A", "A cached answer is still available while the limit is reached."
-    assert calls == ["a", "b"]
+    assert calls == ["a", "b"], "The body must be called only for 'a' and 'b': the repeat of 'a' must come from the cache."
 
 
 def test_timer_outside_cache_measures_hits():
@@ -420,10 +420,10 @@ def test_full_stack_keeps_metadata_and_works():
         """Get x."""
         return fetch(x)
 
-    assert get("q") == "ok q"
-    assert get("q") == "ok q"
+    assert get("q") == "ok q", "The first get must return the good result after one retry."
+    assert get("q") == "ok q", "The second get must return the same result, from the cache."
     assert state["calls"] == 2, "First attempt fails, retry works, then the cache answers the second get."
-    assert waits == [3]
+    assert waits == [3], "Only one wait must have happened: the retry delay of 3 seconds, not for the cached call."
     assert times == [("get", 3), ("get", 0)], "timer is outside retry, so it includes the 3 seconds of (fake) sleep."
-    assert [entry[0] for entry in log] == ["call", "return", "call", "return"]
+    assert [entry[0] for entry in log] == ["call", "return", "call", "return"], "The log must hold one 'call' and one 'return' per get: the retry happens inside the other layers."
     assert get.__name__ == "get" and get.__doc__ == "Get x.", "With wraps in every layer, the name survives five layers."

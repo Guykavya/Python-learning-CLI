@@ -16,7 +16,7 @@ def run(n, k):
 
 def test_example():
     commits = ["c0", "c1", "c2", "c3", "c4", "c5", "c6", "c7"]
-    assert first_bad(commits, lambda c: c in {"c5", "c6", "c7"}) == "c5"
+    assert first_bad(commits, lambda c: c in {"c5", "c6", "c7"}) == "c5", "The first bad commit must be found: c5 is the first of c5, c6, c7."
 
 
 def test_two_commits_need_no_test():
@@ -25,8 +25,8 @@ def test_two_commits_need_no_test():
 
 
 def test_three_commits():
-    assert run(3, 1)[0] == 1
-    assert run(3, 2)[0] == 2
+    assert run(3, 1)[0] == 1, "With the bad commit at index 1 the answer must be 1."
+    assert run(3, 2)[0] == 2, "With the bad commit at index 2 the answer must be 2."
 
 
 def test_every_position_in_a_history_of_1000():

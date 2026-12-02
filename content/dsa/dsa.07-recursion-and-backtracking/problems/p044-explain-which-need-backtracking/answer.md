@@ -15,9 +15,11 @@
 
 **Problem 6 (D).** The same **state** "I am at number `i` and still need `s`" is reached by many different choices, so the recursion tree has **repeated** sub-trees; remembering each state's count gives about 100 x 2,500 = 250,000 states. Plain backtracking would walk up to `2^100` branches, which is hopeless for an input of size 100.
 
-Checklist: your answer should mention
-- [ ] the labels **1 B, 2 D, 3 L, 4 G, 5 B, 6 D, 7 B, 8 L**
+**Checklist: your answer should mention**
+- [ ] ★ the labels **1 B, 2 D, 3 L, 4 G, 5 B, 6 D, 7 B, 8 L**
 - [ ] "list / generate **every**" points to backtracking
-- [ ] "**count**" plus a **repeated state** points to dynamic programming
+- [ ] ★ "**count**" plus a **repeated state** points to dynamic programming
 - [ ] the **size** of the input (`2^100` versus 250,000 states; `n = 100,000` needs a loop)
 - [ ] greedy is safe for problem 4 only because of this particular coin system
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

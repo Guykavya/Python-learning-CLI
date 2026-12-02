@@ -1,0 +1,6 @@
+id = "llm.02.p011"
+title = "A deadline for the whole call"
+tier = "applied"
+kind = "code"
+topics = ["timeouts", "deadline", "retries", "virtual clock"]
+minutes = 45

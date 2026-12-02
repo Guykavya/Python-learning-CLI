@@ -1,0 +1,6 @@
+id = "llm.06.p012"
+title = "The answer is untrusted too"
+tier = "applied"
+kind = "code"
+topics = ["output handling", "markdown images", "link allow-list", "urllib.parse"]
+minutes = 40

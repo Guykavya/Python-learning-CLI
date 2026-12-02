@@ -1,0 +1,6 @@
+id = "ds.07.p004"
+title = "Autocorrelation by hand"
+tier = "drill"
+kind = "code"
+topics = ["autocorrelation", "ACF", "lags", "weekly seasonality"]
+minutes = 25

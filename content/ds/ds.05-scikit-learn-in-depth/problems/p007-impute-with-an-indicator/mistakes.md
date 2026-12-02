@@ -1,0 +1,4 @@
+- `X_test.fillna(X_test.median())`: the test rows are filled with their own median.
+- Forgetting `add_indicator=True`, so the "was missing" signal is lost.
+- Expecting an indicator for every column: only columns with gaps in the training data get one.
+- Returning DataFrames or a tuple of pairs instead of two arrays.

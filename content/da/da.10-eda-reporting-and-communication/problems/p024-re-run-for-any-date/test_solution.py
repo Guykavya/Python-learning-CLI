@@ -26,7 +26,7 @@ def test_last_complete_month():
     s = quick_summary(*base(), "2024-02-14")
     assert s["last_month"] == "2024-01", f"as of 14 February the last complete month is January, got {s['last_month']}"
     assert s["months"] == 1, "only January is complete."
-    assert s["as_of"] == "2024-02-14"
+    assert s["as_of"] == "2024-02-14", "The summary must record the date it was run as of, unchanged: '2024-02-14'."
 
 
 def test_january_values():

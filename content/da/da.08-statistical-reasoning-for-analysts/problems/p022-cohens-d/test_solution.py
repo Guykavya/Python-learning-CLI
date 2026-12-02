@@ -16,5 +16,5 @@ def test_unequal_sizes_weighted():
 
 def test_equal_groups_and_sign():
     x = [3.0, 5.0, 9.0]
-    assert cohens_d(x, x) == 0
+    assert cohens_d(x, x) == 0, "Identical groups have no difference: d must be exactly 0."
     assert cohens_d([5, 6, 7], [1, 2, 3]) == pytest.approx(-cohens_d([1, 2, 3], [5, 6, 7])), "Swapping the groups flips the sign."

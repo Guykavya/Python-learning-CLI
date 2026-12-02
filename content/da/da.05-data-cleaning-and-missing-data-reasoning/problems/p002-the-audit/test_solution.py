@@ -64,7 +64,7 @@ def test_all_missing_column():
     df = pd.DataFrame({"x": [None, None, None], "y": [1, 2, 3]})
     out = audit(df)
     assert is_missing(out.loc["x", "top"]), "a column with nothing in it has top None. Got %r." % out.loc["x", "top"]
-    assert out.loc["x", "missing"] == 3 and out.loc["x", "unique"] == 0 and out.loc["x", "suspect_text"] == 0
+    assert out.loc["x", "missing"] == 3 and out.loc["x", "unique"] == 0 and out.loc["x", "suspect_text"] == 0, f"an all-missing column must report missing 3, unique 0, suspect_text 0, got {out.loc['x', ['missing', 'unique', 'suspect_text']].tolist()!r}"
 
 
 def test_suspect_text_in_a_number_like_column():
@@ -86,7 +86,7 @@ def test_spaces_are_stripped_and_missing_text_is_skipped():
     out = audit(df)
     assert out.loc["v", "suspect_text"] == 1, (
         "strip first (' 12 ' is a number), skip the missing value, count only 'x'. Got %r." % out.loc["v", "suspect_text"])
-    assert out.loc["v", "missing"] == 1 and out.loc["v", "unique"] == 5
+    assert out.loc["v", "missing"] == 1 and out.loc["v", "unique"] == 5, f"v must have 1 missing and 5 unique values, got missing {out.loc['v', 'missing']!r} and unique {out.loc['v', 'unique']!r}"
 
 
 def test_exactly_half_numbers_is_not_number_like():

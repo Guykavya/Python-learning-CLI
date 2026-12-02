@@ -27,3 +27,13 @@ result is declared as the whole union.
   function must never mix the two.
 - **Plain union**: the input may be one of several types but the output does **not** depend on which one it was, or the function
   just branches on `isinstance`. Example: `def show(x: int | str) -> str`.
+
+**Checklist: your answer should mention**
+- [ ] `double_a(5)` is `int` and `double_a("ab")` is `str`; the TypeVar links input to output
+- [ ] `double_u(5)` is only `int | str`, so the union loses the input type
+- [ ] Constraints collapse `MyInt` to `int`; a bound keeps it (`double_b(MyInt(3))` gives `MyInt`)
+- [ ] ★ Constrained TypeVar: the body is checked once per constraint, so `x + x` passes
+- [ ] ★ Bound and union: the checker cannot rule out `int + str`, so it reports an error
+- [ ] One use each: bound (keep subtype), constraints (`AnyStr`), union (output does not depend on input)
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

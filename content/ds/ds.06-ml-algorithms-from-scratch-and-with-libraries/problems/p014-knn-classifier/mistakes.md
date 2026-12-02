@@ -1,0 +1,3 @@
+- Using `np.bincount(nb).argmax()` per row: fails for string labels and is slow in a Python loop.
+- Breaking vote ties towards the nearest neighbour: sensible, but not what scikit-learn does, so it no longer matches.
+- Sorting the distances but returning the sorted distances instead of the indices.

@@ -1,0 +1,6 @@
+- **Not giving `input_names`/`output_names`**: the exporter invents names such as `input.1`; `sess.run(None, {"x": ...})` then fails.
+- **Forgetting `dynamic_axes`**: a batch of 7 raises `Got invalid dimensions for input: x ... Expected: 1` (problem 15).
+- **Leaving the weights in a side file**: the `.onnx` is a few KB and the model is broken when you copy only that file. Use `external_data=False`.
+- **Feeding `float64` arrays**: ONNX Runtime expects `float32` here; NumPy's default is `float64` (the tests use `float32`).
+- **Exporting a model in training mode**: call `model.eval()` first (the test model is already in eval mode); dropout and batch norm differ.
+- **Comparing only the accuracy**: compare the logits (`max |difference|`) and the predicted classes.

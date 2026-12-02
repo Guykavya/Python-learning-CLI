@@ -1,0 +1,3 @@
+- Finding the history problem but not recalculating the cost.
+- Using 300 tokens for the replies but forgetting that **earlier replies are input** on later turns.
+- Treating the five problems as one ("the numbers are rough") instead of naming each.

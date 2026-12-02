@@ -1,0 +1,3 @@
+- Saying "there is no label in a group mean": there is, one share per row, and the share is large for small groups.
+- Proposing to drop the feature without saying how to keep the idea honestly.
+- Forgetting that the new-model case (no mean exists) is a train/serve difference by itself.

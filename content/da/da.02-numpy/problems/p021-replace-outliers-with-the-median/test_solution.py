@@ -42,7 +42,7 @@ def test_fence_values_are_kept():
     x = np.array([-30.0, 0.0, 0.0, 10.0, 20.0, 20.0, 50.0])
     q1, q3 = np.percentile(x, [25, 75])
     iqr = q3 - q1
-    assert (q1 - 1.5 * iqr, q3 + 1.5 * iqr) == (-30.0, 50.0)
+    assert (q1 - 1.5 * iqr, q3 + 1.5 * iqr) == (-30.0, 50.0), "The fences must be q1 - 1.5 * iqr and q3 + 1.5 * iqr; check how you compute the quartiles and the factor."
     cleaned, n = cap_outliers(x)
     assert n == 0, "-30 and 50 lie exactly ON the fences (q1 = 0, q3 = 20, iqr = 20): only values strictly outside are outliers (< and >, not <= and >=)."
     np.testing.assert_array_equal(cleaned, x, err_msg="nothing should change.")

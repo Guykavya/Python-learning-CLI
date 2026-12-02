@@ -1,0 +1,6 @@
+id = "llm.04.p002"
+title = "Token F1"
+tier = "drill"
+kind = "code"
+topics = ["answer metrics", "F1", "precision and recall", "multisets"]
+minutes = 25

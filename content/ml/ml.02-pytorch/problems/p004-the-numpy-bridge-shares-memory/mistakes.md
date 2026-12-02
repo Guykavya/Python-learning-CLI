@@ -1,0 +1,5 @@
+- **Thinking `from_numpy` copies.** Then line 1 would show `[1.0, 2.0, 3.0]` for `shared`.
+- **Thinking `torch.tensor` shares.** `torch.tensor` always copies, so `copied` keeps the original `1.0`.
+- **Thinking `.numpy()` copies.** On a CPU tensor it shares; the `-5.0` shows in `copied`.
+- **Thinking `.float()` shares.** float64 and float32 numbers are stored differently, so a new tensor is made; `n` keeps `6.0`.
+- **Writing `20` instead of `20.0`.** `.tolist()` of a float tensor gives Python floats, printed with `.0`.

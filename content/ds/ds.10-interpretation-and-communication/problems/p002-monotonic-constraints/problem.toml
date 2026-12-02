@@ -1,0 +1,6 @@
+id = "ds.10.p002"
+title = "Monotonic constraints"
+tier = "applied"
+kind = "code"
+topics = ["monotonic constraints", "gradient boosting", "domain knowledge", "model checks"]
+minutes = 35

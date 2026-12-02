@@ -1,0 +1,3 @@
+- Comparing AICs of models with different differencing (`d`): the data differ, so the numbers are not comparable.
+- Picking the model with the highest AIC.
+- Fitting with a constant (`trend="c"`) on some candidates and not on others.

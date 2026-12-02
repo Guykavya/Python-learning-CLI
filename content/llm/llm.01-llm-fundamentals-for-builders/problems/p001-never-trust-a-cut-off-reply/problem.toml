@@ -1,0 +1,6 @@
+id = "llm.01.p001"
+title = "Never trust a cut-off reply"
+tier = "drill"
+kind = "code"
+topics = ["stop reason", "max_tokens", "truncation", "FakeLLM"]
+minutes = 20

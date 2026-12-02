@@ -1,0 +1,7 @@
+id = "llm.02.p005"
+title = "Why is the system prompt not a security boundary?"
+tier = "drill"
+kind = "explain"
+topics = ["system prompt", "prompt injection", "roles", "validation", "explain"]
+minutes = 25
+assessment = "explain"

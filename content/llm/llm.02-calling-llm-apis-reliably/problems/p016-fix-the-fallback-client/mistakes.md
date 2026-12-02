@@ -1,0 +1,3 @@
+- Fixing bug 1 by catching `ServerError` only (the client raises `RetriesExhausted` after its retries, not a bare `ServerError`).
+- Counting a `ContextLengthError` as a breaker failure.
+- Checking `allow()` but not recording the skipped provider in the error list.

@@ -1,0 +1,6 @@
+id = "ml.05.p008"
+title = "Mean pooling with a mask"
+tier = "applied"
+kind = "code"
+topics = ["mean pooling", "attention mask", "frozen features", "linear probe", "padding", "broadcasting"]
+minutes = 25

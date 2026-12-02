@@ -1,0 +1,6 @@
+id = "ml.04.p025"
+title = "Attention ignores order"
+tier = "deep"
+kind = "trace"
+topics = ["self-attention", "permutation equivariance", "positional encoding", "causal mask", "trace"]
+minutes = 25

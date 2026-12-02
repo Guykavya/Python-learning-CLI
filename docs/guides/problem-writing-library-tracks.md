@@ -54,7 +54,7 @@ pNNN-slug/
 ```
 
 Trace: `problem.md` holds the code, `expected.txt` the exact output. Explain: `answer.md` holds the model
-answer and ends with a checklist of terms. `learn start` gives the learner **only** `starter.py`
+answer and ends with the ★ checklist and "Rate yourself" line described in [authoring.md](authoring.md). `learn start` gives the learner **only** `starter.py`
 (as `solution.py`) and `problem.md` (R1). Remember it when you write the statement.
 
 ### The four rules that decide whether a library problem is fair

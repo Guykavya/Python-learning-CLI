@@ -22,10 +22,12 @@ completed by jobs that had **started**, which hides every cancellation. Possibly
 time zones. The definition fixes each choice.
 
 **Checklist: your answer should mention**
-- [ ] numerator and denominator, with the numerator a subset of the denominator
+- [ ] ★ numerator and denominator, with the numerator a subset of the denominator
 - [ ] the date basis (created_at or another timestamp, named)
 - [ ] the time zone (IST or UTC, named)
 - [ ] a half-open period (start included, end excluded)
-- [ ] which statuses are in or out of the denominator (pending, cancelled, failed)
+- [ ] ★ which statuses are in or out of the denominator (pending, cancelled, failed)
 - [ ] immature jobs (too recent to have finished) handled by a rule
 - [ ] an owner and a version
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

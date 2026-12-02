@@ -25,3 +25,13 @@ saved = {name: list(group) for name, group in groupby(sorted(sales), key=lambda 
 with a dict is O(n) time and does not need a sort. It also works on an infinite or very long
 stream (memory is one entry per key). `groupby` is the better tool when the data is already grouped,
 or when I need the items of each group in order.
+
+**Checklist: your answer should mention**
+- [ ] ★ `groupby` groups only neighbouring items with the same key, so `tea` appears twice
+- [ ] Sorting puts equal keys next to each other, giving one group per key
+- [ ] Sorting costs O(n log n) and a full list; not needed when data already arrives grouped
+- [ ] ★ Each `group` reads from the shared iterator; moving to the next key uses up the old group
+- [ ] Fix: turn each group into a list before moving on (`{name: list(group) ...}`)
+- [ ] A dict of totals is better for unsorted data: one O(n) pass, no sort
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

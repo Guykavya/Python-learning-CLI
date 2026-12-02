@@ -16,8 +16,8 @@ def engine(tmp_path):
 
 
 def test_success_path(engine):
-    assert lookup(engine, 1) == "Asha"
-    assert engine.pool.checkedout() == 0
+    assert lookup(engine, 1) == "Asha", "A lookup for an existing user must return the name."
+    assert engine.pool.checkedout() == 0, f"{engine.pool.checkedout()} connection(s) still checked out after the lookup: close it (use a with block) on every path."
 
 
 def test_error_path_returns_the_connection(engine):
@@ -31,7 +31,7 @@ def test_ten_calls_some_failing(engine):
         user = 1 if i % 2 == 0 else 100 + i
         try:
             if user == 1:
-                assert lookup(engine, user) == "Asha"
+                assert lookup(engine, user) == "Asha", "The lookup for user 1 must still return Asha after earlier failures."
             else:
                 with pytest.raises(KeyError):
                     lookup(engine, user)
@@ -43,4 +43,4 @@ def test_ten_calls_some_failing(engine):
 def test_keyerror_carries_the_id(engine):
     with pytest.raises(KeyError) as e:
         lookup(engine, 42)
-    assert e.value.args == (42,)
+    assert e.value.args == (42,), "KeyError must carry the missing id as its argument: raise KeyError(user_id)."

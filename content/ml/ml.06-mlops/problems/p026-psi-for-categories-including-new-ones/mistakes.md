@@ -1,0 +1,6 @@
+- **Looping only over `ref_shares`**: a new category in the window is ignored, and the biggest change goes unnoticed.
+- **Looping only over the window's categories**: a category that vanished is ignored.
+- **`ref_shares[c]`** (a `KeyError` for the new category) instead of `.get(c, 0.0)`.
+- **Skipping `eps` on the reference side**: `ln(q / 0)` is infinity; both sides need the floor.
+- **Not sorting the union**: the result is the same, but sets have no stable order, so debugging output changes between runs.
+- **Dividing by the number of categories** instead of the window length when computing `q`.

@@ -32,11 +32,11 @@ def test_lowercase_z():
 
 
 def test_accented():
-    assert run("é\n") == ["Code point: 233", "Unicode: U+00E9", "Next: ê"]
+    assert run("é\n") == ["Code point: 233", "Unicode: U+00E9", "Next: ê"], "é is one character with code 233: use ord(), format with 04X, and chr(ord(c) + 1) for the next one."
 
 
 def test_rupee():
-    assert run("₹\n") == ["Code point: 8377", "Unicode: U+20B9", "Next: ₺"]
+    assert run("₹\n") == ["Code point: 8377", "Unicode: U+20B9", "Next: ₺"], "₹ has code 8377 (U+20B9): do not assume ASCII, ord() and chr() work for any character."
 
 
 def test_emoji_more_than_four_digits():

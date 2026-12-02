@@ -1,0 +1,4 @@
+- **Dropping the token that crosses `p`** (using the mass *including* it): `top_p=0.8` would keep only 0 and 1.
+- **Not renormalising**: printing 0.5000 0.2000 0.1500.
+- **Rounding before dividing**: compute `0.5 / 0.85 = 0.588235…` and only then round to `0.5882`.
+- **`top_p=0.3` keeping nothing**: the first token is always kept.

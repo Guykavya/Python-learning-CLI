@@ -1,0 +1,5 @@
+- **`hidden.mean(1)`**: averages the padding too; the vector of a sentence changes with the length of its batch.
+- **Dividing by `T`** instead of the number of real tokens: a short sentence in a long batch gets a vector that is too small.
+- **Mask shape `(B, T)` times `(B, T, C)`**: a broadcasting error, or worse, a silent wrong broadcast when `T == C`.
+- **Integer division**: an integer mask sum divided into float sums is fine in torch, but convert the mask to the hidden dtype anyway.
+- **`nan` for an all-padding row**: clamp the divisor.

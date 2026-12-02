@@ -1,0 +1,6 @@
+id = "llm.03.p012"
+title = "Keyword or vector: which for which question?"
+tier = "applied"
+kind = "explain"
+topics = ["keyword search", "vector search", "hybrid retrieval", "explain"]
+minutes = 30

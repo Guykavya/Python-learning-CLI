@@ -26,11 +26,11 @@ def test_python_name_is_accepted_too(client):
     assert r.status_code == 201, (
         f"'user_name' must work as well; got {r.status_code}: {r.text}. "
         "An alias alone accepts ONLY the alias: add model_config = ConfigDict(populate_by_name=True).")
-    assert r.json() == {"user_name": "ravi", "age": 30, "bio": "hi"}
+    assert r.json() == {"user_name": "ravi", "age": 30, "bio": "hi"}, f"The response must use the Python field names user_name, age, bio; got {r.json()}"
 
 
 def test_model_in_python_accepts_both_names():
-    assert SignupIn(userName="abc", age=20).user_name == "abc"
+    assert SignupIn(userName="abc", age=20).user_name == "abc", "The alias userName must be accepted when building the model."
     assert SignupIn(user_name="abc", age=20).user_name == "abc", "populate_by_name lets Python code use the field name."
 
 

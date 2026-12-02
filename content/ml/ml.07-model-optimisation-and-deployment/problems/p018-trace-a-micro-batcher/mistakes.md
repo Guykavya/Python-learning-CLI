@@ -1,0 +1,6 @@
+- **Excluding request 2** (arrival 1.0) because it is "not before" the deadline: an arrival exactly at `start + max_wait` joins.
+- **Starting batch 1 at 0.0 although it is full**: it begins when the last member arrives (1.0), not at the start and not after the wait.
+- **Starting batch 2 at 1.5** (its request's arrival): the worker is busy until 6.0.
+- **Not waiting for the lone request 4**: a partial batch begins at `start + max_wait`, here 11.0.
+- **Latency from the batch start**: it is `done - arrival` of each request.
+- **Formatting**: times use one decimal, the mean two (`6.00`); the request list prints with Python's brackets.

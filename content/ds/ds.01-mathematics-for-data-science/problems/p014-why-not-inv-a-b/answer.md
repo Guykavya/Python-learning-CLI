@@ -7,7 +7,9 @@
 **Many right-hand sides.** If you need `x` for many different `b` with the same `A`, factorise once and reuse the factors (`scipy.linalg.lu_factor` / `lu_solve`): each extra `b` costs only `O(n^2)`. To time this fairly, repeat each call several times and take the **best** time with the chapter's `best_of`, because a single timing includes noise from the operating system.
 
 **Checklist: your answer should mention**
-- [ ] `inv` does about three times the work of `solve` (a whole matrix instead of one vector)
-- [ ] the inverse and the product add rounding error: `solve` is more accurate
+- [ ] ★ `inv` does about three times the work of `solve` (a whole matrix instead of one vector)
+- [ ] ★ the inverse and the product add rounding error: `solve` is more accurate
 - [ ] factorise once and reuse for many `b`
 - [ ] timing with `best_of` (best of several repeats)
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

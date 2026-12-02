@@ -1,0 +1,6 @@
+id = "ml.01.p014"
+title = "Two Adam steps by hand"
+tier = "applied"
+kind = "trace"
+topics = ["Adam", "bias correction", "optimiser", "trace"]
+minutes = 20

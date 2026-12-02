@@ -1,0 +1,3 @@
+- Appending the level **after** the update: the one-step forecast would already know `y[t]`.
+- `level0 = y[0]` hard-wired: the tests pass other starts.
+- Returning a forecast that changes with the horizon: SES forecasts are flat.

@@ -1,0 +1,3 @@
+- Rounding down (the sample would be too small).
+- Using the sd of the scores instead of the sd of the paired differences.
+- Expecting the sample size to double when the effect halves.

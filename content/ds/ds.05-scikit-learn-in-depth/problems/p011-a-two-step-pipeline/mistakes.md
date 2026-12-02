@@ -1,0 +1,3 @@
+- Putting the model first, or the scaler after it.
+- Returning a fitted pipeline.
+- Forgetting to pass `alpha` to `Ridge`.

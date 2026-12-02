@@ -1,0 +1,6 @@
+id = "llm.03.p024"
+title = "Trace a fusion"
+tier = "deep"
+kind = "trace"
+topics = ["rank fusion", "RRF", "hybrid retrieval", "trace"]
+minutes = 20

@@ -29,7 +29,7 @@ LOCKED = sqlite3.OperationalError("database is locked")
 
 def test_success_first_time():
     log, connect = setup()
-    assert run_in_transaction(connect, lambda db: 42, sleep=lambda s: None) == 42
+    assert run_in_transaction(connect, lambda db: 42, sleep=lambda s: None) == 42, "The function must return what the work function returned."
     assert log == ["commit", "close"], f"One attempt: commit, then close. Got {log}."
 
 
@@ -43,7 +43,7 @@ def test_retries_a_locked_database_with_backoff():
             raise LOCKED
         return "done"
 
-    assert run_in_transaction(connect, work, attempts=5, sleep=waits.append) == "done"
+    assert run_in_transaction(connect, work, attempts=5, sleep=waits.append) == "done", "After two locked failures the third attempt must succeed and its result be returned."
     assert len(calls) == 3 and waits == [0.05, 0.1], f"Two failures: sleeps 0.05 and 0.1; got {waits}."
     assert log == ["rollback", "close", "rollback", "close", "commit", "close"], (
         f"Roll back and close after each failed attempt, commit on success. Got {log}.")
@@ -61,7 +61,7 @@ def test_gives_up_after_the_last_attempt():
         run_in_transaction(connect, work, attempts=3, sleep=waits.append)
     assert len(calls) == 3, "attempts=3 means three runs of work."
     assert waits == [0.05, 0.1], "No sleep after the last attempt."
-    assert "commit" not in log
+    assert "commit" not in log, "Nothing may be committed when every attempt failed."
 
 
 @pytest.mark.parametrize("error", [ValueError("bad data"), sqlite3.IntegrityError("UNIQUE constraint failed: t.x"),
@@ -77,7 +77,7 @@ def test_other_errors_are_not_retried(error):
     with pytest.raises(type(error)):
         run_in_transaction(connect, work, sleep=waits.append)
     assert len(calls) == 1 and waits == [], f"{error!r} must be raised at once, without a retry or a sleep."
-    assert log == ["rollback", "close"]
+    assert log == ["rollback", "close"], "A non-lock error must roll back and close once, with no retry."
 
 
 def test_work_is_never_repeated_after_a_commit():
@@ -136,5 +136,5 @@ def test_with_real_sqlite_and_a_blocking_writer(tmp_path):
         return sqlite3.connect(path, timeout=0.05)
 
     run_in_transaction(connect, lambda db: db.execute("INSERT INTO t VALUES (1)"), attempts=5, sleep=sleep)
-    assert len(waits) == 2
-    assert setup_db.execute("SELECT COUNT(*) FROM t").fetchone()[0] == 1
+    assert len(waits) == 2, "Two locked attempts must cause exactly two sleeps before the third works."
+    assert setup_db.execute("SELECT COUNT(*) FROM t").fetchone()[0] == 1, "The insert must be committed exactly once."

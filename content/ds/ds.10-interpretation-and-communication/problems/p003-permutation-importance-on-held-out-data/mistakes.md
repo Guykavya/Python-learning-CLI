@@ -1,0 +1,3 @@
+- Saying permutation importance is "more accurate": it answers a **different question** (reliance of accuracy on the feature), it is not a better version of the same number.
+- Computing permutation importance on the **training** data: a memorising model gives noise columns credit again.
+- Reading "importance" as "effect": neither measure says that changing the feature would change default.

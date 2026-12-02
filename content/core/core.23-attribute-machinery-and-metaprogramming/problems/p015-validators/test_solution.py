@@ -24,7 +24,7 @@ def test_valid_values_are_stored_per_instance():
     assert (a.size, a.price, a.label) == ("M", 19.5, "summer"), (
         "a's values changed when b was set. Store values per instance (instance.__dict__), not on the descriptor."
     )
-    assert (b.size, b.price, b.label) == ("L", 30, "winter")
+    assert (b.size, b.price, b.label) == ("L", 30, "winter"), "b's values must be stored on b only: keep them in instance.__dict__, one per instance."
 
 
 def test_validator_is_abstract():

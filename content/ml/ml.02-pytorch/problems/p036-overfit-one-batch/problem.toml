@@ -1,0 +1,6 @@
+id = "ml.02.p036"
+title = "Overfit one batch"
+tier = "drill"
+kind = "code"
+topics = ["debugging", "overfit one batch", "deepcopy", "Adam", "sanity check"]
+minutes = 20

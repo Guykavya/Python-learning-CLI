@@ -1,0 +1,4 @@
+slot 1: 4 requests
+slot 3: 4 requests
+slot 7: 4 requests
+busiest slot: 4 | slots used: 3

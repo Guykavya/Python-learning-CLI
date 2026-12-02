@@ -18,7 +18,7 @@ def test_columns_order_and_counts():
     assert list(t.columns) == ["device", "step", "n_prev", "n", "rate %", "CI low", "CI high"], f"columns, got {list(t.columns)}"
     assert list(zip(t["device"], t["step"])) == [("desktop", "view"), ("desktop", "cart"), ("mobile", "view"), ("mobile", "cart")], "segments ascending, steps in the given order."
     assert t["n_prev"].tolist() == [10, 8, 100, 60] and t["n"].tolist() == [8, 4, 60, 30], "n_prev is the previous step (all sessions for the first step)."
-    assert t["rate %"].tolist() == pytest.approx([80.0, 50.0, 60.0, 50.0])
+    assert t["rate %"].tolist() == pytest.approx([80.0, 50.0, 60.0, 50.0]), "rate % is n divided by n_prev times 100: 80, 50, 60, 50 here."
 
 
 def test_wilson_limits():
@@ -34,4 +34,4 @@ def test_empty_previous_step_gives_nan_not_a_crash():
     t = step_rates(df, "device", STEPS)
     assert t.loc[0, "rate %"] == 0.0, "0 of 5 viewed: rate 0."
     assert t.loc[1, ["rate %", "CI low", "CI high"]].isna().all(), "no sessions viewed: the cart rate is undefined (NaN)."
-    assert t.loc[1, "n_prev"] == 0
+    assert t.loc[1, "n_prev"] == 0, "When nobody reached the previous step, n_prev must be 0, not missing."

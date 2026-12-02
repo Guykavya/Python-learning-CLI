@@ -1,0 +1,6 @@
+id = "ml.04.p012"
+title = "The bigram table, learned"
+tier = "applied"
+kind = "code"
+topics = ["bigram", "nn.Embedding", "cross-entropy", "maximum likelihood", "training loop", "baseline"]
+minutes = 30

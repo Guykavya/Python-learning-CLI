@@ -1,0 +1,6 @@
+id = "llm.01.p018"
+title = "Retry with validation"
+tier = "applied"
+kind = "code"
+topics = ["validation", "retries", "billed input", "FakeLLM"]
+minutes = 40

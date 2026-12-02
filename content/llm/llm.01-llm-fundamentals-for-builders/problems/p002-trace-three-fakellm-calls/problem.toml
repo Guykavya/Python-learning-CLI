@@ -1,0 +1,7 @@
+id = "llm.01.p002"
+title = "Trace three FakeLLM calls"
+tier = "drill"
+kind = "trace"
+topics = ["FakeLLM", "usage", "stop reason", "latency", "trace"]
+minutes = 25
+assessment = "trace"

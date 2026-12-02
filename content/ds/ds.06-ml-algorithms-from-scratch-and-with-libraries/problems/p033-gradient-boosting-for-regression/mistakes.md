@@ -1,0 +1,4 @@
+- Fitting every tree to `y` instead of to the residuals: all trees are the same.
+- Forgetting the learning rate in `predict` while using it in `fit` (or the other way round).
+- Starting from 0 instead of the mean: the first trees waste their work on the offset (and nothing matches).
+- In `staged_predict`, `F += ...` on the array just yielded: every yielded stage ends up being the last one.

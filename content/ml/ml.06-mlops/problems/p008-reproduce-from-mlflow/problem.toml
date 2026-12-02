@@ -1,0 +1,6 @@
+id = "ml.06.p008"
+title = "Reproduce from MLflow"
+tier = "deep"
+kind = "code"
+topics = ["MLflow", "reproducibility", "param types", "data hash tag", "pickled model artifact"]
+minutes = 40

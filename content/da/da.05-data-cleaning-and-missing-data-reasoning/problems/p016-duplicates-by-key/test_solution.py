@@ -22,7 +22,7 @@ def test_largest_order_value_survives_and_labels_are_kept():
 def test_tie_goes_to_the_later_row():
     kept, _ = dedupe_by_key(sample(), "email", "sent")
     assert kept.loc[5, "score"] == 9, "rows 2 and 5 of a@x tie on sent = 12; the LATER row (5) must survive."
-    assert 2 not in kept.index
+    assert 2 not in kept.index, f"row 2 must be removed (the tie goes to the later row), but index is {kept.index.tolist()!r}"
 
 
 def test_kept_is_not_sorted_by_the_ordering_column():
@@ -42,8 +42,8 @@ def test_one_row_per_key_and_nothing_lost():
 
 def test_columns_and_values_are_unchanged():
     kept, removed = dedupe_by_key(sample(), "email", "sent")
-    assert list(kept.columns) == ["email", "score", "sent"] and list(removed.columns) == ["email", "score", "sent"]
-    assert removed["score"].tolist() == [3, 7, 6]
+    assert list(kept.columns) == ["email", "score", "sent"] and list(removed.columns) == ["email", "score", "sent"], f"kept and removed must both keep the columns email, score, sent, got {list(kept.columns)!r} and {list(removed.columns)!r}"
+    assert removed["score"].tolist() == [3, 7, 6], f"the removed rows must have scores [3, 7, 6], got {removed['score'].tolist()!r}"
 
 
 def test_dates_as_ordering_column_and_non_default_index():
@@ -52,7 +52,7 @@ def test_dates_as_ordering_column_and_non_default_index():
         index=[100, 101, 102])
     kept, removed = dedupe_by_key(df, "id", "when")
     assert kept.index.tolist() == [100, 101], "u1: 2024-03-01 is newer than 2024-02-01. Got %s." % kept.index.tolist()
-    assert removed.index.tolist() == [102]
+    assert removed.index.tolist() == [102], f"only the older u1 row (index 102) must be removed, got {removed.index.tolist()!r}"
 
 
 def test_no_duplicates_means_nothing_removed():

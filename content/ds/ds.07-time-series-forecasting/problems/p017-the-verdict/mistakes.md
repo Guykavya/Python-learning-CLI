@@ -1,0 +1,4 @@
+- `if point > 0: "beats"`: ignores the interval, the exact mistake this chapter warns about.
+- Returning "worse" when the interval merely contains 0.
+- Raising the original error without the model name.
+- Using a different seed or `n_boot`: verdicts near the boundary can then flip between runs.

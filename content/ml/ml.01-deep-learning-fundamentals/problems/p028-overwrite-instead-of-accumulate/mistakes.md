@@ -1,0 +1,5 @@
+- **Thinking `x * x` writes once.** `self` and `other` are the same object, so `give` runs twice on `x` in one `_backward`.
+- **Getting 6 for the bug** (`3 + 3`). With `=`, the second write replaces the first: 3.
+- **Getting 4 for the bug** (`1 + 3`). The bug overwrites the 1 that `y` gave as well.
+- **Predicting 14 for the double backward.** Only `y.grad` is reset to 1; `m.grad` grows to 2, so `m` sends `3·2` twice: `8 + 12 = 20`.
+- **Forgetting the two leading spaces** on the `after` lines. The checker compares whole lines.

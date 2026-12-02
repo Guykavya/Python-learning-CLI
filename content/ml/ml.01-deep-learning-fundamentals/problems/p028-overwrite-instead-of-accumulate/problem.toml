@@ -1,0 +1,6 @@
+id = "ml.01.p028"
+title = "Overwrite instead of accumulate"
+tier = "deep"
+kind = "trace"
+topics = ["autograd", "gradient accumulation", "zero_grad", "chain rule", "trace"]
+minutes = 25

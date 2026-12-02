@@ -12,15 +12,13 @@ Entries as lists `[priority, count, task]` are compared field by field: first th
 
 To change a priority in `O(log n)` without stale entries, the heap must know **where each item is** (a dictionary from item to index that is updated at every swap): this is the **indexed heap**. After the change the item is moved up or down from its own position.
 
-## Checklist
-
-Your answer should mention
+**Checklist: your answer should mention**
 - [ ] the heap rule: every parent is `<=` its children, so the root is the minimum
-- [ ] `heap[3] = 0` puts a smaller value below a bigger parent: the rule is broken at that edge
-- [ ] `heappop` looks only at the root and at the sift path: it cannot see a violation deep in the heap
+- [ ] ★ `heap[3] = 0` puts 0 below its bigger parent 3: the rule is broken at that edge
+- [ ] ★ `heappop` looks only at the root and the sift path, so it cannot see the hidden 0
 - [ ] the real output: the pops are `[1, 2, 3, 0, 4, 5, 7]`, not sorted
-- [ ] lazy deletion: mark the old entry, push a new one; cost `O(log n)` per change, stale entries stay until they surface
-- [ ] repair by `heapq.heapify`: `O(n)`; or repair one position from its index in `O(log n)`
-- [ ] changing the task field of a `[priority, count, task]` entry is safe: the comparison never reaches it
-- [ ] changing the priority field is not safe: it changes comparisons
-- [ ] an indexed heap keeps a dictionary item -> position, so a change costs `O(log n)` without stale entries
+- [ ] two fixes: lazy deletion (mark, push new; `O(log n)`, stale entries) or `heapify` (`O(n)`)
+- [ ] changing the task field of `[priority, count, task]` is safe; the priority field is not
+- [ ] an indexed heap (dict item -> position) repairs one position in `O(log n)`
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

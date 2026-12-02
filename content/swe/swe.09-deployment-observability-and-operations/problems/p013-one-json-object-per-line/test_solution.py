@@ -63,7 +63,7 @@ def test_fixed_keys_cannot_be_forged():
     data = json.loads(line_of(record("x", fields={"level": "DEBUG", "request_id": "forged-id", "msg": "innocent", "ok": 1})))
     assert data["level"] == "INFO" and data["request_id"] == "real-id-0001" and data["msg"] == "x", \
         "A field named like a fixed key must be ignored: otherwise a caller (or an attacker's input) can forge the level or the request id."
-    assert data["ok"] == 1
+    assert data["ok"] == 1, "A normal extra field (ok=1) must still be added to the record while the reserved names are ignored."
 
 
 def test_exception_is_one_string_on_one_line():
@@ -75,14 +75,14 @@ def test_exception_is_one_string_on_one_line():
     assert "\n" not in line, "A record must be ONE line: json.dumps escapes the newlines of the traceback."
     data = json.loads(line)
     assert data["exception"].startswith("Traceback (most recent call last):"), "The traceback goes into an 'exception' string."
-    assert data["exception"].rstrip().endswith("RuntimeError: simulated bug while building the invoice")
+    assert data["exception"].rstrip().endswith("RuntimeError: simulated bug while building the invoice"), "An exception must be written as a traceback text ending with the exception line."
     assert list(data)[-1] == "exception", "The exception key is added last."
 
 
 def test_messages_with_newlines_stay_on_one_line():
     line = line_of(record("two\nlines\r\nhere"))
     assert "\n" not in line and "\r" not in line, "Line breaks inside a message must be escaped, or a user could forge a second log line."
-    assert json.loads(line)["msg"] == "two\nlines\r\nhere"
+    assert json.loads(line)["msg"] == "two\nlines\r\nhere", "Newlines in the message must be escaped by json.dumps so one record stays on one line."
 
 
 def test_values_json_cannot_write():
@@ -93,7 +93,7 @@ def test_values_json_cannot_write():
 
 
 def test_unicode_survives():
-    assert json.loads(line_of(record("café ☕ 日本語")))["msg"] == "café ☕ 日本語"
+    assert json.loads(line_of(record("café ☕ 日本語")))["msg"] == "café ☕ 日本語", "Non-ASCII text must survive the round trip through JSON unchanged."
 
 
 def test_configure_logging_installs_one_json_handler(root_logging):
@@ -109,7 +109,7 @@ def test_configure_logging_installs_one_json_handler(root_logging):
     lines = stream.getvalue().splitlines()
     assert len(lines) == 1, f"INFO is below WARNING: expected one line, got {lines}"
     data = json.loads(lines[0])
-    assert (data["level"], data["msg"], data["request_id"], data["disk"]) == ("WARNING", "careful", "abc-request-1", "93%")
+    assert (data["level"], data["msg"], data["request_id"], data["disk"]) == ("WARNING", "careful", "abc-request-1", "93%"), "level, msg, request_id and extra fields must all be present in the record."
 
 
 def test_configure_logging_defaults_to_stdout(root_logging, capsys):

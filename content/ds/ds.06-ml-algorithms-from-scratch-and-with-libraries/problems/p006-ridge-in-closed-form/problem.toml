@@ -1,0 +1,6 @@
+id = "ds.06.p006"
+title = "Ridge in closed form"
+tier = "drill"
+kind = "code"
+topics = ["ridge", "L2 penalty", "intercept", "centring"]
+minutes = 20

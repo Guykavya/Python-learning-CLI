@@ -1,0 +1,6 @@
+id = "llm.04.p020"
+title = "Is the change real?"
+tier = "deep"
+kind = "trace"
+topics = ["sign test", "A/B comparison", "significance", "trace"]
+minutes = 25

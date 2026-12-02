@@ -1,0 +1,3 @@
+- Treating "actual temperature" as known in advance because it exists in the training table.
+- Using `number > h` instead of `>=` for the lag and the forecast.
+- Forgetting the two leading spaces of every indented line.

@@ -1,0 +1,6 @@
+id = "ml.02.p006"
+title = "Let autograd do ml.01's work"
+tier = "drill"
+kind = "code"
+topics = ["autograd", "requires_grad", "backward", "cross-entropy", "detach"]
+minutes = 20

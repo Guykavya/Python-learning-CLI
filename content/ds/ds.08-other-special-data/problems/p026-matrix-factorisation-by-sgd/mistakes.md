@@ -1,0 +1,4 @@
+- Updating `P[a]` and then using the new `P[a]` in the update of `Q[b]`: not the gradient of the same loss.
+- Visiting the ratings in the same order every epoch: slower and biased; use `rng.permutation`.
+- A learning rate that is too large (0.2): the training RMSE rises or explodes.
+- Judging the model by its training RMSE: it keeps falling even when the model overfits.

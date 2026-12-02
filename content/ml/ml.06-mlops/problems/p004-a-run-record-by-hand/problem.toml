@@ -1,0 +1,6 @@
+id = "ml.06.p004"
+title = "A run record by hand"
+tier = "applied"
+kind = "code"
+topics = ["experiment tracking", "run record", "context manager", "reproducibility", "json"]
+minutes = 30

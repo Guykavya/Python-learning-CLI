@@ -1,0 +1,6 @@
+id = "llm.05.p026"
+title = "The event log is the audit trail"
+tier = "applied"
+kind = "code"
+topics = ["logging", "audit trail", "JSON Lines", "privacy", "redaction"]
+minutes = 35

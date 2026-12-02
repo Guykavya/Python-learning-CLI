@@ -1,0 +1,6 @@
+id = "ml.07.p008"
+title = "Fake quantisation with a straight-through estimator"
+tier = "deep"
+kind = "code"
+topics = ["quantisation-aware training", "straight-through estimator", "autograd.Function", "QATLinear", "fake quantisation"]
+minutes = 40

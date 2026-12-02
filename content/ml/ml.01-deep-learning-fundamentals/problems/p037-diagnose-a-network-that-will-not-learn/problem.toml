@@ -1,0 +1,6 @@
+id = "ml.01.p037"
+title = "Diagnose a network that will not learn"
+tier = "challenge"
+kind = "code"
+topics = ["debugging", "initial loss", "overfit a small batch", "update ratio", "shuffled labels"]
+minutes = 50

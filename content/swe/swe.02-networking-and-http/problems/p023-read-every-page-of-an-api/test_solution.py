@@ -30,7 +30,7 @@ def test_three_pages_in_order():
         BASE + "?page=2": {"items": [4, 5], "next": BASE + "?page=3"},
         BASE + "?page=3": {"items": [6, 7], "next": None},
     })
-    assert fetch_all(client, BASE + "?page=1") == [1, 2, 3, 4, 5, 6, 7]
+    assert fetch_all(client, BASE + "?page=1") == [1, 2, 3, 4, 5, 6, 7], "All items from every page must be collected in order by following the next link."
     assert asked == [BASE + "?page=1", BASE + "?page=2", BASE + "?page=3"], "One request per page, in order."
 
 
@@ -38,7 +38,7 @@ def test_single_page_and_missing_next():
     client, _ = client_for({BASE: {"items": ["a"]}})
     assert fetch_all(client, BASE) == ["a"], "A missing 'next' key is the last page."
     client, _ = client_for({BASE: {"items": [], "next": None}})
-    assert fetch_all(client, BASE) == []
+    assert fetch_all(client, BASE) == [], "An empty first page must give an empty list."
 
 
 def test_relative_next_links():
@@ -64,7 +64,7 @@ def test_a_page_that_links_to_itself():
     client, asked = client_for({BASE: {"items": [1], "next": BASE}})
     with pytest.raises(RuntimeError, match="loop"):
         fetch_all(client, BASE)
-    assert len(asked) == 1
+    assert len(asked) == 1, "Only one request must be sent when there is no next page."
 
 
 def test_too_many_pages():
@@ -72,7 +72,7 @@ def test_too_many_pages():
     client, asked = client_for(pages)
     with pytest.raises(RuntimeError, match="too many pages"):
         fetch_all(client, BASE + "?page=1", max_pages=10)
-    assert len(asked) == 10
+    assert len(asked) == 10, "Stop after the limit of pages: the number of requests must be 10."
 
 
 def test_error_status_names_the_status_and_url():

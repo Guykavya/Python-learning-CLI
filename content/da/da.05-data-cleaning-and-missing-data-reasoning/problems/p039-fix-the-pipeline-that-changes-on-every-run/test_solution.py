@@ -67,4 +67,4 @@ def test_nothing_to_fill():
     d = pd.DataFrame({"item": ["a"], "weight_g": [500.0], "price": [4.0]})
     log = []
     out = clean(d, log)
-    assert out["price"].tolist() == [4.0] and log[0]["price_filled"] == 0
+    assert out["price"].tolist() == [4.0] and log[0]["price_filled"] == 0, f"nothing to fill: price must stay [4.0] and price_filled must be 0, got {out['price'].tolist()!r} and {log[0]['price_filled']!r}"

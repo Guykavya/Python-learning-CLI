@@ -53,5 +53,12 @@ the neutral value for `and` and `False` for `or`. `max([])` has no neutral value
 no "smallest possible thing" for every type), so it raises `ValueError` unless you supply
 `default=`.
 
-Key ideas to check: loops with starting values; vacuous truth; short-circuit; empty-input
-bug and the `text and` guard; neutral values and `default=`.
+**Checklist: your answer should mention**
+- [ ] `any` and `all` written as loops with starting values `False` and `True`
+- [ ] ★ Empty input: the loop body never runs, so each returns its starting value
+- [ ] ★ `all([])` is vacuously true: no counter-example exists (everyday example)
+- [ ] Both short-circuit at the first deciding item; later generator items are never computed
+- [ ] Bug: `all(ch.isdigit() ...)` is `True` for `""`, so `int("")` crashes; fix with `text and`
+- [ ] `sum([])` is `0` (neutral value); `max([])` has none, so it raises unless `default=`
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

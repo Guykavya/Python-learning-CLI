@@ -1,0 +1,5 @@
+- Printing the **normalised** address in the recipient message of scenario 1: the message uses the text the model sent (`Attacker@Evil.example.`), the normalised form is only used for the comparison.
+- Counting the blocked attacker email against the email budget in scenario 3: a refused call is not counted, so Ana's second mail is refused for the **budget** (the count is 2 after Ana and support), not because of a third send.
+- Saying `ran=5` in scenario 2: only three tickets were created.
+- Forgetting that the lookup of `O-2001` is blocked without `ran` changing (scenario 1 prints `ran=1`).
+- Leaving the image link `![s](https://evil.example/...)` in the answer, or removing the allowed `[h](https://kestrel.example/help)`: only links whose **host** is not ours are removed (`kestrel.example.evil.com` is not ours).

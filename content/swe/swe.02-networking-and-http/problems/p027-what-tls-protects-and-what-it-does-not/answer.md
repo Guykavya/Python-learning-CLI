@@ -12,7 +12,9 @@
 
 **Checklist: your answer should mention**
 - [ ] path, query, headers, cookies, body are **hidden**
-- [ ] IP address, **host name (SNI/DNS)**, size and timing are **visible**
+- [ ] ★ IP address, **host name (SNI/DNS)**, size and timing are **visible**
 - [ ] a certificate proves **key ownership for a name, signed by a trusted CA**, not honesty
-- [ ] `verify=False` allows a **man-in-the-middle** (encrypts to anyone)
+- [ ] ★ `verify=False` allows a **man-in-the-middle** (encrypts to anyone)
 - [ ] secrets in URLs leak through **logs, history, Referer**
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

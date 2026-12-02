@@ -1,0 +1,5 @@
+- **Printing `[1, 2]` for the first `register` line**: the two calls return the versions `1` and `2`, printed as `1 2`.
+- **Alphabetical order forgotten**: `sorted` puts `'challenger'` before `'champion'`.
+- **`promote` recording the new champion** instead of the old one: the history holds where `champion` pointed **before** the call.
+- **Moving `challenger` with `promote`**: `promote` only touches `champion`; the `challenger` label stays on version 2 until `set_alias`.
+- **Forgetting the empty-history case**: the third `rollback()` raises, the `except` prints, and `history` is `[]` at the end.

@@ -1,0 +1,6 @@
+id = "llm.06.p009"
+title = "Tool arguments must come from the user"
+tier = "applied"
+kind = "code"
+topics = ["argument provenance", "email tool", "allow-list", "regex"]
+minutes = 35

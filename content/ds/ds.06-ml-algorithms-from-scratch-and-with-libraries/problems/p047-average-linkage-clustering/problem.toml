@@ -1,0 +1,6 @@
+id = "ds.06.p047"
+title = "Average-linkage clustering"
+tier = "challenge"
+kind = "code"
+topics = ["hierarchical clustering", "average linkage", "dendrogram", "scipy linkage"]
+minutes = 50

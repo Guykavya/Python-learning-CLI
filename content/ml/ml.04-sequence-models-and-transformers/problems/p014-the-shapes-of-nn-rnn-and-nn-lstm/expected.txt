@@ -1,0 +1,6 @@
+rnn (4, 7, 3) (2, 4, 3)
+bi-rnn (4, 7, 6) (4, 4, 3)
+bi-lstm (4, 7, 6) (4, 4, 3) (4, 4, 3)
+weight_ih_l0 (12, 5) | weight_ih_l1 (12, 6)
+lstm, batch_first=False (4, 7, 3) (1, 7, 3)
+parameters of nn.LSTM(5, 3): 120

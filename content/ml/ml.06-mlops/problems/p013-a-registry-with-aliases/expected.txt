@@ -1,0 +1,10 @@
+1 2
+{1: ['champion'], 2: ['challenger']}
+{1: [], 2: ['challenger', 'champion']}
+3
+{1: [], 2: ['champion'], 3: ['challenger']}
+{1: [], 2: [], 3: ['challenger', 'champion']}
+{1: [], 2: ['champion'], 3: ['challenger']}
+{1: ['champion'], 2: [], 3: ['challenger']}
+nothing to roll back
+{'champion': 1, 'challenger': 3} []

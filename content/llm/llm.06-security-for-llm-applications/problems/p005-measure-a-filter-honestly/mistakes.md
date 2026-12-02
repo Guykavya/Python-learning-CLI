@@ -1,0 +1,5 @@
+- Dividing the false positives by the number of **all** texts instead of the number of benign texts.
+- Reporting only the catch rate: a filter that blocks everything has a perfect catch rate and is useless. Both rates travel together.
+- Returning `0.0` for an empty list: it hides that nothing was tested.
+- Calling `scan` twice on the same text (once to count, once to list): slow filters and filters with side effects make that a bug.
+- Sorting or deduplicating `missed`: the report lists failures in the order they were given, repeats included.

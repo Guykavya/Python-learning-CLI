@@ -26,7 +26,7 @@ def test_example():
 
 
 def test_nothing():
-    assert run("end\n") == ["Stock:", "(nothing in stock)"]
+    assert run("end\n") == ["Stock:", "(nothing in stock)"], "With no commands before 'end', print 'Stock:' and then '(nothing in stock)'."
 
 
 def test_sell_unknown_item():

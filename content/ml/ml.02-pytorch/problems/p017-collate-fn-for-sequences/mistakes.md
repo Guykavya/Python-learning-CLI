@@ -1,0 +1,5 @@
+- **No lengths.** Without them the model cannot tell padding zeros from real zeros, and a mean over time includes the padding.
+- **Lengths after padding.** `padded.shape[1]` for every row: all equal to `L_max`.
+- **`batch_first=False`** (the default of `pad_sequence`): shape `(L_max, B)`.
+- **Sorting the batch by length** without sorting the labels the same way: labels no longer match their sequences.
+- **Labels as a list.** `CrossEntropyLoss` needs a `long` tensor.

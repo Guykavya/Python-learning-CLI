@@ -44,7 +44,7 @@ def test_two_requests_on_one_connection(pair):
     client, t = pair
     client.sendall(request(b"hello"))
     status, body, extra = read_response(client)
-    assert status == b"HTTP/1.1 200 OK" and body == b"5" and extra == b""
+    assert status == b"HTTP/1.1 200 OK" and body == b"5" and extra == b"", "The first request must be answered fully (status, body 5, nothing extra)."
     client.sendall(request(b"abc"))
     status, body, extra = read_response(client)
     assert body == b"3", "The second request on the same connection must be answered too."
@@ -54,9 +54,9 @@ def test_pipelined_requests_in_one_send(pair):
     client, t = pair
     client.sendall(request(b"aa") + request(b"bbbb"))
     s1, b1, rest = read_response(client)
-    assert b1 == b"2"
+    assert b1 == b"2", "The first answer of two pipelined requests must have the body b'2'."
     if rest:                                         # the second answer may already be in the buffer
-        assert rest.endswith(b"4")
+        assert rest.endswith(b"4"), "The leftover bytes after the first body must be the start of the second answer."
     else:
         s2, b2, _ = read_response(client)
         assert b2 == b"4", "Bytes after the first body belong to the next request: keep them in the buffer."
@@ -75,7 +75,7 @@ def test_body_arriving_in_pieces(pair):
     for i in range(0, len(wire), 1000):
         client.sendall(wire[i:i + 1000])
     status, body, extra = read_response(client)
-    assert body == b"10000"
+    assert body == b"10000", "A large body must be read in full before answering: the answer must be 10000."
 
 
 def test_the_function_returns_when_the_client_closes(pair):

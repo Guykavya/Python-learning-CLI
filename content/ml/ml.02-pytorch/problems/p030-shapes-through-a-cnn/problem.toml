@@ -1,0 +1,6 @@
+id = "ml.02.p030"
+title = "Shapes through a CNN"
+tier = "drill"
+kind = "trace"
+topics = ["Conv2d", "MaxPool2d", "padding", "stride", "flatten", "output size formula", "trace"]
+minutes = 15

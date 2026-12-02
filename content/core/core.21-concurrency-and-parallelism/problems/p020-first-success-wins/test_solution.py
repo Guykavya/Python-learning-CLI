@@ -43,7 +43,7 @@ def test_result_is_a_value_not_an_exception():
     assert not isinstance(result, BaseException), (
         "You returned an exception object. Check fut.exception() before using the result."
     )
-    assert result == "C"
+    assert result == "C", f"Got {result!r}: the first success (mirror C) must win, a failed mirror is skipped."
 
 
 def test_all_fail_raises_runtime_error_with_count():

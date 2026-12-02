@@ -1,0 +1,7 @@
+id = "ds.07.p019"
+title = "Fix the leaky feature table"
+tier = "applied"
+kind = "code"
+topics = ["leakage", "feature table", "truncation test", "one-day-ahead", "fix"]
+minutes = 40
+assessment = "fix"

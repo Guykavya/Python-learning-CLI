@@ -42,5 +42,13 @@ Same idea: a new row each time round the loop.
 `[['x'], ['x'], ['x']]`. `[{}] * 3` has the same problem with dicts. The rule: `[x] * n` is
 safe only when `x` is immutable.
 
-Key ideas to check: `*` repeats references; immutable ints make the inner repeat harmless;
-the outer repeat shares one mutable row; diagram; `is` proof; comprehension fix.
+**Checklist: your answer should mention**
+- [ ] `[0] * 3` holds three references to the int `0`; harmless because ints never change
+- [ ] ★ The outer `* 3` repeats three references to the same row object, not copies
+- [ ] Memory diagram showing three slots pointing at one row
+- [ ] One assignment to the shared row is seen through all three slots
+- [ ] `board[0] is board[1]` prints `True` as proof
+- [ ] ★ Fix: `[[0] * 3 for _ in range(3)]` (or a loop) makes a new row each time
+- [ ] Same trap with `[[]] * 3` or `[{}] * 3`: `[x] * n` is safe only for immutable `x`
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -13,3 +13,12 @@ for short words (a handful of letters) sorting is usually just as fast and simpl
 
 **5. Same idea elsewhere.** Isomorphic strings: replace each letter by the order of its first appearance (`egg` and `add` both become `0 1 1`) and compare.
 Any "group by canonical form" problem has this shape: choose a form that is equal exactly when the items are equivalent.
+
+**Checklist: your answer should mention**
+- [ ] ★ `key1` and `key2` are correct; `key3` fails (`ad`, `bc`), `key4` fails (`aab`, `ab`)
+- [ ] `sorted(w)` is a list (mutable, unhashable); the joined string is hashable
+- [ ] `key1` is O(L log L), `key2` is O(L + 26); counting wins for long words
+- [ ] large alphabets: `tuple(sorted(Counter(w).items()))`, only letters that appear
+- [ ] another canonical-form problem, e.g. isomorphic strings (`egg`, `add` give `0 1 1`)
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

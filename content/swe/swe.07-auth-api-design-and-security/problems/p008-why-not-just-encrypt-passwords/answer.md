@@ -11,10 +11,12 @@
 **Forgotten passwords.** Never "recover" the password. Send a **reset token**: random, stored only as a hash, short-lived, single use (chapter 2.6). The user then chooses a new password.
 
 **Checklist: your answer should mention**
-- [ ] encryption is reversible, and whoever gets the key (on the server) reads all passwords
-- [ ] a hash is one-way: the server never knows the password after login, so it cannot leak or e-mail it
+- [ ] ★ encryption is reversible, and whoever gets the key (on the server) reads all passwords
+- [ ] ★ a hash is one-way: the server never knows the password after login, so it cannot leak or e-mail it
 - [ ] fast hashes (SHA-256) allow billions of guesses per second; a slow, memory-hard hash (scrypt, Argon2id, bcrypt) makes brute force expensive
 - [ ] the cost is stored in the hash string, so it can be raised later
 - [ ] the salt: random per password, stored with the hash, defeats precomputed tables and equal hashes
 - [ ] the pepper: a secret outside the database; extra protection, but hard to rotate (needs a version number)
 - [ ] forgotten password: a reset token (random, hashed in storage, short-lived, single use), never recovery
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

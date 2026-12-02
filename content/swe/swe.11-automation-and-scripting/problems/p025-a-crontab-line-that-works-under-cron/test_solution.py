@@ -14,7 +14,7 @@ def test_full_line():
 
 def test_no_args_and_shortcut_schedule():
     assert cron_line("@reboot", PY, SCRIPT, LOG) == \
-        "@reboot cd /home/me/auto && /home/me/venv/bin/python /home/me/auto/tidy.py >> /home/me/auto/tidy.log 2>&1"
+        "@reboot cd /home/me/auto && /home/me/venv/bin/python /home/me/auto/tidy.py >> /home/me/auto/tidy.log 2>&1", "The cron line must be the schedule, then cd into the folder, then the full path of the python, the script and the log redirect."
 
 
 def test_extra_spaces_in_the_schedule_are_collapsed():

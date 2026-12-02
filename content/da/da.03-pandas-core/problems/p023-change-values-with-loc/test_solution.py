@@ -35,9 +35,9 @@ def test_returns_a_new_object():
 def test_other_columns_and_labels_unchanged():
     df = frame()
     out = apply_discount(df, "office", 50)
-    assert out.index.tolist() == df.index.tolist() and out.columns.tolist() == df.columns.tolist()
-    assert out["qty"].tolist() == df["qty"].tolist() and out["item"].tolist() == df["item"].tolist()
-    assert out["price"].tolist() == pytest.approx([100.0, 10.0, 50.0, 80.0, 6.25])
+    assert out.index.tolist() == df.index.tolist() and out.columns.tolist() == df.columns.tolist(), f"index and columns must not change, got index {out.index.tolist()!r} and columns {out.columns.tolist()!r}"
+    assert out["qty"].tolist() == df["qty"].tolist() and out["item"].tolist() == df["item"].tolist(), f"qty and item must not change, only price of the chosen category: got qty {out['qty'].tolist()!r}"
+    assert out["price"].tolist() == pytest.approx([100.0, 10.0, 50.0, 80.0, 6.25]), f"price after a 50 percent discount on office is wrong, got {out['price'].tolist()!r}: only rows of that category change"
 
 
 def test_no_matching_category_changes_nothing():
@@ -48,5 +48,5 @@ def test_no_matching_category_changes_nothing():
 
 def test_zero_and_full_discount():
     df = frame()
-    assert apply_discount(df, "home", 0)["price"].tolist() == df["price"].tolist()
-    assert apply_discount(df, "home", 100)["price"].tolist()[2] == 0.0
+    assert apply_discount(df, "home", 0)["price"].tolist() == df["price"].tolist(), f"a 0 percent discount must leave every price unchanged, got {apply_discount(df, 'home', 0)['price'].tolist()!r}"
+    assert apply_discount(df, "home", 100)["price"].tolist()[2] == 0.0, f"a 100 percent discount must give price 0.0 for a row of that category, got {apply_discount(df, 'home', 100)['price'].tolist()!r}"

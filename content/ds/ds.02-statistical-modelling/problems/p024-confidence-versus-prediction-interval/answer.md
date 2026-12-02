@@ -5,8 +5,10 @@
 3. The **confidence interval** shrank (from about 1.6 wide to 0.15 wide) because the line is estimated more and more precisely, its standard error falls like 1/sqrt(n). The **prediction interval** barely changed (about 15.8 to 15.5 wide) because individual flats keep their own noise (sd about 4 lakh) however well the line is known; it can never shrink below about plus or minus 1.96 times the residual standard deviation.
 
 **Checklist: your answer should mention**
-- [ ] the confidence interval is for the mean response (the line), the prediction interval for one new observation
+- [ ] ★ the confidence interval is for the mean (the line), the prediction interval for one new flat
 - [ ] the prediction interval adds the residual variance
 - [ ] the buyer needs the prediction interval, the analyst the confidence interval
 - [ ] the confidence interval shrinks with n
-- [ ] the prediction interval does not shrink to zero: the noise sigma does not shrink with n
+- [ ] ★ the prediction interval does not shrink to zero: the noise sigma does not shrink with n
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

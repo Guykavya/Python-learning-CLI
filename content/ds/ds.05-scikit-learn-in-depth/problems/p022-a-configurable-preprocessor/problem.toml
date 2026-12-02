@@ -1,0 +1,6 @@
+id = "ds.05.p022"
+title = "A configurable preprocessor"
+tier = "applied"
+kind = "code"
+topics = ["ColumnTransformer", "feature engineering", "TargetEncoder", "TfidfVectorizer", "switches"]
+minutes = 45

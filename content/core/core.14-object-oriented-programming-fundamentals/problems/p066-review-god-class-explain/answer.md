@@ -88,3 +88,14 @@ def test_email_without_server():
 ```
 
 No file, no network: the objects are built directly and the mailer is a duck-typed fake.
+
+**Checklist: your answer should mention**
+- [ ] ★ At least seven concrete problems, each with its cause and practical effect
+- [ ] Examples: shared class `students`, bare `except`, `-1` error value, dicts of strings, `if` chain
+- [ ] More: one class with many jobs, work in `__init__`, hard-wired SMTP, marks as a string
+- [ ] ★ New design sketch: one job per class (Student, Roster, loader, Mailer, service) via composition
+- [ ] Polymorphic fee policies, a small exception hierarchy, and a property or classmethod used
+- [ ] Subclasses vs a `FeePolicy` object: one argument each and a choice (kind can change -> policy)
+- [ ] Tests of grade and fee with objects built directly and a fake mailer, no CSV or real e-mail
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

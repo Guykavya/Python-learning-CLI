@@ -1,0 +1,4 @@
+- `ddof=1` variances: close but not equal to scikit-learn.
+- Smoothing with `var_smoothing` alone (not multiplied by the largest variance), or with the largest variance of one class.
+- Multiplying densities instead of adding log-densities: underflows to 0 with 30 features.
+- `exp` before normalising: `0/0 = nan` for rows far from every class.

@@ -36,7 +36,7 @@ def test_failure_is_recorded_and_not_raised(tmp_path, caplog):
         code = run_job("backup", bad, tmp_path, clock=clock_of(T0, T0 + timedelta(seconds=1)))
     assert code == 1, "A job that raises gives exit code 1 (and run_job does not re-raise)."
     data = read(tmp_path / "backup.json")
-    assert data["ok"] is False and data["result"] is None
+    assert data["ok"] is False and data["result"] is None, "A failed run must be recorded with ok False and no result."
     assert data["error"] == "ConnectionError: backup server unreachable", f"error is '<Type>: <message>'; got {data['error']!r}"
     assert data["end"] == "2026-11-21T03:00:01+00:00", "The end time is recorded for failures too."
     assert any("backup" in r.getMessage() and "unreachable" in r.getMessage() for r in caplog.records), \
@@ -69,12 +69,12 @@ def test_default_clock_is_utc(tmp_path):
 
 
 def test_never_ran(tmp_path):
-    assert problem_with(tmp_path / "report.json", 24, now=T0) == "never ran"
+    assert problem_with(tmp_path / "report.json", 24, now=T0) == "never ran", "A task with no status file must be reported as 'never ran'."
 
 
 def test_failed(tmp_path):
     run_job("backup", lambda: 1 / 0, tmp_path, clock=clock_of(T0, T0))
-    assert problem_with(tmp_path / "backup.json", 24, now=T0) == "failed"
+    assert problem_with(tmp_path / "backup.json", 24, now=T0) == "failed", "A task whose last run failed must be reported as 'failed'."
 
 
 def test_healthy_and_stale(tmp_path):
@@ -89,7 +89,7 @@ def test_limit_is_measured_from_the_end_and_is_inclusive(tmp_path):
     run_job("tidy", lambda: None, tmp_path, clock=clock_of(T0, end))
     f = tmp_path / "tidy.json"
     assert problem_with(f, 24, now=end + timedelta(hours=24)) is None, "Exactly 24 hours after the end is not MORE than 24 hours."
-    assert problem_with(f, 24, now=end + timedelta(hours=24, seconds=1)) == "stale"
+    assert problem_with(f, 24, now=end + timedelta(hours=24, seconds=1)) == "stale", "A task that last succeeded more than the allowed hours ago must be reported as 'stale'."
 
 
 def test_failed_wins_over_stale(tmp_path):

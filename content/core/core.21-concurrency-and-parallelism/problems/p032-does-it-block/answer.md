@@ -31,3 +31,14 @@
 **The rule behind all eight:** inside `async def`, only an `await` on something that really
 pauses lets other tasks run. Waiting with a sync library blocks: give it a thread
 (`to_thread`) or use an async library. Long computing blocks: give it a process.
+
+**Checklist: your answer should mention**
+- [ ] `time.sleep(2)` blocks 2 s; fix `await asyncio.sleep(2)` or `asyncio.to_thread`
+- [ ] `requests.get` blocks for the round trip; fix `await client.get(...)` or `to_thread`
+- [ ] `await asyncio.sleep(2)` and `await client.get(...)` do not block
+- [ ] The CPU loop and `sum(range(10**8))` block; fix with a process pool via `run_in_executor`
+- [ ] Small file read blocks only microseconds: fine; sqlite3 query blocks: `to_thread` or `aiosqlite`
+- [ ] ★ A correct blocks/does-not-block verdict with a reason for each of the eight snippets
+- [ ] ★ Rule: only `await` on a real pause lets others run; sync waits -> thread, CPU -> process
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

@@ -1,0 +1,3 @@
+- Saying histogram boosting is "approximate, so worse": the measurement shows equal accuracy.
+- Using the test set as XGBoost's `eval_set` for early stopping in real work (the chapter's Try-it code says so in a comment).
+- Assuming `max_depth=6` in XGBoost and `num_leaves=31` in LightGBM build the same trees.

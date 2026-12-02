@@ -1,0 +1,9 @@
+features.0 Conv2d (2, 6, 6, 6)
+features.1 BatchNorm2d (2, 6, 6, 6)
+features.2 ReLU (2, 6, 6, 6)
+features.3 MaxPool2d (2, 6, 3, 3)
+features.4 Conv2d (2, 12, 2, 2)
+head.0 AdaptiveAvgPool2d (2, 12, 1, 1)
+head.1 Flatten (2, 12)
+head.2 Linear (2, 5)
+797

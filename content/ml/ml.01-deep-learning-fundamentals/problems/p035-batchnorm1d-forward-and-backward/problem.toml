@@ -1,0 +1,6 @@
+id = "ml.01.p035"
+title = "BatchNorm1d forward and backward"
+tier = "challenge"
+kind = "code"
+topics = ["batch normalisation", "running statistics", "backward pass", "train and eval mode"]
+minutes = 50

@@ -1,0 +1,7 @@
+id = "ds.09.p030"
+title = "Analyse a simulated product experiment"
+tier = "challenge"
+kind = "code"
+topics = ["project", "experiment analysis", "trust checks", "regression adjustment", "decision memo"]
+minutes = 150
+assessment = "build"

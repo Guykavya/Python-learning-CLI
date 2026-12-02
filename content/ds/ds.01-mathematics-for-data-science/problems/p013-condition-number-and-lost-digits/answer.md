@@ -7,7 +7,9 @@
 **Normal equations.** The singular values of `A^T A` are the squares of those of `A`, so `kappa(A^T A) = kappa(A)^2`. With `kappa = 4e10` the normal equations have `kappa` near `1.6e21`, which is beyond what doubles can represent: all digits are lost. Forming `A^T A` turns a hard problem into an impossible one. Use `np.linalg.lstsq` (SVD) or a QR factorisation, which work on `A` itself.
 
 **Checklist: your answer should mention**
-- [ ] condition number = largest / smallest singular value (amplification of relative error)
-- [ ] digits lost ~ log10(kappa), starting from about 16
+- [ ] ★ condition number = largest / smallest singular value (amplification of relative error)
+- [ ] ★ digits lost ~ log10(kappa), starting from about 16
 - [ ] `A^T A` squares kappa
 - [ ] use `lstsq`/QR/SVD instead of the normal equations for ill-conditioned problems
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

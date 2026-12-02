@@ -1,0 +1,5 @@
+- **Appending a node before its inputs** (pre-order: `e s ab a b c`). `build` appends on the way **back**, after the loop over `_prev`.
+- **Adding `a` twice to the order.** The `seen` set stops the second visit, so `a` appears once, at the start.
+- **Printing the grad a node passes on instead of its own.** `visit e: its grad 1`, not 2 or 4.
+- **Using `=` in your head.** `a.grad` is 4 after `e`, then `4 + (−6) = −2`, not `−6`.
+- **Writing `-2.0`.** All values are Python `int`s here, so they print as `-2`.

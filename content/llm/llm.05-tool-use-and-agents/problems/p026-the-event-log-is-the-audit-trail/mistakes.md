@@ -1,0 +1,5 @@
+- Logging the whole tool result "for debugging": the log becomes a copy of every private file the agent read.
+- Redacting only `content`: memory `value`s and long arguments leak the same way.
+- Opening with `"w"`: each new run erases the trail.
+- Restarting `seq` at 1 for a reopened file: two events with the same number.
+- Keeping events only in memory: a crash loses the record of exactly what you need to explain.

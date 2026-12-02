@@ -41,7 +41,7 @@ def client(tmp_path):
 def test_a_page_without_database_opens_nothing(client, opened):
     opened.clear()
     r = client.get("/")
-    assert r.status_code == 200
+    assert r.status_code == 200, f"The view must return 200; got {r.status_code}"
     assert len(opened) == 0, f"The home page never calls get_db(): no connection may be opened (opened {len(opened)}). Open lazily, not in before_request."
 
 
@@ -63,7 +63,7 @@ def test_each_request_gets_its_own_connection(client, opened):
     client.get("/count")
     client.get("/count")
     assert len(opened) == 2, "One connection per request: two requests, two connections."
-    assert opened[0] is not opened[1] and all(c.closed for c in opened)
+    assert opened[0] is not opened[1] and all(c.closed for c in opened), "Each request must open its own connection (a new object) and close all of them at teardown"
 
 
 def test_data_is_kept_between_requests(client):
@@ -74,7 +74,7 @@ def test_data_is_kept_between_requests(client):
 def test_connection_is_closed_even_if_the_view_raises(client, opened):
     opened.clear()
     r = client.get("/boom")
-    assert r.status_code == 500
+    assert r.status_code == 500, f"A failing view must give 500; got {r.status_code}"
     assert len(opened) == 1 and opened[0].closed, "teardown_appcontext also runs when the view raises: the connection must still be closed."
 
 

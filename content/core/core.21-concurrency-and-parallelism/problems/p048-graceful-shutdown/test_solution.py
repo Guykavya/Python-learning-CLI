@@ -193,7 +193,7 @@ def test_async_with_starts_and_stops():
 
     service, left = run(main)
     assert not service.running and left == [], "Leaving 'async with' must stop every worker."
-    assert sorted(jobs.cleaned) == [0, 1]
+    assert sorted(jobs.cleaned) == [0, 1], f"cleaned was {sorted(jobs.cleaned)}: both workers must run their cleanup when the service stops."
 
 
 def test_async_with_does_not_swallow_errors():

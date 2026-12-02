@@ -1,0 +1,4 @@
+- Inserting the new chunks without deleting the old ones (duplicates, or a primary-key error).
+- Using the file's modification time instead of its content.
+- Dropping empty pages and renumbering the rest.
+- Forgetting deleted files, so answers keep citing documents that no longer exist.

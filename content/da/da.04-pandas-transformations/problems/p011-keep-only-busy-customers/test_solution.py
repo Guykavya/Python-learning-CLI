@@ -18,7 +18,7 @@ def test_three_or_more():
     assert out.index.tolist() == [20, 21, 23, 24, 25, 28], (
         "A and B have 3 orders each: keep ALL their rows, in the original order and with the original index. "
         "Got index %s." % out.index.tolist())
-    assert set(out["customer_id"]) == {"A", "B"}
+    assert set(out["customer_id"]) == {"A", "B"}, f"only customers A and B are busy: got customers {sorted(set(out['customer_id']))!r}"
 
 
 def test_at_least_means_equal_counts():

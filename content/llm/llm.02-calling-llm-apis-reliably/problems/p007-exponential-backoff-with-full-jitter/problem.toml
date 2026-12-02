@@ -1,0 +1,6 @@
+id = "llm.02.p007"
+title = "Exponential backoff with full jitter"
+tier = "drill"
+kind = "code"
+topics = ["retries", "exponential backoff", "jitter", "Retry-After"]
+minutes = 25

@@ -1,0 +1,6 @@
+id = "ds.06.p025"
+title = "A classification tree from scratch"
+tier = "deep"
+kind = "code"
+topics = ["decision trees", "CART", "recursion", "float32", "match sklearn"]
+minutes = 60

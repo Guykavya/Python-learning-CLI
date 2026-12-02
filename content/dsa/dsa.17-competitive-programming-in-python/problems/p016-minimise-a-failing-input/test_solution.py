@@ -16,7 +16,7 @@ def is_one_minimal(res, fails):
 
 def test_seven_before_three():
     fails = lambda c: 7 in c and 3 in c and c.index(7) < c.index(3)
-    assert shrink([5, 7, 1, 9, 3, 3, 8], fails) == [7, 3]
+    assert shrink([5, 7, 1, 9, 3, 3, 8], fails) == [7, 3], "shrink must return a smaller failing input: [7, 3] is minimal here, so keep removing elements while the failure still happens."
 
 
 def test_long_list_with_two_culprits():

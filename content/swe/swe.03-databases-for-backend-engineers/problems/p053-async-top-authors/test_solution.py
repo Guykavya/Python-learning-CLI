@@ -41,7 +41,7 @@ def test_n_limits_the_list(tmp_path):
         return await top_authors(session, 2), await top_authors(session, 0)
 
     two, zero = asyncio.run(with_db(tmp_path, body))
-    assert two == [("Mira", 3), ("Dev", 2)] and zero == []
+    assert two == [("Mira", 3), ("Dev", 2)] and zero == [], "top_authors(session, 2) must return only the top two, and n=0 an empty list."
 
 
 def test_no_lazy_loading_happens(tmp_path):
@@ -52,7 +52,7 @@ def test_no_lazy_loading_happens(tmp_path):
             authors[0].books                      # the models forbid lazy loading
         return True
 
-    assert asyncio.run(with_db(tmp_path, body))
+    assert asyncio.run(with_db(tmp_path, body)), "Use a query that does not rely on lazy loading: the models forbid it."
 
 
 def test_returns_plain_tuples(tmp_path):
@@ -60,4 +60,4 @@ def test_returns_plain_tuples(tmp_path):
         return await top_authors(session, 1)
 
     got = asyncio.run(with_db(tmp_path, body))
-    assert isinstance(got[0], tuple) and isinstance(got[0][0], str) and isinstance(got[0][1], int)
+    assert isinstance(got[0], tuple) and isinstance(got[0][0], str) and isinstance(got[0][1], int), "Return plain tuples (name: str, count: int), not Row objects."

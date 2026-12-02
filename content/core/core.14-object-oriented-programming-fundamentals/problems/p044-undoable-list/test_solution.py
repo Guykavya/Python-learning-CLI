@@ -28,7 +28,7 @@ def test_lists_do_not_share():
 def test_reading():
     u = UndoableList(["a", "b", "c"])
     assert u.get(0) == "a" and u.get(-1) == "c", "get works with negative indexes too."
-    assert u.size() == 3
+    assert u.size() == 3, "size() must stay 3: did to_list hand out the internal list instead of a copy?"
     out = u.to_list()
     out.append("x")
     assert u.size() == 3, "to_list must return a new list."
@@ -41,7 +41,7 @@ def test_basic_changes():
     u.append("tea")
     u.set(0, "oat milk")
     assert u.pop(1) == "eggs", "pop(index) returns the removed item."
-    assert u.to_list() == ["oat milk", "tea"]
+    assert u.to_list() == ["oat milk", "tea"], "After append, set and pop the list must be ['oat milk', 'tea']: check each change touches the right index."
     assert u.pop() == "tea", "pop() removes the last item by default."
 
 
@@ -64,7 +64,7 @@ def test_undo_with_negative_indexes():
     u = UndoableList([1, 2, 3, 4])
     assert u.pop(-3) == 2, "pop(-3) removes the third item from the end."
     u.set(-1, 40)
-    assert u.to_list() == [1, 3, 40]
+    assert u.to_list() == [1, 3, 40], "After pop(-3) and set(-1, 40) the list must be [1, 3, 40]: check that negative indexes are handled."
     u.undo()
     assert u.to_list() == [1, 3, 4], "Undo set(-1, ...): remember the REAL index, not -1."
     u.undo()
@@ -118,7 +118,7 @@ def test_redo_clear_and_append():
     u.append(9)
     u.undo()
     u.undo()
-    assert u.to_list() == [1, 2]
+    assert u.to_list() == [1, 2], "Undoing the append and then the clear must bring back [1, 2]: undo each change in reverse order."
     u.redo()
     u.redo()
     assert u.to_list() == [9], "redo clear, then redo append(9)."

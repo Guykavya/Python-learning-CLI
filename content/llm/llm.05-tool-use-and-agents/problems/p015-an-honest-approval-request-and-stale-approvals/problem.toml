@@ -1,0 +1,6 @@
+id = "llm.05.p015"
+title = "An honest approval request, and stale approvals"
+tier = "applied"
+kind = "code"
+topics = ["approval", "preview", "hashing", "time of check to time of use"]
+minutes = 45

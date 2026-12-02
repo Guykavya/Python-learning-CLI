@@ -1,0 +1,8 @@
+(12, 3, 100, 900)
+  round 0: 12 candidates, 100 samples
+  round 1: 4 candidates, 300 samples
+  round 2: 2 candidates, 900 samples
+(20, 2, 50, 300)
+  round 0: 20 candidates, 50 samples
+  round 1: 10 candidates, 100 samples
+  round 2: 5 candidates, 200 samples

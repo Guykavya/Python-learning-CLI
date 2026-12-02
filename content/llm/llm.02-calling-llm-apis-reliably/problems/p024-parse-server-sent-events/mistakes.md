@@ -1,0 +1,4 @@
+- `list(lines)` first: the stream is read to the end before anything is shown (or never, for an endless stream).
+- Yielding the last event even though its blank line never came.
+- Forgetting comment lines, which then break `json.loads`.
+- Not stripping `\r` from CRLF line endings.

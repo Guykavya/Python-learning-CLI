@@ -12,9 +12,9 @@ def called_names():
 
 
 def test_values():
-    assert product([3, 5, 2, 4]) == 120
-    assert product([7]) == 7
-    assert product([2, -3]) == -6
+    assert product([3, 5, 2, 4]) == 120, 'Case product([3, 5, 2, 4]): product must multiply all the items: check the starting value and that a single item or a zero works.'
+    assert product([7]) == 7, 'Case product([7]): product must multiply all the items: check the starting value and that a single item or a zero works.'
+    assert product([2, -3]) == -6, 'Case product([2, -3]): product must multiply all the items: check the starting value and that a single item or a zero works.'
 
 
 def test_empty():
@@ -22,7 +22,7 @@ def test_empty():
 
 
 def test_zero():
-    assert product([5, 0, 9]) == 0
+    assert product([5, 0, 9]) == 0, 'Case product([5, 0, 9]): product must multiply all the items: check the starting value and that a single item or a zero works.'
 
 
 def test_uses_reduce():

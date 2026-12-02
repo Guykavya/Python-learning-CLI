@@ -44,8 +44,8 @@ def test_window_hashes_random():
 
 
 def test_search_examples():
-    assert rabin_karp("abababab", "abab") == [0, 2, 4]
-    assert rabin_karp("aaaaa", "aa") == [0, 1, 2, 3] and rabin_karp("abc", "abcd") == []
+    assert rabin_karp("abababab", "abab") == [0, 2, 4], "rabin_karp must report every start index; on a hash match also compare the real text, and roll the hash correctly."
+    assert rabin_karp("aaaaa", "aa") == [0, 1, 2, 3] and rabin_karp("abc", "abcd") == [], "Overlapping matches must all be reported, and a pattern longer than the text gives []."
     assert rabin_karp("ab", "") == [0, 1, 2], "The empty pattern occurs at every position."
 
 

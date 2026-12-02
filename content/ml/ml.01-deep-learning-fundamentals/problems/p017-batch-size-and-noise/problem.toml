@@ -1,0 +1,6 @@
+id = "ml.01.p017"
+title = "Batch size and noise"
+tier = "deep"
+kind = "explain"
+topics = ["mini-batch", "SGD noise", "batch size", "learning rate scaling", "explain"]
+minutes = 20

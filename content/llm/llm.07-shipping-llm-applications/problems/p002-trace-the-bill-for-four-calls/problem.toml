@@ -1,0 +1,6 @@
+id = "llm.07.p002"
+title = "Trace the bill for four calls"
+tier = "drill"
+kind = "trace"
+topics = ["cost model", "latency", "timeouts", "trace"]
+minutes = 25

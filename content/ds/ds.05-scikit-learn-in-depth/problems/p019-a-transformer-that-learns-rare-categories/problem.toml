@@ -1,0 +1,6 @@
+id = "ds.05.p019"
+title = "A transformer that learns: rare categories"
+tier = "applied"
+kind = "code"
+topics = ["custom transformer", "learned attributes", "rare categories", "fit vs transform"]
+minutes = 35

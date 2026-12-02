@@ -1,0 +1,6 @@
+id = "ds.07.p008"
+title = "Forecast errors"
+tier = "drill"
+kind = "code"
+topics = ["metrics", "MAE", "RMSE", "MAPE", "sMAPE", "bias"]
+minutes = 25

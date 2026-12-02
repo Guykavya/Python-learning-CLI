@@ -36,7 +36,7 @@ def test_ascii_unchanged():
 
 def test_many_scripts():
     original = "Zoë, Ångström, Straße"
-    assert run(garble(original) + "\n") == [f"Fixed: {original}", "Shorter by: 4"]
+    assert run(garble(original) + "\n") == [f"Fixed: {original}", "Shorter by: 4"], "Undo the wrong decoding: encode back with the wrong codec, decode as UTF-8, and count how many characters were saved."
 
 
 def test_rupee_three_bytes():
@@ -45,8 +45,8 @@ def test_rupee_three_bytes():
 
 def test_hindi():
     original = "नमस्ते"
-    assert run(garble(original) + "\n") == [f"Fixed: {original}", f"Shorter by: {2 * len(original)}"]
+    assert run(garble(original) + "\n") == [f"Fixed: {original}", f"Shorter by: {2 * len(original)}"], "Hindi letters are 3 bytes each, so the garbled text is 2 characters longer per letter: the shorter-by value is 2 * length."
 
 
 def test_empty():
-    assert run("\n") == ["Fixed:", "Shorter by: 0"]
+    assert run("\n") == ["Fixed:", "Shorter by: 0"], "Empty input prints an empty Fixed line and Shorter by: 0."

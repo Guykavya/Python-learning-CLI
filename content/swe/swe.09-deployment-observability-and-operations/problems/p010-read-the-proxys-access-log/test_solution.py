@@ -54,7 +54,7 @@ def test_summarise_counts_and_share():
     lines = [make("r1", 200), make("r2", 200), make("r3", 404), make("r4", 500), make("r5", 502, upstream_status="-"),
              make("r6", 200), make("r7", 504, 5.0, upstream_status="504"), make("r8", 200), make("r9", 301), make("r10", 200)]
     got = summarise(lines)
-    assert got["requests"] == 10 and got["skipped"] == 0
+    assert got["requests"] == 10 and got["skipped"] == 0, "With 10 good lines, requests must be 10 and nothing skipped."
     assert got["by_status"] == {200: 5, 404: 1, 500: 1, 502: 1, 504: 1, 301: 1}, f"Count requests per status; got {got['by_status']}"
     assert got["share_5xx"] == pytest.approx(0.3), "3 of 10 requests (500, 502, 504) are 5xx; 404 and 301 are not."
 
@@ -71,7 +71,7 @@ def test_slowest_three():
 
 def test_fewer_than_three_requests():
     got = summarise([make("only", duration=1.0)])
-    assert len(got["slowest"]) == 1 and got["requests"] == 1
+    assert len(got["slowest"]) == 1 and got["requests"] == 1, "slowest must be limited to the requested count while requests counts all valid lines."
 
 
 def test_noise_is_skipped_and_counted():
@@ -79,7 +79,7 @@ def test_noise_is_skipped_and_counted():
     got = summarise(lines)
     assert got["requests"] == 2, f"Two valid lines; got {got['requests']}"
     assert got["skipped"] == 2, f"The warning and the JSON without access fields are skipped and counted (blank lines are not): got {got['skipped']}"
-    assert got["share_5xx"] == pytest.approx(0.5)
+    assert got["share_5xx"] == pytest.approx(0.5), "share_5xx must be the 5xx requests divided by all requests."
 
 
 def test_empty_log():

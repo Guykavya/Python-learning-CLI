@@ -1,0 +1,3 @@
+- `coef_` as a flat `(d,)` array: code that does `model.coef_[0]` (as with scikit-learn) then gets a number, not a vector.
+- Assuming labels are 0/1: strings or `{-1, 1}` break the gradient.
+- Forgetting `ClassifierMixin`: no `score`, so `cross_val_score` fails.

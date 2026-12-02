@@ -1,0 +1,3 @@
+- Ranks from 0 (rank 1 worth 1/1).
+- Forgetting items that appear in only one list.
+- Rounding before adding.

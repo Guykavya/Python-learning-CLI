@@ -10,11 +10,13 @@ Use `collections.deque`: `append(x)` to enqueue and `popleft()` to dequeue, both
 
 `pop(0)` is fine when the list is tiny (a handful of items) or the queue is used a few times only: then `n` is so small that the shift costs nothing you can measure. For BFS, simulations and anything with thousands of items, use the deque.
 
-Checklist: your answer should mention
+**Checklist: your answer should mention**
 - [ ] the code is **correct** (FIFO order) but **slow**
 - [ ] `pop(0)` must **shift** every other item one place left
-- [ ] one `pop(0)` is **O(n)**; `n` dequeues are **O(n^2)**
+- [ ] ★ one `pop(0)` is **O(n)**; `n` dequeues are **O(n^2)**
 - [ ] `pop()` at the end is **O(1)** because nothing moves
-- [ ] **deque** with `append` and `popleft`, both **O(1)**
+- [ ] ★ **deque** with `append` and `popleft`, both **O(1)**
 - [ ] why a deque can do it: pointers to both ends (linked blocks or a ring buffer)
 - [ ] small lists: the difference does not matter
+
+**Rate yourself:** 3 = every point · 2 = every ★ point and most of the rest · 1 = a ★ point missing

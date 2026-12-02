@@ -1,0 +1,4 @@
+- Marking the negator itself (`not_not`): the first `not` stays as it is (only a negator *inside* a scope is marked).
+- Forgetting to drop punctuation: the next tokeniser step would do it, but the scope counter must still reset.
+- Letting the scope run to the end of the text: "not good love" would mark `love`, the opposite of the intent.
+- Using `\w+` in the pattern: it would split `don't`, which this rule keeps as one word.

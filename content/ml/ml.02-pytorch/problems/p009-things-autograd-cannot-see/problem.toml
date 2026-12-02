@@ -1,0 +1,6 @@
+id = "ml.02.p009"
+title = "Things autograd cannot see"
+tier = "deep"
+kind = "explain"
+topics = ["autograd", "item", "numpy", "in-place", "detach", "explain"]
+minutes = 20

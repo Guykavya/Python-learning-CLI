@@ -1,0 +1,7 @@
+id = "llm.04.p021"
+title = "Fix the comparison"
+tier = "deep"
+kind = "code"
+topics = ["A/B comparison", "paired data", "debugging", "sign test"]
+minutes = 40
+assessment = "fix"

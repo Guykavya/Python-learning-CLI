@@ -1,0 +1,6 @@
+id = "llm.07.p003"
+title = "Retry once, then fall back"
+tier = "applied"
+kind = "code"
+topics = ["retry", "circuit breaker", "fallback", "virtual clock"]
+minutes = 40

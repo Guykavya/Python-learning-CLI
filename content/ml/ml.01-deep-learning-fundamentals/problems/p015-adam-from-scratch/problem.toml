@@ -1,0 +1,6 @@
+id = "ml.01.p015"
+title = "Adam from scratch"
+tier = "deep"
+kind = "code"
+topics = ["Adam", "AdamW", "optimiser", "bias correction", "weight decay", "in-place update"]
+minutes = 35

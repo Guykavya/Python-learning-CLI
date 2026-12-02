@@ -1,0 +1,6 @@
+id = "ds.08.p021"
+title = "Trace NDCG"
+tier = "drill"
+kind = "trace"
+topics = ["NDCG", "DCG", "ranking metrics", "trace"]
+minutes = 15

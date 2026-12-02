@@ -1,0 +1,6 @@
+id = "ml.07.p002"
+title = "Count parameters and MACs"
+tier = "drill"
+kind = "code"
+topics = ["parameters", "MACs", "Linear", "Conv2d", "model size"]
+minutes = 25

@@ -46,11 +46,11 @@ def test_the_chapter_project_is_clean():
 
 def test_example_of_the_statement():
     assert check_pyproject('[project]\nname = "x"\n', ["x.py"]) == [
-        "missing project.version", "missing project.requires-python", "no package under src/"]
+        "missing project.version", "missing project.requires-python", "no package under src/"], "Missing fields must each be reported, in order."
 
 
 def test_invalid_toml_returns_only_that():
-    assert check_pyproject("[project\nname = ", FILES) == ["invalid TOML"]
+    assert check_pyproject("[project\nname = ", FILES) == ["invalid TOML"], "A file that is not valid TOML must report only 'invalid TOML'."
 
 
 def test_empty_file_reports_everything_required():
@@ -67,7 +67,7 @@ def test_dynamic_version_is_fine():
 def test_flat_layout_has_no_src_package():
     files = ["pricekit/__init__.py", "tests/test_core.py"]
     text = GOOD.replace('testpaths = ["tests", "src"]', 'testpaths = ["tests"]')
-    assert check_pyproject(text, files) == ["no package under src/"]
+    assert check_pyproject(text, files) == ["no package under src/"], "A project without a package under src/ must report 'no package under src/'."
 
 
 def test_testpaths_folder_missing():
@@ -79,10 +79,10 @@ def test_testpaths_folder_missing():
 
 
 def test_ruff_configured_twice():
-    assert check_pyproject(GOOD, FILES + ["ruff.toml"]) == ["ruff is configured twice (pyproject.toml and ruff.toml)"]
-    assert check_pyproject(GOOD, FILES + [".ruff.toml"]) == ["ruff is configured twice (pyproject.toml and ruff.toml)"]
+    assert check_pyproject(GOOD, FILES + ["ruff.toml"]) == ["ruff is configured twice (pyproject.toml and ruff.toml)"], "ruff.toml together with [tool.ruff] in pyproject.toml must report the double configuration."
+    assert check_pyproject(GOOD, FILES + [".ruff.toml"]) == ["ruff is configured twice (pyproject.toml and ruff.toml)"], "The hidden .ruff.toml file counts as a ruff config too."
     no_ruff = GOOD.replace('[tool.ruff]\nline-length = 88\nsrc = ["src", "tests"]\n\n[tool.ruff.lint]\nselect = ["E", "F", "I", "B", "UP"]\n\n', "")
-    assert "[tool.ruff" not in no_ruff
+    assert "[tool.ruff" not in no_ruff, "The test setup must remove the [tool.ruff] sections."
     assert check_pyproject(no_ruff, FILES + ["ruff.toml"]) == [], "A ruff.toml alone is fine."
 
 
@@ -101,4 +101,4 @@ def test_several_problems_in_table_order():
     assert check_pyproject(text, ["ruff.toml"]) == [
         "missing project.name", "missing project.version", "missing project.requires-python",
         "no package under src/", "testpaths folder missing: tests",
-        "ruff is configured twice (pyproject.toml and ruff.toml)", "dependency without a lower bound: x"]
+        "ruff is configured twice (pyproject.toml and ruff.toml)", "dependency without a lower bound: x"], "Every missing field must be reported, even when ruff.toml exists."

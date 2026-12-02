@@ -22,13 +22,13 @@ def run(stdin: str) -> list[str]:
 
 
 def test_example():
-    assert run("cat\n9\n") == ["[cat      ]", "[      cat]", "[   cat   ]", "[***cat***]"]
+    assert run("cat\n9\n") == ["[cat      ]", "[      cat]", "[   cat   ]", "[***cat***]"], "Check the four lines: left <, right >, centre ^, and the centred line with '*' as the fill, each inside [ ]."
 
 
 def test_odd_padding_goes_right():
     out = run("cat\n8\n")
     assert out[2] == "[  cat   ]", "With f-string ^, the extra space goes on the right. str.center() may differ."
-    assert out[3] == "[**cat***]"
+    assert out[3] == "[**cat***]", "The fourth line uses '*' as the fill with ^, so the extra star goes on the right just like the spaces did."
 
 
 def test_width_smaller_than_word():
@@ -40,4 +40,4 @@ def test_unicode():
 
 
 def test_zero_width():
-    assert run("hi\n0\n") == ["[hi]"] * 4
+    assert run("hi\n0\n") == ["[hi]"] * 4, "A width of 0 means no padding at all: every line is just [hi]."

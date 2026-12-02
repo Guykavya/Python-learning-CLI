@@ -1,0 +1,3 @@
+- Rounding to whole weeks first (`ceil(2.89 / 7)`): the day count must be rounded up first, then the weeks.
+- Forgetting to multiply by the number of arms.
+- Forgetting the 7-day minimum in scenario 1.

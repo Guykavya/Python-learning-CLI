@@ -1,0 +1,7 @@
+id = "ds.08.p006"
+title = "Trace TF-IDF by hand"
+tier = "drill"
+kind = "trace"
+topics = ["TF-IDF", "idf", "L2 normalisation", "trace"]
+minutes = 25
+assessment = "trace"
