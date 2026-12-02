@@ -106,12 +106,14 @@ def test_syllabus_is_honest_about_unwritten_modules(home, capsys):
     assert with_problems >= 2, "dsa has at least its first two modules written"
 
 
-def test_goto_warns_when_module_has_no_content(home, capsys):
+def test_goto_warns_when_module_has_no_content(home, capsys, monkeypatch):
     run("init")
     capsys.readouterr()
-    unwritten = [m.id for t in load().tracks for m in t.modules if not content.problems_for_module(m.id)]
-    assert unwritten, "every module of the course is written: this test needs one without problems to jump to"
-    run("goto", unwritten[0])
+    # Pretend one module has no problems yet, so the test does not depend on what is written.
+    target = load().tracks[0].modules[0].id
+    real = content.problems_for_module
+    monkeypatch.setattr(content, "problems_for_module", lambda mid: [] if mid == target else real(mid))
+    run("goto", target)
     out = capsys.readouterr().out
     assert "no problems written yet" in out, "jumping to an unwritten module should warn that the plan will skip it"
 
