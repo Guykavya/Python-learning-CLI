@@ -1746,3 +1746,78 @@ tracks:
         problems: 20
         project: Deploy your RAG system with monitoring
     capstone: Production LLM application with retrieval, tools, evaluation suite and security review
+  - id: lib
+    title: Libraries (extras)
+    description: Tutorial chapters for popular third-party libraries the other tracks do not cover. Real run output, controls tables and projects; no graded problems. Learn one when you need it; it is installed then.
+    modules:
+      - id: lib.01
+        title: Graphs with networkx
+        priority: role-specific
+        requires: [dsa.12]
+        topics:
+          - Graphs as data, nodes, edges and weights
+          - Directed and undirected graphs built from lists and files
+          - Shortest paths, breadth-first and depth-first search
+          - Cycles, connected components and topological sort
+          - Checking results without drawing a plot
+          - Every main control: build, inspect, traverse, path, connect, order, rank, read and write
+        learning_outcomes:
+          - Model a real network (roads, dependencies, friends) as a graph and answer questions about it
+          - Choose the right networkx function instead of writing the algorithm by hand
+        problems: 0
+        project: Route finder for a city map with a list of blocked roads (plus a study planner and a who-matters network)
+
+      - id: lib.02
+        title: Settings and secrets with python-dotenv
+        priority: role-specific
+        requires: [core.13]
+        topics:
+          - Why settings belong outside the code
+          - The .env file format, quoting and comments
+          - load_dotenv, override and the order of precedence
+          - Keeping secrets out of Git, with .gitignore and an example file
+          - Reading settings from the environment and checking they exist
+          - Every main control: dotenv_values, load_dotenv, find_dotenv, set_key, get_key, unset_key and the dotenv command
+        learning_outcomes:
+          - Load settings from a .env file and explain which value wins
+          - Set up a project so that no secret is ever committed
+        problems: 0
+        project: Command-line script that reads its API address and token from .env (plus a settings doctor and a where-does-this-value-come-from report)
+
+      - id: lib.03
+        title: Images with Pillow
+        priority: role-specific
+        requires: [core.13]
+        topics:
+          - Images as grids of pixels, modes RGB, RGBA and L
+          - Opening, saving and converting formats
+          - Resizing, cropping, rotating and thumbnails
+          - Drawing text and shapes
+          - Filters and simple pixel arithmetic
+          - Batch processing a folder safely
+          - Every main control: open, save, convert, resize, crop, rotate, paste, draw, filter, enhance, measure
+        learning_outcomes:
+          - Process a folder of images with one reusable function
+          - Explain why a PNG keeps transparency and a JPEG does not
+        problems: 0
+        project: Batch tool that makes thumbnails and adds a watermark (plus a contact sheet and a picture doctor)
+
+      - id: lib.04
+        title: Text processing with NLTK
+        priority: role-specific
+        requires: [core.18]
+        topics:
+          - Tokenising sentences and words
+          - Stop words and cleaning text
+          - Stemming and lemmatising
+          - Frequency distributions and collocations
+          - Bag-of-words features and a simple text classifier
+          - Evaluating a classifier honestly, without leaking test data
+          - Every main control: tokenisers, stop words, stemmers, lemmatiser, FreqDist, collocations, TF-IDF, classifiers, WordNet, VADER
+        learning_outcomes:
+          - Turn raw text into clean tokens and count the useful ones
+          - Train and test a small text classifier correctly
+        problems: 0
+        project: Topic finder for a folder of articles (plus a saved sentiment model and a spelling suggester)
+
+    capstone: Two or three libraries combined in one small tool of your choice
