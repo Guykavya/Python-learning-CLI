@@ -93,6 +93,18 @@ ml = [
 llm = [
     "pypdf>=4.0",
 ]
+# Library tutorials (track lib): one package per module, added as the module is written. Install when you reach it:  pip install -e ".[lib]"
+lib = [
+    # lib.01: graphs. (pagerank and a few algorithms also use scipy and numpy, which the course already installs for ds.)
+    "networkx>=3.3",
+    # lib.02: settings and secrets. The [cli] part adds click for the `dotenv` command of section 10.
+    "python-dotenv[cli]>=1.0",
+    # lib.03: images. numpy is used in two optional sections (the course installs it for ds anyway).
+    "pillow>=11.0",
+    "numpy>=1.26",
+    # lib.04: text. NLTK also needs data packages (nltk.download), fetched once while online; see the chapter, section 1.2.
+    "nltk>=3.9",
+]
 # Optional full-screen chapter reader:  learn read <module> --tui. The normal reader works without it.
 tui = [
     "textual>=0.80",
