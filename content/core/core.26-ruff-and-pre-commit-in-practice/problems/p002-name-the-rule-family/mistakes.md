@@ -1,0 +1,5 @@
+- Using `re.match` instead of `re.fullmatch`: `E501x` then matches the part `E501` and no error is raised.
+- Taking `code[0]` as the prefix. `UP006` has a two-letter prefix, and `UP` is not the family of `U`.
+- Converting the number with `int()`: `"006"` becomes `6` and the leading zeros are lost.
+- Accepting lower-case codes. Ruff codes are upper case; `e501` is not a rule code.
+- Returning `None` for a malformed code instead of raising `ValueError`.

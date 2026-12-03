@@ -1,0 +1,6 @@
+- Sorting in the "natural" way: `LICENSE` and `README.md` come **before** `pyproject.toml` because capital letters have smaller character codes.
+- Believing `*` stops at `/`. In `fnmatch` it does not, so `src/*` also matches `src/app/data/names.csv`, and `*scratch*` matches a file in any folder.
+- Keeping a file that matches an include and an exclude pattern. The exclude wins.
+- Printing `src/` in the wheel names (the program cuts it) or forgetting the two spaces in front of each name.
+- Counting `.env` or `docs/index.md`: no include pattern matches them, so they are never kept.
+- Forgetting that `tests/*` is an **exclude** pattern of the wheel but an **include** pattern of the sdist.

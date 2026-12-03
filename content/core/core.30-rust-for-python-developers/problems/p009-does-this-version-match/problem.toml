@@ -1,0 +1,7 @@
+id = "core.30.p009"
+title = "Does this version match?"
+tier = "applied"
+kind = "code"
+topics = ["semantic versioning", "Cargo", "caret", "tilde", "version requirements"]
+minutes = 40
+difficulty = 4

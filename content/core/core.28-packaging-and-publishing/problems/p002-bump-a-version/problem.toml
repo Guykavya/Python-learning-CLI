@@ -1,0 +1,7 @@
+id = "core.28.p002"
+title = "Bump a version"
+tier = "drill"
+kind = "code"
+topics = ["semantic versioning", "major", "minor", "patch", "pre-release", "ValueError"]
+minutes = 20
+difficulty = 2

@@ -1,0 +1,7 @@
+id = "core.27.p005"
+title = "What would be pushed?"
+tier = "drill"
+kind = "code"
+topics = ["push", "remote-tracking branch", "range X..Y", "ancestors", "set difference", "dict order"]
+minutes = 15
+difficulty = 2

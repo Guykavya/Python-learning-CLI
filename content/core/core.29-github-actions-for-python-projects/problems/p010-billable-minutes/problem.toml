@@ -1,0 +1,7 @@
+id = "core.29.p010"
+title = "Billable minutes"
+tier = "deep"
+kind = "code"
+topics = ["billing", "minutes", "rounding up", "math.ceil", "multipliers", "runners", "matrix cost"]
+minutes = 25
+difficulty = 3

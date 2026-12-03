@@ -1,0 +1,4 @@
+- **Returning the input.** `return df` passes a test that only compares values, but no file is written. The test also checks that the file exists and has the right row count.
+- **Writing a CSV by mistake** (`write_csv`) and then reading it back: dates become strings, and nulls and empty strings blur.
+- **Passing the path as a bare folder.** `write_parquet` needs a file name.
+- **Forgetting that the file stays on disk.** Another test reads its footer to check the data really went through Parquet.

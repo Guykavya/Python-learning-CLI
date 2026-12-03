@@ -1,0 +1,6 @@
+- Splitting on `>=` only. Specs use `==`, `<`, `~=`, `!=`, `[`, `;` and spaces too; stop at the first character that cannot be part of a name.
+- Forgetting to lower-case: `Django` and `django` are the same package.
+- Replacing `_` and `.` but leaving `--` when the name had both (`a_.b`). A run of separators is one `-`.
+- Returning names in file order. The problem asks for a sorted list.
+- Treating a space before `;` as part of the name (`'numpy '`). `strip()` is not enough; stop at the first space.
+- Calling `data["dependencies"]` instead of `data["project"]["dependencies"]`, or crashing when `dependencies` is absent.

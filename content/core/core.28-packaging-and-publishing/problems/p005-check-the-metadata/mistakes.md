@@ -1,0 +1,7 @@
+- Catching the TOML error and returning a message. The statement asks you to let `tomllib.TOMLDecodeError` out: a broken file is a different kind of failure from a missing field.
+- Calling `.lower()` on the version without checking the type: `version = 1` is a TOML integer, and `(1).lower()` raises `AttributeError` instead of reporting `bad version 1`.
+- Using `re.match` without `$`: `1.0.banana` would pass as `1.0`. Use `fullmatch`.
+- Reporting `bad version` when the version is **missing**. A missing version is only `missing version`.
+- Returning the messages in the order of the checks. The result must be `sorted(...)`: `bad version ...` comes before `missing ...`.
+- Crashing when there is no `[project]` table: use `.get("project", {})`.
+- Treating an empty text (`description = ""`) as missing. The rule is about the **key**.

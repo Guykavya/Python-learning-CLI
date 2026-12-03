@@ -1,0 +1,7 @@
+- Keeping the lower numbers: `1.4.2` with `minor` is `1.5.0`, not `1.5.2`.
+- Splitting on dots without checking: `"1.5.0rc1".split(".")` gives `["1", "5", "0rc1"]`, and `int("0rc1")` then fails with a confusing message. Check the whole shape first.
+- Bumping as text: `"0.9.9"` patch must give `0.9.10`. Convert to `int`, add 1, convert back.
+- Using `re.match` without an end anchor: `1.5.0.post1` would match `1.5.0` and be bumped silently. Use `re.fullmatch`.
+- Accepting `1.2` (two numbers). The rule is exactly three.
+- Forgetting to reject an unknown `part`: a typo such as `"Minor"` must not return the version unchanged.
+- An error message without the version text: the test looks for it.

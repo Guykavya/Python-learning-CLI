@@ -1,0 +1,7 @@
+- Adding all the seconds first and rounding once: two jobs of 30 seconds would count as 1 minute instead of 2. Each job is rounded up on its own.
+- Using `round(seconds / 60)` or `//`: 59 seconds would be 1 (by luck) but 61 seconds would be 1 instead of 2. Use `math.ceil`.
+- Counting a job of 0 seconds as 1 minute. The rule is "rounded up to whole minutes", and 0 is already whole.
+- Multiplying before rounding: `ceil(seconds * multiplier / 60)` rounds the wrong thing (61 seconds on a x2 runner gives 3, not 4).
+- Returning a `float` (`math.ceil` gives an `int`, but `seconds / 60 * m` does not).
+- Giving an unknown runner a default multiplier of 1: a typo in a runner name would silently change the bill. Let the `KeyError` happen.
+- Treating the numbers of this problem as GitHub's real prices.

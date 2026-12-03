@@ -1,0 +1,7 @@
+- Saying the secret is "masked as `***`" in the fork's log. For a fork `pull_request` the secret is **not available at all**: the value is empty. Masking is a different feature.
+- Believing `pull_request_target` is "just a safer `pull_request`". It is the opposite: it has more rights (secrets, write token), which is why it must not run the pull request's code.
+- Saying a checkout alone is dangerous. The danger is checking out **the pull request's code and running it** under `pull_request_target`.
+- Treating masking as protection. A step that reverses the secret, or sends it to a server, is not stopped by masking.
+- Writing only "use least privilege" without saying what to write: `permissions: contents: read` at the top, a larger right only on the one job that needs it.
+- Thinking a tag such as `@v5` cannot change. A maintainer moves it with every release, and an attacker who takes the account can move it too.
+- Mixing up the branch the workflow file comes from (base branch for `pull_request_target`) with the code that is checked out (the pull request's head, only if you ask for it).

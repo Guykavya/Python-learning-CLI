@@ -1,0 +1,6 @@
+id = "da.14.p012"
+title = "Read only some columns"
+tier = "applied"
+kind = "code"
+topics = ["Parquet", "column pruning", "read_parquet", "ColumnNotFoundError", "exceptions"]
+minutes = 20

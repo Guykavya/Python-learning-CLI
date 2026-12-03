@@ -1,0 +1,8 @@
+- **Letting Polars infer the types.** The default `infer_schema_length=100` samples the top of the file and fails later on a value like `n/a`; read as text, clean, then cast.
+- **`strict=True` casts.** One `two` in `units` raises and you lose the whole table; use `strict=False` and keep the null visible.
+- **De-duplicating before the missing ids are dropped, or with `keep="first"`.** The statement says the later row is the correction.
+- **Forgetting `maintain_order=True`** in `unique`: with `keep="last"` it is safer; and sort at the end anyway.
+- **Only one date format.** `07/05/2026` becomes null, and 7 May vanishes from the monthly figures. And do not read it as month/day: it is 7 May.
+- **Dropping the unknown-date rows.** They stay in the dataset in `month=unknown`; only `summary` leaves them out.
+- **A lower-case rule that forgets the strip.** `" North "` and `"north"` would be two shops.
+- **Sorting nulls last by hand.** The statement says the Polars default (nulls first).

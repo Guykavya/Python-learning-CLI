@@ -1,0 +1,7 @@
+- Splitting the whole file name, including `.whl`, so that the last field becomes `any.whl`. Remove the extension first (`filename[:-4]` or `removesuffix`).
+- Using `rstrip(".whl")`: it removes any of the characters `.`, `w`, `h`, `l` from the end, so `...-wheel.whl` or a platform ending in `l` loses letters.
+- Accepting only five fields. A build tag makes six, and the build tag goes **between version and python**, not at the end.
+- Putting a `build` key with value `None` in the five-field result. The key exists only for six fields.
+- Not replacing hyphens in the name: `greet-kit-1.0-py3-none-any.whl` has six fields and would be read as `name=greet`, `version=kit`, `build=1.0`.
+- Replacing the dots or underscores in the name as well. Only hyphens change here.
+- Forgetting the empty-field check: `greetkit--py3-none-any.whl` splits into five items, one of them empty.

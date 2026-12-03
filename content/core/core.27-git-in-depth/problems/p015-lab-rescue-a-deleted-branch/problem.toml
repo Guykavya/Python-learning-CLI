@@ -1,0 +1,7 @@
+id = "core.27.p015"
+title = "Lab: rescue a deleted branch, then bisect"
+tier = "deep"
+kind = "explain"
+topics = ["reflog", "git branch -D", "recover a branch", "git bisect run", "exit codes", "lab"]
+minutes = 40
+difficulty = 4

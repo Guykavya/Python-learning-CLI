@@ -1,0 +1,8 @@
+id = "core.27.p016"
+title = "Project: a mini Git"
+tier = "challenge"
+kind = "code"
+topics = ["commit graph", "branches", "HEAD", "detached HEAD", "fast-forward", "three-way merge", "conflict", "reset --hard", "reflog", "classes"]
+minutes = 90
+difficulty = 5
+assessment = "build"

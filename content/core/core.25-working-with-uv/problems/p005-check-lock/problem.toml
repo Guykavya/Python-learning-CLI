@@ -1,0 +1,7 @@
+id = "core.25.p005"
+title = "Does the lock satisfy pyproject?"
+tier = "applied"
+kind = "code"
+topics = ["uv.lock", "uv sync --locked", "version comparison", "dependency specifiers"]
+minutes = 30
+difficulty = 3

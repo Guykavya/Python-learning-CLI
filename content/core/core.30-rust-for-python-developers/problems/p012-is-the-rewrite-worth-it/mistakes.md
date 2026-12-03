@@ -1,0 +1,6 @@
+- Returning `speedup` itself as the overall speedup. The whole program is only as fast as its slowest unchanged part.
+- Writing `1 / (fraction / speedup)`: the untouched part `(1 - fraction)` must be added to the new time.
+- Using `1 - fraction / speedup` or other algebra slips; compare with the chapter table: 90% at 10x is 5.26, not 9.
+- Crashing with `ZeroDivisionError` for `fraction = 1` and `speedup = math.inf`.
+- Using `>` instead of `>=` in `worth_it`: a program that reaches the minimum exactly (for example 2.0 from 100% at 2x) is worth it.
+- Accepting `fraction = 1.5` or `speedup = 0`: raise `ValueError`.

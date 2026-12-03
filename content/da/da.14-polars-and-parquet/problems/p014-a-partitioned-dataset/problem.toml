@@ -1,0 +1,6 @@
+id = "da.14.p014"
+title = "A partitioned dataset"
+tier = "deep"
+kind = "code"
+topics = ["Parquet", "partitioned dataset", "hive", "write_parquet", "scan_parquet", "pruning"]
+minutes = 25

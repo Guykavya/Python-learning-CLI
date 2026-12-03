@@ -1,0 +1,6 @@
+- Passing the whole `Ok` object to the next step instead of its `.value`: every step would receive `Ok(5)` instead of `5`.
+- Returning `result.error` (the bare message) instead of the `Err` object itself. The caller expects a `Result`.
+- Continuing the loop after an `Err`, so later steps run (and may crash on bad data). Return at once.
+- `__eq__` that compares only the payloads: then `Ok(1) == Err(1)` would be `True`. Check the class first.
+- Returning `start` or `current` bare at the end instead of `Ok(current)`.
+- Forgetting the empty list: with no steps the loop never runs and the answer is `Ok(start)`.

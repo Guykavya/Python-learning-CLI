@@ -1,0 +1,7 @@
+- Comparing version **strings**. As text `"2.9" > "2.31"`, but as numbers 2.31 is newer. Convert each piece with `int`.
+- Not removing trailing zeros, so `==2.0` fails for a locked `2.0.0`, or `<3` accepts `3.0`.
+- Checking `"<"` before `"=="` or `">="`, or testing `condition[0]`: `>=` and `==` are two characters long.
+- Only checking the first condition of `>=2.31,<3`. **All** conditions must hold.
+- Forgetting to normalise the spec name: `Typing_Extensions` must be found as `typing-extensions` in `locked`.
+- Returning the specs (`"six==1.17.0"`) instead of the package **names** (`"six"`), or returning them unsorted.
+- Treating a bare name (`rich`) as always fine. It still needs to be present in `locked`.

@@ -2237,6 +2237,8 @@ B is fastest: building the set once costs 1,000 steps, then each of 100,000 look
 
 ## 13. Code quality tools: ruff, black, mypy, pre-commit
 
+> **Want it hands-on?** Chapter 26 (Ruff and pre-commit in practice) runs Ruff and a real pre-commit hook step by step: configuring rules, safe and unsafe fixes, `noqa`, adopting Ruff in an old project, and a commit that gets refused. This section is the short overview.
+
 ### 13.1 Why let tools check your code?
 
 Many mistakes have a **shape** that a program can recognise without running your code: an import never used, a bare `except:` that swallows every error, a mutable default argument, `== None`, a function that promises `str` but returns an `int`. Finding these by hand in code review is boring and unreliable; a tool finds all of them in a second, every time.

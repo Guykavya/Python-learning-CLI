@@ -1,0 +1,7 @@
+id = "core.27.p002"
+title = "Find the merge base"
+tier = "drill"
+kind = "code"
+topics = ["merge base", "common ancestor", "ancestors", "criss-cross merge", "set operations"]
+minutes = 20
+difficulty = 2

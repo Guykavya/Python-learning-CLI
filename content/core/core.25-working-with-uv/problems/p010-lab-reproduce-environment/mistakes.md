@@ -1,0 +1,6 @@
+- Running `uv sync --locked` right after `rm -rf .venv` and expecting an error: this one is fine, the lock is up to date.
+- Editing `uv.lock` instead of `pyproject.toml` in step 4. Never edit the lock by hand; it contains hashes that would no longer match.
+- Using `uv run` for step 4 and 5: `uv run` updates the lock and installs by itself, so the disagreement disappears before you can read the error. Use `uv sync --locked` and `uv sync --frozen`.
+- Forgetting `echo $?` straight after the failing command. The exit code is overwritten by the next command.
+- Deleting the whole folder instead of just `.venv`: then `uv.lock` is gone too, and the "rebuild" resolves again.
+- Quoting: `uv add "six>=1.16"` needs the quotes; without them the shell treats `>` as a redirect.

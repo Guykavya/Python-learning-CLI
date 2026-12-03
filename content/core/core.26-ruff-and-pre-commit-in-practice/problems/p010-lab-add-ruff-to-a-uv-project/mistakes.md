@@ -1,0 +1,6 @@
+- Using `uv add ruff` (no `--dev`). Ruff then lands in `dependencies` and becomes a runtime requirement of your program.
+- Putting `select` directly under `[tool.ruff]`. In current Ruff the rule settings belong to `[tool.ruff.lint]`.
+- Running `ruff format` before the fixes. The formatter must run last, or `ruff format --check` can fail afterwards.
+- Applying `--unsafe-fixes` without reading `--diff`. `seen=[]` and `== None` change meaning in some programs.
+- Running `uv run ruff` from a folder without `pyproject.toml`: uv then cannot find the project and its environment.
+- Doing the lab inside the course repository: Ruff would pick up this repository's own settings. Use a separate folder.

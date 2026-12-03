@@ -1,0 +1,8 @@
+id = "core.29.p003"
+title = "Trace: job order and failures"
+tier = "drill"
+kind = "trace"
+topics = ["needs", "skipped", "failure", "always()", "job levels", "trace"]
+minutes = 20
+difficulty = 3
+assessment = "trace"

@@ -1,0 +1,117 @@
+# Syllabus entries for da.14 and core.26-core.29, parked until each chapter is written.
+# Paste each one into syllabus.yaml (after core.25, before 'capstone:') in the same session as its chapter,
+# because test_every_syllabus_module_finds_its_chapter_folder fails for a module without chapter.md.
+
+      - id: core.26
+        title: Ruff and pre-commit in practice
+        priority: essential
+        requires: [core.20, core.25]
+        topics:
+          - Linter versus formatter, what each one changes
+          - Configuring Ruff in pyproject.toml (select, ignore, line-length, per-file-ignores)
+          - Rule families (E, F, I, B, UP) and reading a rule code
+          - ruff check --fix and ruff format, safe versus unsafe fixes
+          - '"# noqa" and when to suppress a rule'
+          - pre-commit, .pre-commit-config.yaml, hooks that block a bad commit
+          - Adopting Ruff in an existing project without a flood of changes
+        learning_outcomes:
+          - Configure Ruff for a uv project and fix real violations
+          - Explain why the formatter runs last and what a safe fix is
+          - Set up a pre-commit hook that blocks a bad commit
+        problems: 12
+        project: A tiny linter that applies rules, noqa comments and select/ignore settings
+
+      - id: core.27
+        title: Git in depth
+        priority: essential
+        requires: [core.01, core.14]
+        topics:
+          - Commits as a graph, branches and HEAD as pointers
+          - Fast-forward and three-way merge, merge base
+          - Merge conflicts, markers and resolving them
+          - Rebase versus merge, interactive rebase, squash, rewriting history
+          - reflog, reset (soft, mixed, hard), recovering lost work
+          - stash, cherry-pick, bisect
+          - Pull-request workflow and clean history
+        learning_outcomes:
+          - Predict what a merge, rebase or reset does to the commit graph
+          - Resolve a conflict and recover a deleted branch with the reflog
+          - Find the commit that broke something with bisect
+        problems: 16
+        project: A mini Git that commits, branches, merges and resets on an in-memory graph
+
+      - id: core.28
+        title: Packaging and publishing
+        priority: role-specific
+        requires: [core.13, core.25]
+        topics:
+          - Versions (PEP 440), semantic versioning and what to bump
+          - Wheels and source distributions, what goes in each
+          - pyproject.toml metadata, entry points and console scripts
+          - uv build, inspecting a wheel, twine check
+          - TestPyPI versus PyPI, immutable releases, tokens and trusted publishing
+          - Changelogs and release checklists
+        learning_outcomes:
+          - Build a wheel and an sdist and say what is inside each
+          - Choose the next version number for a change
+          - Publish to TestPyPI with your own account and install from it
+        problems: 13
+        project: Build a valid wheel file by hand from a source tree
+
+      - id: core.29
+        title: GitHub Actions for Python projects
+        priority: role-specific
+        requires: [core.25, core.26]
+        topics:
+          - Workflows, events, jobs, steps and runners
+          - A CI workflow with uv, pytest and Ruff
+          - Matrix builds over Python versions and operating systems
+          - Caching, job dependencies (needs), conditions (if)
+          - Secrets, permissions and fork pull requests
+          - Reading run logs and fixing failing jobs
+        learning_outcomes:
+          - Write a CI workflow for a uv project with a version matrix
+          - Explain why a secret is not available to a fork pull request
+          - Lint a workflow for unpinned actions and missing permissions
+        problems: 13
+        project: A workflow generator and linter that follows least-privilege rules
+
+# da.14 goes in the da track (after da.13, before 'capstone:' of da), not in core.
+      - id: da.14
+        title: Polars and Parquet
+        priority: role-specific
+        requires: [da.04, core.25]
+        topics:
+          - Why Polars (columnar, Rust, multi-core, lazy) and how it differs from pandas
+          - Expressions, select, with_columns, filter, group_by, window functions
+          - Joins, null versus NaN, strings and dates
+          - The lazy API, query plans, scan and collect
+          - Parquet layout, row groups, compression, schema and types
+          - Partitioned (hive) datasets, reading only what you need
+          - DuckDB, pyarrow and pandas next to Polars
+        learning_outcomes:
+          - Rewrite a pandas analysis as Polars expressions and lazy queries
+          - Write and read typed, partitioned Parquet and explain when CSV is still right
+          - Say why a query is fast or slow from the layout of the data
+        problems: 20
+        project: A typed, partitioned Parquet dataset from a messy CSV with a lazy summary query
+
+# core.30 goes in the core track after core.25..core.29 (before 'capstone:').
+      - id: core.30
+        title: Rust for Python developers
+        priority: advanced-elective
+        requires: [core.24, core.25]
+        topics:
+          - Why Rust, and where it sits next to Python
+          - Installing Rust, cargo, types, let and mut
+          - Ownership, moves, clones, borrowing
+          - Structs, enums, match, Option and Result
+          - Cargo.toml, crates and semantic versions
+          - PyO3 and maturin, calling Rust from Python with uv
+          - When a rewrite is worth it (Amdahl)
+        learning_outcomes:
+          - Read small Rust programs and explain a borrow-checker error
+          - Expose a Rust function to Python and measure the difference honestly
+          - Decide whether a rewrite is worth it for a given hot spot
+        problems: 15
+        project: A mini borrow checker for a tiny language

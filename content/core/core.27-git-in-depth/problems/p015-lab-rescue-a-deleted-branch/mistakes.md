@@ -1,0 +1,7 @@
+- Doing the lab inside the course repository, or with your real identity. Use a scratch folder and the local `Practice User` identity.
+- Running `git gc --prune=now` while searching for the lost commits: it can delete exactly what you are trying to rescue.
+- Using `HEAD@{0}` to recover. After `git switch main`, `HEAD@{0}` is `main`; the experiment's last commit is one entry further down.
+- Putting `test_price.py` inside the repository and committing it late. In older commits it does not exist, so the test "fails" there for the wrong reason.
+- Letting Python write `__pycache__` while bisecting. While writing this lab, an earlier version of the script (where the good and the bad `price.py` had the same size) named `Release 2` as the first bad commit: the two versions were checked out within the same second, so Python reused a stale cached file and ran the old code. Bisect trusted the wrong answer, exactly like a flaky test. `python3 -B` writes no cache, so nothing stale can be read.
+- Forgetting `git bisect reset`. You stay on a detached HEAD at an old commit.
+- Making the script exit with a code above 127 (for example after being killed), which stops the bisect instead of marking the commit bad.

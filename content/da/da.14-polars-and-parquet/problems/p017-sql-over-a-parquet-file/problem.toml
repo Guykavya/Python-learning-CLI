@@ -1,0 +1,6 @@
+id = "da.14.p017"
+title = "SQL over a Parquet file"
+tier = "deep"
+kind = "code"
+topics = ["DuckDB", "SQL", "Parquet", "Polars", "assert_frame_equal", "tolerance"]
+minutes = 25

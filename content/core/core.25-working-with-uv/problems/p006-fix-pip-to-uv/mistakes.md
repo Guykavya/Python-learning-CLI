@@ -1,0 +1,5 @@
+- Putting the specific rule after the general one. `if` chains stop at the first match: `-r` must be tested before plain `install`.
+- Matching a rule with `command == "python -m venv"` when the real command has more words. Match the first words, then look at the rest.
+- Using `command.replace("pip", "uv")`. It turns `pip install x` into `uv install x`, which is not a uv command, and it also changes a package called `pipdeptree`.
+- Leaving `-y` in `uv remove -y x`. uv removes packages without asking; the flag does not exist there.
+- Returning an empty string instead of `None` for commands that have no rule.

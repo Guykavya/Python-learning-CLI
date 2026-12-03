@@ -1,0 +1,6 @@
+valid: ['y', 'z']  gone: ['x']
+valid: ['w', 'y']  gone: ['x', 'z']
+error: use of moved or dropped value: z
+valid: ['w', 'x']  gone: ['y', 'z']
+error: use of moved or dropped value: y
+valid: ['w', 'x']  gone: ['y', 'z']

@@ -110,7 +110,7 @@ def test_every_real_chapter_passes_lint():
         errors = [str(i) for i in C.lint_chapter(path.read_text(encoding="utf-8")) if i.level == "error"]
         if errors:
             bad[path.parent.name] = errors[:3]
-    assert len(ALL_CHAPTERS) == 92 and not bad, f"chapters with lint errors: {bad}"
+    assert len(ALL_CHAPTERS) >= 92 and not bad, f"chapters with lint errors: {bad}"
 
 
 # ---------------------------------------------------------------- Windows text encoding

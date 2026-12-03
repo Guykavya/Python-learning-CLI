@@ -1,0 +1,6 @@
+id = "da.14.p015"
+title = "Build a lazy query"
+tier = "deep"
+kind = "code"
+topics = ["Polars", "lazy API", "scan_parquet", "LazyFrame", "collect", "pushdown"]
+minutes = 25

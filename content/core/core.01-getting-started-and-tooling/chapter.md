@@ -944,6 +944,10 @@ must activate again in each terminal.
 - **"The venv contains its own copy of Python."** It links to the base Python.
   If you delete or upgrade the base Python, venvs built from it may break.
 
+> **Later:** once you are comfortable with `venv` and `pip`, chapter 25
+> ("Working with uv") shows one tool that creates the environment, installs
+> packages and writes the lock file for you. Learn the basics here first.
+
 ---
 
 ## 7. Git basics
@@ -1090,6 +1094,8 @@ __pycache__/
 ```
 
 ### Under the hood
+
+(Later, chapter 27 *Git in depth* opens up this model: objects, the commit graph, merges, rebase and the reflog.)
 
 - Every commit stores a **full snapshot** of the staged files (Git saves space
   by reusing identical file contents), plus the author, date, message and the

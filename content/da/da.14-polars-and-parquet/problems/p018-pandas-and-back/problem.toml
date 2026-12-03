@@ -1,0 +1,6 @@
+id = "da.14.p018"
+title = "pandas and back"
+tier = "deep"
+kind = "code"
+topics = ["pandas", "to_pandas", "from_pandas", "dtypes", "null", "NaN", "round trip"]
+minutes = 25

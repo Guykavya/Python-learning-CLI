@@ -1,0 +1,7 @@
+- Not sorting the names inside a level: the result then depends on the order of the dict, and `['lint', 'docs']` is not `['docs', 'lint']`.
+- Putting a job in the level of its **first** need instead of **after its last** need (`build` needs `lint` and `test`; it is after `test`).
+- Looping forever when there is a cycle: a `while remaining:` loop needs the "nothing is ready" exit.
+- Reporting an unknown need as a cycle (or crashing with `KeyError`). Check the names first and raise `ValueError` with both names.
+- Naming **all** jobs in the cycle message, including jobs that were already placed. Only the jobs left over are involved.
+- Forgetting the job that needs itself (`{"a": ["a"]}`): it is never ready, so it is a cycle too.
+- Changing the caller's dict or lists while peeling it.

@@ -1,0 +1,7 @@
+id = "core.27.p007"
+title = "Read conflict markers"
+tier = "applied"
+kind = "code"
+topics = ["conflict markers", "diff3", "resolve", "ours", "theirs", "parsing lines", "ValueError"]
+minutes = 35
+difficulty = 3

@@ -1,0 +1,5 @@
+- Writing the signed range as `0 .. 2**(n-1)`. Signed types have `2**(n-1)` negative values and `2**(n-1) - 1` positive ones: `i8` is -128..127.
+- Using `total % size` for a signed type. `-129 % 256` is `127`, which is right, but `130 % 256` is `130`, which is outside `i8`. Shift by `lo` first.
+- Returning `Some(...)`, `0` or `False` from `checked_add` on overflow. The result must be exactly `None`.
+- Using `<` instead of `<=` at the top of the range: `checked_add(250, 5, "u8")` is `255`, which fits.
+- Forgetting `ValueError` for names like `"usize"`; the chapter has `usize` but its width depends on the machine, so this problem leaves it out.

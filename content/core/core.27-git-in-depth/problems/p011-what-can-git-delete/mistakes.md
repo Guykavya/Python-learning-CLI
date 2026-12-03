@@ -1,0 +1,5 @@
+- Ignoring the reflog. Then a branch deleted a minute ago looks deletable, but git keeps it until its reflog entries expire.
+- Keeping only the commits the refs point at, not their ancestors. A branch keeps its whole history alive.
+- Walking from `refs.keys()` (the names) instead of `refs.values()` (the commit ids).
+- Following only first parents. A merged side branch is reachable through the merge's second parent and must be kept.
+- Returning a set, or the commits in dict order. The statement asks for `sorted()`.

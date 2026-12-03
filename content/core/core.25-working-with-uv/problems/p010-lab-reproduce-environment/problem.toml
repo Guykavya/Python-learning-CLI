@@ -1,0 +1,7 @@
+id = "core.25.p010"
+title = "Lab: reproduce an environment from uv.lock"
+tier = "deep"
+kind = "explain"
+topics = ["uv.lock", "uv sync --locked", "uv sync --frozen", "reproducible installs", "lab"]
+minutes = 40
+difficulty = 3

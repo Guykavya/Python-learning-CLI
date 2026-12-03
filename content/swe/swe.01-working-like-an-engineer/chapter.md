@@ -108,6 +108,8 @@ The safety net works even if your commits are messy. The story needs care. Much 
 
 ## 2. The git mental model
 
+> **Want the model in depth?** core.27 (*Git in depth*) builds this picture from git's own objects, and models merges, rebase, reset, the reflog and bisect in Python. This chapter stays with the daily workflow.
+
 Most people struggle with git because they memorise commands without a picture. Learn the picture first. The commands then become obvious.
 
 ### 2.1 A commit is a snapshot, not a difference
@@ -3237,6 +3239,8 @@ $ git commit -q -m "Add README and CHANGELOG"
 ```
 
 ### 17.7 Step 7: automation files
+
+(Chapter 29, *GitHub Actions for Python projects*, goes much further: matrix builds, caching, `needs`, secrets, permissions, and how to check a workflow with `actionlint` before pushing.)
 
 Two files that need outside services to *run* (so we only write them): the pre-commit configuration from section 14, and a GitHub Actions workflow for **continuous integration (CI)**: on every push and pull request a fresh machine installs the project and runs `python tasks.py check`, the exact command you run locally.
 

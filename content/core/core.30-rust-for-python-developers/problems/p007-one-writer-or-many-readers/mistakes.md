@@ -1,0 +1,6 @@
+- Letting a shared borrow be blocked by another **shared** borrow. Many readers are allowed; only a live writer blocks a reader.
+- Letting a mutable request pass while only shared borrows are alive. A writer needs the value to itself.
+- Comparing against all live borrows instead of only those of the same target: `borrow_mut w a` is not blocked by a borrow of `b`.
+- Recording a failed request as live. A statement that breaks the rule has no effect, so a later request must not be blocked by it.
+- Crashing on `("end", "zz")` for an unknown name: use `dict.pop(name, None)`.
+- Returning a count or a set instead of a sorted list of 1-based indexes.

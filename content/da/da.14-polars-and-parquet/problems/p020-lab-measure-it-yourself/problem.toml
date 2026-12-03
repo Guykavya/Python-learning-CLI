@@ -1,0 +1,6 @@
+id = "da.14.p020"
+title = "LAB: measure it yourself"
+tier = "deep"
+kind = "explain"
+topics = ["lab", "benchmark", "CSV vs Parquet", "pandas vs Polars", "column pruning", "timing"]
+minutes = 40

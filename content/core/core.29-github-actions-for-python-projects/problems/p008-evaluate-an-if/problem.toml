@@ -1,0 +1,7 @@
+id = "core.29.p008"
+title = "Evaluate an if"
+tier = "deep"
+kind = "code"
+topics = ["if", "expressions", "status functions", "success()", "failure()", "always()", "tokenizer", "recursive descent", "precedence"]
+minutes = 55
+difficulty = 4

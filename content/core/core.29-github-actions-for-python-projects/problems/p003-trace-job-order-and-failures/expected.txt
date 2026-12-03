@@ -1,0 +1,8 @@
+level 1: docs -> success
+level 1: lint -> success
+level 2: test -> failure
+level 3: build -> skipped
+level 4: cleanup -> success
+level 5: deploy -> success
+failed: ['test']
+skipped: 1

@@ -1,0 +1,5 @@
+- **Reading everything, then `df.select(columns)`.** The result is right but all the bytes were read: the whole point of this problem is not to.
+- **Returning the columns in file order.** The test asks `["total", "id"]` and expects that order.
+- **Letting `ColumnNotFoundError` escape.** The statement asks for `ValueError`. (The test accepts only `ValueError`.)
+- **A message without the name.** `ValueError("bad column")` does not help the user; include the missing name.
+- **Catching everything with `except Exception`.** That hides a missing file or a damaged file behind a wrong "unknown column" message.

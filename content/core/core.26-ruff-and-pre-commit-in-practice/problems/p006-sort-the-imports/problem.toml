@@ -1,0 +1,7 @@
+id = "core.26.p006"
+title = "Sort the imports"
+tier = "applied"
+kind = "code"
+topics = ["isort", "I001", "imports", "sorting", "groups", "stdlib"]
+minutes = 30
+difficulty = 3

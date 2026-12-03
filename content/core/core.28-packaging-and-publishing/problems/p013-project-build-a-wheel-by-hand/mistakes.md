@@ -1,0 +1,8 @@
+- Hashing the text instead of the bytes, or encoding with a different codec: the size and the hash must be those of the bytes in the zip, and a non-ASCII text has more bytes than characters (`len(text)` is wrong; use `len(data)`).
+- Using `base64.b64encode` instead of `urlsafe_b64encode`: the standard alphabet has `+` and `/`, and the wheel format wants `-` and `_`.
+- Keeping the `=` padding at the end of the hash. Strip it (`rstrip(b"=")`).
+- Giving `RECORD` a hash of itself, or leaving it out of `RECORD`. It lists itself as `path,,` (two commas, nothing between).
+- Building `RECORD` first and adding `METADATA` or `WHEEL` after it: the file would then miss lines, or hold stale hashes. `RECORD` is built **last**.
+- Writing the same name twice (for example a `files` entry for `METADATA` and then your own). A zip would accept two entries with the same name silently; the tests catch it.
+- Forgetting the `Tag: py3-none-any` line, or the `Name` and `Version` lines: an installer reads them.
+- Returning a `BytesIO` object or a file name instead of the bytes. Return `buffer.getvalue()`.

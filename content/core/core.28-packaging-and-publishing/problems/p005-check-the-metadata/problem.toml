@@ -1,0 +1,7 @@
+id = "core.28.p005"
+title = "Check the metadata"
+tier = "applied"
+kind = "code"
+topics = ["pyproject.toml", "tomllib", "metadata", "PyPI", "release check", "version"]
+minutes = 35
+difficulty = 3

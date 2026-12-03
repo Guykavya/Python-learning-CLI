@@ -1,0 +1,7 @@
+id = "core.29.p011"
+title = "Lab: CI for a uv project"
+tier = "applied"
+kind = "explain"
+topics = ["GitHub Actions", "uv", "pytest", "Ruff", "actionlint", "workflow run", "failing step", "lab"]
+minutes = 50
+difficulty = 3

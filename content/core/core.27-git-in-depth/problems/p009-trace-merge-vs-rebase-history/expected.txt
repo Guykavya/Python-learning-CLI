@@ -1,0 +1,20 @@
+== merge
+M   <- E, D  (main)
+E   <- B
+D   <- C  (feature)
+C   <- B
+B   <- A
+A   <- -
+first parents of main: M E B A
+commits on main: 6
+== rebase
+D'  <- C'  (feature, main)
+C'  <- E
+E   <- B
+D   <- C
+C   <- B
+B   <- A
+A   <- -
+first parents of main: D' C' E B A
+commits on main: 5
+old D still on main? False

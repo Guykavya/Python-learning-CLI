@@ -1,0 +1,7 @@
+id = "core.30.p012"
+title = "Is the rewrite worth it?"
+tier = "deep"
+kind = "code"
+topics = ["Amdahl's law", "speedup", "profiling", "math.inf", "validation"]
+minutes = 30
+difficulty = 4

@@ -1,0 +1,7 @@
+id = "core.28.p003"
+title = "Wheel file names"
+tier = "drill"
+kind = "code"
+topics = ["wheel", "file name", "tags", "py3-none-any", "build tag", "split"]
+minutes = 25
+difficulty = 2

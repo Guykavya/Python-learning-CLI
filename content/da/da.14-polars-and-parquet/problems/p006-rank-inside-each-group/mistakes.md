@@ -1,0 +1,6 @@
+- **`group_by("country").agg(rank)`.** That returns one row per country (a list of ranks), not the original rows.
+- **Forgetting `descending=True`.** Rank 1 would be the smallest total.
+- **`method="average"`.** The default method is `average`: tied rows get `1.5` instead of `1` and the column is Float64.
+- **`method="dense"` or `"ordinal"`.** `dense` gives 1, 1, 2; `ordinal` gives 1, 2, 3. The statement wants 1, 1, 3.
+- **Sorting the frame to rank it.** The returned rows must stay in the input order.
+- **Filling the null totals with 0** before ranking. They would get a rank and push others down.

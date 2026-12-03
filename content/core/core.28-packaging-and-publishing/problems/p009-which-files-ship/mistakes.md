@@ -1,0 +1,7 @@
+- Using `fnmatch.fnmatch` instead of `fnmatchcase`: on Windows it ignores case and rewrites `/` to `\`, so the same test gives different results on different machines. The rule here is case-sensitive.
+- Treating the folder pattern `docs/` as an fnmatch pattern: it would match only a path that is exactly `docs/`. A trailing `/` means "everything below".
+- Using `"docs/" in path`: that also matches `src/docs/a.md`, which is another folder. The folder must be at the start.
+- Letting the include win: a path that matches both lists must be left out.
+- Forgetting `sorted`, or sorting in place (`list.sort()` returns `None`). Return a new sorted list.
+- Believing `*` stops at `/` like a shell. In `fnmatch` it does not: `src/*` matches files at any depth. Real build tools usually need `**` for that; this problem states the `fnmatch` rule.
+- Dropping `.env` or other dot files from the result by yourself. They are shipped when an include pattern matches them: exclude them explicitly.

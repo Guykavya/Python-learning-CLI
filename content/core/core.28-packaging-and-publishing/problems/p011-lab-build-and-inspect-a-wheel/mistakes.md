@@ -1,0 +1,7 @@
+- Running the commands inside this course's folder: the build would pick up files of the course, and `dist/` would be created in the wrong place. Use a scratch folder.
+- Listing the wheel with `tar -tzf` (or the sdist with `zipfile`). A wheel is a zip; an sdist is a tar.gz.
+- Looking for `src/` inside the wheel. The wheel holds the import package at the top level; the `src/` folder exists in your project and in the sdist.
+- Keeping the placeholder `description = "Add your description here"` and the empty README: it builds, but the project page would be empty, and a real upload would publish that forever.
+- Leaving your real name and e-mail in `authors`. Everything in the metadata is public on an index.
+- Pasting only `PASSED` without the line it belongs to. The line says **which file** passed.
+- Forgetting to delete the scratch file and `dist2`: the next build would ship the scratch file again.

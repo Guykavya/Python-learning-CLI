@@ -1,0 +1,8 @@
+id = "core.27.p012"
+title = "Explain: merge, rebase or squash"
+tier = "deep"
+kind = "explain"
+topics = ["merge", "rebase", "squash", "shared history", "golden rule", "force-with-lease", "revert"]
+minutes = 25
+difficulty = 3
+assessment = "explain"

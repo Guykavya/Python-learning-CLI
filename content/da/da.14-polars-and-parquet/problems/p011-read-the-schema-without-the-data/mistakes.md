@@ -1,0 +1,5 @@
+- **`pl.read_parquet(path).schema`.** It works on a healthy file but reads every column: slow on big files and fails on the damaged file of this test (`ComputeError`).
+- **Returning the pyarrow types instead of text.** `pa.int64() == "int64"` is False. Use `str(field.type)`.
+- **Expecting `string`.** Polars writes `large_string`; pandas through pyarrow often writes `string`.
+- **Reading the schema of a folder.** This function takes one file.
+- **Returning a list of names.** The dict maps each name to its type.

@@ -1,0 +1,5 @@
+- **Using the new `qty` in `total`.** You would get `[30.0, None, None, 16.0]`. Expressions in the same call do not see each other; the second call would.
+- **Thinking `null > 10` is `False`.** It is null, and the row disappears from `filter` either way. The difference matters if you negate the condition: `total <= 10` also drops b and c.
+- **Computing the mean as `28.0 / 4`.** Nulls are skipped, so the count is 2 and the mean is 14.0.
+- **Writing `NaN` for the missing values.** The printed list shows `None`: this is a null, not a NaN.
+- **Printing `[20, None, None, 8]`.** The column is `Float64`, so Python prints `20.0`.

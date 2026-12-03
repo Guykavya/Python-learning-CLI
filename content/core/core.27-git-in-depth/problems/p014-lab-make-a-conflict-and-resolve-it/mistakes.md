@@ -1,0 +1,6 @@
+- Doing the lab inside the course repository. The merge would mix with the course's own history; use a separate folder.
+- Setting the identity with `--global`, or with your real name, and then pasting the log. Use the local made-up identity.
+- Committing with a marker line left in the file. Git does not stop you; search the file for `<<<<<<<` before `git add`.
+- Running `git commit` before `git add item.txt`. Git refuses while the path is still unmerged ("Committing is not possible because you have unmerged files").
+- Keeping only "your" half and deleting theirs. You would lose `price: 8`'s intention; decide on the price on purpose (the lab asks for 9).
+- Expecting the title to merge cleanly because only `main` changed it. The changed regions overlap, so the whole region conflicts.

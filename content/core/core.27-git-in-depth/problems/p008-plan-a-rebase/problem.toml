@@ -1,0 +1,7 @@
+id = "core.27.p008"
+title = "Plan a rebase"
+tier = "applied"
+kind = "code"
+topics = ["rebase", "patch id", "range onto..tip", "first parent", "oldest first", "cherry-pick"]
+minutes = 25
+difficulty = 3

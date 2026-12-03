@@ -1,0 +1,7 @@
+id = "core.29.p006"
+title = "Lint a workflow"
+tier = "applied"
+kind = "code"
+topics = ["lint", "permissions", "pinned actions", "secrets", "pull_request_target", "least privilege", "re"]
+minutes = 35
+difficulty = 3

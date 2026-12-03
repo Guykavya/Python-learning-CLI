@@ -1,0 +1,8 @@
+- Skipping the local run of step 2 and finding the same mistake only after a push: the commands in `run:` are the ones you can type.
+- Forgetting `uv.lock` in the commit: `uv sync --locked` fails in the first step with a message about the lock file.
+- Forgetting the checkout step: the runner is empty, so `uv sync` finds no project.
+- Running the lab inside this course's folder, or pushing the course's repository instead of the scratch project.
+- Pushing with your real name and e-mail in `authors` to a public repository without meaning to.
+- Looking only at the last red cross: open the **first** red step. Later red or grey steps are consequences.
+- Copying a log line from the chapter or from somebody else. The answer needs a line from **your** run (or the offline statement).
+- Pasting a personal access token to "make push work". You do not need any token in the workflow; if git asks for a login, use your normal GitHub sign-in, and never put a token in a file.

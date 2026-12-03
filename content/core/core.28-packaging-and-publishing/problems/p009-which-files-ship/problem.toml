@@ -1,0 +1,7 @@
+id = "core.28.p009"
+title = "Which files ship?"
+tier = "deep"
+kind = "code"
+topics = ["fnmatch", "include", "exclude", "sdist", "wheel", "patterns", "folders"]
+minutes = 40
+difficulty = 4

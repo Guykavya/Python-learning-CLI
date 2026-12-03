@@ -1,0 +1,6 @@
+- **Timing a lazy query without `collect()`.** Building the plan takes microseconds; the work happens at `collect()`.
+- **Timing one run.** The first run reads a cold disk and compiles caches; the best of several runs is more honest.
+- **Putting file creation inside the timer.** The writing of the CSV or Parquet file is not what you are measuring.
+- **Quoting a number from the chapter or from a friend as your result.** The lab asks for your machine's numbers.
+- **Blaming the language.** "Because Rust" is not an explanation: parallel parsing, typed columns and column pruning are.
+- **Comparing different work.** pandas `read_csv` returns a frame; a Polars `scan_csv` that is never collected does nothing. Compare like with like.

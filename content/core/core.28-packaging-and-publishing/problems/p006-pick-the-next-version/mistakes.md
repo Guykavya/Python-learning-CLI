@@ -1,0 +1,7 @@
+- Applying the first change of the list instead of the biggest one. `["fix", "breaking", "feature"]` is a breaking release.
+- Forgetting the 0.x rule: from `0.9.4` a breaking change gives `0.10.0`, not `1.0.0`. And from `0.4.2` a **feature** gives `0.4.3`, not `0.5.0`.
+- Applying the 0.x rule to `1.x`: from `1.4.2` a feature is `1.5.0`.
+- Keeping the lower numbers: a minor bump from `1.4.2` is `1.5.0`.
+- Returning early for an empty list **before** validating `current`: `next_version("1.5.0rc1", [])` must still raise `ValueError`.
+- Silently ignoring an unknown change such as `"bug"` (a typo would then give a smaller bump than intended).
+- Comparing `current` as text: `"0.9.4"` bumped as text gives `0.9.5` or `0.10.4`. Use integers.

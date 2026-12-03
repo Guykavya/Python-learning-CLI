@@ -1,0 +1,7 @@
+- Pasting the token into `answer.md`, a chat or a command. Revoke it in your account settings at once if that happened; a revoked token is harmless.
+- Uploading to the real PyPI by mistake (missing `--publish-url`). The default of `uv publish` is PyPI. Check the URL before you press Enter, and use a name that is yours.
+- Using a PyPI token on TestPyPI, or the other way round: the two indexes have separate accounts and separate tokens.
+- Uploading the same version twice after an error in the files. The number is used for good: change the version and build again.
+- Installing from the local `dist/` folder and calling it a TestPyPI test. The point is to install **from the index**, in a clean environment, from a different folder.
+- Forgetting `--index-url` in the install: then the installer asks the real PyPI, which does not have your practice name (or, worse, has someone else's package of that name).
+- Leaving real personal data in `authors`: it is published with the release and cannot be changed for that version.

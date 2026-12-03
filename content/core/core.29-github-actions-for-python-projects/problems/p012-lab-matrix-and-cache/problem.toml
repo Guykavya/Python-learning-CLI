@@ -1,0 +1,7 @@
+id = "core.29.p012"
+title = "Lab: matrix and cache"
+tier = "deep"
+kind = "explain"
+topics = ["matrix", "cache", "enable-cache", "run duration", "fail-fast", "billable minutes", "lab"]
+minutes = 50
+difficulty = 4

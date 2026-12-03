@@ -1,0 +1,7 @@
+id = "core.26.p010"
+title = "Lab: add Ruff to a uv project"
+tier = "applied"
+kind = "explain"
+topics = ["uv add --dev", "ruff check", "ruff format", "pyproject.toml", "lab"]
+minutes = 35
+difficulty = 3

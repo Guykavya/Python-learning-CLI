@@ -1,0 +1,8 @@
+id = "core.25.p006"
+title = "Fix: translate pip commands to uv"
+tier = "applied"
+kind = "code"
+topics = ["pip to uv", "uv add", "uv remove", "uv pip", "uv venv", "debugging"]
+minutes = 25
+difficulty = 3
+assessment = "fix"

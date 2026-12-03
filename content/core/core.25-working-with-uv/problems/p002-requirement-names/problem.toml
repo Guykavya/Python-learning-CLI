@@ -1,0 +1,7 @@
+id = "core.25.p002"
+title = "Names inside dependency specs"
+tier = "drill"
+kind = "code"
+topics = ["dependency specifiers", "normalised names", "extras", "environment markers", "pyproject.toml"]
+minutes = 15
+difficulty = 2

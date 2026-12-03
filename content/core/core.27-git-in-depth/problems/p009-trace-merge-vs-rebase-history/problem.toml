@@ -1,0 +1,7 @@
+id = "core.27.p009"
+title = "Trace: merge vs rebase history"
+tier = "applied"
+kind = "trace"
+topics = ["merge", "rebase", "fast-forward", "first parent", "commit copies", "history shape"]
+minutes = 25
+difficulty = 3

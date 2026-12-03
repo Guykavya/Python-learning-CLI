@@ -1,0 +1,7 @@
+id = "core.27.p001"
+title = "Ancestors of a commit"
+tier = "drill"
+kind = "code"
+topics = ["commit graph", "parents", "ancestors", "merge commit", "set", "graph walk"]
+minutes = 15
+difficulty = 2

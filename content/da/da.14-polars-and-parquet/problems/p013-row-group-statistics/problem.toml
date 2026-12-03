@@ -1,0 +1,6 @@
+id = "da.14.p013"
+title = "Row group statistics"
+tier = "deep"
+kind = "code"
+topics = ["Parquet", "row groups", "statistics", "min/max", "predicate pushdown"]
+minutes = 25

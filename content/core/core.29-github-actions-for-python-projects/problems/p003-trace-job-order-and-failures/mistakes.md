@@ -1,0 +1,6 @@
+- Printing `docs` after `lint`: inside a level the jobs are sorted by name, and `d` comes before `l`.
+- Marking `deploy` as skipped because "something upstream failed". Only the **direct** needs count, and `cleanup` succeeded, so the failure is not passed on.
+- Marking `cleanup` as skipped: it is in `ALWAYS`, so being blocked does not stop it. It is a `success`, not a `failure` (it is not in `FAILS`).
+- Putting `build` in the `failed` list: it was skipped, not failed. A skipped job is only a victim.
+- Giving `build` the level of `test`: it needs `test`, so it is one level later.
+- Writing the last line as `skipped: 2` (counting `deploy` or `cleanup`), or writing `[]` for the list. The list has one name and the count is 1.

@@ -1,0 +1,7 @@
+id = "core.26.p001"
+title = "Read the Ruff settings"
+tier = "drill"
+kind = "code"
+topics = ["pyproject.toml", "tool.ruff", "tomllib", "line-length", "select", "ignore"]
+minutes = 15
+difficulty = 2

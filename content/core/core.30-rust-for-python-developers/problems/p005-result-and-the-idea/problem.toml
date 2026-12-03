@@ -1,0 +1,7 @@
+id = "core.30.p005"
+title = "Result and the ? idea"
+tier = "applied"
+kind = "code"
+topics = ["Result", "Ok", "Err", "? operator", "error handling", "early return"]
+minutes = 30
+difficulty = 3

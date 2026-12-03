@@ -1,0 +1,8 @@
+id = "core.30.p008"
+title = "Fix: read Cargo.toml"
+tier = "applied"
+kind = "code"
+topics = ["Cargo.toml", "tomllib", "dependencies", "dev-dependencies", "debugging"]
+minutes = 25
+difficulty = 3
+assessment = "fix"

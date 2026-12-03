@@ -1,0 +1,7 @@
+- Comparing the start marker with `== "<<<<<<<"`. The line carries a label (`<<<<<<< HEAD`); use `startswith`. The middle marker, on the other hand, is exactly `=======`.
+- Putting the diff3 base lines into our side. After `|||||||` the lines are the base, which neither side keeps.
+- Losing the lines outside the blocks in `resolve`, or moving them. Only blocks are replaced.
+- Dropping or adding the final newline. The result ends with `"\n"` exactly when the input did.
+- Silently returning half a block when the file ends inside it. An unclosed block is an error: raise `ValueError`.
+- Accepting any `side` and returning the text unchanged. A typo like `"mine"` must raise `ValueError`.
+- `"both"` in the wrong order: our lines come first, then theirs.

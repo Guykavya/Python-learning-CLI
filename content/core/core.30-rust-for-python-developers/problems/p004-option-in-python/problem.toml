@@ -1,0 +1,7 @@
+id = "core.30.p004"
+title = "Option in Python"
+tier = "drill"
+kind = "code"
+topics = ["Option", "Some", "None", "map", "and_then", "classes"]
+minutes = 25
+difficulty = 2

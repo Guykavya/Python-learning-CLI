@@ -1,0 +1,6 @@
+- **Default strict parsing.** One bad value raises `InvalidOperationError` and you get no result. Pass `strict=False` and handle the nulls yourself.
+- **Not dropping the null week.** `group_by` makes a group for `null`, and you count the bad dates as a "week" of their own.
+- **Truncating text.** `dt.truncate` needs a Date or Datetime: parse first.
+- **Expecting Sunday weeks.** `truncate("1w")` gives Monday; `2026-01-11` (a Sunday) belongs to the week of `2026-01-05`.
+- **No `sort`.** Group order is not stable.
+- **Using `count()` for the number of rows.** `pl.len()` counts rows, including rows with nulls in other columns.

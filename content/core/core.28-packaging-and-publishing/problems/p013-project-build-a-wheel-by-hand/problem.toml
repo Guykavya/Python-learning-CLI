@@ -1,0 +1,8 @@
+id = "core.28.p013"
+title = "Project: build a wheel by hand"
+tier = "challenge"
+kind = "code"
+topics = ["wheel", "zipfile", "RECORD", "sha256", "base64", "METADATA", "dist-info", "hashlib"]
+minutes = 70
+difficulty = 5
+assessment = "build"

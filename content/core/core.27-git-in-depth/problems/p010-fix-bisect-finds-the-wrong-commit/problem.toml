@@ -1,0 +1,8 @@
+id = "core.27.p010"
+title = "Fix: bisect finds the wrong commit"
+tier = "applied"
+kind = "code"
+topics = ["bisect", "binary search", "off-by-one", "loop condition", "debugging"]
+minutes = 30
+difficulty = 3
+assessment = "fix"

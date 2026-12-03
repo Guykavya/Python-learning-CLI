@@ -1,0 +1,8 @@
+id = "core.30.p003"
+title = "Trace: moves and clones"
+tier = "drill"
+kind = "trace"
+topics = ["ownership", "move", "clone", "drop", "MiniOwner"]
+minutes = 15
+difficulty = 2
+assessment = "trace"

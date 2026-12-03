@@ -1,0 +1,6 @@
+id = "da.14.p007"
+title = "Four kinds of join"
+tier = "applied"
+kind = "code"
+topics = ["Polars", "joins", "inner", "left", "semi", "anti", "null keys"]
+minutes = 20

@@ -1,0 +1,8 @@
+id = "core.26.p009"
+title = "Explain: formatter last"
+tier = "deep"
+kind = "explain"
+topics = ["ruff format", "ruff check --fix", "safe fix", "unsafe fix", "order of tools"]
+minutes = 25
+difficulty = 3
+assessment = "explain"

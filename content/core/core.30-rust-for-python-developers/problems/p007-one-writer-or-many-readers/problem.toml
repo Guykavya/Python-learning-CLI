@@ -1,0 +1,7 @@
+id = "core.30.p007"
+title = "One writer or many readers"
+tier = "applied"
+kind = "code"
+topics = ["borrowing", "&mut", "shared borrow", "borrow checker", "simulation"]
+minutes = 35
+difficulty = 3

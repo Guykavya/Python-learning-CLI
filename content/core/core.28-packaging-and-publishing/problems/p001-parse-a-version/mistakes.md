@@ -1,0 +1,8 @@
+- Comparing the text. `"1.10" < "1.2"` is `True` for strings. Convert the release parts to `int`.
+- Forgetting the trailing zeros: `1.0` and `1.0.0` must give equal keys. Remove zeros at the end of the release list (but keep one number).
+- Putting a final release **before** its pre-releases. "No pre-release" must rank higher than `rc`, so use a bigger number than the one for `rc`.
+- Letting `1.0.dev3` sort after `1.0a1`. A dev-only release has no letter, so it needs the lowest pre-release rank.
+- Making `1.0.post1` sort before `1.0`. A missing post-release must rank below any real one (use `-1`).
+- Forgetting that a missing dev number must rank **above** a real one (`1.0.dev1 < 1.0`), so use infinity, not `-1`.
+- Not anchoring the regular expression with `$`: then `banana` or `1.0..1` could be half-accepted. The whole text must match.
+- Mixing key types: `float("inf")` and `int` compare fine, but a `None` in a tuple crashes the comparison.

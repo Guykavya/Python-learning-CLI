@@ -1,0 +1,5 @@
+- **Missing parentheses.** `pl.col("total") >= min_total & ...` is parsed as `min_total & ...` first and raises a confusing error. Wrap every comparison.
+- **Using Python `and` / `or`.** They try to turn an expression into a single True/False and raise `TypeError`. Use `&` and `|`.
+- **`pl.col("country") in countries`.** Python's `in` cannot work on an expression. Use `.is_in(countries)`.
+- **Using `>` instead of `>=`.** An order exactly at the limit is dropped; the test has one.
+- **Trying to keep the null rows** with `fill_null(0)`. They would then be compared as 0 and still drop out, but the real mistake is thinking null counts as big.

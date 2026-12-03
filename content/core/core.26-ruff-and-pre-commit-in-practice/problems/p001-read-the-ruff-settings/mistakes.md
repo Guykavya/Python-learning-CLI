@@ -1,0 +1,5 @@
+- Writing `data["tool"]["ruff"]["lint"]["select"]` and getting `KeyError` when a table is missing. Use `.get(key, {})` for the tables.
+- Looking for `select` in `[tool.ruff]` instead of `[tool.ruff.lint]`. In current Ruff the rule settings belong to the `lint` table.
+- Writing `line_length` with an underscore. The TOML key is `line-length` with a hyphen.
+- Catching `TOMLDecodeError` and returning the defaults. A broken file should be reported, not hidden.
+- Sharing one default list between calls. Returning a fresh `[]` each time is safe; a module-level `DEFAULT = []` that you modify is not.

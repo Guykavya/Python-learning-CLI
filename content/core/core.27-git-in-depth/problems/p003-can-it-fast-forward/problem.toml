@@ -1,0 +1,7 @@
+id = "core.27.p003"
+title = "Can it fast-forward?"
+tier = "drill"
+kind = "code"
+topics = ["fast-forward", "merge", "ancestors", "is-ancestor"]
+minutes = 10
+difficulty = 1

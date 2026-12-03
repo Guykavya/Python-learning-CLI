@@ -1,0 +1,7 @@
+id = "core.26.p002"
+title = "Name the rule family"
+tier = "drill"
+kind = "code"
+topics = ["rule codes", "prefix", "pycodestyle", "pyflakes", "isort", "bugbear", "pyupgrade"]
+minutes = 15
+difficulty = 2

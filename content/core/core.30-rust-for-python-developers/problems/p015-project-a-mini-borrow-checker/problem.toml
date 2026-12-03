@@ -1,0 +1,8 @@
+id = "core.30.p015"
+title = "Project: a mini borrow checker"
+tier = "challenge"
+kind = "code"
+topics = ["borrow checker", "ownership", "parsing", "state machine", "project"]
+minutes = 90
+difficulty = 7
+assessment = "build"

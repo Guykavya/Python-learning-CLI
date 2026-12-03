@@ -1,0 +1,6 @@
+- Using `spec.split(":")` and unpacking two values: a spec without a colon or with two colons raises a `ValueError` whose message ("not enough values to unpack") does not name the specification. `partition` always gives three parts, so you can raise your own message.
+- Checking `module.isidentifier()` on the whole dotted path: `"greetkit.cli".isidentifier()` is `False` because of the dot. Check each part after splitting on dots.
+- Forgetting that `"".isidentifier()` is `False`, which is exactly what rejects an empty module (`:main`) or an empty attribute (`greetkit.cli:`) and also the empty part in `greetkit..cli`.
+- Accepting `pkg.mod:obj.attr`. A dotted attribute is outside this problem (the statement says one identifier).
+- Importing the module to see whether it exists. `resolve` only checks the shape.
+- Failing with `KeyError` when `[project]` has no `scripts` table: use `.get(..., {})` at each level.

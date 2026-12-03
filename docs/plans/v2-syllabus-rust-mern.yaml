@@ -1,0 +1,307 @@
+# =====================================================================
+#  RUST AND WEB (MERN) SYLLABUS: standalone draft (v2), 2026-12-03
+#  Not connected to the Python tracks. Two separate routes:
+#    rust : Rust from first program to async and web services
+#    web  : HTML, CSS, JavaScript, TypeScript, Node, Express, MongoDB, React
+#  NOT in syllabus.yaml yet: a module without a written chapter fails
+#  test_every_syllabus_module_finds_its_chapter_folder. Move one module in
+#  (under `tracks:`) only in the session that writes its chapter.
+# =====================================================================
+
+tracks:
+- id: rust
+  title: Rust
+  description: The Rust language from first program to async and web services.
+  modules:
+  - id: rust.01
+    title: Rust foundations
+    priority: advanced-elective
+    requires: []
+    topics:
+    - Cargo projects, rustfmt and clippy
+    - Scalar types, tuples, arrays, strings versus &str
+    - Control flow as expressions
+    - Functions, shadowing, constants
+    - Reading compiler errors
+    learning_outcomes:
+    - Write and run small Rust programs from scratch
+    - Read a compiler error and say what the compiler wants
+    problems: 30
+    project: A command-line unit converter
+  - id: rust.02
+    title: Ownership, borrowing and lifetimes
+    priority: advanced-elective
+    requires:
+    - rust.01
+    topics:
+    - Stack and heap, moves and copies
+    - References, &mut, the borrowing rules
+    - Slices
+    - Lifetimes in function signatures and structs
+    - Why the rules exist (no garbage collector, no data races)
+    learning_outcomes:
+    - Predict whether a program compiles and explain the error if not
+    - Choose between cloning, borrowing and moving
+    problems: 35
+    project: A text-search tool that borrows its input
+  - id: rust.03
+    title: Structs, enums, traits and generics
+    priority: advanced-elective
+    requires:
+    - rust.02
+    topics:
+    - Structs and methods, enums and match
+    - Option and pattern matching in depth
+    - Traits, trait objects and generics
+    - Operator overloading, Display and Debug, derive
+    learning_outcomes:
+    - Model a domain with enums and traits
+    - Pick static or dynamic dispatch for a problem
+    problems: 35
+    project: A small inventory model with traits
+  - id: rust.04
+    title: Collections, iterators and closures
+    priority: advanced-elective
+    requires:
+    - rust.03
+    topics:
+    - Vec, HashMap, HashSet, BTreeMap, String
+    - Iterator adaptors (map, filter, fold, zip) and laziness
+    - Closures and what they capture
+    learning_outcomes:
+    - Explain when a closure moves or borrows
+    problems: 30
+    project: A word-frequency counter with iterator chains
+  - id: rust.05
+    title: Error handling and testing
+    priority: advanced-elective
+    requires:
+    - rust.03
+    topics:
+    - Result, the ? operator, custom error types
+    - thiserror and anyhow
+    - Unit tests, integration tests, doc tests
+    - Property testing overview
+    learning_outcomes:
+    - Design an error type for a small library
+    - Test a module with unit and integration tests
+    problems: 25
+    project: A tested configuration-file parser
+  - id: rust.06
+    title: Modules, crates and Cargo in depth
+    priority: advanced-elective
+    requires:
+    - rust.05
+    topics:
+    - Modules and visibility, crates, workspaces
+    - Features, dependencies, semantic versions, Cargo.lock
+    - Documentation with rustdoc, publishing overview
+    - serde for JSON and TOML
+    learning_outcomes:
+    - Split a project into a workspace with a library and a binary
+    - Read and write JSON with serde
+    problems: 20
+    project: A workspace with a library crate and a CLI
+  - id: rust.07
+    title: Concurrency and async Rust
+    priority: advanced-elective
+    requires:
+    - rust.04
+    - rust.05
+    topics:
+    - Threads, channels, Arc and Mutex, Send and Sync
+    - Why Rust prevents data races at compile time
+    - async/await, futures and the tokio runtime
+    learning_outcomes:
+    - Share state between threads safely
+    - Write a small async service with timeouts and cancellation
+    problems: 30
+    project: A concurrent link checker
+  - id: rust.09
+    title: Rust for the web and JavaScript
+    priority: advanced-elective
+    requires:
+    - rust.07
+    - web.03
+    topics:
+    - WebAssembly and wasm-bindgen, calling Rust from JS/TS
+    - A small web service with axum
+    - napi-rs addons for Node
+    - How Rust-based JS tooling is organised
+    learning_outcomes:
+    - Run a Rust function in the browser from a TypeScript page
+    problems: 25
+    project: A WASM module used by a web page and an axum API tested with a Rust client
+  capstone: A Rust library with a published crate and a small WebAssembly demo in a web page
+- id: web
+  title: Web foundations and the MERN stack
+  description: HTML, CSS, JavaScript and TypeScript, then MongoDB, Express, React and Node (the MERN stack).
+  modules:
+  - id: web.01
+    title: HTML foundations
+    priority: role-specific
+    requires: []
+    topics:
+    - Document structure, semantic elements, links and media
+    - Forms and input types, built-in validation
+    - Accessibility basics (labels, headings, landmarks, alt text)
+    - 'Developer tools: elements, network and console panels'
+    learning_outcomes:
+    - Write a valid, accessible page without a framework
+    problems: 20
+    project: An accessible multi-page site by hand
+  - id: web.02
+    title: CSS foundations
+    priority: role-specific
+    requires:
+    - web.01
+    topics:
+    - Selectors, the cascade, specificity, the box model
+    - Flexbox and grid, responsive layout, media queries
+    - Custom properties, colour and typography, light and dark themes
+    - Transitions and a first look at animation
+    learning_outcomes:
+    - Build a responsive layout with flexbox and grid
+    - Debug a style that is not applied (specificity, inheritance)
+    problems: 25
+    project: A responsive dashboard page with a dark theme
+  - id: web.03
+    title: JavaScript fundamentals
+    priority: role-specific
+    requires:
+    - web.01
+    topics:
+    - Values, types and coercion, let, const, scope and hoisting
+    - Functions, closures, this, arrow functions
+    - Objects, prototypes, classes, destructuring and spread
+    - Arrays and the array methods (map, filter, reduce)
+    - ES modules, JSON, errors
+    learning_outcomes:
+    - Predict JavaScript coercion and scope surprises
+    problems: 40
+    project: A command-line data-cleaning script in Node
+  - id: web.04
+    title: Asynchronous JavaScript and the browser
+    priority: role-specific
+    requires:
+    - web.03
+    topics:
+    - The event loop, microtasks and timers
+    - Promises, async/await, error handling
+    - fetch and JSON, AbortController
+    - The DOM, events, forms, storage
+    learning_outcomes:
+    - Order the output of a promise and timer puzzle
+    - Build a page that loads data and handles failure
+    problems: 35
+    project: A search-as-you-type page with cancellation
+  - id: web.05
+    title: TypeScript
+    priority: role-specific
+    requires:
+    - web.03
+    topics:
+    - Type annotations, inference, unions and narrowing
+    - Interfaces and type aliases, generics, utility types
+    - tsconfig and strictness, declaration files
+    learning_outcomes:
+    - Type a small codebase with strict settings
+    - Explain what types do not check at runtime and how to validate data
+    problems: 35
+    project: A typed API client with runtime validation
+  - id: web.06
+    title: Node.js and npm
+    priority: role-specific
+    requires:
+    - web.03
+    topics:
+    - The Node runtime, modules, the file system, streams
+    - npm and package.json, lock files, scripts, semver ranges
+    - Testing with the Node test runner or Vitest
+    - Formatting and linting (compare Ruff)
+    learning_outcomes:
+    - Set up a Node project with a lock file, tests and a linter
+    - Say what package-lock.json guarantees
+    problems: 25
+    project: A tested command-line tool published as an npm package locally
+  - id: web.07
+    title: Express and REST APIs
+    priority: role-specific
+    requires:
+    - web.06
+    - web.05
+    topics:
+    - Routing, middleware, request validation, error handling
+    - Authentication with sessions and JWTs, CORS, security headers
+    - Tests with supertest
+    learning_outcomes:
+    - Build a typed, validated REST API in Express
+    - Explain a CORS error and fix it correctly
+    problems: 35
+    project: A notes API with authentication
+  - id: web.08
+    title: MongoDB and data modelling
+    priority: role-specific
+    requires:
+    - web.06
+    topics:
+    - Embedding versus referencing, schema design
+    - Mongoose models and validation
+    - Transactions, backups, a local server through Docker as a tutorial step
+    learning_outcomes:
+    - Model a small app's data and justify embedding or referencing
+    problems: 30
+    project: A bookmarks service backed by MongoDB
+  - id: web.09
+    title: React fundamentals
+    priority: role-specific
+    requires:
+    - web.04
+    - web.02
+    topics:
+    - Components, JSX, props, state and the render cycle
+    - Hooks (useState, useEffect, useRef, useMemo), the rules of hooks
+    - Lists, keys, forms and controlled inputs
+    - Lifting state up, context
+    - Component tests
+    learning_outcomes:
+    - Build interactive components and explain why they re-render
+    - Fix a stale-state or infinite-effect bug
+    problems: 40
+    project: A task board with drag-free reordering and local storage
+  - id: web.10
+    title: React with TypeScript, data fetching and routing
+    priority: role-specific
+    requires:
+    - web.09
+    - web.05
+    topics:
+    - Typing props, state and events
+    - Data fetching, loading and error states, caching with a query library
+    - Client-side routing, protected routes
+    - State management choices
+    - Build tools (Vite) and bundling
+    learning_outcomes:
+    - Build a typed multi-page React app that talks to an API
+    - Handle loading, error and empty states properly
+    problems: 30
+    project: A typed React client for the notes API
+  - id: web.11
+    title: MERN integration and deployment
+    priority: role-specific
+    requires:
+    - web.07
+    - web.08
+    - web.10
+    topics:
+    - Connecting React, Express and MongoDB, environment configuration
+    - Authentication flow end to end, cookies and tokens
+    - Docker and docker compose for the whole stack (tutorial steps)
+    - Deployment overview, logs, health checks
+    learning_outcomes:
+    - Run the full MERN app locally with one command
+    - Explain where each piece of data lives and who may change it
+    problems: 20
+    project: The notes app as a complete MERN application
+  capstone: The same product built twice, once as a MERN app and once as a FARM app, with a short comparison of
+    both

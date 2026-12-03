@@ -1,0 +1,7 @@
+- Passing a `str` to `hashlib.sha256(...)`: it raises `TypeError`. Encode it first.
+- Using `hash(lock_text)` (the built-in): it changes from run to run for texts (hash randomisation) and is not a fingerprint you can share between machines.
+- Using `md5` or `sha1`, or `.digest()` (bytes) instead of `.hexdigest()` (text), or forgetting `[:12]`.
+- Taking the **last** 12 characters, or 12 bytes (24 hex characters).
+- Changing the case or the text of `os_name` and `python` (for example formatting `3.13` as a number: `"3.13"` stays text).
+- Leaving out the fixed `uv-` prefix, or using another separator than `-`.
+- Putting a timestamp or a run number in the key: it would never hit.

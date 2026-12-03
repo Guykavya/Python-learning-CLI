@@ -1,0 +1,6 @@
+id = "da.14.p002"
+title = "Filter with expressions"
+tier = "drill"
+kind = "code"
+topics = ["Polars", "filter", "is_in", "boolean expressions", "null"]
+minutes = 12

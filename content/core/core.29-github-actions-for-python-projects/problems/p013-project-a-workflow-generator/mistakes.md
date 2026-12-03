@@ -1,0 +1,9 @@
+- Checking the spec **after** building part of the result, or not at all: `make_workflow({"python": []})` must raise before it returns anything.
+- Accepting a bare text `"3.12"` as `python`: iterating it gives the characters `3`, `.`, `1`, `2`. Require a list.
+- Letting a number through (`[3.10]` is the float 3.1): every version must be a `str`. Do not convert it for the caller: refuse it.
+- Writing the matrix with `os` when there is only one operating system (or without it when there are several): then the job name, `runs-on` and the matrix disagree.
+- Using `@main` or no version for an action: the linter and the tests refuse it. Use tags like `@v5`.
+- Forgetting `permissions: {contents: read}`, or putting it inside the job (the linter wants it at the top).
+- Putting `${{ matrix.python }}` in `with: python-version` without the quotes of a Python string, or writing it as `matrix.python`: the text must be exactly `${{ matrix.python }}`.
+- Reusing the spec's list objects in the result: changing the result then changes the spec. Copy the lists.
+- Mixing the order of the steps: checkout first, then setup-uv, then `uv sync --locked`, then the commands in the given order.

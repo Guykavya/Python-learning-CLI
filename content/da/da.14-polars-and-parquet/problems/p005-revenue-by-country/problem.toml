@@ -1,0 +1,6 @@
+id = "da.14.p005"
+title = "Revenue by country"
+tier = "drill"
+kind = "code"
+topics = ["Polars", "group_by", "agg", "sort", "null"]
+minutes = 12

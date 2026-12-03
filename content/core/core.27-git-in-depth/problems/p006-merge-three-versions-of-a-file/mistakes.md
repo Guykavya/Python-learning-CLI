@@ -1,0 +1,7 @@
+- Using `<` instead of `<=` when grouping. Then edits on neighbouring lines (`A b c d` against `a B c d`) merge cleanly, but git reports a conflict.
+- Comparing whole sides line by line. Insertions and deletions shift the positions; compare edits in **base** positions.
+- Counting "both made the same change" as a conflict. Same text on both sides is taken once.
+- Putting only the overlapping line inside the markers. The conflict covers the whole cluster: `title` and `price` in `item.txt`.
+- Using `"<<<<<<< HEAD"` or other labels. This function writes exactly `"<<<<<<< ours"`, `"======="` and `">>>>>>> theirs"`.
+- Returning only the lines, or `conflicts > 0`. The result is the tuple `(merged_lines, conflict_count)`.
+- Forgetting the base lines after the last cluster (`merged + base[pos:]`).

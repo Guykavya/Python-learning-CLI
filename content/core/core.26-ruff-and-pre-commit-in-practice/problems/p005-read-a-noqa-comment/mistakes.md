@@ -1,0 +1,7 @@
+- Using `"noqa" in line`. That accepts `x = "noqa"` and `# explain; noqa: E501`, and it ignores the codes.
+- Splitting on the first `#` without checking quotes: `url = "http://x/#top"` has a `#` that starts no comment.
+- Making the code pattern case-insensitive. Real Ruff does not read `# noqa: e501` as a code, so the result must be `None`.
+- Returning `"all"` for `# noqa: e501`. A lower-case code is not the blanket form; nothing is read.
+- Returning an empty set. When no code is read, return `None` (no usable directive), not `set()`.
+- Forgetting that reading stops at the first non-code word: `# noqa: E501 because long` is `{"E501"}`, not an error.
+- Forgetting the spaces: `# noqa : E501`, `#noqa:E501` and `# noqa:E501,F401` must all work.

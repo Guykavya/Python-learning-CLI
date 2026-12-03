@@ -1,0 +1,7 @@
+id = "da.14.p019"
+title = "Project: a typed, partitioned dataset"
+tier = "challenge"
+kind = "code"
+topics = ["Polars", "cleaning", "Parquet", "partitioned dataset", "lazy API", "project"]
+minutes = 60
+assessment = "build"

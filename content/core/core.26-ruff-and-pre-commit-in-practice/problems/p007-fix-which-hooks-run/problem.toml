@@ -1,0 +1,8 @@
+id = "core.26.p007"
+title = "Fix: which hooks run?"
+tier = "applied"
+kind = "code"
+topics = ["pre-commit", "hooks", "files", "exclude", "types", "re.search", "debugging"]
+minutes = 30
+difficulty = 3
+assessment = "fix"

@@ -1,0 +1,7 @@
+id = "core.28.p011"
+title = "Lab: build and inspect a wheel"
+tier = "applied"
+kind = "explain"
+topics = ["uv build", "wheel", "sdist", "twine check", "zipfile", "dist-info", "lab"]
+minutes = 35
+difficulty = 3

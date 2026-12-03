@@ -1,0 +1,6 @@
+- Splitting the whole text at `"->"` first. A parameter type never contains `->`, but forgetting the case "no arrow" gives an `IndexError` or `ValueError`; test `startswith("->")` on what follows `)`.
+- Splitting each parameter at every `":"`. Use `split(":", 1)`; the name is before the first colon and the type is everything after it.
+- Returning `[]` for the return type instead of `None` when there is no `->`, or `""` instead of `None`.
+- Forgetting `.strip()`: the type `" i32"` with a leading space is not `"i32"`.
+- Leaving `["" ]` for no parameters: `"".split(",")` gives `[""]`, so test for a blank parameter list before splitting.
+- Using the first `)` instead of the last: harmless today, but the last `)` is the safer cut once types grow.

@@ -1,0 +1,5 @@
+- **No `sort`.** The result may look right on your machine and be shuffled on the next run: group order is not stable.
+- **`descending=True` for both keys.** Ties then list `FR` before `DE`. Use `descending=[True, False]`.
+- **`.agg(pl.col("total").sum())` without `alias`.** The column keeps the name `total`, so the test finds no `revenue` column.
+- **Using `df.groupby(...)`.** That is the old spelling; it is `group_by` now.
+- **Dropping the null rows first.** Not needed (sum skips nulls), and it would make an all-null country disappear instead of showing `0.0`.

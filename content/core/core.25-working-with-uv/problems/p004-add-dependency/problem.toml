@@ -1,0 +1,7 @@
+id = "core.25.p004"
+title = "Model uv add on a dependency list"
+tier = "applied"
+kind = "code"
+topics = ["uv add", "dependencies", "normalised names", "immutability", "sorting"]
+minutes = 20
+difficulty = 2

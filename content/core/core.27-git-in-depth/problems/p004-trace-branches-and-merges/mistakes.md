@@ -1,0 +1,6 @@
+- Making a merge commit for `merge feature` at the start. `main` (c2) is an ancestor of `feature` (c4), so it is a fast-forward and no commit is made; the next commit is c5, not c6.
+- Moving every branch on `commit()`. Only the branch that `head` names moves; `feature` stays at c4.
+- Giving `c6` the parent `c5`. When `footer` is committed, `head` is `main`, and `main` is at c4.
+- Printing `Merge made` for the last merge. `feature` (c4) is already behind `main` (c7): `Already up to date.`
+- Including `c5 fix typo` in the first-parent log. It is the second parent of c7.
+- Listing the branches in the order they were created. The program sorts the names: `feature`, `fix`, `main`.
