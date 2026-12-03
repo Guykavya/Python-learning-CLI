@@ -1,0 +1,6 @@
+- Saying a rebase "moves" commits. It creates copies with new ids (each has a new parent); the old ones stay in the reflog.
+- Saying squash removes the WIP change. It combines changes into one commit; to remove a change, `drop` it or commit a fix.
+- Recommending `git push --force` on a shared branch. It replaces the server's branch, deleting anything you have not fetched.
+- Believing `--force-with-lease` is always safe. After a (background) fetch, the lease agrees with the server and the push goes through.
+- Undoing a pushed commit with `git reset`. On shared history use `git revert`, which adds a commit and rewrites nothing.
+- Answering only "rebase is bad". Rebase is the right tool for your own unshared work.

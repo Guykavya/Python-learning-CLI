@@ -1,0 +1,7 @@
+id = "core.28.p006"
+title = "Pick the next version"
+tier = "applied"
+kind = "code"
+topics = ["semantic versioning", "breaking change", "feature", "fix", "before 1.0", "release"]
+minutes = 30
+difficulty = 3

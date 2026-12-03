@@ -1,0 +1,6 @@
+id = "da.14.p010"
+title = "Parquet round trip"
+tier = "applied"
+kind = "code"
+topics = ["Parquet", "write_parquet", "read_parquet", "dtypes", "null"]
+minutes = 15

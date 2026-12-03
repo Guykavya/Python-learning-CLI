@@ -1,0 +1,7 @@
+id = "core.27.p006"
+title = "Merge three versions of a file"
+tier = "applied"
+kind = "code"
+topics = ["three-way merge", "merge base", "conflict markers", "difflib", "SequenceMatcher", "clusters"]
+minutes = 45
+difficulty = 4

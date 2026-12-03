@@ -1,0 +1,9 @@
+- Reporting several errors for one statement. Return only the first failing check, in the order of the table.
+- Letting a failed statement change the state: a rejected `borrow_mut w a` must not create `w`, and a rejected `move` must not mark the source moved. Later lines depend on this.
+- Forgetting that comments and blank lines count for line numbers. Number the lines first with `enumerate(..., start=1)`, then skip.
+- Checking `redefined` too early. For `move a b` with `a` moved and `b` existing, the error is `use-after-move`: `redefined` comes last.
+- Treating every live reference as blocking `use a`. A **shared** reference does not stop reads; only a live **mutable** one gives `use-while-mut-borrowed`.
+- Letting a shared borrow be blocked by other shared borrows, or letting `borrow_mut` pass while a shared reference is live.
+- Counting an ended reference as live. After `end r` a new mutable borrow or a move of the value is fine again.
+- Using `line.split(" ")`: several spaces then give empty words and a wrong argument count. Use `line.split()`.
+- Calling `end` on a value (`wrong-kind`) or ending a reference twice (`use-after-end`).

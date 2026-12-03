@@ -1,0 +1,8 @@
+1 [('requests', 5)]
+2 [('requests', 5), ('six', 3)]
+3 [('requests', 5), ('six', 3)]
+4 5 6
+5 6 5
+6 [('requests', 6), ('six', 3)]
+7 [('requests', 6)]
+8 {} {} {}

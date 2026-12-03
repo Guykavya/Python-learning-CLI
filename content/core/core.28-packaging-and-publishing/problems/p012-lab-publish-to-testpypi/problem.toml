@@ -1,0 +1,7 @@
+id = "core.28.p012"
+title = "Lab: publish to TestPyPI"
+tier = "deep"
+kind = "explain"
+topics = ["TestPyPI", "uv publish", "API token", "immutable release", "clean install", "lab"]
+minutes = 45
+difficulty = 4

@@ -1,0 +1,6 @@
+- Subtracting the wrong way round (`ancestors(remote) - ancestors(local)`): that is what you would **pull**, not push.
+- Returning `sorted(wanted)`. Ids are not dates: `"c10"` sorts before `"c9"`, and letters say nothing about time. Use the dict's order.
+- Returning oldest first. The statement asks for newest first, like `git log`.
+- Following only first parents from `local`. Commits that a merge brought in (second parents) are pushed too.
+- Crashing on `remote=None`. A branch that was never pushed sends all its commits.
+- Returning a set. The order is part of the answer.

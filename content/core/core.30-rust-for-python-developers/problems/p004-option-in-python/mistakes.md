@@ -1,0 +1,6 @@
+- Returning `None` from `Nothing.map` (or from `unwrap_or`'s default path) instead of a new `Nothing()`: the next call in the chain then crashes with `AttributeError`.
+- Using `and_then` like `map`: `Some(x).and_then(f)` returns `f(x)` as it is. Wrapping it again gives `Some(Some(...))`.
+- Writing `__eq__` as `self.value == other.value` only: it crashes on `Some(1) == Nothing()` (there is no `.value`). Check the class with `isinstance` first.
+- Treating `Some(None)` as empty. The wrapper matters, not the value inside it: `Some(None).is_some()` is `True`.
+- Letting `Nothing.unwrap()` return `None` silently: that is exactly the bug Option exists to prevent. It must raise `ValueError` with the message `called unwrap on Nothing`.
+- Calling `f` on `Nothing` in `map` or `and_then`. There is no value to give it.

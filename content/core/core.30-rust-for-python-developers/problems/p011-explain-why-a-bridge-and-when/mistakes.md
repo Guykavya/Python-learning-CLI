@@ -1,0 +1,6 @@
+- Saying "Rust is faster, so a rewrite is always better". The chapter's own measurement shows `sum_list` about twice as slow as the built-in `sum`, because of the copy at the border.
+- Saying Rust has "no memory management". It has a strict rule (one owner) that the compiler checks; the memory is freed deterministically, with no collector running.
+- Saying the GIL makes Python code slow in every case, or that PyO3 removes it. Rust code called through PyO3 holds the GIL by default; you must release it on purpose.
+- Forgetting the conversion cost: arguments and results are converted at each call, so many tiny calls are slow and one big call is cheap.
+- Skipping the profile. Without a measurement you do not know the fraction `f` of the time, and Amdahl's law cannot tell you the gain.
+- Giving the speedup of the function as the speedup of the program: a 30x faster function that takes 60% of the time makes the program 2.4x faster, not 30x.

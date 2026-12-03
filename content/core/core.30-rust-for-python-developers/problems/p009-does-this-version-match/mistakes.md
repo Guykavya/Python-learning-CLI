@@ -1,0 +1,7 @@
+- Treating `"1.2.3"` as an exact match. With no operator it means caret: `1.9.0` matches.
+- Bumping the minor for `^0.0.3`. When the major and minor are both zero, the **patch** is the breaking number: `0.0.4` does not match.
+- Comparing the versions as strings: `"1.10.0" < "1.9.0"` is `True` as text. Convert to tuples of integers.
+- Forgetting that `<` on the upper bound is **strict**: `^1.2.3` does not match `2.0.0`.
+- Stopping at the first comma part: a comma is AND, so **every** part must hold.
+- Not padding a short requirement: `">=1.0"` must compare `(1, 0, 0)` with the version, and `"~1.2"` starts at `(1, 2, 0)`.
+- Bumping index 1 for `~1`: tilde with only a major means `>=1.0.0, <2.0.0`.

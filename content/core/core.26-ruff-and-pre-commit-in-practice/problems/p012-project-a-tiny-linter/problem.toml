@@ -1,0 +1,8 @@
+id = "core.26.p012"
+title = "Project: a tiny linter"
+tier = "challenge"
+kind = "code"
+topics = ["linter", "E501", "W291", "E711", "F401", "noqa", "select", "ignore", "regular expressions"]
+minutes = 75
+difficulty = 5
+assessment = "build"

@@ -1,0 +1,5 @@
+- **Giving a file name.** `write_parquet("out.parquet", partition_by=...)` creates a folder called `out.parquet`; use a folder name.
+- **Partitioning by a high-cardinality column** such as `order_id`: one file per value.
+- **Writing one file per value yourself** in a loop with names you invent: the `column=value` naming is what the readers recognise.
+- **Expecting `iterdir()` in sorted order.** The test sorts; do the same.
+- **Forgetting that the hive value is text.** The `country=DE` folder name is text, and a numeric partition column is typed back from that text when you read.

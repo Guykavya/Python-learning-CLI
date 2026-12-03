@@ -1,0 +1,8 @@
+id = "core.29.p007"
+title = "Fix: fill in ${{ }} expressions"
+tier = "applied"
+kind = "code"
+topics = ["expressions", "context", "matrix", "github context", "regular expressions", "KeyError", "debugging"]
+minutes = 30
+difficulty = 3
+assessment = "fix"

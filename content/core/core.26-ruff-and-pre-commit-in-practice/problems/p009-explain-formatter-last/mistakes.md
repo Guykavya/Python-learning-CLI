@@ -1,0 +1,6 @@
+- Saying the formatter runs last "because it is slower" or "because it is nicer". The reason is that it must have the last word on the layout.
+- Saying "unsafe" means "it will break the code". It means it **might** change behaviour; Ruff cannot prove it does not.
+- Calling a fix unsafe because it is complicated. A big rewrite can be safe; a one-token change can be unsafe.
+- Giving only the definitions without an example of what could change.
+- Suggesting `--unsafe-fixes` in a hook or CI so that nobody has to look. That removes the human check that makes the difference.
+- Mixing up `ruff check --fix` (changes meaning-level things) and `ruff format` (changes layout only).

@@ -1,0 +1,4 @@
+- Checking the wrong direction: `other in ancestors(current)`. That is "already up to date", not a fast-forward.
+- Comparing only first parents. `current` may be reached through the second parent of a merge on `other`.
+- Treating "equal" as `False`. A commit is its own ancestor; the merge moves the pointer zero steps.
+- Checking only the direct parent of `other` (`current in graph[other]`). A fast-forward can jump many commits.

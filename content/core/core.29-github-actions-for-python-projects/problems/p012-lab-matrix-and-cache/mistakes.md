@@ -1,0 +1,8 @@
+- Copying durations from the chapter, a blog or a friend. The answer needs numbers you read from your own run pages, with the date.
+- Comparing the first run of one commit with a run of **another** commit: the code changed too. Re-run the same commit.
+- Comparing whole-job times only. The job total includes the runner start-up, which varies; compare the `uv sync --locked` step too.
+- Expecting the first run to be fast: a cache that has never been saved cannot be restored.
+- Forgetting that the cache is per **key**: a changed `uv.lock`, another OS or another Python makes a new key, so a slow run is normal.
+- Counting 4 jobs: the exclude entry removes Windows with 3.11.
+- Using real GitHub prices for the billed minutes: this lab uses example multipliers only.
+- Pushing to a repository that is not your throwaway one, or pasting a token anywhere.

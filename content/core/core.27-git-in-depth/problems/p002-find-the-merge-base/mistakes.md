@@ -1,0 +1,6 @@
+- Returning a root commit (or any common ancestor) instead of the **nearest** one: `A` is common to every pair, but it is behind `D`.
+- Forgetting that a commit is its own ancestor. Then `merge_base(graph, "B", "E")` misses `B` and returns `A`.
+- Following only first parents. After a merge, the merge base can be reached only through a second parent.
+- Removing `ancestors(commit)` without subtracting `{commit}` itself: every candidate removes itself and nothing is left.
+- Returning a set or a list. The function returns one commit id, or `None` when there is no common ancestor.
+- Crashing with `min()` of an empty set on two unrelated histories. Check for the empty case first.

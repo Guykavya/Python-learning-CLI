@@ -1,0 +1,7 @@
+- Using `&str` for every `str`. A returned text must be an owned `String`, and so must the items of a `list[str]`.
+- Using `String` for every `str`: a text parameter is a borrowed `&str` in the table.
+- Forgetting the `PyResult<...>` wrapper, or writing `PyResult<None>`: the Rust "nothing" is `()`.
+- Converting `Optional[X]` to `Option<X>` without converting the inside (`Option<int>` instead of `Option<i64>`).
+- Not recursing: `list[list[int]]` must give `Vec<Vec<i64>>`.
+- Raising a `ValueError` without the unknown name in its message, or returning `None` for an unknown hint.
+- A stray `, ` for no parameters: `fn f() -> PyResult<i64>`, with nothing between the brackets.

@@ -1,0 +1,5 @@
+- **`pl.read_parquet(...).lazy()`.** The file is already fully read; the laziness comes too late. Use `scan_parquet`.
+- **Calling `.collect()` inside `build_query`.** The function must return a LazyFrame; the test checks `isinstance(..., pl.LazyFrame)`.
+- **`run_query` returning the LazyFrame** because `collect` was forgotten.
+- **Forgetting `sort("month")`.** The result order of `group_by` is not stable.
+- **Expecting `df.columns` on a LazyFrame to be cheap.** Use `collect_schema()`; on a LazyFrame `.columns` works but may warn and resolve the plan.

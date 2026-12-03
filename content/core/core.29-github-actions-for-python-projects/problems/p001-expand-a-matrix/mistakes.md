@@ -1,0 +1,7 @@
+- Building the product with nested loops in the wrong order, so the **first** axis changes fastest. `product` keeps the first axis outermost.
+- Treating `exclude` as "remove combinations that match **one** key". It needs **all** keys of the entry to match; but an entry with only one key (just `os`) does remove every combination with that value.
+- Applying `include` before `exclude`. Exclusion is first; an include for an excluded combination is appended as new.
+- Comparing the keys that are not axes (like `experimental`) in the include match: no combination has them, so nothing would ever match and every include would be appended.
+- Appending the include entry when it matched, or **not** appending it when nothing matched. It is one or the other.
+- Changing the caller's data: appending the entry itself (not a copy) and then updating it later, or updating the dicts of the input matrix.
+- Putting the appended include in the middle of the list. It goes at the end, after the product order.

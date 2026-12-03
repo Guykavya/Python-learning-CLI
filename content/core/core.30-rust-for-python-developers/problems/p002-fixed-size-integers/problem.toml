@@ -1,0 +1,7 @@
+id = "core.30.p002"
+title = "Fixed-size integers"
+tier = "drill"
+kind = "code"
+topics = ["integers", "overflow", "wrapping", "checked_add", "i8", "u8"]
+minutes = 20
+difficulty = 2

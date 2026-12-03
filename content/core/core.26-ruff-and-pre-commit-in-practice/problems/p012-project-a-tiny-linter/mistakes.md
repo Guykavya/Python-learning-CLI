@@ -1,0 +1,9 @@
+- Counting `W291` on a line made only of spaces. Ruff reports another rule there; this linter reports nothing, so test that `stripped` is not empty.
+- Reporting `E501` at the column where the line really ends. The column is always `line_length + 1`.
+- Using `len(line) >= line_length`. A line of exactly `line_length` characters is allowed.
+- Searching for the name with `name in code_text`. `os` is "found" inside `osx` or `cost`, so a whole-word regex (`\bos\b`) is needed.
+- Letting the import lines themselves count as uses: `import os` contains the word `os`. Leave the import lines out of the text you search.
+- Counting a name that only appears in a comment as used. Cut comments off (quote-aware) before the search.
+- Applying `noqa` to the wrong line, or reading `# noqa: F401` as a blanket directive. Look up the set of codes for exactly the line of the finding.
+- Forgetting `sorted`: findings are produced rule by rule, not in line order.
+- Filtering by `select` only with `code in select`. It must be prefix matching with the longest-prefix rule from problem 4.

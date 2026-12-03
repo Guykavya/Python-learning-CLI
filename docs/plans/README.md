@@ -29,6 +29,13 @@ Written = problem folders on disk. Plan = file in this folder.
 | Module | Title | Problems | Written | Plan |
 |---|---|---|---|---|
 | core.01–core.24 | all core modules | 1,075 | 1,075 | not needed |
+| core.25 | Working with uv | 10 | 10 (chapter + problems, validated 2026-12-03) | [core.25-problem-plan.md](core.25-problem-plan.md) |
+| da.14 | Polars and Parquet | 20 | 20 (chapter 1,994 lines + problems, validated 2026-12-03, Sonnet) | [da.14-problem-plan.md](da.14-problem-plan.md) |
+| core.30 | Rust for Python developers | 15 | 15 (chapter 1,877 lines + problems, validated 2026-12-03, Sonnet) | [core.30-problem-plan.md](core.30-problem-plan.md) |
+| core.26 | Ruff and pre-commit in practice | 12 | 12 (chapter 1,590 lines + problems, validated 2026-12-03, Sonnet) | [core.26-problem-plan.md](core.26-problem-plan.md) (2026-12-03) |
+| core.27 | Git in depth | 16 | 16 (chapter 2,310 lines + problems, validated 2026-12-03, Opus) | [core.27-problem-plan.md](core.27-problem-plan.md), Opus/high |
+| core.28 | Packaging and publishing | 13 | 13 (chapter 1,370 lines + problems, validated 2026-12-03, Sonnet) | [core.28-problem-plan.md](core.28-problem-plan.md) |
+| core.29 | GitHub Actions for Python projects | 13 | 13 (chapter 1,180 lines + problems, validated 2026-12-03, Sonnet) | [core.29-problem-plan.md](core.29-problem-plan.md) |
 | shared.01–02 | SQL, pipelines | 105 | 105 | not needed |
 | dsa.00–dsa.13 | | 610 | 610 | dsa.07–13 kept for reference |
 | dsa.14 | Dynamic programming | 80 | 80 | done 2026-11-19, all validated |

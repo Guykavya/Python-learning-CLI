@@ -1,0 +1,8 @@
+id = "core.28.p010"
+title = "Explain: wheels, sdists and immutable releases"
+tier = "deep"
+kind = "explain"
+topics = ["wheel", "sdist", "immutable release", "yank", "hash", "lock file", "build"]
+minutes = 25
+difficulty = 3
+assessment = "explain"

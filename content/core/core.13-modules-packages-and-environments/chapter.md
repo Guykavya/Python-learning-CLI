@@ -2027,6 +2027,8 @@ In this course we use **`venv` and `pip`**, because they are always available an
 
 Rules for every tool: **commit** `pyproject.toml` and the lock file (or `requirements.txt`), never `.venv/`; do not edit lock files by hand (change the requirement, then re-lock); and do not mix tools in one project (a `pip install` by hand into a `uv`-managed environment makes the lock file lie).
 
+> **Want the uv workflow hands-on?** Chapter 25 ("Working with uv") teaches `uv init`, `uv add`, `uv run`, `uv.lock` and the pip-to-uv translation with real command output. Read it after this chapter; it assumes sections 12 to 15 here.
+
 ## 15. `pyproject.toml` anatomy
 
 ### 15.1 From folder to installable package
@@ -2209,6 +2211,8 @@ A wheel is a zip file. Its name is a code: `organise` (name) - `0.1.0` (version)
 > "Draw a pipeline: source folder (pyproject.toml, src/organise, README.md) goes through 'python -m build' and splits into two outputs: organise-0.1.0.tar.gz (sdist, needs a build step on install) and organise-0.1.0-py3-none-any.whl (wheel, just unzipped into site-packages). Then draw a pip install arrow from the wheel into an environment's site-packages. Break the wheel name into name, version, py3, none, any."
 
 ### 16.3 Building: `python -m build`
+
+> **Going further?** Chapter 28 (*Packaging and publishing*) builds with `uv build`, reads versions (PEP 440 and semantic versioning), checks a build with `twine check`, and explains immutable releases and TestPyPI.
 
 The standard command is:
 

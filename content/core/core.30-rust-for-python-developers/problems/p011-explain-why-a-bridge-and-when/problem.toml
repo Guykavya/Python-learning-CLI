@@ -1,0 +1,8 @@
+id = "core.30.p011"
+title = "Explain: why a bridge, and when"
+tier = "deep"
+kind = "explain"
+topics = ["Rust", "PyO3", "GIL", "ownership", "Amdahl's law", "profiling"]
+minutes = 30
+difficulty = 4
+assessment = "explain"

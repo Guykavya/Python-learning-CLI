@@ -1,0 +1,7 @@
+id = "core.30.p013"
+title = "Lab: your first Rust program"
+tier = "applied"
+kind = "explain"
+topics = ["rustup", "cargo", "ownership", "E0382", "borrowing", "lab"]
+minutes = 40
+difficulty = 3

@@ -1,0 +1,6 @@
+- **"Parquet is faster" without a mechanism.** Say column pruning, statistics-based skipping, or no parsing; that is the explanation.
+- **Saying Parquet is "a compressed CSV".** It is a different layout (by column, with types and statistics), not a zipped text file.
+- **Claiming CSV is always bad.** For small, human-read or exchanged data it is the right tool.
+- **Partitioning by a high-cardinality column** such as the order id, giving millions of tiny files.
+- **Forgetting types.** A CSV forgets whether a column is a date, an integer or text; Parquet keeps it.
+- **Promising Parquet is good for editing rows.** It is for reading and appending in bulk, not for updating one record.

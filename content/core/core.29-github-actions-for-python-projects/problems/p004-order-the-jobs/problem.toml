@@ -1,0 +1,7 @@
+id = "core.29.p004"
+title = "Order the jobs"
+tier = "drill"
+kind = "code"
+topics = ["needs", "job levels", "dependency graph", "cycle", "topological order", "ValueError"]
+minutes = 25
+difficulty = 3

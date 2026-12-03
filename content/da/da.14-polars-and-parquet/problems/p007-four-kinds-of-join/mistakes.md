@@ -1,0 +1,5 @@
+- **Expecting `semi` to repeat orders** when the user id is duplicated in `users`. It never does; `inner` does.
+- **Expecting a null `user_id` to match a null in `users`.** By default null keys do not match (the option is `nulls_equal=True`). The order with a null id is an `anti` row.
+- **Using `how="outer"`.** The name in current Polars is `full`; it is not asked here.
+- **Counting with `len(df)` of a column list or `df.shape`.** Use `df.height` (or `len(df)`), an int.
+- **Swapping the tables.** `anti` of users to orders answers a different question (users without orders).

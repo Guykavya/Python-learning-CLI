@@ -1,0 +1,8 @@
+- Running `uv init` without `--build-backend maturin`: you get a pure Python project and `import speedy._core` fails.
+- Building before Rust is installed: `uv sync` then reports a missing `cargo`. Install rustup first and open a new terminal.
+- Trusting a time before checking that both functions return the same number.
+- Timing `import speedy` or the first call together with the loop, or measuring a single run. Take the best of a few runs, as `best_of` does.
+- Comparing a debug build with Python and concluding something general. Always say which profile you measured.
+- Calling `count_primes(10)` in a loop of a million and expecting a big win: each call does almost no work and the border crossing dominates.
+- Expecting `sum_list` to beat `sum`. The built-in already runs in C, and `sum_list` first copies the whole list into a Rust vector.
+- Editing `lib.rs` and not rebuilding: run `uv sync` again, or you keep calling the old compiled code.

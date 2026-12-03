@@ -3037,6 +3037,8 @@ Aggregate first, then `filter` the small result. (A pandas `groupby.filter` keep
 
 </details>
 
+> **Want to go deeper?** Chapter da.14 ("Polars and Parquet") teaches expressions, window functions, joins, `null` versus `NaN`, the lazy API and the Parquet file format, with real output. Read it after this chapter and core.25 (uv).
+
 ## 14. A reusable toolkit: `safe_merge` and `reconcile`
 
 You have now seen five different ways a merge can go wrong: lost rows, extra rows, unmatched keys, dtype mismatch, missing keys. Instead of checking by eye each time, wrap the checks in a function once. This is the habit that separates careful analysts from lucky ones.

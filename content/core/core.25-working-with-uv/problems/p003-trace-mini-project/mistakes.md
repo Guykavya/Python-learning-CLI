@@ -1,0 +1,5 @@
+- Thinking `NEWEST["requests"] = 6` upgrades the project. A new release changes nothing until you lock again: the lock is stable on purpose.
+- Updating `installed` after `p.wanted["requests"] = 6`. Editing `wanted` changes only `wanted`; `sync()` copies from `locked`, which is still 5 (line 3).
+- Printing 6 in line 3 because "the minimum is 6". `sync()` never looks at `wanted`.
+- Mixing up the order in line 5: `locked` is printed first (6), then `installed` (5).
+- Forgetting that `show` prints a **sorted list of tuples**, with brackets, parentheses and quotes.

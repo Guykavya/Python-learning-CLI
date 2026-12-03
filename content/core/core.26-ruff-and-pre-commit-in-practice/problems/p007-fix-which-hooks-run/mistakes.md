@@ -1,0 +1,6 @@
+- Using `re.match` instead of `re.search`. `match` anchors at the start of the path, so `files: "test_"` would not match `tests/test_a.py`. pre-commit searches anywhere (add `^` yourself to anchor).
+- Applying the three filters to different files: a hook with `files: "^docs/"` and `types: ["markdown"]` must not run for the pair `docs/a.py` and `src/b.md`. One file has to pass all of them.
+- Forgetting that an absent filter passes everything, and crashing with `KeyError` on `hook["files"]`.
+- Forgetting `.yml`, or calling `README.md` `"text"`. Use the table in the statement.
+- Returning hook ids in a different order, or each id once per matching file. The result is the config order, each id once.
+- Making a hook with no filters run even when no file changed. No changed files means no hooks.

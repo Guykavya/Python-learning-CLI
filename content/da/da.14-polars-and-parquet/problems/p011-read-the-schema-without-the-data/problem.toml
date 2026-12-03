@@ -1,0 +1,6 @@
+id = "da.14.p011"
+title = "Read the schema without the data"
+tier = "applied"
+kind = "code"
+topics = ["Parquet", "footer", "pyarrow.parquet", "read_schema", "metadata"]
+minutes = 20

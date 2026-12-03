@@ -1,0 +1,7 @@
+id = "core.26.p011"
+title = "Lab: a hook that blocks a commit"
+tier = "deep"
+kind = "explain"
+topics = ["pre-commit", "git hook", "ruff-check", ".pre-commit-config.yaml", "lab"]
+minutes = 40
+difficulty = 4

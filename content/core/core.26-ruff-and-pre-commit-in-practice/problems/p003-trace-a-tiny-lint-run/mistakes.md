@@ -1,0 +1,6 @@
+- Counting columns from 0. The script adds 1 everywhere, so the first character is column 1.
+- Forgetting that `E501` always reports column `LIMIT + 1` (21), not the length of the line.
+- Giving line 1 column 5 for `W291`. `x = 1` has five visible characters, so the spaces start at column 6.
+- Looking for `None` in line 2: `'Ada'` is not `None`, so line 2 prints nothing.
+- Printing `total: 5` or counting lines instead of findings. The counter goes up once per printed item, so it is 4.
+- Giving line 3 column 7, the place of `==`. The script reports the column of the word `None`: `index("None") + 1` is 9.

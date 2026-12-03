@@ -1,0 +1,5 @@
+- **Reading the data and computing min and max yourself.** The point is that the footer already knows them. The test damages the data of one file and the footer still works.
+- **Taking `chunk.num_values`** for the row count. For a flat column it is the same number, but with nulls and nested types it differs; use `group.num_rows`.
+- **Assuming column number 0.** Find the chunk by name.
+- **Forgetting `row_group_size`.** Polars writes big groups by default: a small test file has one group.
+- **Mixing up groups and files.** One file, many groups; a partitioned dataset is many files.

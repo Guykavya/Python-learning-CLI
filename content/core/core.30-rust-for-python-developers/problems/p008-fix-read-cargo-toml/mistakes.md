@@ -1,0 +1,5 @@
+- Using `data["dependencies"]`: a library with no dependencies, or only `[dev-dependencies]`, raises `KeyError`. Use `.get(section, {})`.
+- Assuming every value is a string. A table-form dependency is a **dict**, so storing it unchanged returns `{"version": ..., "features": ...}` instead of the version.
+- Calling `spec["version"]` on a table that has only `path` or `git`: use `spec.get("version", "*")`.
+- Reading only `[dependencies]` and forgetting `[dev-dependencies]` (the crates used by tests and examples).
+- Using `tomllib.load(text)` with a string: `load` wants a binary file, `loads` takes a string.

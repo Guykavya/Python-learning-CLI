@@ -1,0 +1,6 @@
+- Fixing only the first failing test. There are three separate bugs (case, dot, runs); each has its own test message.
+- Writing `[-_.]` as `[_-.]`: inside a character class a hyphen between two characters means a range, so put the hyphen first or last, or escape it.
+- Escaping the dot outside the class (`.` instead of `[.]`) so that it matches every character and turns the whole name into hyphens.
+- Using `str.replace` three times: it handles single characters, so `foo--bar` still becomes `foo--bar` unless you also loop until nothing changes.
+- Calling `.lower()` before and forgetting to return it, or lower-casing only the first letter (`capitalize`, `title`).
+- Stripping the leading and trailing separators. The rule of this problem keeps them: `_foo_` becomes `-foo-`.

@@ -1,0 +1,5 @@
+- Returning newest first. A rebase replays the oldest commit first, so that each copy has its parent ready.
+- Sorting the ids alphabetically to get "oldest first". Ids carry no time; the parent links do.
+- Comparing patch ids only with the commit `onto` itself. The change can be anywhere behind `onto`, also behind a second parent.
+- Skipping a commit because its **id** is in `onto`. The copies on `onto` have different ids; compare patch ids.
+- Walking past the range into shared history. Stop as soon as the commit is reachable from `onto`.

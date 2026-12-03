@@ -1,0 +1,8 @@
+id = "core.25.p007"
+title = "Explain: uv.lock and uv run"
+tier = "deep"
+kind = "explain"
+topics = ["uv.lock", "pyproject.toml", "reproducible installs", "uv run", "activate", "virtual environment"]
+minutes = 25
+difficulty = 3
+assessment = "explain"

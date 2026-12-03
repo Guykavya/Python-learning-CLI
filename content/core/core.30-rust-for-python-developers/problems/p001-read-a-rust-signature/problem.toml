@@ -1,0 +1,7 @@
+id = "core.30.p001"
+title = "Read a Rust signature"
+tier = "drill"
+kind = "code"
+topics = ["function signatures", "types", "parsing", "fn"]
+minutes = 15
+difficulty = 1

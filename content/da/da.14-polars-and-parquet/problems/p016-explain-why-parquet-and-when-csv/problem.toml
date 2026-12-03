@@ -1,0 +1,7 @@
+id = "da.14.p016"
+title = "Explain: why Parquet, and when CSV"
+tier = "deep"
+kind = "explain"
+topics = ["Parquet", "CSV", "columnar layout", "compression", "column pruning", "predicate pushdown", "explain"]
+minutes = 30
+assessment = "explain"

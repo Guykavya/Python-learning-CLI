@@ -1,0 +1,7 @@
+id = "core.30.p006"
+title = "Use after move"
+tier = "applied"
+kind = "code"
+topics = ["ownership", "move", "E0382", "simulation", "tuples"]
+minutes = 30
+difficulty = 3

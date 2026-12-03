@@ -1,0 +1,8 @@
+id = "core.25.p003"
+title = "Trace: pyproject, lock and environment"
+tier = "drill"
+kind = "trace"
+topics = ["pyproject.toml", "uv.lock", "uv sync", "uv lock", "uv add", "reproducible installs"]
+minutes = 20
+difficulty = 2
+assessment = "trace"

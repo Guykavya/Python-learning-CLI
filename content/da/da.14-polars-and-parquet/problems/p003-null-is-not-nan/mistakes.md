@@ -1,0 +1,5 @@
+- **Expecting `null_count()` to count NaN.** A column `[1.0, nan, None]` has `null_count() == 1`, not 2. The NaN is a real float value.
+- **Calling `is_nan()` on a string or integer column.** It raises `InvalidOperationError`. Check for a float dtype first.
+- **Returning numpy or Polars scalars.** `int(...)` makes plain integers that compare and print simply.
+- **Using `df[name] == float("nan")`.** NaN never equals anything in IEEE rules (and Polars follows the total-order rule differently); `is_nan()` is the test.
+- **Listing the non-float columns under `nans` with zeros.** The statement says only float columns appear.

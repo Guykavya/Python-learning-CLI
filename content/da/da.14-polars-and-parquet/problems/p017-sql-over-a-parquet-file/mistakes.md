@@ -1,0 +1,6 @@
+- **Reading the file with Polars and returning that.** The statement asks for SQL through DuckDB; the test checks the result, but the skill is the SQL.
+- **Backslashes in the path on Windows.** Use `as_posix()`.
+- **`WHERE total > min`** instead of `>=`: a row exactly at the limit is lost.
+- **No `ORDER BY`.** SQL, like Polars `group_by`, promises no order without it.
+- **Forgetting `.pl()`.** `duckdb.sql(...)` returns a DuckDB relation, not a Polars frame.
+- **Comparing floats with `==`.** Sums can differ in the last digits between engines; use a tolerance.

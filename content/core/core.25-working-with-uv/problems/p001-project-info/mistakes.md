@@ -1,0 +1,5 @@
+- Using `tomllib.load(text)` with a string. `load` wants a binary file object; for a string use `loads` (with an `s`).
+- Writing `project["requires_python"]` with an underscore. The TOML key is `requires-python`, with a dash.
+- Using `project["version"]` and crashing with `KeyError` when a key is missing. Use `.get(...)` so you get `None`.
+- Returning a list or a dict instead of the tuple `(name, version, requires_python)`.
+- Forgetting `import tomllib` (it exists from Python 3.11).

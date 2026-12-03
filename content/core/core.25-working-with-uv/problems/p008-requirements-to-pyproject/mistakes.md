@@ -1,0 +1,7 @@
+- Splitting every line on `#`. That also cuts URLs such as `pkg @ https://host/a#egg=pkg`. A comment starts at a `#` that has whitespace before it.
+- Forgetting that a line can be a comment only after stripping: `   # note` starts with spaces.
+- Not escaping `"` in a marker like `python_version >= "3.11"`. The TOML then does not parse. Escape `\` first, then `"`.
+- Counting line numbers after removing blank lines. The number in the warning is the line's position in the **original** text, starting at 1.
+- Dropping the extras or the marker (`pytest[cov]`, `; python_version ...`). Keep every spec exactly as written.
+- Writing `dependencies = [` followed by nothing when there are no specs. An empty list must be written `dependencies = []`.
+- Putting the warning text in another form. Use `line N: skipped '...'` with single quotes and the stripped line.

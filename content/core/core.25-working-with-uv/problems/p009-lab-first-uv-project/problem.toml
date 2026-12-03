@@ -1,0 +1,7 @@
+id = "core.25.p009"
+title = "Lab: your first uv project"
+tier = "applied"
+kind = "explain"
+topics = ["uv init", "uv add", "uv run", "uv.lock", "pyproject.toml", "lab"]
+minutes = 30
+difficulty = 2

@@ -1,0 +1,9 @@
+- Using `eval()` after replacing `&&` by `and`: untrusted text would run as Python code, and `'a' == 'a'` quirks differ from GitHub's.
+- Giving `&&` and `||` the same level, so `a || b && c` is read as `(a || b) && c`. `&&` binds tighter.
+- Letting `!` take a whole comparison (`!(x == y)` only with parentheses). Here `!x == y` is `(!x) == y`, because `!` is the tightest.
+- Reading `success()` as a context lookup of the word `success`: a word followed by `(` is a function call.
+- Tokenizing `==` as two `=` characters, or `!=` as `!` followed by `=`: look for the two-character operators first.
+- Forgetting to check that all tokens were used: `success() success()` or `success())` must be an error, not `True`.
+- Letting the end of the tokens raise `IndexError` (for `success() &&` or `(`): the tests ask for `ValueError`.
+- Returning a text or `None` instead of a `bool` (`'abc'` alone is true, `''` is false: finish with `bool(result)`).
+- Treating an unknown context name as false. A typo in a condition silently skipping a step is the bug the error prevents.

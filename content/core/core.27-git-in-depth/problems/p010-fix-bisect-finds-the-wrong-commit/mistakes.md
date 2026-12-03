@@ -1,0 +1,5 @@
+- Fixing only the loop condition and the direction. The tests still fail: with `bad = len(commits)` the middles shift, and the known-bad last commit can be tested.
+- "Fixing" the endless loop by adding a call counter or a `break` inside the function. The real cause is the condition: neighbours mean the search is finished.
+- Testing `commits[0]` or `commits[-1]` "to be sure". They are known; testing them wastes a build and, with a flaky test, can mislead the search.
+- Returning `commits[good]`. The last good commit is not the answer; the first bad one is `commits[bad]`.
+- Moving `bad = middle - 1` or `good = middle + 1` (the usual binary-search habit). Here the middle's state is known, so it becomes the new end itself.

@@ -1,0 +1,6 @@
+- Fixing only the failing test you see first. There are three bugs; the tests name them one by one.
+- Making the pattern greedy: `(.*)` would swallow everything from the first `${{` to the last `}}` when a text has two markers. Use a lazy or a `\S+?` group.
+- Stripping the spaces **after** the lookup, not before: the path `" matrix.python "` is not a key.
+- Catching the `KeyError` inside the function and returning an empty text. The statement asks for the error to reach the caller.
+- Forgetting that the value may be a number or a bool (`${{ github.event.pull_request.number }}` is the integer 7): wrap it in `str(...)`.
+- Following a path through something that is not a dict (`matrix.python.minor` when `python` is a text). That is a `KeyError` too, not an `AttributeError`.

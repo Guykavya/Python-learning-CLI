@@ -1,0 +1,7 @@
+id = "core.28.p007"
+title = "Resolve an entry point"
+tier = "applied"
+kind = "code"
+topics = ["entry points", "console_scripts", "project.scripts", "tomllib", "isidentifier", "str.partition"]
+minutes = 30
+difficulty = 3

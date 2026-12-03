@@ -1,0 +1,7 @@
+id = "core.26.p004"
+title = "Is this rule on?"
+tier = "drill"
+kind = "code"
+topics = ["select", "ignore", "prefix matching", "longest prefix"]
+minutes = 20
+difficulty = 3

@@ -8,13 +8,13 @@
 
 **4. Where does a change go?** The `.JPG` bug is in the library (`category_for` lower-cases the suffix, or the `CATEGORIES` table). Renaming `--dry-run` to `--preview` touches only the CLI file. If one kind of change forces you to edit both kinds of file, the layers are tangled.
 
-**5. Checklist for a thin CLI layer.**
-- [ ] The command function only parses, calls library functions, prints, and returns an exit code.
-- [ ] The library never imports `click`, `argparse` or `sys.argv`, and never calls `print` for results or `sys.exit`.
-- [ ] Library functions take values (`Path`, `bool`, `int`) and return values (lists, counts), so tests compare data.
-- [ ] Decisions are made once (plan), and the dry run prints that plan.
-- [ ] Every safety rule (never overwrite, dry run changes nothing, undo) has a test at the library level.
-- [ ] A second front end or a scheduled job can call the same functions without a terminal.
+**5. Rules for a thin CLI layer.**
+1. The command function only parses, calls library functions, prints, and returns an exit code.
+2. The library never imports `click`, `argparse` or `sys.argv`, and never calls `print` for results or `sys.exit`.
+3. Library functions take values (`Path`, `bool`, `int`) and return values (lists, counts), so tests compare data.
+4. Decisions are made once (plan), and the dry run prints that plan.
+5. Every safety rule (never overwrite, dry run changes nothing, undo) has a test at the library level.
+6. A second front end or a scheduled job can call the same functions without a terminal.
 
 **Checklist: your answer should mention**
 - [ ] ★ tests of a fat command need a CLI runner and string matching; library tests compare values

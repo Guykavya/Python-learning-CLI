@@ -1,0 +1,6 @@
+- **Fixing only the `==`.** With `is_null()` after the fill, every flag is `False`: the order matters as much as the operator.
+- **`pl.col("score") is None`.** Python's `is` on an expression is `False`, a plain bool; it is not a column.
+- **Keeping the `cast(pl.Int8)`.** The flag is then `0/1`, not `True/False`, and `schema["was_missing"]` is `Int8`.
+- **Putting the flag in the middle.** The column is appended last; with `with_columns` it already is.
+- **Filling with `fill_nan(0.0)`.** That fixes NaN and leaves the nulls.
+- **Changing the input.** Polars verbs return new frames; just return the result.

@@ -1,0 +1,6 @@
+id = "da.14.p001"
+title = "Add a total column"
+tier = "drill"
+kind = "code"
+topics = ["Polars", "expressions", "with_columns", "pl.col"]
+minutes = 10

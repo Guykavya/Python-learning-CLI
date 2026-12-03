@@ -1,0 +1,7 @@
+- Reading only `workflow["on"]`: a workflow loaded by PyYAML has the key `True`, and the function crashes or says `False`.
+- Using `fnmatch.fnmatch` instead of `fnmatchcase`: on Windows it ignores case, so `Main` would match `main` there only.
+- Treating `None` options as a problem (`None.get(...)` raises `AttributeError`). `pull_request:` with nothing after it is `None`.
+- Applying the filters when `branch` is `None` and then calling `fnmatchcase(None, ...)`: that raises `TypeError`.
+- Returning `True` for a branch that matches `branches-ignore`, or forgetting that both lists apply when both exist.
+- Using `branches == []` as "no filter": a missing key means no filter, but an empty allow-list matches nothing.
+- Assuming `*` stops at `/`: in this model `release/*` also matches `release/1.2/rc1`.

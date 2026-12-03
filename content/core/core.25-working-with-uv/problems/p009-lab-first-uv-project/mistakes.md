@@ -1,0 +1,6 @@
+- Running `uv init` inside an existing project or inside this course folder. It is meant for a new folder; use `uv init --bare` to bring uv into existing code.
+- Forgetting the quotes in `uv add "requests>=2.31,<3"`: the shell reads `<` and `>` as redirection and creates files.
+- Running `pytest` or `python main.py` without `uv run`: a global Python does not have `requests`, so you get `ModuleNotFoundError`.
+- Running `uv run pytest` from another folder so that `main` cannot be imported. Stay in the project folder.
+- Leaving `requires-python` at the value uv chose (your newest installed Python) and then wondering why an older Python is refused.
+- A warning that `VIRTUAL_ENV` does not match the project environment appears when another environment is active in the terminal; uv ignores it. Deactivate the other one to silence it.

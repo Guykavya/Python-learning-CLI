@@ -1,0 +1,6 @@
+- Forgetting `pre-commit install`. Without it no hook exists in `.git/hooks`, and `git commit` succeeds silently.
+- Forgetting `git add` after fixing the file. The hook looks at the **staged** version, so it fails again with the old content.
+- Running the lab in a folder that is not a git repository (`git init` forgotten): `pre-commit install` then complains it is not in a git repository.
+- Setting the identity with `--global` or with your real data. Use `--local` and made-up values, so that your real configuration is untouched.
+- Expecting the first run to be fast. pre-commit downloads and installs Ruff once (it needs a network); later runs reuse the cache.
+- Reading `git log` before the first commit succeeds and thinking something is broken: an empty history is the correct state after a refused first commit.

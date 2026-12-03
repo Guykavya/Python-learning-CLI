@@ -1,0 +1,8 @@
+id = "core.27.p004"
+title = "Trace: branches and merges"
+tier = "drill"
+kind = "trace"
+topics = ["branch", "HEAD", "commit", "fast-forward", "merge commit", "first parent", "log"]
+minutes = 20
+difficulty = 2
+assessment = "trace"

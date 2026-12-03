@@ -1,0 +1,5 @@
+- Following only `graph[commit][0]`, the first parent. That is `git log --first-parent`; it misses the commits a merge brought in.
+- Leaving out the tip itself. In this module (and for `git merge-base --is-ancestor`) a commit is its own ancestor.
+- Having no `seen` set, or checking it too late. In a history with many merges the same commits are visited again and again, and the walk becomes exponentially slow.
+- Returning a list with duplicates instead of a set.
+- Calling `graph[commit].append(...)` or popping from a parent list while walking: that changes the caller's graph.

@@ -528,6 +528,115 @@ tracks:
           - Explain why a reference cycle needs the garbage collector
         problems: 35
         project: Mini stack-based bytecode interpreter in Python
+
+      - id: core.25
+        title: Working with uv
+        priority: essential
+        requires: [core.13]
+        topics:
+          - Why uv, and what pip alone does not give you
+          - Installing uv, uv python (install, list, pin)
+          - uv init, pyproject.toml, .python-version
+          - uv add and uv remove, dev dependencies
+          - uv.lock, uv lock, uv sync (--frozen, --locked), reproducible installs
+          - uv run and the managed .venv (no activate needed)
+          - uvx and uv tool for command-line tools
+          - pip to uv translation (uv pip, requirements.txt, uv export)
+          - Common traps and when pip is still the right tool
+        learning_outcomes:
+          - Create, run and lock a project with uv from an empty folder
+          - Read pyproject.toml and uv.lock and say what each one is for
+          - Translate a pip workflow into uv commands and back
+        problems: 10
+        project: Convert a requirements.txt project into a locked uv project
+      - id: core.26
+        title: Ruff and pre-commit in practice
+        priority: essential
+        requires: [core.20, core.25]
+        topics:
+          - Linter versus formatter, what each one changes
+          - Configuring Ruff in pyproject.toml (select, ignore, line-length, per-file-ignores)
+          - Rule families (E, F, I, B, UP) and reading a rule code
+          - ruff check --fix and ruff format, safe versus unsafe fixes
+          - '"# noqa" and when to suppress a rule'
+          - pre-commit, .pre-commit-config.yaml, hooks that block a bad commit
+          - Adopting Ruff in an existing project without a flood of changes
+        learning_outcomes:
+          - Configure Ruff for a uv project and fix real violations
+          - Explain why the formatter runs last and what a safe fix is
+          - Set up a pre-commit hook that blocks a bad commit
+        problems: 12
+        project: A tiny linter that applies rules, noqa comments and select/ignore settings
+      - id: core.27
+        title: Git in depth
+        priority: essential
+        requires: [core.01, core.14]
+        topics:
+          - Commits as a graph, branches and HEAD as pointers
+          - Fast-forward and three-way merge, merge base
+          - Merge conflicts, markers and resolving them
+          - Rebase versus merge, interactive rebase, squash, rewriting history
+          - reflog, reset (soft, mixed, hard), recovering lost work
+          - stash, cherry-pick, bisect
+          - Pull-request workflow and clean history
+        learning_outcomes:
+          - Predict what a merge, rebase or reset does to the commit graph
+          - Resolve a conflict and recover a deleted branch with the reflog
+          - Find the commit that broke something with bisect
+        problems: 16
+        project: A mini Git that commits, branches, merges and resets on an in-memory graph
+      - id: core.28
+        title: Packaging and publishing
+        priority: role-specific
+        requires: [core.13, core.25]
+        topics:
+          - Versions (PEP 440), semantic versioning and what to bump
+          - Wheels and source distributions, what goes in each
+          - pyproject.toml metadata, entry points and console scripts
+          - uv build, inspecting a wheel, twine check
+          - TestPyPI versus PyPI, immutable releases, tokens and trusted publishing
+          - Changelogs and release checklists
+        learning_outcomes:
+          - Build a wheel and an sdist and say what is inside each
+          - Choose the next version number for a change
+          - Publish to TestPyPI with your own account and install from it
+        problems: 13
+        project: Build a valid wheel file by hand from a source tree
+      - id: core.29
+        title: GitHub Actions for Python projects
+        priority: role-specific
+        requires: [core.25, core.26]
+        topics:
+          - Workflows, events, jobs, steps and runners
+          - A CI workflow with uv, pytest and Ruff
+          - Matrix builds over Python versions and operating systems
+          - Caching, job dependencies (needs), conditions (if)
+          - Secrets, permissions and fork pull requests
+          - Reading run logs and fixing failing jobs
+        learning_outcomes:
+          - Write a CI workflow for a uv project with a version matrix
+          - Explain why a secret is not available to a fork pull request
+          - Lint a workflow for unpinned actions and missing permissions
+        problems: 13
+        project: A workflow generator and linter that follows least-privilege rules
+      - id: core.30
+        title: Rust for Python developers
+        priority: advanced-elective
+        requires: [core.24, core.25]
+        topics:
+          - Why Rust, and where it sits next to Python
+          - Installing Rust, cargo, types, let and mut
+          - Ownership, moves, clones, borrowing
+          - Structs, enums, match, Option and Result
+          - Cargo.toml, crates and semantic versions
+          - PyO3 and maturin, calling Rust from Python with uv
+          - When a rewrite is worth it (Amdahl)
+        learning_outcomes:
+          - Read small Rust programs and explain a borrow-checker error
+          - Expose a Rust function to Python and measure the difference honestly
+          - Decide whether a rewrite is worth it for a given hot spot
+        problems: 15
+        project: A mini borrow checker for a tiny language
     capstone: Full-featured CLI application (packaged, typed, tested, documented)
 
 # ---------------------------------------------------------------------
@@ -1251,6 +1360,24 @@ tracks:
           - Model a small business dataset as a star schema
         problems: 20
         project: Power BI report on your Python-cleaned data
+      - id: da.14
+        title: Polars and Parquet
+        priority: role-specific
+        requires: [da.04, core.25]
+        topics:
+          - Why Polars (columnar, Rust, multi-core, lazy) and how it differs from pandas
+          - Expressions, select, with_columns, filter, group_by, window functions
+          - Joins, null versus NaN, strings and dates
+          - The lazy API, query plans, scan and collect
+          - Parquet layout, row groups, compression, schema and types
+          - Partitioned (hive) datasets, reading only what you need
+          - DuckDB, pyarrow and pandas next to Polars
+        learning_outcomes:
+          - Rewrite a pandas analysis as Polars expressions and lazy queries
+          - Write and read typed, partitioned Parquet and explain when CSV is still right
+          - Say why a query is fast or slow from the layout of the data
+        problems: 20
+        project: A typed, partitioned Parquet dataset from a messy CSV with a lazy summary query
     capstone: End-to-end analysis of a large public dataset with reconciled metrics, dashboard and written report
 
 # ---------------------------------------------------------------------
@@ -1619,3 +1746,144 @@ tracks:
         problems: 20
         project: Deploy your RAG system with monitoring
     capstone: Production LLM application with retrieval, tools, evaluation suite and security review
+
+  # ---------------------------------------------------------------------
+  # LIBRARIES (elective extras, not part of the four levels)
+  # Each library is installed when its module is started, not before.
+  # ---------------------------------------------------------------------
+  - id: lib
+    title: Libraries (extras)
+    description: Popular third-party libraries that the other tracks do not cover. Learn one when you need it; it is installed then.
+    modules:
+      - id: lib.01
+        title: Graphs with networkx
+        priority: role-specific
+        requires: [dsa.12]
+        topics:
+          - Graphs as data, nodes, edges and weights
+          - Directed and undirected graphs built from lists and files
+          - Shortest paths, breadth-first and depth-first search
+          - Cycles, connected components and topological sort
+          - Checking results without drawing a plot
+        learning_outcomes:
+          - Model a real network (roads, dependencies, friends) as a graph and answer questions about it
+          - Choose the right networkx function instead of writing the algorithm by hand
+        problems: 10
+        project: Route finder for a city map with a list of blocked roads
+
+      - id: lib.02
+        title: Settings and secrets with python-dotenv
+        priority: role-specific
+        requires: [core.13]
+        topics:
+          - Why settings belong outside the code
+          - The .env file format, quoting and comments
+          - load_dotenv, override and the order of precedence
+          - Keeping secrets out of Git, with .gitignore and an example file
+          - Reading settings from the environment and checking they exist
+        learning_outcomes:
+          - Load settings from a .env file and explain which value wins
+          - Set up a project so that no secret is ever committed
+        problems: 6
+        project: Command-line script that reads its API address and token from .env
+
+      - id: lib.03
+        title: Images with Pillow
+        priority: role-specific
+        requires: [core.13]
+        topics:
+          - Images as grids of pixels, modes RGB, RGBA and L
+          - Opening, saving and converting formats
+          - Resizing, cropping, rotating and thumbnails
+          - Drawing text and shapes
+          - Filters and simple pixel arithmetic
+          - Batch processing a folder safely
+        learning_outcomes:
+          - Process a folder of images with one reusable function
+          - Explain why a PNG keeps transparency and a JPEG does not
+        problems: 8
+        project: Batch tool that makes thumbnails and adds a watermark
+
+      - id: lib.04
+        title: Text processing with NLTK
+        priority: role-specific
+        requires: [core.18]
+        topics:
+          - Tokenising sentences and words
+          - Stop words and cleaning text
+          - Stemming and lemmatising
+          - Frequency distributions and collocations
+          - Bag-of-words features and a simple text classifier
+          - Evaluating a classifier honestly, without leaking test data
+        learning_outcomes:
+          - Turn raw text into clean tokens and count the useful ones
+          - Train and test a small text classifier correctly
+        problems: 10
+        project: Topic finder for a folder of articles
+
+      - id: lib.05
+        title: Industrial NLP with spaCy
+        priority: role-specific
+        requires: [lib.04]
+        topics:
+          - Pipelines, models and the Doc, Token and Span objects
+          - Part-of-speech tags, dependencies and lemmas
+          - Named entities
+          - Rule-based matching with Matcher and PhraseMatcher
+          - Blank pipelines for tests, full models for real work
+          - Speed on many texts with nlp.pipe
+        learning_outcomes:
+          - Extract named entities and phrases from text with spaCy
+          - Choose between NLTK and spaCy for a task and explain why
+        problems: 10
+        project: Named-entity extractor for a set of news texts
+
+      - id: lib.06
+        title: Symbolic maths with SymPy
+        priority: advanced-elective
+        requires: [core.13]
+        topics:
+          - Symbols and exact numbers, rationals against floats
+          - Expressions, simplify and expand
+          - Solving equations and systems
+          - Differentiation and integration
+          - Printing results as text and LaTeX
+        learning_outcomes:
+          - Solve an equation exactly and check the answer by substitution
+          - Explain when a float answer hides a mistake that an exact answer shows
+        problems: 8
+        project: Calculator that solves and differentiates a formula typed by the user
+
+      - id: lib.07
+        title: Games with pygame
+        priority: advanced-elective
+        requires: [core.13]
+        topics:
+          - The game loop, frame time and clocks
+          - Surfaces, drawing and colours
+          - Sprites and groups
+          - Keyboard and mouse events
+          - Collisions and scoring as plain functions you can test
+          - Running headless for tests
+        learning_outcomes:
+          - Build a small game whose rules are plain functions covered by tests
+          - Explain why game logic should not depend on the window
+        problems: 8
+        project: Arcade game with a player, falling objects, score and lives
+
+      - id: lib.08
+        title: Web demos with Gradio
+        priority: role-specific
+        requires: [core.13]
+        topics:
+          - Turning a Python function into a web page
+          - Inputs, outputs and the Interface shortcut
+          - Blocks for layouts with several inputs and outputs
+          - Handling files and errors in a demo
+          - Running locally and sharing safely
+        learning_outcomes:
+          - Wrap a text function in a web page with inputs and outputs
+          - Test the function without starting the web server
+        problems: 6
+        project: Web page around a text function you wrote in an earlier module
+    capstone: Two or three libraries combined in one small tool of your choice

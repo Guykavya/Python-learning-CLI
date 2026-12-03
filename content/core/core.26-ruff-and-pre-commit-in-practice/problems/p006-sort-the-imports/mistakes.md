@@ -1,0 +1,7 @@
+- Sorting `import` and `from` lines together by module name. Here every `import x` line comes first in its group.
+- Sorting with plain `sorted(lines)`: upper-case names then come before lower-case ones (`Django` before `attrs`). Use `.lower()` in the key.
+- Taking the group from the whole module name: `os.path` is not in `stdlib`; its top-level name `os` is.
+- Adding a `""` before the first group or after the last one, or one for an empty group.
+- Removing duplicates with `set(lines)`: that loses the order. Keep the first copy and the order.
+- Sorting the whole tuple `(is_from, module, line)`: ties would then be ordered by the line text, not by the input order.
+- Modifying `lines` (for example with `lines.sort()`): the caller's list must stay as it was.

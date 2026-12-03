@@ -1,0 +1,8 @@
+id = "core.29.p009"
+title = "Explain: secrets and fork pull requests"
+tier = "deep"
+kind = "explain"
+topics = ["secrets", "fork", "pull_request", "pull_request_target", "permissions", "least privilege", "GITHUB_TOKEN", "pinning"]
+minutes = 25
+difficulty = 3
+assessment = "explain"

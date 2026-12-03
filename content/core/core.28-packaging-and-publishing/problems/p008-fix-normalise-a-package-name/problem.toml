@@ -1,0 +1,8 @@
+id = "core.28.p008"
+title = "Fix: normalise a package name"
+tier = "applied"
+kind = "code"
+topics = ["PEP 503", "normalised name", "re.sub", "lower case", "separators", "debugging"]
+minutes = 25
+difficulty = 3
+assessment = "fix"

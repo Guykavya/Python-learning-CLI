@@ -1,0 +1,7 @@
+id = "core.26.p005"
+title = "Read a noqa comment"
+tier = "applied"
+kind = "code"
+topics = ["noqa", "comments", "regular expressions", "strings", "suppression"]
+minutes = 30
+difficulty = 3

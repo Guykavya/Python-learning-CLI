@@ -1,0 +1,6 @@
+- Saying the wheel is "compiled" or "binary" in the sense of machine code. A pure-Python wheel is just a zip of `.py` files; it is "built" only in the sense that no build step is left for the installer.
+- Saying the sdist is "only for developers". It is what the people on platforms without a matching wheel get, and what the wheel itself was built from.
+- Saying a deleted version can be uploaded again. The number is used for good; only a new number works.
+- Explaining immutability only as "to prevent mistakes". The strong reason is trust: locks, hashes and mirrors depend on a version always meaning the same bytes.
+- Thinking *yank* removes the release. It keeps the files and marks the release so that installers avoid it unless the version is pinned exactly.
+- Giving "re-upload with the same number" as the fix for the README typo.

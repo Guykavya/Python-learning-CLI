@@ -1,0 +1,7 @@
+id = "core.27.p014"
+title = "Lab: make a conflict and resolve it"
+tier = "applied"
+kind = "explain"
+topics = ["merge conflict", "conflict markers", "index stages", "git ls-files -s", "merge commit", "lab"]
+minutes = 30
+difficulty = 3

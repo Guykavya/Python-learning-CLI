@@ -1,0 +1,7 @@
+id = "core.27.p011"
+title = "What can git delete?"
+tier = "deep"
+kind = "code"
+topics = ["garbage collection", "reachability", "refs", "reflog", "unreachable commits", "git gc"]
+minutes = 25
+difficulty = 3

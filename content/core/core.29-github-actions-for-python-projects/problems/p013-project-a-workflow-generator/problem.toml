@@ -1,0 +1,8 @@
+id = "core.29.p013"
+title = "Project: a workflow generator"
+tier = "challenge"
+kind = "code"
+topics = ["workflow", "generator", "matrix", "permissions", "pinned actions", "lint", "validation", "least privilege"]
+minutes = 60
+difficulty = 4
+assessment = "build"

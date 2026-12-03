@@ -1,0 +1,8 @@
+id = "core.28.p004"
+title = "Trace: what goes in the sdist?"
+tier = "drill"
+kind = "trace"
+topics = ["sdist", "wheel", "include", "exclude", "fnmatch", "which files ship"]
+minutes = 20
+difficulty = 3
+assessment = "trace"

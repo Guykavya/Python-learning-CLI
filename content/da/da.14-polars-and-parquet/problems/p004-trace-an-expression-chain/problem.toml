@@ -1,0 +1,7 @@
+id = "da.14.p004"
+title = "Trace: an expression chain"
+tier = "drill"
+kind = "trace"
+topics = ["Polars", "with_columns", "filter", "null", "side by side", "trace"]
+minutes = 15
+assessment = "trace"

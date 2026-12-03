@@ -1,0 +1,7 @@
+id = "core.29.p001"
+title = "Expand a matrix"
+tier = "drill"
+kind = "code"
+topics = ["matrix", "strategy", "include", "exclude", "itertools.product", "combinations"]
+minutes = 25
+difficulty = 3

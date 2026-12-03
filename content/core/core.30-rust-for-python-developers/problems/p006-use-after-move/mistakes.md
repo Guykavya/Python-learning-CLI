@@ -1,0 +1,6 @@
+- Returning a 0-based index. The first statement is number 1.
+- Forgetting to remove the source in `move`: the old name then stays valid and the final `use` is not reported.
+- Removing the source of a `clone`. A clone copies: both names stay valid.
+- Treating an unknown name as fine. A name that was never created is not valid, so its first use is an error.
+- Reporting the **last** problem, or the number of problems, instead of the first index.
+- Adding the destination before removing the source: `("move", "a", "a")` would then lose `a`.

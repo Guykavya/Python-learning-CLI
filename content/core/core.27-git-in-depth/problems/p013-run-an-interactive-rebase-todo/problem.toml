@@ -1,0 +1,7 @@
+id = "core.27.p013"
+title = "Run an interactive rebase todo"
+tier = "deep"
+kind = "code"
+topics = ["interactive rebase", "todo list", "pick", "reword", "squash", "fixup", "drop", "ValueError"]
+minutes = 35
+difficulty = 4

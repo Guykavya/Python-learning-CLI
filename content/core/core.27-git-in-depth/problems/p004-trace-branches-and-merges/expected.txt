@@ -1,0 +1,22 @@
+Fast-forward
+Merge made
+Already up to date.
+--- log
+c7 Merge fix
+c6 footer
+c5 fix typo
+c4 validate
+c3 form
+c2 menu
+c1 start
+--- first parent
+c7 Merge fix
+c6 footer
+c4 validate
+c3 form
+c2 menu
+c1 start
+--- branches
+feature c4
+fix c5
+main c7

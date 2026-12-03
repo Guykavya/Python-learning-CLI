@@ -1,0 +1,7 @@
+id = "core.29.p002"
+title = "Does this event run the workflow?"
+tier = "drill"
+kind = "code"
+topics = ["on", "events", "push", "pull_request", "branches", "branches-ignore", "fnmatch", "YAML on is True"]
+minutes = 25
+difficulty = 3

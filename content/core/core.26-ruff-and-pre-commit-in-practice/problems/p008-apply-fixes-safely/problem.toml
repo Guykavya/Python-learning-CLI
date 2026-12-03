@@ -1,0 +1,7 @@
+id = "core.26.p008"
+title = "Apply fixes safely"
+tier = "deep"
+kind = "code"
+topics = ["--fix", "edits", "offsets", "overlap", "ValueError", "pure function"]
+minutes = 35
+difficulty = 4

@@ -1,0 +1,7 @@
+- Writing the merge commit's parents as `D, E`. The first parent is the branch you were on (`main`, at `E`).
+- Including `C` and `D` in the first-parent line of the merge. They are behind the second parent.
+- Replaying `B` too. The walk stops at the first commit `main` can reach, and `B` is an ancestor of `E`.
+- Copying in walk order, so that `D'` gets parent `E`. Copies are made oldest first: `C'` on `E`, then `D'` on `C'`.
+- Removing `C` and `D` from the printed graph after the rebase. The copies are new keys; the originals stay in the dict, just without a branch.
+- Counting 7 commits on `main` after the rebase. `C` and `D` are no longer reachable from `main`: 5.
+- Writing the label as `(main, feature)`. The names are sorted: `(feature, main)`.

@@ -1,0 +1,5 @@
+- Saying `uv.lock` is "a copy of `pyproject.toml`". It has different information: exact versions of the whole dependency tree and hashes.
+- Saying you should edit `uv.lock` to upgrade a package. You change `pyproject.toml` or run `uv lock --upgrade-package NAME`; uv writes the lock.
+- Saying `.venv` should be committed "so others do not have to install". It is large and machine-specific; the lock rebuilds it exactly.
+- Saying `uv run` makes `activate` impossible. `.venv` is an ordinary environment; `uv run` just makes activation unnecessary.
+- Saying `uv run` is only a shortcut for typing less. Its real value is the automatic check that the environment matches the lock.

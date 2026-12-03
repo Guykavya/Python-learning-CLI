@@ -1,0 +1,7 @@
+id = "core.25.p001"
+title = "Read pyproject.toml with tomllib"
+tier = "drill"
+kind = "code"
+topics = ["pyproject.toml", "tomllib", "requires-python", "uv init"]
+minutes = 10
+difficulty = 1

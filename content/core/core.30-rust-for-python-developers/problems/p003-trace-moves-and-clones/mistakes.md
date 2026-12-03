@@ -1,0 +1,6 @@
+- Keeping `x` in the "gone" list at line 4. After `move("y", "x")` the name `x` owns a value again, so it is valid.
+- Believing a failed call still changes something. `clone("z", "q")` raises before it writes, so `q` never appears in any list.
+- Forgetting that a clone leaves the source valid: after `clone("z", "w")` both `z` and `w` are owned until `z` is dropped.
+- Sorting mistakes: `show()` sorts alphabetically, so `['w', 'y']`, not the order in which the names were created.
+- Forgetting the two spaces before `gone:`, or the exact words of the error text.
+- Treating a `dropped` name differently from a `moved` one: both are "gone" and both give the same error message.

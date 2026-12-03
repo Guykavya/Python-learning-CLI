@@ -1,0 +1,5 @@
+- Writing `deps.append(spec)` and returning `deps`: that changes the caller's list. Build a new list.
+- Comparing whole specs (`old != spec`) instead of names. `requests>=2.31` and `requests>=2.32` are the same package.
+- Comparing un-normalised names, so `Typing_Extensions` and `typing-extensions` both stay in the list.
+- Sorting the specs as plain strings. `Django==5.0` sorts before `requests` only by luck of upper-case letters; sort by the normalised name.
+- Changing the text of the specs (lower-casing the whole spec). Keep specs exactly as written; only the **sort key** is normalised.

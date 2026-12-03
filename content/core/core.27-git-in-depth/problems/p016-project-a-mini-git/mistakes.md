@@ -1,0 +1,8 @@
+- Sharing one files dict between commits. Copy the parent's snapshot (`dict(...)`) before `update`, or an old commit changes when you make a new one.
+- Moving every branch, or moving HEAD instead of the branch, on `commit`. Only the branch HEAD names moves; HEAD itself moves only when detached.
+- Making the merge commit's parents `[theirs, ours]`. Ours comes first; `git log --first-parent` depends on it.
+- Creating the merge commit (or moving the branch) before checking for conflicts. On conflict the repository must be exactly as before, and the next id must not be used up.
+- Using the root commit as the merge base. After an earlier merge the nearest common ancestor is newer; the wrong base produces false conflicts.
+- Checking "fast-forward" before "already up to date". When `theirs` is behind `ours`, nothing must happen.
+- Sorting `log()` by the id string. `"c10"` sorts before `"c9"`; sort by the number in the id.
+- Changing `head` before checking that the name exists in `checkout`. A failed call must leave the repository unchanged.

@@ -1,0 +1,6 @@
+id = "da.14.p003"
+title = "Null is not NaN"
+tier = "drill"
+kind = "code"
+topics = ["Polars", "null", "NaN", "null_count", "is_nan"]
+minutes = 12

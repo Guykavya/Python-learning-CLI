@@ -1,0 +1,4 @@
+- **`df["total"] = ...`.** Polars frames do not support item assignment: you get a `TypeError`. Build a new frame with `with_columns`.
+- **`select(...)` instead of `with_columns(...)`.** `select` keeps only what you list, so the columns `item`, `price`, `qty` vanish and the first test sees the wrong column list.
+- **Forgetting `.alias("total")`.** The new column is then called `price` (the name of the left-most column in the expression) and silently replaces the old price.
+- **Multiplying plain Python lists.** `df["price"] * df["qty"]` works on Series, but you then still have to attach the result. The expression form is the one to learn.

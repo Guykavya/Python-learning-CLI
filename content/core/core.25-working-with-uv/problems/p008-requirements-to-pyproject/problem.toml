@@ -1,0 +1,8 @@
+id = "core.25.p008"
+title = "Build: requirements.txt to pyproject.toml"
+tier = "challenge"
+kind = "code"
+topics = ["requirements.txt", "pyproject.toml", "tomllib", "text parsing", "environment markers", "uv add -r"]
+minutes = 45
+difficulty = 4
+assessment = "build"

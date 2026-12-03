@@ -1,0 +1,7 @@
+- Running `cargo new` inside an existing project or inside this course's folder. Make a new, empty folder first.
+- Forgetting the `&` in `length(&a)`. Without it the string is **moved** into the function and the next use of `a` is the same error E0382.
+- Editing a different `main.rs` than the one in the project's `src/` folder. Cargo only compiles `src/main.rs`.
+- Expecting a runtime crash. A use after move never runs: it is a **compile-time** error, so no program is produced.
+- Reading only the last line of the compiler output. The first line (the code and title) and the labelled source lines carry the explanation; the last lines only count the errors.
+- Putting a semicolon after the last expression of `length`: `s.len();` returns nothing, and the compiler complains about a mismatched type.
+- Typing `cargo` commands outside the project folder: cargo says it could not find `Cargo.toml`.

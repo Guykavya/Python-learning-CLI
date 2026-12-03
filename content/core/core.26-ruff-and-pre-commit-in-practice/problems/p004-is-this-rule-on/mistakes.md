@@ -1,0 +1,5 @@
+- Checking `ignore` first and returning `False` whenever anything in it matches. Then `select = ["E501"]`, `ignore = ["E"]` wrongly turns `E501` off; the longer select prefix must win.
+- Using `>=` for the comparison. On a tie, `ignore` must win, so use `>`.
+- Using `0` instead of `-1` for "no match". A real prefix is never shorter than 1, but a tie of two non-matches must still be off, and `-1` keeps "no match" clearly below every real prefix.
+- Using `code in prefixes` or `==`. `"E"` is a prefix of `"E501"`; the code is not equal to it.
+- Using `prefix.startswith(code)` the wrong way round: it is the **code** that starts with the prefix.

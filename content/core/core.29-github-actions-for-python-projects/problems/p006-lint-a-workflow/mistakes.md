@@ -1,0 +1,9 @@
+- Reading only `wf["on"]`: a workflow from PyYAML has the key `True`, and rule 4 would never fire.
+- Treating `on` as a list only. The text form `on: pull_request_target` must work (`[on]`), and the dict form must give its keys.
+- Counting the steps from 0: the message says `step 1` for the first step.
+- Flagging `@v5` or a commit hash. Only `main`, `master` or no reference at all are moving branches.
+- Crashing on local actions (`./.github/actions/x`) or on a step with only `run`.
+- Using `.search` on the whole text with `re.DOTALL`: `echo hello` on line 1 and a secret on line 5 would be flagged. The rule is the same line.
+- Flagging `env: TOKEN: ${{ secrets.TOKEN }}`. A secret in `env` of the step that needs it is the **recommended** way.
+- Returning the messages in the order you found them: the result must be `sorted`.
+- Treating a `permissions` key inside a job as the top-level one.

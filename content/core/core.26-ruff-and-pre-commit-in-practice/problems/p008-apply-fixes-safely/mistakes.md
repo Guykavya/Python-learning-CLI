@@ -1,0 +1,6 @@
+- Applying the edits from the front with the original offsets. After the first edit the later offsets point to the wrong characters.
+- Detecting overlap with `<=`. An edit that starts exactly where the previous one ends touches it but does not overlap it; only `start < previous_end` is an error.
+- Checking overlap only for the pair you are about to apply and raising halfway. Validate **all** edits first, so that nothing is half applied (the function is pure, but the point is the same).
+- Sorting by `start` only. For edits `(3, 3, "x")` and `(3, 5, "y")` the sort must also look at `end`, so that the insertion comes first.
+- Changing the `edits` list, for example with `edits.sort()`. The caller's list must stay as given.
+- Forgetting the invalid ranges: `end > len(source)` and `start > end` must raise `ValueError`.

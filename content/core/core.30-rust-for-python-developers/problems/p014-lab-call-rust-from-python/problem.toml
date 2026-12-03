@@ -1,0 +1,7 @@
+id = "core.30.p014"
+title = "Lab: call Rust from Python"
+tier = "deep"
+kind = "explain"
+topics = ["PyO3", "maturin", "uv", "timing", "Rust", "lab"]
+minutes = 75
+difficulty = 5

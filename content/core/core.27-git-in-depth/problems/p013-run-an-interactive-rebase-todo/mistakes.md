@@ -1,0 +1,7 @@
+- Removing the squashed change. `squash` and `fixup` combine changes; the WIP change stays in the result (chapter section 6.1).
+- Joining squash messages with one `"\n"` or a space. Git proposes the two messages separated by a blank line: `"\n\n"`.
+- Appending the message on `fixup`. Fixup keeps only the previous message; that is its only difference from squash.
+- Letting `squash` after only `drop` lines melt into nothing, or crash with `IndexError`. There is no commit before it: `ValueError`.
+- Treating an unknown command like `pick` (or skipping it). Git refuses an unknown command; so does this function.
+- Using the original message for `reword`. The third item of the tuple is the new message.
+- Appending to the list inside `commits` or reusing one list object for several commits. Build a new `[change]` list for each new commit.

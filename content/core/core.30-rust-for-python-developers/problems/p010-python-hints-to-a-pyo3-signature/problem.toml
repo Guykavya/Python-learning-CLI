@@ -1,0 +1,7 @@
+id = "core.30.p010"
+title = "Python hints to a PyO3 signature"
+tier = "deep"
+kind = "code"
+topics = ["PyO3", "type hints", "Rust types", "PyResult", "recursion"]
+minutes = 40
+difficulty = 5

@@ -1,0 +1,7 @@
+id = "core.28.p001"
+title = "Parse a version"
+tier = "drill"
+kind = "code"
+topics = ["PEP 440", "version", "pre-release", "post-release", "dev release", "sort key", "regular expressions"]
+minutes = 25
+difficulty = 3

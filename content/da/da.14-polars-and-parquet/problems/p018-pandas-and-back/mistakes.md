@@ -1,0 +1,5 @@
+- **Hard-coding `["b", "d"]`.** The statement says to compare the schemas; the test uses a second frame.
+- **Comparing values instead of dtypes.** `1.0 == 1` is True in Python, so a value comparison would call `Int64` to `Float64` unchanged.
+- **Expecting `NaN` to survive.** `from_pandas` turns `NaN` into null by default.
+- **Forgetting that the pandas index is dropped.** The row order is kept; the index is not carried.
+- **Assuming a date comes back as a date.** It comes back as `Datetime` (the unit, `ms` here, depends on versions).
