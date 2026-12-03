@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning module blueprint</title>
+<style>
+:root{--bg:#0f1420;--card:#171e2e;--ink:#e6eaf2;--mut:#93a0b8;--line:#2a3550;--acc:#6ea8fe;--dep:#f2b84b;--use:#5fd39a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+header{padding:28px 32px 8px}h1{margin:0 0 4px;font-size:24px}h2{font-size:17px;margin:34px 0 6px}
+p.lead{color:var(--mut);margin:0;max-width:820px}main{padding:0 32px 60px;max-width:1280px;margin:auto}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:14px 0}
+.step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;flex:1 1 150px;min-width:150px}
+.step b{display:block;color:var(--acc);font-size:13px}.step span{color:var(--mut);font-size:13px}
+.arrow{align-self:center;color:var(--mut)}
+.layer{display:flex;gap:10px;align-items:center;margin:8px 0}.lname{width:150px;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.05em;flex:none}
+.nodes{display:flex;flex-wrap:wrap;gap:8px}
+.node{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer;font:13px ui-monospace,monospace;color:var(--ink)}
+.node:hover{border-color:var(--acc)}.node.sel{background:var(--acc);color:#0b1020;border-color:var(--acc)}
+.node.dep{border-color:var(--dep);box-shadow:inset 0 0 0 1px var(--dep)}.node.use{border-color:var(--use);box-shadow:inset 0 0 0 1px var(--use)}
+.node.dim{opacity:.3}
+#detail{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:12px;min-height:96px}
+#detail h3{margin:0 0 4px;font:600 16px ui-monospace,monospace}.k{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tags span{display:inline-block;background:#222c44;border-radius:6px;padding:1px 8px;margin:2px 4px 2px 0;font:12px ui-monospace,monospace}
+.legend{color:var(--mut);font-size:13px;margin:6px 0 0}
+.bar{display:flex;align-items:center;gap:10px;margin:5px 0;font-size:13px}.bar .n{width:60px;font-family:ui-monospace,monospace}
+.bar .b{height:16px;border-radius:4px;background:var(--acc)}.bar .t{color:var(--mut)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}.box b{color:var(--acc)}
+.box ul{margin:6px 0 0;padding-left:18px;color:var(--mut)}.box code,p code{font-family:ui-monospace,monospace;color:var(--ink)}
+.tree{font:13px/1.6 ui-monospace,monospace;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;white-space:pre;overflow:auto;color:var(--mut)}
+.tree b{color:var(--ink);font-weight:600}
+</style></head><body>
+<header><h1>Learning module: blueprint</h1>
+<p class="lead">How every part of this repo supports one goal: a complete Python mastery course that keeps working offline, with no AI, long after the subscription ends. Generated from the real code (import graph, tests, syllabus), 2026-12-03.</p></header>
+<main>
+<h2>1. The idea in one picture</h2>
+<div class="flow">
+<div class="step"><b>syllabus.yaml</b><span>the map: 8 tracks, 99 modules</span></div><div class="arrow">→</div>
+<div class="step"><b>content/</b><span>chapter.md + problems with tests, hints, solutions</span></div><div class="arrow">→</div>
+<div class="step"><b>./learn engine</b><span>shows, checks, hints, plans</span></div><div class="arrow">→</div>
+<div class="step"><b>my-work/</b><span>your solutions (private)</span></div><div class="arrow">→</div>
+<div class="step"><b>data/progress.db</b><span>attempts, ratings, reviews</span></div><div class="arrow">→</div>
+<div class="step"><b>.progress.git</b><span>private history of your files</span></div>
+</div>
+<p class="lead">All the teaching quality sits in <code>content/</code>. The engine is a small, dependency-light tool that serves it. The progress loop feeds back: results update the tracker, the tracker decides what <code>learn today</code> shows next.</p>
+
+<h2>2. The engine: click any file</h2>
+<p class="lead">Rows are layers; a file may only lean on the layers below it. Click a file to see what it needs (<span style="color:var(--dep)">gold</span>), who needs it (<span style="color:var(--use)">green</span>) and which tests protect it. Imports are the real ones, read from the code.</p>
+<div id="layers"></div>
+<div id="detail"><span style="color:var(--mut)">Click a file above. Try <code>cli</code>: it is the hub, 24 files hang off it.</span></div>
+<p class="legend">Why so few arrows into <code>model</code>, <code>chapters</code>, <code>scene</code>, <code>panels</code>? They are deliberately pure logic, so they are easy to test and never break.</p>
+
+<h2>3. The content: where the volume is</h2>
+<div id="tracks"></div>
+<p class="lead">Every module folder: <code>chapter.md</code> (book-style, rendered by the reader) and <code>problems/pNNN-slug/</code>:</p>
+<div class="tree"><b>problem.toml</b>    id, title, tier (drill, applied, deep, challenge), kind, minutes
+<b>problem.md</b>      the statement with an example
+<b>starter.py</b>      what you start from (never solves it)
+<b>test_solution.py</b> every assert names the likely mistake
+<b>hints.md</b>        question, then pseudocode
+<b>solution.md</b>     approach, code, complexity, another way
+<b>mistakes.md</b>     common traps
+<b>reference.py</b>    the author's solution; validation proves tests pass on it and fail on the starter</div>
+
+<h2>4. Who supports what</h2>
+<div class="two">
+<div class="box"><b>Learning loop</b><ul><li><code>learn today / next</code> pick a problem (progress, model)</li><li><code>learn work</code> / <code>check</code> run your file against the tests (runner)</li><li><code>learn hint</code> / <code>stuck</code> / <code>solution</code> escalate help, each recorded</li><li><code>learn review / cards</code> spaced repetition (model)</li></ul></div>
+<div class="box"><b>Offline guarantee</b><ul><li>tests use fakes, SQLite and local servers, never the network</li><li>LLM track runs on <code>FakeLLM</code></li><li>the "Visualise it" prompt boxes are optional</li><li>engine imports only standard library plus pyyaml, pytest, rich</li></ul></div>
+<div class="box"><b>Quality gates (authoring)</b><ul><li><code>learn validate</code>: reference passes, starter fails</li><li><code>learn lint / verify</code>: chapter structure and code blocks run</li><li><code>learn doctor</code>: what a module needs installed</li><li>GitHub Actions <code>ci.yml</code> on Python 3.11 and newer</li></ul></div>
+<div class="box"><b>Your private data</b><ul><li><code>my-work/ data/ config.toml playground/ library/</code> are gitignored</li><li><code>gitsnap</code> keeps their history in <code>.progress.git</code></li><li><code>reset</code> backs up before erasing</li><li>public repo holds only the course</li></ul></div>
+<div class="box"><b>Docs and plans</b><ul><li><code>docs/guides/</code> authoring, validation triage, roadmap, capstones</li><li><code>docs/reference/</code> cheat sheets and glossary</li><li><code>docs/plans/</code> problem plans per module, v2 plan</li><li><code>CLAUDE.md</code> rules for the authoring sessions</li></ul></div>
+<div class="box"><b>Two ways to see it</b><ul><li>plain mode: pipes, scripts and CI</li><li>full-screen mode (optional Textual): home, browser, workspace, panels</li><li>screens only choose; <code>cli.py</code> decides, so both agree</li></ul></div>
+</div>
+</main>
+<script>
+const D={"nodes": [{"id": "cli", "layer": "Front door", "text": "The `learn` command: every sub-command (check, hint, read, review, validate...). All scoring, hints, plans and review rules live ONLY here, so plain and full-screen modes always agree.", "deps": ["browser", "chapters", "completion", "config", "content", "db", "doctor", "gitsnap", "home", "model", "panels", "paths", "progress", "reader", "reset", "runner", "scan", "shortcut", "syllabus", "sync", "templates", "tui", "ui", "workspace"], "tests": ["test_chapters.py", "test_flow.py", "test_workspace.py", "test_screens.py", "test_ui.py"]}, {"id": "__main__", "layer": "Front door", "text": "Lets `python -m learn` start the CLI.", "deps": ["cli"], "tests": []}, {"id": "syllabus", "layer": "Course map", "text": "Loads syllabus.yaml: tracks, modules, topics, outcomes, how many problems each module has.", "deps": ["paths"], "tests": ["test_chapters.py", "test_flow.py", "test_screens.py"]}, {"id": "content", "layer": "Course map", "text": "Finds problem folders and reads problem.toml, problem.md, hints, solution, mistakes.", "deps": ["paths"], "tests": ["test_flow.py", "test_workspace.py", "test_screens.py"]}, {"id": "paths", "layer": "Foundation", "text": "Where everything lives (course folder, data/, my-work/). LEARN_HOME can point elsewhere.", "deps": [], "tests": []}, {"id": "db", "layer": "Tracker", "text": "SQLite file data/progress.db: attempts, hints used, ratings, review dates. No server.", "deps": ["paths"], "tests": ["test_flow.py"]}, {"id": "model", "layer": "Tracker", "text": "Pure arithmetic: quality of a solve, spaced repetition, mastery. Works forever with no AI.", "deps": [], "tests": ["test_model.py"]}, {"id": "progress", "layer": "Tracker", "text": "Turns raw tracker rows into progress, your current position and today's plan.", "deps": ["content", "db", "model", "syllabus"], "tests": ["test_flow.py"]}, {"id": "runner", "layer": "Checking", "text": "Runs pytest for code problems and compares answers for trace problems.", "deps": ["content"], "tests": []}, {"id": "chapters", "layer": "Authoring", "text": "Parses chapter.md into blocks, lints them, runs the code blocks, extracts files, makes flashcards.", "deps": [], "tests": ["test_chapters.py"]}, {"id": "doctor", "layer": "Authoring", "text": "Reads a chapter's imports and tells you what your machine is missing.", "deps": ["chapters", "config", "paths"], "tests": []}, {"id": "templates", "layer": "Authoring", "text": "Starter files for `learn new`, kept in code so they never go missing.", "deps": [], "tests": ["test_flow.py"]}, {"id": "reader", "layer": "Reading", "text": "Plain terminal chapter reader, one `## ` section at a time, rendered with rich.", "deps": ["ui"], "tests": ["test_ui.py"]}, {"id": "ui", "layer": "Reading", "text": "Tiny colour and print helpers, no dependencies.", "deps": [], "tests": []}, {"id": "tui", "layer": "Full-screen (optional)", "text": "Textual chapter reader; falls back to reader.py.", "deps": ["reader"], "tests": ["test_ui.py"]}, {"id": "home", "layer": "Full-screen (optional)", "text": "Full-screen home screen; only chooses a command word.", "deps": ["scene", "ui"], "tests": ["test_screens.py"]}, {"id": "scene", "layer": "Full-screen (optional)", "text": "Pure-logic moving decoration (code rain, clock), tested without Textual.", "deps": [], "tests": ["test_scene.py"]}, {"id": "browser", "layer": "Full-screen (optional)", "text": "Full-screen syllabus browser.", "deps": ["content", "db", "progress", "syllabus"], "tests": ["test_screens.py"]}, {"id": "panels", "layer": "Full-screen (optional)", "text": "Full-screen reviews list and flashcards.", "deps": [], "tests": ["test_screens.py"]}, {"id": "workspace", "layer": "Full-screen (optional)", "text": "Full-screen problem workspace: statement, your file, hints and check result side by side.", "deps": ["cli", "content", "db", "runner"], "tests": ["test_workspace.py", "test_screens.py"]}, {"id": "config", "layer": "Your own files", "text": "Reads and edits config.toml while keeping comments.", "deps": ["paths"], "tests": ["test_config_scan_sync.py"]}, {"id": "gitsnap", "layer": "Your own files", "text": "Snapshots my-work/, data/ and config into a private .progress.git history.", "deps": ["paths"], "tests": ["test_config_scan_sync.py"]}, {"id": "reset", "layer": "Your own files", "text": "Backs up and erases only the learner's own files.", "deps": ["paths"], "tests": []}, {"id": "scan", "layer": "Your own files", "text": "Notices which Python features you practised in playground/ (never graded).", "deps": ["db", "paths"], "tests": ["test_config_scan_sync.py"]}, {"id": "sync", "layer": "Your own files", "text": "Pulls solved problems from Codeforces and LeetCode public data.", "deps": ["db"], "tests": []}, {"id": "shortcut", "layer": "Your own files", "text": "Makes a desktop icon that opens a terminal in the course.", "deps": ["paths"], "tests": ["test_shortcut.py"]}, {"id": "completion", "layer": "Your own files", "text": "Tab completion for bash.", "deps": ["content", "paths", "syllabus"], "tests": ["test_ui.py"]}, {"id": "__init__", "layer": "Foundation", "text": "Package marker and version.", "deps": [], "tests": []}], "layers": ["Front door", "Full-screen (optional)", "Reading", "Checking", "Tracker", "Course map", "Authoring", "Your own files", "Foundation"], "tracks": [["core", 30, 1154, "Python from zero to advanced, plus uv, Ruff, Git, packaging, Actions, Rust"], ["shared", 2, 105, "SQL and data pipelines"], ["dsa", 19, 785, "Data structures and algorithms"], ["swe", 11, 375, "Backend: APIs, databases, auth, Django, Docker"], ["da", 14, 530, "Data analyst: pandas, SQL, Excel, Polars"], ["ds", 10, 400, "Data science: statistics, models"], ["ml", 7, 220, "Machine learning and fine-tuning"], ["llm", 7, 185, "LLM apps, offline with fakes"]]};
+const byId=Object.fromEntries(D.nodes.map(n=>[n.id,n]));
+D.nodes.forEach(n=>n.users=D.nodes.filter(m=>m.deps.includes(n.id)).map(m=>m.id));
+const L=document.getElementById('layers');
+D.layers.forEach(l=>{const row=document.createElement('div');row.className='layer';
+ row.innerHTML='<div class="lname">'+l+'</div><div class="nodes"></div>';
+ D.nodes.filter(n=>n.layer===l).forEach(n=>{const b=document.createElement('button');b.className='node';b.id='n-'+n.id;b.textContent=n.id;b.onclick=()=>pick(n.id);row.lastChild.appendChild(b)});
+ L.appendChild(row)});
+function tags(a,c){return a.length?a.map(x=>'<span>'+x+'</span>').join(''):'<span style="color:var(--mut)">none</span>'}
+function pick(id){const n=byId[id];
+ document.querySelectorAll('.node').forEach(e=>e.className='node dim');
+ const set=(i,c)=>{const e=document.getElementById('n-'+i);if(e)e.className='node '+c};
+ n.deps.forEach(i=>set(i,'dep'));n.users.forEach(i=>set(i,'use'));set(id,'sel');
+ document.getElementById('detail').innerHTML='<h3>engine/learn/'+id+'.py</h3><div style="color:var(--mut);font-size:13px">'+n.layer+'</div><p>'+n.text+'</p>'
+ +'<div><span class="k" style="background:var(--dep)"></span>needs: <span class="tags">'+tags(n.deps)+'</span></div>'
+ +'<div><span class="k" style="background:var(--use)"></span>used by: <span class="tags">'+tags(n.users)+'</span></div>'
+ +'<div>tested by: <span class="tags">'+tags(n.tests)+'</span></div>'}
+const T=document.getElementById('tracks');const mx=Math.max(...D.tracks.map(t=>t[2]));
+D.tracks.forEach(t=>{T.innerHTML+='<div class="bar"><span class="n">'+t[0]+'</span><span class="b" style="width:'+Math.round(t[2]/mx*420)+'px"></span><span>'+t[2].toLocaleString()+' problems, '+t[1]+' modules</span><span class="t">'+t[3]+'</span></div>'});
+T.innerHTML+='<div class="bar"><span class="n">total</span><span>'+D.tracks.reduce((a,t)=>a+t[2],0).toLocaleString()+' problems, '+D.tracks.reduce((a,t)=>a+t[1],0)+' modules</span></div>';
+</script></body></html>

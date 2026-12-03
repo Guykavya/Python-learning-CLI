@@ -1,6 +1,6 @@
 # Libraries track plan (proposed)
 
-Status: DECIDED and in syllabus.yaml (2026-12-03): track `lib`, modules lib.01–lib.08 added. Nothing written and nothing installed yet; each library is installed when its module starts. Work on `dev`; no commits until Kavya asks.
+Status: DECIDED (2026-12-03): track `lib`, modules lib.01–lib.08. The entries are PARKED in [libraries-syllabus-entries.yaml](libraries-syllabus-entries.yaml) (not in syllabus.yaml) until the first chapter exists. Nothing written and nothing installed yet; each library is installed when its module starts. Work on `dev`; no commits until Kavya asks.
 
 Goal: a new "Libraries" track for the popular third-party libraries that the other tracks do not cover. Each library is one module, written the same way as the core and DSA modules (chapter plus tested problems), so it works offline once installed.
 

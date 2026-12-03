@@ -112,7 +112,7 @@ Limits: Claude never publishes to PyPI or TestPyPI (core.28 has that step as a l
 Known items (from docs/plans/quality-review notes, 2026-12-02):
 - swe.11 p011: shows two checkbox lists; the task asks for one. Fix the problem text or the test, after checking which side is right against `problem.md`.
 - llm.07 p012: key claim marked "general knowledge"; add a source or reword.
-- **2026-12-03:** swe.11 p011 fixed (the model answer's rule list is now numbered, so only the rubric uses checkboxes); llm.07 p012 reworded (no unsourced claim); core.04, core.16, da.03 validated clean. The mismatch list is in [v2-mismatch-list.md](v2-mismatch-list.md), waiting for Kavya's decision.
+- **2026-12-03:** swe.11 p011 fixed (the model answer's rule list is now numbered, so only the rubric uses checkboxes); llm.07 p012 reworded (no unsourced claim); core.04, core.16, da.03 validated clean. The mismatch list is in [v2-mismatch-list.md](v2-mismatch-list.md), plan rows updated 2026-12-03 (23 rows, 12 plan files); lib track entries parked in libraries-syllabus-entries.yaml so the syllabus test passes.
 - Plan-vs-test name mismatches: no list was saved. First job of step 2 is to produce the list (compare each `docs/plans/<id>-problem-plan.md` title with its `problem.toml` title and its test names) and show it to Kavya before changing anything.
 - Pending validation: the second-pass fixes from 2026-12-02 (core.04 p057, core.16 p007/p008/p027, da.03 p005/p010/p012, the rewritten hints) were never run through `./learn validate`. Run them, read only the failures (`tail`).
 

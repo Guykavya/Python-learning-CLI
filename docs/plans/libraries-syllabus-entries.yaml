@@ -1,0 +1,140 @@
+# Parked syllabus entries for the Libraries track (lib.01-lib.08), moved out of syllabus.yaml on 2026-12-03.
+# Put the track back at the END of the `tracks:` list in syllabus.yaml in the same session as the first lib chapter,
+# or test_every_syllabus_module_finds_its_chapter_folder fails for modules without a chapter.md.
+
+  - id: lib
+    title: Libraries (extras)
+    description: Popular third-party libraries that the other tracks do not cover. Learn one when you need it; it is installed then.
+    modules:
+      - id: lib.01
+        title: Graphs with networkx
+        priority: role-specific
+        requires: [dsa.12]
+        topics:
+          - Graphs as data, nodes, edges and weights
+          - Directed and undirected graphs built from lists and files
+          - Shortest paths, breadth-first and depth-first search
+          - Cycles, connected components and topological sort
+          - Checking results without drawing a plot
+        learning_outcomes:
+          - Model a real network (roads, dependencies, friends) as a graph and answer questions about it
+          - Choose the right networkx function instead of writing the algorithm by hand
+        problems: 10
+        project: Route finder for a city map with a list of blocked roads
+
+      - id: lib.02
+        title: Settings and secrets with python-dotenv
+        priority: role-specific
+        requires: [core.13]
+        topics:
+          - Why settings belong outside the code
+          - The .env file format, quoting and comments
+          - load_dotenv, override and the order of precedence
+          - Keeping secrets out of Git, with .gitignore and an example file
+          - Reading settings from the environment and checking they exist
+        learning_outcomes:
+          - Load settings from a .env file and explain which value wins
+          - Set up a project so that no secret is ever committed
+        problems: 6
+        project: Command-line script that reads its API address and token from .env
+
+      - id: lib.03
+        title: Images with Pillow
+        priority: role-specific
+        requires: [core.13]
+        topics:
+          - Images as grids of pixels, modes RGB, RGBA and L
+          - Opening, saving and converting formats
+          - Resizing, cropping, rotating and thumbnails
+          - Drawing text and shapes
+          - Filters and simple pixel arithmetic
+          - Batch processing a folder safely
+        learning_outcomes:
+          - Process a folder of images with one reusable function
+          - Explain why a PNG keeps transparency and a JPEG does not
+        problems: 8
+        project: Batch tool that makes thumbnails and adds a watermark
+
+      - id: lib.04
+        title: Text processing with NLTK
+        priority: role-specific
+        requires: [core.18]
+        topics:
+          - Tokenising sentences and words
+          - Stop words and cleaning text
+          - Stemming and lemmatising
+          - Frequency distributions and collocations
+          - Bag-of-words features and a simple text classifier
+          - Evaluating a classifier honestly, without leaking test data
+        learning_outcomes:
+          - Turn raw text into clean tokens and count the useful ones
+          - Train and test a small text classifier correctly
+        problems: 10
+        project: Topic finder for a folder of articles
+
+      - id: lib.05
+        title: Industrial NLP with spaCy
+        priority: role-specific
+        requires: [lib.04]
+        topics:
+          - Pipelines, models and the Doc, Token and Span objects
+          - Part-of-speech tags, dependencies and lemmas
+          - Named entities
+          - Rule-based matching with Matcher and PhraseMatcher
+          - Blank pipelines for tests, full models for real work
+          - Speed on many texts with nlp.pipe
+        learning_outcomes:
+          - Extract named entities and phrases from text with spaCy
+          - Choose between NLTK and spaCy for a task and explain why
+        problems: 10
+        project: Named-entity extractor for a set of news texts
+
+      - id: lib.06
+        title: Symbolic maths with SymPy
+        priority: advanced-elective
+        requires: [core.13]
+        topics:
+          - Symbols and exact numbers, rationals against floats
+          - Expressions, simplify and expand
+          - Solving equations and systems
+          - Differentiation and integration
+          - Printing results as text and LaTeX
+        learning_outcomes:
+          - Solve an equation exactly and check the answer by substitution
+          - Explain when a float answer hides a mistake that an exact answer shows
+        problems: 8
+        project: Calculator that solves and differentiates a formula typed by the user
+
+      - id: lib.07
+        title: Games with pygame
+        priority: advanced-elective
+        requires: [core.13]
+        topics:
+          - The game loop, frame time and clocks
+          - Surfaces, drawing and colours
+          - Sprites and groups
+          - Keyboard and mouse events
+          - Collisions and scoring as plain functions you can test
+          - Running headless for tests
+        learning_outcomes:
+          - Build a small game whose rules are plain functions covered by tests
+          - Explain why game logic should not depend on the window
+        problems: 8
+        project: Arcade game with a player, falling objects, score and lives
+
+      - id: lib.08
+        title: Web demos with Gradio
+        priority: role-specific
+        requires: [core.13]
+        topics:
+          - Turning a Python function into a web page
+          - Inputs, outputs and the Interface shortcut
+          - Blocks for layouts with several inputs and outputs
+          - Handling files and errors in a demo
+          - Running locally and sharing safely
+        learning_outcomes:
+          - Wrap a text function in a web page with inputs and outputs
+          - Test the function without starting the web server
+        problems: 6
+        project: Web page around a text function you wrote in an earlier module
+    capstone: Two or three libraries combined in one small tool of your choice

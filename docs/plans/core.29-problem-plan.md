@@ -19,7 +19,7 @@ Chapter outline: 1 What Actions is (events, workflows, jobs, steps, runners) · 
 | 4 | Order the jobs | drill | code | `job_levels(jobs)` groups jobs into parallel levels by `needs`; cycle raises `ValueError` naming the jobs. | 4 |
 | 5 | A cache key | applied | code | `cache_key(os_name, python, lock_text)` returns `uv-<os>-<python>-<first 12 hex of sha256>`; same lock → same key, one changed byte → new key. | 4 |
 | 6 | Lint a workflow | applied | code | `lint_workflow(wf)` returns sorted issues: no top-level `permissions`, `uses` not pinned (`@main`, `@master`), secrets printed with `echo`, `pull_request_target` with a checkout. | 8 |
-| 7 | Fix: fill in `${{ }}` | applied | fix | Buggy `expand_expression(text, ctx)` for `${{ matrix.python }}` and `${{ github.ref }}`; learner fixes missing-key, spacing and nested-dot bugs. | 3, 5 |
+| 7 | Fix: fill in ${{ }} expressions | applied | fix | Buggy `expand_expression(text, ctx)` for `${{ matrix.python }}` and `${{ github.ref }}`; learner fixes missing-key, spacing and nested-dot bugs. | 3, 5 |
 | 8 | Evaluate an `if` | deep | code | `should_run(expr, ctx)` evaluates `success()`, `failure()`, `always()`, `github.ref == 'refs/heads/main'`, `&&`, `||`, `!`. | 5 |
 | 9 | Explain: secrets and fork PRs | deep | explain | Why a fork PR has no secrets, `pull_request` vs `pull_request_target`, least-privilege `permissions`; rubric block at the end of `answer.md`. | 6 |
 | 10 | Billable minutes | deep | code | `billed_minutes(jobs, multipliers)` rounds each job up to a whole minute and applies the runner multiplier given in the test; returns an int. | 7 |
