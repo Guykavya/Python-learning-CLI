@@ -1,6 +1,6 @@
 # Plan-vs-problem mismatch list (2026-12-03)
 
-Produced by comparing every `docs/plans/<id>-problem-plan.md` with the shipped problems (`problem.toml`, `starter.py`, `reference.py`, `problem.md`). Nothing below has been changed yet: Kavya decides.
+Produced by comparing every `docs/plans/<id>-problem-plan.md` with the shipped problems (`problem.toml`, `starter.py`, `reference.py`, `problem.md`). **DONE 2026-12-03:** Kavya approved; the plan rows below were updated to match the shipped problems (23 rows in 12 plan files). The problems were not touched. The list is kept as a record.
 
 Checked: 98 plans, every problem row. Row counts (plan rows vs problem folders): **all equal**. Tier column: **0 mismatches**. Assessment/kind: see B. Titles: see A. Function names written in the plan: see C.
 
