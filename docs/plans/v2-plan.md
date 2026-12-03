@@ -1,6 +1,6 @@
 # Version 2 plan
 
-Status: step 1 done (2026-12-03): core.25 chapter and 10 problems written, validated, cross-referenced from core.01 and core.13. Step 2 not started. Correction: core.22–core.24 already existed, so the uv chapter is core.25 (10 problems: 2 labs added). uv 0.13.12 installed. Work on `dev`; no commits until Kavya asks.
+Status (2026-12-03): step 1 DONE (core.25-core.30 and da.14 written, validated, pushed). Step 2 mostly DONE: swe.11 p011, llm.07 p012 fixed; second-pass fixes validated; plan rows aligned with shipped problems (see v2-mismatch-list.md). Still open: a `./learn validate` run across the whole course, and the no-AI audit (see v2-ideas.md). Work on `dev`; commit and push only when Kavya asks.
 
 Order agreed with Kavya:
 1. New chapter: Introduction and working with uv (replaces pip for day-to-day work)

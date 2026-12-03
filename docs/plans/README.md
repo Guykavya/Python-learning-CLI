@@ -82,7 +82,7 @@ Written = problem folders on disk. Plan = file in this folder.
 | ml.04 | Sequence models and transformers | 35 | 35 | done 2026-11-30, all validated |
 | ml.05 | Fine-tuning pretrained models | 30 | 30 | done 2026-11-30, all validated |
 | ml.06 | MLOps | 30 | 30 | done 2026-12-01, all validated |
-| ml.07 | Model optimisation and deployment | 20 | 0 | yes |
+| ml.07 | Model optimisation and deployment | 20 | 20 | done 2026-12-01, all validated |
 | llm.01 | LLM fundamentals for builders | 20 | 20 | done 2026-11-27, all validated |
 | llm.02 | Calling LLM APIs reliably | 30 | 30 | done 2026-11-27, all validated |
 | llm.03 | Retrieval-augmented generation | 35 | 35 | done 2026-11-27, all validated |
@@ -91,7 +91,7 @@ Written = problem folders on disk. Plan = file in this folder.
 | llm.06 | Security for LLM applications | 25 | 25 | done 2026-11-29, all validated |
 | llm.07 | Shipping LLM applications | 20 | 20 | done 2026-11-29, all validated |
 
-Still to write: about 20 problems (only ml.07 remains). **You do not have to write them all.** A module is usable as soon as
+Still to write: nothing in the existing tracks (all planned problems exist, as of 2026-12-03). The rules below apply to any future module, such as the parked lib track. **You do not have to write them all.** A module is usable as soon as
 some problems validate. If time runs short, write the problems marked **★ core set** in each plan first
 (about 40% of the module: the problems that cover every learning outcome once), then lower `problems:` in
 `syllabus.yaml` to the number actually written. 20 good problems beat 50 shaky ones.
